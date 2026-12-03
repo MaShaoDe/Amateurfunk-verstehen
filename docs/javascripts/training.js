@@ -275,6 +275,9 @@
     function zeige(c, seed, mode) {
       var aufg = make(c.s, c.t, c.n, seed);
       var h = '<h2>' + (mode === "loesung" ? "Lösungsblatt" : "Aufgabenblatt") + " " + c.s.toUpperCase() + " (Nr. " + seed + ")</h2>";
+      var st = document.querySelector(".autor-fuss small");
+      var kopf = '<div class="tr-id"><img src="../assets/images/favicon.png" alt="" width="40" height="40"><div><strong>Amateurfunk verstehen</strong><br>Lernen für HB3 und HB9 (Schweiz)<br><small>' + (st ? st.textContent.trim().replace(/\s+/g, " ") : "") + "</small></div></div>";
+      if (mode !== "bild") h = kopf + h;
       h += '<p class="tr-hinweis">Übungsblatt aus dem Lehrwerk. Auf drei gültige Ziffern gerundet. Die Aufgaben sind frei erzeugt und haben keinen Bezug zu den echten Prüfungsfragen des BAKOM.</p>';
       if (mode === "druck") {
         h += '<p class="tr-kopf">Name: ______________________ &nbsp; Datum: ______________</p>';

@@ -157,5 +157,5 @@ hooks:
   - hooks/stand.py
 
 extra:
-  version: "1.7"
+  version: "1.8"
   generator: false
