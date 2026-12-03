@@ -47,6 +47,8 @@ Wähle deinen Weg:
 
     [:octicons-arrow-right-24: Zur Übungswerkstatt](technik/uebungswerkstatt.md){ .md-button .md-button--primary .werkstatt }
 
+    Ebenfalls neu, als Beta: der [Prüfungssimulator](technik/pruefungssimulator.md) mit Uhr, Vormerken und Auswertung.
+
 ## Gut zu wissen
 
 

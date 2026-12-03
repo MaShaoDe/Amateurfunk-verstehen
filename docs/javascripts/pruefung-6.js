@@ -81,8 +81,8 @@
     var root = document.getElementById("pruefsim");
     if (!root || root.getAttribute("data-init")) return;
     root.setAttribute("data-init", "1");
-    var sc = document.querySelector('script[src*="pruefung-5.js"]');
-    var url = sc ? sc.src.replace("pruefung-5.js", "pruefung-fragen.json") : "";
+    var sc = document.querySelector('script[src*="pruefung-6.js"]');
+    var url = sc ? sc.src.replace("pruefung-6.js", "pruefung-fragen.json") : "";
     fetch(url).then(function (r) { return r.json(); }).then(function (d) {
       daten = d;
       if (root.getAttribute("data-fenster")) {
@@ -207,7 +207,7 @@
         h += "</ol>";
       } else h += "<h2>Alles richtig</h2>";
       var fuss = (falsch.length ? '<button class="ps-btn ps-haupt" id="ps-korr">Diese nochmals beurteilen</button><button class="ps-btn" id="ps-lsg">Lösungen mit Erklärung</button>' : "") +
-        '<button class="ps-btn" id="ps-neu">Neue Serie</button><button class="ps-btn ps-hell" id="ps-zu2">Fenster schliessen</button>';
+        '<a class="ps-btn ps-link" href="mailto:hamradio@sauder.ch?subject=R%C3%BCckmeldung%20Pr%C3%BCfungssimulator%20(Beta)">Rückmeldung geben</a><button class="ps-btn" id="ps-neu">Neue Serie</button><button class="ps-btn ps-hell" id="ps-zu2">Fenster schliessen</button>';
       rahmen(h, fuss, "ende");
       var kb = document.getElementById("ps-korr"); if (kb) kb.onclick = function () { korrektur(falsch); };
       var lb = document.getElementById("ps-lsg"); if (lb) lb.onclick = function () { loesungen(falsch); };

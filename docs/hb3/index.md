@@ -14,6 +14,8 @@ Die HB3-Prüfung ist der Einstieg in den Amateurfunk. Du darfst damit auf ausgew
 
     [:octicons-arrow-right-24: Zur Übungswerkstatt](../technik/uebungswerkstatt.md?s=hb3){ .md-button .md-button--primary .werkstatt }
 
+    Und danach die Prüfung üben: der [Prüfungssimulator (Beta)](../technik/pruefungssimulator.md) mit Uhr und Auswertung.
+
 ## Der Kurs
 
 29 kurze Lektionen führen dich in 10 Etappen von den Grundlagen bis zur Prüfung. Jede Lektion endet mit einer Mini-Übung.

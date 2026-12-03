@@ -14,6 +14,8 @@ Die HB9-Prüfung führt zur vollen Amateurfunkzulassung, auch CEPT-Lizenz genann
 
     [:octicons-arrow-right-24: Zur Übungswerkstatt](../technik/uebungswerkstatt.md?s=hb9){ .md-button .md-button--primary .werkstatt }
 
+    Und danach die Prüfung üben: der [Prüfungssimulator (Beta)](../technik/pruefungssimulator.md) mit Uhr und Auswertung.
+
 ## Wo startest du?
 
 <div class="grid cards" markdown>

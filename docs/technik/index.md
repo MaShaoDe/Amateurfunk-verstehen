@@ -11,6 +11,11 @@ Hier findest du Tabellen, Übungsblätter und Hilfsmittel. Sie gelten für HB3 u
 
     [:octicons-arrow-right-24: Zur Übungswerkstatt](uebungswerkstatt.md){ .md-button .md-button--primary .werkstatt }
 
+!!! tip "Neu, Beta: Prüfungssimulator"
+    Eine Prüfung üben wie am Tablet, mit Uhr, Vormerken und Auswertung, für HB3 und HB9: [zum Prüfungssimulator](pruefungssimulator.md). Rückmeldungen willkommen.
+
+    [:octicons-arrow-right-24: Zum Prüfungssimulator (Beta)](pruefungssimulator.md){ .md-button .md-button--primary .werkstatt }
+
 ## Tabellen und Übungsblätter
 
 - [Griechische Buchstaben](griechische-buchstaben.md): Name und Bedeutung von λ, Ω, η, Δ und Co.
