@@ -278,7 +278,7 @@
     var level = qs.get("s") === "hb9" ? "hb9" : "hb3";
     var html = '<form class="tr-form"><fieldset><legend>Stufe</legend>' +
       '<label><input type="radio" name="s" value="hb3"> HB3</label> <label><input type="radio" name="s" value="hb9"> HB9</label></fieldset>' +
-      '<fieldset><legend>Themen</legend><div id="tr-themen"></div></fieldset>' +
+      '<fieldset><legend>Thema (eines wählen)</legend><div id="tr-themen"></div></fieldset>' +
       '<fieldset><legend>Anzahl Aufgaben</legend><label><input type="radio" name="n" value="10"> 10</label> <label><input type="radio" name="n" value="20" checked> 20</label> <label><input type="radio" name="n" value="30"> 30</label></fieldset>' +
       '<p><button type="submit" class="md-button md-button--primary">Blatt erzeugen</button></p></form><div id="tr-out"></div>';
     root.innerHTML = html;
@@ -291,12 +291,12 @@
       THEMEN.forEach(function (t) { if (t.s.indexOf(lv) >= 0) { (gr[t.g] = gr[t.g] || []).push(t); } });
       Object.keys(gr).forEach(function (g) {
         h += "<p><strong>" + g + "</strong></p>";
-        gr[g].forEach(function (t) { h += '<label class="tr-th"><input type="checkbox" name="t" value="' + t.id + '"> ' + t.n + "</label><br>"; });
+        gr[g].forEach(function (t) { h += '<label class="tr-th"><input type="radio" name="t" value="' + t.id + '"> ' + t.n + "</label><br>"; });
       });
       document.getElementById("tr-themen").innerHTML = h;
       var wanted = (qs.get("t") || "").split(",");
       var any = false;
-      form.querySelectorAll('input[name="t"]').forEach(function (c) { if (wanted.indexOf(c.value) >= 0) { c.checked = true; any = true; } });
+      form.querySelectorAll('input[name="t"]').forEach(function (c) { if (!any && wanted.indexOf(c.value) >= 0) { c.checked = true; any = true; } });
       if (!any) form.querySelector('input[name="t"]').checked = true;
     }
     form.querySelectorAll('input[name="s"]').forEach(function (r) { r.addEventListener("change", themenListe); });

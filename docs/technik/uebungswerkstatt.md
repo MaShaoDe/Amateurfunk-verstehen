@@ -5,7 +5,7 @@ description: "Die Übungswerkstatt erzeugt beliebig viele Aufgaben zu Rechnen, F
 
 # Übungswerkstatt
 
-Hier übst du Rechnen, Formeln umstellen und die Kürzel (Einheiten, Formelzeichen, Vorsätze), bis es sitzt. Du wählst die Themen, die Werkstatt erzeugt dir ein Blatt mit neuen Aufgaben und den Lösungen. Reicht dir das Blatt nicht, holst du ein weiteres.
+Hier übst du Rechnen, Formeln umstellen und die Kürzel (Einheiten, Formelzeichen, Vorsätze), bis es sitzt. Du wählst ein Thema, die Werkstatt erzeugt dir ein Blatt mit neuen Aufgaben und den Lösungen. Reicht dir das Blatt nicht, holst du ein weiteres.
 
 <div class="grid cards" markdown>
 
@@ -13,7 +13,7 @@ Hier übst du Rechnen, Formeln umstellen und die Kürzel (Einheiten, Formelzeich
 
     ---
 
-    Stufe HB3 oder HB9 und ein oder mehrere Themen, von Grundrechenarten über Formeln und Kürzel bis Schwingkreis.
+    Stufe HB3 oder HB9 und ein Thema, von Grundrechenarten über Formeln und Kürzel bis Schwingkreis.
 
 -   :material-numeric-2-circle:{ .lg .middle } **Üben**
 
