@@ -676,9 +676,9 @@ Danach wird gerechnet, wo es tatsächlich gebraucht wird:
 So wird die Mathematik nicht abstrakt gelernt, sondern unmittelbar mit Amateurfunktechnik verknüpft.
 
 !!! tip "Noch mehr üben?"
-    In der [Übungswerkstatt](../technik/uebungswerkstatt.md?s=hb9&t=grund,prozent,si,umstellen) erzeugst du beliebig viele Aufgaben zu Grundrechenarten, Prozent, Vorsätzen und Formeln, mit Lösungen.
+    In der [Übungswerkstatt](../technik/uebungswerkstatt.md?s=hb9&t=grund,prozent,si,umstellen,kuerzel) erzeugst du beliebig viele Aufgaben zu Grundrechenarten, Prozent, Vorsätzen, Formeln und Kürzeln, mit Lösungen.
 
-    [:octicons-arrow-right-24: Aufgaben erzeugen](../technik/uebungswerkstatt.md?s=hb9&t=grund,prozent,si,umstellen){ .md-button .md-button--primary .werkstatt }
+    [:octicons-arrow-right-24: Aufgaben erzeugen](../technik/uebungswerkstatt.md?s=hb9&t=grund,prozent,si,umstellen,kuerzel){ .md-button .md-button--primary .werkstatt }
 
 ---
 

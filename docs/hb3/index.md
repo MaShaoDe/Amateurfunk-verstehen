@@ -9,7 +9,7 @@ description: "Der Kurs für die schweizerische Amateurfunkprüfung HB3 (Einsteig
 
 Die HB3-Prüfung ist der Einstieg in den Amateurfunk. Du darfst damit auf ausgewählten Bändern mit begrenzter Leistung senden.
 
-!!! tip "Rechnen üben"
+!!! tip "Rechnen, Formeln und Kürzel üben"
     In der [Übungswerkstatt](../technik/uebungswerkstatt.md?s=hb3) erzeugst du beliebig viele Aufgaben mit Lösungen, auch zum Ausdrucken.
 
     [:octicons-arrow-right-24: Zur Übungswerkstatt](../technik/uebungswerkstatt.md?s=hb3){ .md-button .md-button--primary .werkstatt }

@@ -393,9 +393,9 @@ AT.15 Ein Signal wird um 6 dB gedämpft. Welcher Bruchteil der ursprünglichen L
 [UE2-Resultate: Lösungen zur Übungsreihe →](vk-uebungsreihe-hb3-resultate.md)
 
 !!! tip "Noch mehr üben?"
-    In der [Übungswerkstatt](../technik/uebungswerkstatt.md?s=hb3&t=grund,prozent,si,umstellen) erzeugst du beliebig viele Aufgaben zu Grundrechenarten, Prozent, Vorsätzen und Formeln, mit Lösungen.
+    In der [Übungswerkstatt](../technik/uebungswerkstatt.md?s=hb3&t=grund,prozent,si,umstellen,kuerzel) erzeugst du beliebig viele Aufgaben zu Grundrechenarten, Prozent, Vorsätzen, Formeln und Kürzeln, mit Lösungen.
 
-    [:octicons-arrow-right-24: Aufgaben erzeugen](../technik/uebungswerkstatt.md?s=hb3&t=grund,prozent,si,umstellen){ .md-button .md-button--primary .werkstatt }
+    [:octicons-arrow-right-24: Aufgaben erzeugen](../technik/uebungswerkstatt.md?s=hb3&t=grund,prozent,si,umstellen,kuerzel){ .md-button .md-button--primary .werkstatt }
 
 ---
 
