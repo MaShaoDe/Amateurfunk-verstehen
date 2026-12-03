@@ -89,6 +89,8 @@ Zum Üben gibt es auch das [Übungsblatt zu Spannung, Strom, Widerstand und Leis
 !!! tip "Noch mehr üben?"
     Zu diesem Thema (Ohmsches Gesetz) erzeugt dir die [Übungswerkstatt](../../technik/uebungswerkstatt.md?s=hb3&t=ohm) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
 
+    [:octicons-arrow-right-24: Aufgaben erzeugen](../../technik/uebungswerkstatt.md?s=hb3&t=ohm){ .md-button .md-button--primary .werkstatt }
+
 **Weiter:** [Lektion 5: Das Ohmsche Gesetz und die Leistung](05-ohmsches-gesetz-und-leistung.md)
 
 ---

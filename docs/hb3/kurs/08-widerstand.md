@@ -126,6 +126,8 @@ Jeder Widerstand wird warm. Auf dem Gehäuse steht nicht, wie viel er aushält, 
 !!! tip "Noch mehr üben?"
     Zu diesem Thema (Ohmsches Gesetz, Reihen- und Parallelschaltung) erzeugt dir die [Übungswerkstatt](../../technik/uebungswerkstatt.md?s=hb3&t=ohm,schaltung) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
 
+    [:octicons-arrow-right-24: Aufgaben erzeugen](../../technik/uebungswerkstatt.md?s=hb3&t=ohm,schaltung){ .md-button .md-button--primary .werkstatt }
+
 **Weiter:** [Lektion 9: Der Kondensator](09-kondensator.md)
 
 ---

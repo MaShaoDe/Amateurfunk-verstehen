@@ -83,6 +83,8 @@ Die Namen sind also gerundet. Die genauen Frequenzen eines Bands stehen in der [
 !!! tip "Noch mehr üben?"
     Zu diesem Thema (Frequenz und Wellenlänge, Vorsätze und Zehnerpotenzen) erzeugt dir die [Übungswerkstatt](../../technik/uebungswerkstatt.md?s=hb3&t=freq,si) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
 
+    [:octicons-arrow-right-24: Aufgaben erzeugen](../../technik/uebungswerkstatt.md?s=hb3&t=freq,si){ .md-button .md-button--primary .werkstatt }
+
 **Weiter:** [Lektion 3: Elektromagnetische Wellen und Periodendauer](03-wellen-und-periodendauer.md)
 
 ---

@@ -151,6 +151,8 @@ Zum Üben gibt es das [Übungsblatt zu Spannung, Strom, Widerstand und Leistung]
 !!! tip "Noch mehr üben?"
     Zu diesem Thema (Reihen- und Parallelschaltung) erzeugt dir die [Übungswerkstatt](../../technik/uebungswerkstatt.md?s=hb3&t=schaltung) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
 
+    [:octicons-arrow-right-24: Aufgaben erzeugen](../../technik/uebungswerkstatt.md?s=hb3&t=schaltung){ .md-button .md-button--primary .werkstatt }
+
 **Weiter:** [Lektion 7: Gleichstrom und Wechselstrom](07-gleichstrom-und-wechselstrom.md)
 
 ---

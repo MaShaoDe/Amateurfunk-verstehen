@@ -1647,6 +1647,8 @@ Die dafür wichtigen Formeln sind in der BAKOM-Formelsammlung enthalten.
 !!! tip "Noch mehr üben?"
     Zu diesem Thema (Blindwiderstand, Schwingkreis) erzeugt dir die [Übungswerkstatt](../technik/uebungswerkstatt.md?s=hb9&t=blind,schwing) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
 
+    [:octicons-arrow-right-24: Aufgaben erzeugen](../technik/uebungswerkstatt.md?s=hb9&t=blind,schwing){ .md-button .md-button--primary .werkstatt }
+
 ## Das Wichtigste in 3 Sätzen
 
 - Der Kondensator speichert Energie im elektrischen Feld, die Spule im magnetischen Feld.

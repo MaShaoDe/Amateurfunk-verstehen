@@ -1611,6 +1611,8 @@ Nach bestandener Prüfung beginnt der interessanteste Teil:
 !!! tip "Noch mehr üben?"
     Zu diesem Thema (Grundrechenarten, Vorsätze und Zehnerpotenzen, Formeln umstellen) erzeugt dir die [Übungswerkstatt](../technik/uebungswerkstatt.md?s=hb9&t=grund,si,umstellen) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
 
+    [:octicons-arrow-right-24: Aufgaben erzeugen](../technik/uebungswerkstatt.md?s=hb9&t=grund,si,umstellen){ .md-button .md-button--primary .werkstatt }
+
 ## Das Wichtigste in 3 Sätzen
 
 - Die Formelsammlung des BAKOM ist erlaubt: Formeln erkennen und umstellen ist wichtiger als Auswendiglernen.

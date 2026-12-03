@@ -2105,6 +2105,8 @@ Kondensatoren, Spulen, Blindwiderstände, Transformatoren und weiterführende Ha
 !!! tip "Noch mehr üben?"
     Zu diesem Thema (Ohmsches Gesetz, Leistung und Energie, Reihen- und Parallelschaltung) erzeugt dir die [Übungswerkstatt](../technik/uebungswerkstatt.md?s=hb9&t=ohm,leistung,schaltung) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
 
+    [:octicons-arrow-right-24: Aufgaben erzeugen](../technik/uebungswerkstatt.md?s=hb9&t=ohm,leistung,schaltung){ .md-button .md-button--primary .werkstatt }
+
 ## Das Wichtigste in 3 Sätzen
 
 - Spannung ist ein Potentialunterschied, Strom fliesst nur im geschlossenen Kreis, und das Ohmsche Gesetz lautet U = R · I.

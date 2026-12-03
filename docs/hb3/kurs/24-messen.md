@@ -85,6 +85,8 @@ Das **Multimeter** misst Spannung, Strom und Widerstand. Es hat einen Wahlschalt
 !!! tip "Noch mehr üben?"
     Zu diesem Thema (Ohmsches Gesetz) erzeugt dir die [Übungswerkstatt](../../technik/uebungswerkstatt.md?s=hb3&t=ohm) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
 
+    [:octicons-arrow-right-24: Aufgaben erzeugen](../../technik/uebungswerkstatt.md?s=hb3&t=ohm){ .md-button .md-button--primary .werkstatt }
+
 **Weiter:** [Lektion 25: Störungen und EMV](25-stoerungen-emv.md)
 
 ---

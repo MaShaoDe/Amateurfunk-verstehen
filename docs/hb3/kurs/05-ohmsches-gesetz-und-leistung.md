@@ -126,6 +126,8 @@ Zum Üben gibt es das [Übungsblatt zu Spannung, Strom, Widerstand und Leistung]
 !!! tip "Noch mehr üben?"
     Zu diesem Thema (Ohmsches Gesetz, Leistung und Energie) erzeugt dir die [Übungswerkstatt](../../technik/uebungswerkstatt.md?s=hb3&t=ohm,leistung) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
 
+    [:octicons-arrow-right-24: Aufgaben erzeugen](../../technik/uebungswerkstatt.md?s=hb3&t=ohm,leistung){ .md-button .md-button--primary .werkstatt }
+
 **Weiter:** [Lektion 6: Reihen- und Parallelschaltung](06-reihen-und-parallelschaltung.md)
 
 ---

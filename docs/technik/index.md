@@ -9,6 +9,8 @@ Hier findest du Tabellen, Übungsblätter und Hilfsmittel. Sie gelten für HB3 u
 !!! tip "Übungswerkstatt"
     Aufgaben zu Ohmschem Gesetz, Schaltungen, Dezibel, Schwingkreis und mehr, immer neu erzeugt, mit Lösungen und zum Ausdrucken: [zur Übungswerkstatt](uebungswerkstatt.md).
 
+    [:octicons-arrow-right-24: Zur Übungswerkstatt](uebungswerkstatt.md){ .md-button .md-button--primary .werkstatt }
+
 ## Tabellen und Übungsblätter
 
 - [Frequenztabelle HB3 und HB9](uebungsblatt-frequenztabelle.md), mit PDF zum Ausdrucken

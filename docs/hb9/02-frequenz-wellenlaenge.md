@@ -1396,6 +1396,8 @@ Für HB9 sollte zusätzlich die sichere Anwendung der Formeln und Einheiten sowi
 !!! tip "Noch mehr üben?"
     Zu diesem Thema (Frequenz und Wellenlänge, Vorsätze und Zehnerpotenzen) erzeugt dir die [Übungswerkstatt](../technik/uebungswerkstatt.md?s=hb9&t=freq,si) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
 
+    [:octicons-arrow-right-24: Aufgaben erzeugen](../technik/uebungswerkstatt.md?s=hb9&t=freq,si){ .md-button .md-button--primary .werkstatt }
+
 ## Das Wichtigste in 3 Sätzen
 
 - Frequenz und Wellenlänge gehören zusammen: Je höher die Frequenz, desto kürzer die Welle.

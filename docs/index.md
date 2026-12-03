@@ -42,6 +42,8 @@ Wähle deinen Weg:
 !!! tip "Neu: Übungswerkstatt"
     Rechnen üben, bis es sitzt: Die [Übungswerkstatt](technik/uebungswerkstatt.md) erzeugt dir beliebig viele Aufgaben mit Lösungen, am Bildschirm oder als Blatt zum Ausdrucken. Für HB3 und HB9.
 
+    [:octicons-arrow-right-24: Zur Übungswerkstatt](technik/uebungswerkstatt.md){ .md-button .md-button--primary .werkstatt }
+
 ## Gut zu wissen
 
 

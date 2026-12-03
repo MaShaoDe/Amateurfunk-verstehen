@@ -310,3 +310,8 @@ body[data-area="hb9"] .md-typeset .md-button:not(.md-button--primary):hover { ba
     @bottom-right { content: "Seite " counter(page) " von " counter(pages); font-size: 8pt; font-family: sans-serif; color: #444; }
   }
 }
+
+/* Übungswerkstatt: auffälliger Knopf in der Farbe des Technik-Bereichs, Links unterstrichen */
+.md-typeset .md-button.werkstatt { background-color: #E9D07A; border-color: #E9D07A; color: #3A2C00; }
+.md-typeset .md-button.werkstatt:hover, .md-typeset .md-button.werkstatt:focus { background-color: #DFC25E; border-color: #DFC25E; color: #3A2C00; }
+.md-typeset a[href*="uebungswerkstatt"]:not(.md-button) { text-decoration: underline; text-underline-offset: .15em; }

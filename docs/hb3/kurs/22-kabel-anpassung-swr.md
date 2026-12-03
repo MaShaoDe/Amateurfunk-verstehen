@@ -130,6 +130,8 @@ Bei einem SWR bis etwa 1,5 : 1 ist meist alles in Ordnung. Wichtig ist, dass du 
 !!! tip "Noch mehr üben?"
     Zu diesem Thema (Frequenz und Wellenlänge, Dezibel) erzeugt dir die [Übungswerkstatt](../../technik/uebungswerkstatt.md?s=hb3&t=freq,db) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
 
+    [:octicons-arrow-right-24: Aufgaben erzeugen](../../technik/uebungswerkstatt.md?s=hb3&t=freq,db){ .md-button .md-button--primary .werkstatt }
+
 **Weiter:** [Lektion 23: Wie sich Funkwellen ausbreiten](23-ausbreitung.md)
 
 ---

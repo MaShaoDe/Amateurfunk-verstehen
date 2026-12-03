@@ -88,6 +88,8 @@ Ein **Schaltnetzteil** arbeitet mit einer hohen Schaltfrequenz. Es ist viel klei
 !!! tip "Noch mehr üben?"
     Zu diesem Thema (Transformator, Leistung und Energie) erzeugt dir die [Übungswerkstatt](../../technik/uebungswerkstatt.md?s=hb3&t=trafo,leistung) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
 
+    [:octicons-arrow-right-24: Aufgaben erzeugen](../../technik/uebungswerkstatt.md?s=hb3&t=trafo,leistung){ .md-button .md-button--primary .werkstatt }
+
 **Weiter:** [Lektion 14: Schwingkreis und Filter](14-schwingkreis-und-filter.md)
 
 ---

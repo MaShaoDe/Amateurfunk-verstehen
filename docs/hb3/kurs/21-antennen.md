@@ -117,6 +117,8 @@ Sende- und Empfangsantenne sollten **gleich polarisiert** sein. Sind sie um 90 G
 !!! tip "Noch mehr üben?"
     Zu diesem Thema (Frequenz und Wellenlänge) erzeugt dir die [Übungswerkstatt](../../technik/uebungswerkstatt.md?s=hb3&t=freq) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
 
+    [:octicons-arrow-right-24: Aufgaben erzeugen](../../technik/uebungswerkstatt.md?s=hb3&t=freq){ .md-button .md-button--primary .werkstatt }
+
 **Weiter:** [Lektion 22: Kabel, Anpassung und SWR](22-kabel-anpassung-swr.md)
 
 ---

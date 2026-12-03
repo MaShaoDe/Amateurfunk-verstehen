@@ -395,6 +395,8 @@ AT.15 Ein Signal wird um 6 dB gedämpft. Welcher Bruchteil der ursprünglichen L
 !!! tip "Noch mehr üben?"
     In der [Übungswerkstatt](../technik/uebungswerkstatt.md?s=hb3&t=grund,prozent,si,umstellen) erzeugst du beliebig viele Aufgaben zu Grundrechenarten, Prozent, Vorsätzen und Formeln, mit Lösungen.
 
+    [:octicons-arrow-right-24: Aufgaben erzeugen](../technik/uebungswerkstatt.md?s=hb3&t=grund,prozent,si,umstellen){ .md-button .md-button--primary .werkstatt }
+
 ---
 
 *© 1984 bis 2026 Marcel Sauder aka FerienBSD. Lizenz: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Du darfst die Inhalte teilen und bearbeiten, wenn du den Urheber nennst.*

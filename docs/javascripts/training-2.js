@@ -304,8 +304,8 @@
       h += '<p class="tr-knoepfe">';
       if (mode === "bild") {
         h += '<button type="button" class="md-button" id="tr-neu">Noch ein Blatt</button> ';
-        h += '<a class="md-button tr-mode" data-mode="druck" href="' + link(c, seed, "druck") + '">Zum Ausdrucken (ohne Lösungen)</a> ';
-        h += '<a class="md-button tr-mode" data-mode="loesung" href="' + link(c, seed, "loesung") + '">Lösungsblatt zum Ausdrucken</a>';
+        h += '<a class="md-button tr-neu" target="_blank" rel="noopener" data-mode="druck" href="' + link(c, seed, "druck") + '">Zum Ausdrucken (ohne Lösungen)</a> ';
+        h += '<a class="md-button tr-neu" target="_blank" rel="noopener" data-mode="loesung" href="' + link(c, seed, "loesung") + '">Lösungsblatt zum Ausdrucken</a>';
       } else {
         h += '<button type="button" class="md-button" onclick="window.print()">Drucken oder als PDF speichern</button> ';
         if (mode === "druck") h += '<a class="md-button tr-mode" data-mode="loesung" href="' + link(c, seed, "loesung") + '">Lösungsblatt zu diesem Blatt</a> ';

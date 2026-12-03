@@ -1530,6 +1530,8 @@ Der praktische Antennenbau wird in Kapitel 13 zusammengeführt.
 !!! tip "Noch mehr üben?"
     Zu diesem Thema (Frequenz und Wellenlänge) erzeugt dir die [Übungswerkstatt](../technik/uebungswerkstatt.md?s=hb9&t=freq) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
 
+    [:octicons-arrow-right-24: Aufgaben erzeugen](../technik/uebungswerkstatt.md?s=hb9&t=freq){ .md-button .md-button--primary .werkstatt }
+
 ## Das Wichtigste in 3 Sätzen
 
 - Resonanz und Anpassung sind nicht dasselbe, und gute Anpassung beweist keine gute Abstrahlung.
