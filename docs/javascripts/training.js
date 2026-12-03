@@ -1,0 +1,298 @@
+/* Übungswerkstatt: erzeugt Rechenaufgaben mit Lösungen. Alles läuft im Browser, nichts wird gespeichert oder gesendet. */
+(function () {
+  var NB = " ";
+  var rng = Math.random;
+  function seeded(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function rnd(n) { return Math.floor(rng() * n); }
+  function pick(a) { return a[rnd(a.length)]; }
+  function sig(x, n) { return x === 0 ? 0 : parseFloat(x.toPrecision(n)); }
+  function comma(s) { return String(s).replace(".", ","); }
+  function group(s) {
+    var p = s.split(","); var i = p[0].replace(/\s/g, "");
+    var neg = i[0] === "-"; if (neg) i = i.slice(1);
+    if (i.length > 4) i = i.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    return (neg ? "-" : "") + i + (p[1] ? "," + p[1] : "");
+  }
+  function plain(x) {
+    var v = parseFloat(x.toPrecision(12));
+    var s = v.toFixed(12).replace(/0+$/, "").replace(/\.$/, "");
+    return group(comma(s));
+  }
+  var PRE = { "-12": "p", "-9": "n", "-6": "µ", "-3": "m", "0": "", "3": "k", "6": "M", "9": "G" };
+  function eng(x, u) {
+    if (x === 0) return "0" + NB + u;
+    var e = Math.floor(Math.log10(Math.abs(x)) / 3) * 3;
+    e = Math.max(-12, Math.min(9, e));
+    var m = sig(x / Math.pow(10, e), 3);
+    if (Math.abs(m) >= 1000 && e < 9) { m = sig(m / 1000, 3); e += 3; }
+    return group(comma(String(m))) + NB + PRE[e] + u;
+  }
+  function g3(x) { return group(comma(String(sig(x, 3)))); }
+  var SUP = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "-": "⁻" };
+  function sup(n) { return String(n).split("").map(function (c) { return SUP[c]; }).join(""); }
+
+  var RW = [10, 22, 33, 47, 68, 100, 150, 220, 330, 470, 680, 1000, 2200, 3300, 4700, 10000];
+  var UW = [3, 5, 6, 9, 12, 24, 48, 230];
+  var IW = [0.001, 0.002, 0.005, 0.01, 0.02, 0.025, 0.05, 0.1, 0.2, 0.5, 1, 2, 5];
+  function T(q, a) { return { q: q, a: a }; }
+
+  /* ---------- Mathematik ---------- */
+  function prozent(l) {
+    var t = rnd(l === "hb9" ? 4 : 3);
+    var p = pick([5, 10, 12, 15, 20, 25, 30, 40, 60, 75]);
+    var g = pick([40, 80, 120, 200, 250, 400, 500, 1200]);
+    var w = g * p / 100;
+    if (t === 0) return T("Wie viel sind " + p + " % von " + g + "?", "W = G · p / 100 = " + g + " · " + p + " / 100 = <b>" + plain(w) + "</b>");
+    if (t === 1) return T("Von " + g + " sind " + plain(w) + ". Wie viel Prozent ist das?", "p = W / G · 100 = " + plain(w) + " / " + g + " · 100 = <b>" + p + " %</b>");
+    if (t === 2) return T(plain(w) + " sind " + p + " %. Wie gross ist der Grundwert?", "G = W / p · 100 = " + plain(w) + " / " + p + " · 100 = <b>" + g + "</b>");
+    var r = pick([100, 220, 470, 1000, 4700]), tol = pick([1, 2, 5, 10]);
+    var hi = r * (1 + tol / 100), lo = r * (1 - tol / 100);
+    return T("Ein Widerstand mit " + r + NB + "Ω hat " + tol + " % Toleranz. Zwischen welchen Werten liegt er?", "Abweichung = " + r + " · " + tol + " / 100 = " + plain(r * tol / 100) + NB + "Ω<br>Von <b>" + plain(lo) + NB + "Ω</b> bis <b>" + plain(hi) + NB + "Ω</b>");
+  }
+  function si(l) {
+    var units = [["V", "Spannung"], ["A", "Strom"], ["Ω", "Widerstand"], ["Hz", "Frequenz"], ["W", "Leistung"], ["F", "Kapazität"], ["H", "Induktivität"]];
+    var exps = l === "hb9" ? [-12, -9, -6, -3, 0, 3, 6, 9] : [-6, -3, 0, 3, 6];
+    var t = rnd(3);
+    var m = pick([1, 2.2, 4.7, 10, 22, 47, 100, 220, 470]);
+    var u = pick(units)[0];
+    var e1 = pick(exps), e2 = pick(exps);
+    while (e2 === e1 || Math.abs(e1 - e2) > (l === "hb9" ? 9 : 6)) { e1 = pick(exps); e2 = pick(exps); }
+    if (t < 2) {
+      var v = m * Math.pow(10, e1 - e2);
+      var from = PRE[e1] + u, to = PRE[e2] + u;
+      return T("Rechne um: " + plain(m) + NB + from + " = ? " + to, plain(m) + NB + from + " = " + plain(m) + " · 10" + sup(e1) + NB + u + " = <b>" + plain(v) + NB + to + "</b>");
+    }
+    var ez = Math.max(-6, Math.min(6, e1)); if (ez === 0) ez = 3;
+    var x = m * Math.pow(10, ez);
+    var mant = sig(x / Math.pow(10, Math.floor(Math.log10(Math.abs(x)))), 3);
+    var ex = Math.floor(Math.log10(Math.abs(x)));
+    return T("Schreibe als Zehnerpotenz: " + plain(x) + NB + u, plain(x) + NB + u + " = <b>" + comma(String(mant)) + " · 10" + sup(ex) + NB + u + "</b>");
+  }
+  var FORM = [
+    { n: "U = R · I", v: { U: "U = R · I", R: "R = U / I", I: "I = U / R" }, hb: 3 },
+    { n: "P = U · I", v: { P: "P = U · I", U: "U = P / I", I: "I = P / U" }, hb: 3 },
+    { n: "f = 1 / T", v: { f: "f = 1 / T", T: "T = 1 / f" }, hb: 3 },
+    { n: "λ = c / f", v: { "λ": "λ = c / f", c: "c = λ · f", f: "f = c / λ" }, hb: 3 },
+    { n: "W = P · t", v: { W: "W = P · t", P: "P = W / t", t: "t = W / P" }, hb: 3 },
+    { n: "P = I² · R", v: { P: "P = I² · R", I: "I = √(P / R)", R: "R = P / I²" }, hb: 9 },
+    { n: "P = U² / R", v: { P: "P = U² / R", U: "U = √(P · R)", R: "R = U² / P" }, hb: 9 },
+    { n: "X_L = 2π · f · L", v: { f: "f = X_L / (2π · L)", L: "L = X_L / (2π · f)" }, hb: 9 },
+    { n: "X_C = 1 / (2π · f · C)", v: { f: "f = 1 / (2π · C · X_C)", C: "C = 1 / (2π · f · X_C)" }, hb: 9 }
+  ];
+  function umstellen(l) {
+    var list = FORM.filter(function (f) { return l === "hb9" || f.hb === 3; });
+    var f = pick(list), subj = f.n.split(" =")[0], keys = Object.keys(f.v).filter(function (x) { return x !== subj; }), k = pick(keys);
+    return T("Stelle die Formel " + f.n + " nach " + k + " um.", "<b>" + f.v[k] + "</b>");
+  }
+
+  /* ---------- Technik ---------- */
+  function ohm(l) {
+    var t = rnd(3);
+    var r, i, u;
+    if (l === "hb9") {
+      do {
+        r = pick([100, 220, 470, 1000, 2200, 4700, 10000, 47000, 100000, 1000000]);
+        i = pick([0.000001, 0.000002, 0.000005, 0.00001, 0.00005, 0.0001, 0.001, 0.002, 0.005, 0.01, 0.02]);
+      } while (r * i > 250 || r * i < 0.001);
+    } else {
+      r = pick(RW); i = pick(IW);
+    }
+    u = r * i;
+    if (l !== "hb9") { u = pick(UW); }
+    if (l !== "hb9") {
+      if (t === 0) { i = u / r; return T("An " + eng(r, "Ω") + " liegen " + eng(u, "V") + ". Wie gross ist der Strom?", "I = U / R = " + eng(u, "V") + " / " + eng(r, "Ω") + " = <b>" + eng(i, "A") + "</b>"); }
+      if (t === 1) { var i2 = pick(IW); r = u / i2; return T("Durch einen Widerstand fliessen " + eng(i2, "A") + " bei " + eng(u, "V") + ". Wie gross ist der Widerstand?", "R = U / I = " + eng(u, "V") + " / " + eng(i2, "A") + " = <b>" + eng(r, "Ω") + "</b>"); }
+      var i3 = pick(IW); var r3 = pick(RW); var u3 = i3 * r3;
+      return T("Durch " + eng(r3, "Ω") + " fliessen " + eng(i3, "A") + ". Welche Spannung liegt an?", "U = R · I = " + eng(r3, "Ω") + " · " + eng(i3, "A") + " = <b>" + eng(u3, "V") + "</b>");
+    }
+    if (t === 0) { return T("An " + eng(r, "Ω") + " fliessen " + eng(i, "A") + ". Welche Spannung liegt an?", "U = R · I = " + eng(r, "Ω") + " · " + eng(i, "A") + " = <b>" + eng(u, "V") + "</b>"); }
+    if (t === 1) { return T("An " + eng(r, "Ω") + " liegen " + eng(u, "V") + ". Wie gross ist der Strom?", "I = U / R = " + eng(u, "V") + " / " + eng(r, "Ω") + " = <b>" + eng(i, "A") + "</b>"); }
+    return T("Bei " + eng(u, "V") + " fliessen " + eng(i, "A") + ". Wie gross ist der Widerstand?", "R = U / I = " + eng(u, "V") + " / " + eng(i, "A") + " = <b>" + eng(r, "Ω") + "</b>");
+  }
+  function leistung(l) {
+    var t = rnd(l === "hb9" ? 6 : 4);
+    var u = pick(UW), i = pick(IW), r = pick(RW);
+    if (t === 0) return T("Ein Gerät hat " + eng(u, "V") + " und " + eng(i, "A") + ". Wie gross ist die Leistung?", "P = U · I = " + eng(u, "V") + " · " + eng(i, "A") + " = <b>" + eng(u * i, "W") + "</b>");
+    if (t === 1) { var p = u * i; return T("Ein Gerät nimmt " + eng(p, "W") + " bei " + eng(u, "V") + " auf. Wie gross ist der Strom?", "I = P / U = " + eng(p, "W") + " / " + eng(u, "V") + " = <b>" + eng(i, "A") + "</b>"); }
+    if (t === 2) { var pw = pick([10, 20, 50, 60, 100, 200, 500, 1000, 2000]), h = pick([0.5, 1, 2, 3, 4, 5, 8]); return T("Ein Gerät mit " + eng(pw, "W") + " läuft " + comma(String(h)) + " Stunden. Wie viel Energie ist das in Wh?", "W = P · t = " + eng(pw, "W") + " · " + comma(String(h)) + " h = <b>" + plain(pw * h) + NB + "Wh</b>" + (pw * h >= 1000 ? " (= " + plain(pw * h / 1000) + NB + "kWh)" : "")); }
+    if (t === 3) { var pw2 = pick([100, 200, 500, 1000, 2000]), h2 = pick([1, 2, 3, 4, 5, 10]); return T("Ein Heizgerät mit " + eng(pw2, "W") + " läuft " + h2 + " Stunden. Wie viel Energie in kWh?", "W = " + pw2 + NB + "W · " + h2 + NB + "h = " + plain(pw2 * h2) + NB + "Wh = <b>" + plain(pw2 * h2 / 1000) + NB + "kWh</b>"); }
+    if (t === 4) return T("Durch " + eng(r, "Ω") + " fliessen " + eng(i, "A") + ". Wie gross ist die Leistung?", "P = I² · R = (" + eng(i, "A") + ")² · " + eng(r, "Ω") + " = <b>" + eng(i * i * r, "W") + "</b>");
+    return T("An " + eng(r, "Ω") + " liegen " + eng(u, "V") + ". Wie gross ist die Leistung?", "P = U² / R = (" + eng(u, "V") + ")² / " + eng(r, "Ω") + " = <b>" + eng(u * u / r, "W") + "</b>");
+  }
+  function schaltung(l) {
+    var t = rnd(l === "hb9" ? 6 : 3);
+    var a = pick(RW), b = pick(RW), c = pick(RW);
+    if (t === 0) return T("Zwei Widerstände " + eng(a, "Ω") + " und " + eng(b, "Ω") + " liegen in Reihe. Wie gross ist der Gesamtwiderstand?", "R = R1 + R2 = " + eng(a, "Ω") + " + " + eng(b, "Ω") + " = <b>" + eng(a + b, "Ω") + "</b>");
+    if (t === 1) return T("Drei Widerstände " + eng(a, "Ω") + ", " + eng(b, "Ω") + " und " + eng(c, "Ω") + " liegen in Reihe. Gesamtwiderstand?", "R = R1 + R2 + R3 = <b>" + eng(a + b + c, "Ω") + "</b>");
+    if (t === 2) return T("Zwei Widerstände " + eng(a, "Ω") + " und " + eng(b, "Ω") + " liegen parallel. Wie gross ist der Gesamtwiderstand?", "R = (R1 · R2) / (R1 + R2) = (" + plain(a) + " · " + plain(b) + ") / (" + plain(a) + " + " + plain(b) + ") = <b>" + eng(a * b / (a + b), "Ω") + "</b>");
+    if (t === 3) return T("Drei Widerstände " + eng(a, "Ω") + ", " + eng(b, "Ω") + " und " + eng(c, "Ω") + " liegen parallel. Gesamtwiderstand?", "1/R = 1/R1 + 1/R2 + 1/R3<br>R = <b>" + eng(1 / (1 / a + 1 / b + 1 / c), "Ω") + "</b>");
+    if (t === 4) { var par = b * c / (b + c); return T(eng(a, "Ω") + " liegt in Reihe mit der Parallelschaltung aus " + eng(b, "Ω") + " und " + eng(c, "Ω") + ". Gesamtwiderstand?", "Parallel: (" + plain(b) + " · " + plain(c) + ") / (" + plain(b) + " + " + plain(c) + ") = " + eng(par, "Ω") + "<br>Gesamt: " + eng(a, "Ω") + " + " + eng(par, "Ω") + " = <b>" + eng(a + par, "Ω") + "</b>"); }
+    var u = pick([5, 9, 12, 24, 48]);
+    return T("Spannungsteiler: " + eng(u, "V") + " an " + eng(a, "Ω") + " (R1) in Reihe mit " + eng(b, "Ω") + " (R2). Welche Spannung liegt an R2?", "U2 = U · R2 / (R1 + R2) = " + eng(u, "V") + " · " + plain(b) + " / " + plain(a + b) + " = <b>" + eng(u * b / (a + b), "V") + "</b>");
+  }
+  function freq(l) {
+    var fs = [1.8, 3.6, 7.1, 14.2, 21.3, 28.5, 50.2, 145.5, 433.5];
+    var f = pick(fs), t = rnd(l === "hb9" ? 5 : 3);
+    if (t === 0) return T("Wie lang ist die Welle bei " + comma(String(f)) + NB + "MHz? (c = 300 000 000" + NB + "m/s)", "λ = c / f = 300 / " + comma(String(f)) + " = <b>" + g3(300 / f) + NB + "m</b>");
+    if (t === 1) { var lam = pick([2, 10, 20, 40, 80]); return T("Welche Frequenz hat eine Welle mit " + lam + NB + "m Wellenlänge?", "f = c / λ = 300 / " + lam + " = <b>" + g3(300 / lam) + NB + "MHz</b>"); }
+    if (t === 2) { var tt = pick([1, 2, 4, 5, 10, 20, 50]); return T("Eine Schwingung dauert " + tt + NB + "µs. Welche Frequenz hat sie?", "f = 1 / T = 1 / " + tt + NB + "µs = <b>" + eng(1 / (tt * 1e-6), "Hz") + "</b>"); }
+    if (t === 3) return T("Wie lang ist ein Halbwellendipol für " + comma(String(f)) + NB + "MHz (ohne Verkürzung)?", "λ = 300 / " + comma(String(f)) + " = " + g3(300 / f) + NB + "m<br>λ/2 = <b>" + g3(300 / f / 2) + NB + "m</b>");
+    var k = pick([0.66, 0.8, 0.82, 0.95]);
+    return T("Ein Kabel hat den Verkürzungsfaktor " + comma(String(k)) + ". Welche Länge hat λ/4 im Kabel bei " + comma(String(f)) + NB + "MHz?", "λ = 300 / " + comma(String(f)) + " = " + g3(300 / f) + NB + "m<br>λ/4 im Kabel = λ / 4 · k = " + g3(300 / f / 4) + " · " + comma(String(k)) + " = <b>" + g3(300 / f / 4 * k) + NB + "m</b>");
+  }
+  function trafo() {
+    var np = pick([1, 2, 5, 10, 20]), ns = pick([1, 2, 4, 5, 10, 20]); var t = rnd(2);
+    var up = pick([12, 24, 230]);
+    if (t === 0) return T("Ein Trafo hat " + np * 100 + " Windungen primär und " + ns * 100 + " sekundär. Primär liegen " + up + NB + "V. Welche Spannung gibt er sekundär ab?", "Us = Up · Ns / Np = " + up + " · " + ns * 100 + " / " + np * 100 + " = <b>" + eng(up * ns / np, "V") + "</b>");
+    var is = pick([0.5, 1, 2, 5]);
+    return T("Ein Trafo mit Windungsverhältnis Np : Ns = " + np + " : " + ns + " gibt sekundär " + eng(is, "A") + " ab. Wie gross ist der Primärstrom?", "Ip = Is · Ns / Np = " + plain(is) + " · " + ns + " / " + np + " = <b>" + eng(is * ns / np, "A") + "</b>");
+  }
+  function db(l) {
+    if (l === "hb3") {
+      var tab = [[0, 1], [3, 2], [6, 4], [10, 10], [20, 100], [30, 1000], [-3, 0.5], [-10, 0.1], [-20, 0.01]];
+      var e = pick(tab), t = rnd(3);
+      if (t === 0) return T("Wie viel dB sind ein Leistungsfaktor von " + comma(String(e[1])) + "?", "Aus der Tabelle: Faktor " + comma(String(e[1])) + " = <b>" + e[0] + NB + "dB</b>");
+      if (t === 1) return T("Wie gross ist der Leistungsfaktor bei " + e[0] + NB + "dB?", "Aus der Tabelle: " + e[0] + NB + "dB = Faktor <b>" + comma(String(e[1])) + "</b>");
+      var a = pick([3, 6, 10, 20]), b = pick([3, 6, 10]);
+      return T("Ein Verstärker bringt +" + a + NB + "dB, danach dämpft ein Kabel um " + b + NB + "dB. Wie gross ist die Gesamtverstärkung in dB?", "dB werden addiert: " + a + " − " + b + " = <b>" + (a - b) + NB + "dB</b>");
+    }
+    var t2 = rnd(4);
+    var ratio = pick([1.5, 2.5, 5, 8, 20, 50, 200, 500, 2000]);
+    if (t2 === 0) return T("Ein Verstärker erhöht die Leistung um den Faktor " + comma(String(ratio)) + ". Wie viel dB sind das?", "dB = 10 · log(P2 / P1) = 10 · log(" + comma(String(ratio)) + ") = <b>" + comma(String(sig(10 * Math.log10(ratio), 3))) + NB + "dB</b>");
+    if (t2 === 1) return T("Die Spannung steigt um den Faktor " + comma(String(ratio)) + ". Wie viel dB sind das?", "dB = 20 · log(U2 / U1) = 20 · log(" + comma(String(ratio)) + ") = <b>" + comma(String(sig(20 * Math.log10(ratio), 3))) + NB + "dB</b>");
+    var x = pick([1, 2, 5, 7, 12, 15, 17, 23]);
+    if (t2 === 2) return T(x + NB + "dB Verstärkung: Um welchen Leistungsfaktor wächst die Leistung?", "Faktor = 10^(dB / 10) = 10^(" + x + " / 10) = <b>" + g3(Math.pow(10, x / 10)) + "</b>");
+    return T(x + NB + "dB: Um welchen Spannungsfaktor wächst die Spannung?", "Faktor = 10^(dB / 20) = 10^(" + x + " / 20) = <b>" + g3(Math.pow(10, x / 20)) + "</b>");
+  }
+  function blind() {
+    var t = rnd(2), f = pick([0.5, 1.8, 3.6, 7.1, 14.2, 28.5, 145.5]);
+    var PI2 = 2 * Math.PI;
+    if (t === 0) { var L = pick([1, 2.2, 4.7, 10, 22, 47, 100]); return T("Wie gross ist der induktive Blindwiderstand einer Spule mit " + comma(String(L)) + NB + "µH bei " + comma(String(f)) + NB + "MHz?", "X_L = 2π · f · L = 2π · " + comma(String(f)) + "·10⁶ · " + comma(String(L)) + "·10⁻⁶ = <b>" + eng(PI2 * f * 1e6 * L * 1e-6, "Ω") + "</b>"); }
+    var C = pick([10, 22, 47, 100, 220, 470]);
+    return T("Wie gross ist der kapazitive Blindwiderstand eines Kondensators mit " + C + NB + "pF bei " + comma(String(f)) + NB + "MHz?", "X_C = 1 / (2π · f · C) = 1 / (2π · " + comma(String(f)) + "·10⁶ · " + C + "·10⁻¹²) = <b>" + eng(1 / (PI2 * f * 1e6 * C * 1e-12), "Ω") + "</b>");
+  }
+  function schwing() {
+    var L = pick([1, 2.2, 4.7, 10, 22, 47]), C = pick([10, 22, 47, 100, 220, 470]);
+    var f0 = 1 / (2 * Math.PI * Math.sqrt(L * 1e-6 * C * 1e-12));
+    if (rnd(2) === 0) return T("Ein Schwingkreis hat " + comma(String(L)) + NB + "µH und " + C + NB + "pF. Wie gross ist die Resonanzfrequenz?", "f₀ = 1 / (2π · √(L · C)) = 1 / (2π · √(" + comma(String(L)) + "·10⁻⁶ · " + C + "·10⁻¹²)) = <b>" + eng(f0, "Hz") + "</b>");
+    var fz = pick([3.6, 7.1, 14.2, 28.5]), Lz = pick([1, 2.2, 4.7, 10, 22]);
+    var Cz = 1 / (Math.pow(2 * Math.PI * fz * 1e6, 2) * Lz * 1e-6);
+    return T("Ein Schwingkreis mit " + comma(String(Lz)) + NB + "µH soll bei " + comma(String(fz)) + NB + "MHz schwingen. Welche Kapazität braucht er?", "C = 1 / ((2π · f)² · L) = 1 / ((2π · " + comma(String(fz)) + "·10⁶)² · " + comma(String(Lz)) + "·10⁻⁶) = <b>" + eng(Cz, "F") + "</b>");
+  }
+
+  var THEMEN = [
+    { id: "prozent", g: "Mathematik", n: "Prozentrechnen und Toleranz", f: prozent, s: ["hb3", "hb9"] },
+    { id: "si", g: "Mathematik", n: "Vorsätze und Zehnerpotenzen", f: si, s: ["hb3", "hb9"] },
+    { id: "umstellen", g: "Mathematik", n: "Formeln umstellen", f: umstellen, s: ["hb3", "hb9"] },
+    { id: "ohm", g: "Technik", n: "Ohmsches Gesetz", f: ohm, s: ["hb3", "hb9"] },
+    { id: "leistung", g: "Technik", n: "Leistung und Energie", f: leistung, s: ["hb3", "hb9"] },
+    { id: "schaltung", g: "Technik", n: "Reihen- und Parallelschaltung", f: schaltung, s: ["hb3", "hb9"] },
+    { id: "freq", g: "Technik", n: "Frequenz, Wellenlänge und Antennenlänge", f: freq, s: ["hb3", "hb9"] },
+    { id: "trafo", g: "Technik", n: "Transformator", f: trafo, s: ["hb3", "hb9"] },
+    { id: "db", g: "Technik", n: "Dezibel", f: db, s: ["hb3", "hb9"] },
+    { id: "blind", g: "Technik", n: "Blindwiderstand (Spule, Kondensator)", f: blind, s: ["hb9"] },
+    { id: "schwing", g: "Technik", n: "Schwingkreis", f: schwing, s: ["hb9"] }
+  ];
+
+  function make(level, ids, count, seed) {
+    rng = seeded(seed);
+    var ts = THEMEN.filter(function (t) { return ids.indexOf(t.id) >= 0 && t.s.indexOf(level) >= 0; });
+    var out = [], seen = {}, tries = 0;
+    while (out.length < count && tries < count * 40) {
+      var t = ts[out.length % ts.length]; tries++;
+      var a = t.f(level);
+      if (seen[a.q]) continue;
+      seen[a.q] = 1; out.push(a);
+    }
+    rng = Math.random;
+    return out;
+  }
+
+  function init() {
+    var root = document.getElementById("training");
+    if (!root || root.getAttribute("data-ready")) return;
+    root.setAttribute("data-ready", "1");
+    var qs = new URLSearchParams(window.location.search);
+    var level = qs.get("s") === "hb9" ? "hb9" : "hb3";
+    var html = '<form class="tr-form"><fieldset><legend>Stufe</legend>' +
+      '<label><input type="radio" name="s" value="hb3"> HB3</label> <label><input type="radio" name="s" value="hb9"> HB9</label></fieldset>' +
+      '<fieldset><legend>Themen</legend><div id="tr-themen"></div></fieldset>' +
+      '<fieldset><legend>Anzahl Aufgaben</legend><label><input type="radio" name="n" value="10"> 10</label> <label><input type="radio" name="n" value="20" checked> 20</label> <label><input type="radio" name="n" value="30"> 30</label></fieldset>' +
+      '<p><button type="submit" class="md-button md-button--primary">Blatt erzeugen</button></p></form><div id="tr-out"></div>';
+    root.innerHTML = html;
+    var form = root.querySelector(".tr-form"), out = document.getElementById("tr-out");
+    form.querySelector('input[name="s"][value="' + level + '"]').checked = true;
+
+    function themenListe() {
+      var lv = form.querySelector('input[name="s"]:checked').value;
+      var gr = {}, h = "";
+      THEMEN.forEach(function (t) { if (t.s.indexOf(lv) >= 0) { (gr[t.g] = gr[t.g] || []).push(t); } });
+      Object.keys(gr).forEach(function (g) {
+        h += "<p><strong>" + g + "</strong></p>";
+        gr[g].forEach(function (t) { h += '<label class="tr-th"><input type="checkbox" name="t" value="' + t.id + '"> ' + t.n + "</label><br>"; });
+      });
+      document.getElementById("tr-themen").innerHTML = h;
+      var wanted = (qs.get("t") || "").split(",");
+      var any = false;
+      form.querySelectorAll('input[name="t"]').forEach(function (c) { if (wanted.indexOf(c.value) >= 0) { c.checked = true; any = true; } });
+      if (!any) form.querySelector('input[name="t"]').checked = true;
+    }
+    form.querySelectorAll('input[name="s"]').forEach(function (r) { r.addEventListener("change", themenListe); });
+    themenListe();
+
+    function aktuell() {
+      var ids = [];
+      form.querySelectorAll('input[name="t"]:checked').forEach(function (c) { ids.push(c.value); });
+      return { s: form.querySelector('input[name="s"]:checked').value, t: ids, n: parseInt(form.querySelector('input[name="n"]:checked').value, 10) };
+    }
+    function link(c, seed, mode) {
+      var p = new URLSearchParams({ s: c.s, t: c.t.join(","), n: c.n, k: seed, m: mode });
+      return window.location.pathname + "?" + p.toString();
+    }
+    function zeige(c, seed, mode) {
+      var aufg = make(c.s, c.t, c.n, seed);
+      var h = '<h2>' + (mode === "loesung" ? "Lösungsblatt" : "Aufgabenblatt") + " " + c.s.toUpperCase() + " (Nr. " + seed + ")</h2>";
+      h += '<p class="tr-hinweis">Übungsblatt aus dem Lehrwerk. Auf drei gültige Ziffern gerundet. Die Aufgaben sind frei erzeugt und haben keinen Bezug zu den echten Prüfungsfragen des BAKOM.</p>';
+      h += "<ol>";
+      aufg.forEach(function (a) {
+        if (mode === "loesung") h += "<li>" + a.a + "</li>";
+        else if (mode === "druck") h += "<li>" + a.q + "</li>";
+        else h += '<li>' + a.q + '<details class="success"><summary>Lösung</summary><p>' + a.a + "</p></details></li>";
+      });
+      h += "</ol>";
+      h += '<p class="tr-knoepfe">';
+      if (mode === "bild") {
+        h += '<button type="button" class="md-button" id="tr-neu">Noch ein Blatt</button> ';
+        h += '<a class="md-button" href="' + link(c, seed, "druck") + '">Zum Ausdrucken (ohne Lösungen)</a> ';
+        h += '<a class="md-button" href="' + link(c, seed, "loesung") + '">Lösungsblatt zum Ausdrucken</a>';
+      } else {
+        h += '<button type="button" class="md-button" onclick="window.print()">Drucken oder als PDF speichern</button> ';
+        if (mode === "druck") h += '<a class="md-button" href="' + link(c, seed, "loesung") + '">Lösungsblatt zu diesem Blatt</a> ';
+        h += '<a class="md-button" href="' + link(c, seed, "bild") + '">Am Bildschirm</a>';
+      }
+      h += "</p>";
+      out.innerHTML = h;
+      var neu = document.getElementById("tr-neu");
+      if (neu) neu.addEventListener("click", function () { zeige(aktuell(), Math.floor(Math.random() * 90000) + 10000, "bild"); });
+      root.setAttribute("data-mode", mode);
+    }
+    form.addEventListener("submit", function (e) { e.preventDefault(); zeige(aktuell(), Math.floor(Math.random() * 90000) + 10000, "bild"); });
+
+    if (qs.get("k")) {
+      var cc = { s: level, t: (qs.get("t") || "").split(",").filter(Boolean), n: parseInt(qs.get("n"), 10) || 20 };
+      var f = form.querySelector('input[name="n"][value="' + cc.n + '"]'); if (f) f.checked = true;
+      if (cc.t.length) zeige(cc, parseInt(qs.get("k"), 10), qs.get("m") || "bild");
+    }
+  }
+  init();
+  if (typeof document$ !== "undefined") { document$.subscribe(init); }
+  window.__trainingTest = { make: make, THEMEN: THEMEN };
+})();

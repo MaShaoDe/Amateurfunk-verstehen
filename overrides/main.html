@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block extrahead %}
+  {% if page and page.meta and page.meta.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1c1c1e" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">

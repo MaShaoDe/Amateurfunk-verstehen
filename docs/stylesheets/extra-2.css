@@ -265,3 +265,13 @@ body[data-area="hb9"] .md-typeset .md-button:not(.md-button--primary):hover { ba
   .md-typeset table:not(.uebungsblatt-table) { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .md-typeset .uebungsblatt-table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 }
+
+/* Übungswerkstatt */
+#training fieldset { border: 1px solid var(--md-default-fg-color--lightest); border-radius: .3rem; margin: 0 0 1rem; padding: .4rem 1rem .8rem; }
+#training legend { font-weight: 700; padding: 0 .4rem; }
+#training ol > li { margin-bottom: .6rem; }
+#training .tr-hinweis { font-size: .75rem; opacity: .8; }
+@media print {
+  #training .tr-form, #training .tr-knoepfe { display: none !important; }
+  #training ol > li { margin-bottom: 1.1rem; break-inside: avoid; }
+}
