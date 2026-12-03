@@ -315,3 +315,16 @@ body[data-area="hb9"] .md-typeset .md-button:not(.md-button--primary):hover { ba
 .md-typeset .md-button.werkstatt { background-color: #E9D07A; border-color: #E9D07A; color: #3A2C00; }
 .md-typeset .md-button.werkstatt:hover, .md-typeset .md-button.werkstatt:focus { background-color: #DFC25E; border-color: #DFC25E; color: #3A2C00; }
 .md-typeset a[href*="uebungswerkstatt"]:not(.md-button) { text-decoration: underline; text-underline-offset: .15em; }
+
+/* Prüfungssimulator */
+#pruefsim .ps-kopf { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: .5rem; }
+#pruefsim .ps-zeit { font-variant-numeric: tabular-nums; }
+#pruefsim .ps-frage { font-size: 1.05rem; margin: .5rem 0 1rem; }
+#pruefsim .ps-opt { display: block; border: 1px solid var(--md-default-fg-color--lightest); border-radius: .3rem; padding: .6rem .8rem; margin: .4rem 0; cursor: pointer; }
+#pruefsim .ps-raster { display: flex; flex-wrap: wrap; gap: .3rem; }
+#pruefsim .ps-nr { min-width: 2.2rem; padding: .3rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: .2rem; background: none; color: inherit; cursor: pointer; }
+#pruefsim .ps-nr.ps-ok { background: var(--md-accent-fg-color--transparent, #E9D07A55); }
+#pruefsim .ps-nr.ps-akt { outline: 2px solid var(--md-accent-fg-color); }
+#pruefsim .ps-rev li { margin-bottom: 1rem; }
+#pruefsim .ps-richtig { border-left: 4px solid #4caf50; padding-left: .6rem; }
+#pruefsim .ps-falsch { border-left: 4px solid #e53935; padding-left: .6rem; }

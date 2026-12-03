@@ -18,6 +18,12 @@ Der Schwerpunkt liegt auf der vollständigen schweizerischen Amateurfunkprüfung
 
 ---
 
+## Selbststudium oder Kurs
+
+Das Lehrwerk kann als Selbststudium funktionieren, dafür gibt es aber **keine Gewähr**. Ich empfehle, es als **Begleitwerk zu einem Kurs** zu verwenden, zum Beispiel beim [Funkverein Iddaburg (HB9ID)](https://hb9id.ch){ target="_blank" rel="noopener" } oder bei einem anderen Amateurfunkverein. Im Kurs bekommst du Erfahrung, Rückfragen und Prüfungsnähe, die ein Online-Werk nicht ersetzen kann.
+
+---
+
 Wie das Lehrwerk entstand, steht auf einer eigenen Seite: [Wie dieses Lehrwerk entstand](entstehung.md).
 
 ---

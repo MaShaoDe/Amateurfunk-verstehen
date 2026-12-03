@@ -39,6 +39,9 @@ Wähle deinen Weg:
 
 </div>
 
+!!! info "Selbststudium oder Kurs"
+    Du kannst mit diesem Lehrwerk allein lernen, eine Gewähr dafür gibt es nicht. Ich empfehle es als Begleitwerk zu einem Kurs, zum Beispiel beim [Funkverein Iddaburg (HB9ID)](https://hb9id.ch){ target="_blank" rel="noopener" } oder bei einem anderen Verein.
+
 !!! tip "Neu: Übungswerkstatt"
     Rechnen, Formeln umstellen und Kürzel üben, bis es sitzt: Die [Übungswerkstatt](technik/uebungswerkstatt.md) erzeugt dir beliebig viele Aufgaben mit Lösungen, am Bildschirm oder als Blatt zum Ausdrucken. Für HB3 und HB9.
 
