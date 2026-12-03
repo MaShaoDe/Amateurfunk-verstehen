@@ -258,7 +258,7 @@
 
   function make(level, ids, count, seed) {
     rng = seeded(seed);
-    var ts = THEMEN.filter(function (t) { return ids.indexOf(t.id) >= 0 && t.s.indexOf(level) >= 0; });
+    var ts = THEMEN.filter(function (t) { return (ids.indexOf("alle") >= 0 || ids.indexOf(t.id) >= 0) && t.s.indexOf(level) >= 0; });
     var out = [], seen = {}, tries = 0;
     while (out.length < count && tries < count * 40) {
       var t = ts[out.length % ts.length]; tries++;
@@ -289,6 +289,7 @@
       var lv = form.querySelector('input[name="s"]:checked').value;
       var gr = {}, h = "";
       THEMEN.forEach(function (t) { if (t.s.indexOf(lv) >= 0) { (gr[t.g] = gr[t.g] || []).push(t); } });
+      h += '<p><label class="tr-th"><input type="radio" name="t" value="alle"> <strong>Alle Themen gemischt</strong></label></p>';
       Object.keys(gr).forEach(function (g) {
         h += "<p><strong>" + g + "</strong></p>";
         gr[g].forEach(function (t) { h += '<label class="tr-th"><input type="radio" name="t" value="' + t.id + '"> ' + t.n + "</label><br>"; });
@@ -297,7 +298,7 @@
       var wanted = (qs.get("t") || "").split(",");
       var any = false;
       form.querySelectorAll('input[name="t"]').forEach(function (c) { if (!any && wanted.indexOf(c.value) >= 0) { c.checked = true; any = true; } });
-      if (!any) form.querySelector('input[name="t"]').checked = true;
+      if (!any) form.querySelector('input[name="t"]:not([value="alle"])').checked = true;
     }
     form.querySelectorAll('input[name="s"]').forEach(function (r) { r.addEventListener("change", themenListe); });
     themenListe();
