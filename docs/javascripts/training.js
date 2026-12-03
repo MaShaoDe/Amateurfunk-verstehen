@@ -261,13 +261,20 @@
       var aufg = make(c.s, c.t, c.n, seed);
       var h = '<h2>' + (mode === "loesung" ? "Lösungsblatt" : "Aufgabenblatt") + " " + c.s.toUpperCase() + " (Nr. " + seed + ")</h2>";
       h += '<p class="tr-hinweis">Übungsblatt aus dem Lehrwerk. Auf drei gültige Ziffern gerundet. Die Aufgaben sind frei erzeugt und haben keinen Bezug zu den echten Prüfungsfragen des BAKOM.</p>';
-      h += "<ol>";
-      aufg.forEach(function (a) {
-        if (mode === "loesung") h += "<li>" + a.a + "</li>";
-        else if (mode === "druck") h += "<li>" + a.q + "</li>";
-        else h += '<li>' + a.q + '<details class="success"><summary>Lösung</summary><p>' + a.a + "</p></details></li>";
-      });
-      h += "</ol>";
+      if (mode === "druck") {
+        h += '<p class="tr-kopf">Name: ______________________ &nbsp; Datum: ______________</p>';
+        h += '<table class="tr-blatt"><tbody>';
+        aufg.forEach(function (a, i) { h += '<tr><td class="tr-frage"><strong>' + (i + 1) + ".</strong> " + a.q + '</td><td class="tr-platz"></td></tr>'; });
+        h += "</tbody></table>";
+      } else if (mode === "loesung") {
+        h += "<ol>";
+        aufg.forEach(function (a) { h += "<li>" + a.a + "</li>"; });
+        h += "</ol>";
+      } else {
+        h += "<ol>";
+        aufg.forEach(function (a) { h += '<li>' + a.q + '<details class="success"><summary>Lösung</summary><p>' + a.a + "</p></details></li>"; });
+        h += "</ol>";
+      }
       h += '<p class="tr-knoepfe">';
       if (mode === "bild") {
         h += '<button type="button" class="md-button" id="tr-neu">Noch ein Blatt</button> ';

@@ -275,3 +275,17 @@ body[data-area="hb9"] .md-typeset .md-button:not(.md-button--primary):hover { ba
   #training .tr-form, #training .tr-knoepfe { display: none !important; }
   #training ol > li { margin-bottom: 1.1rem; break-inside: avoid; }
 }
+
+/* Übungswerkstatt: Aufgabenblatt mit Schreibplatz (Frage links, Platz rechts) */
+#training .tr-blatt { display: table; width: 100%; border-collapse: collapse; table-layout: fixed; }
+#training .tr-blatt td { border: 1px solid var(--md-default-fg-color--lighter); vertical-align: top; padding: .6rem .8rem; }
+#training .tr-blatt .tr-frage { width: 42%; }
+#training .tr-blatt .tr-platz { width: 58%; height: 4.4cm; }
+#training .tr-kopf { margin: .5rem 0 1rem; }
+@media print {
+  @page { size: A4; margin: 1.5cm; }
+  #training .tr-blatt tr { break-inside: avoid; }
+  #training .tr-blatt td { border-color: #999; }
+  #training .tr-blatt .tr-platz { height: 4.1cm; }
+  .md-content__inner:has(#training) > h1, .md-content__inner:has(#training) > p, .md-content__inner:has(#training) > .admonition { display: none !important; }
+}
