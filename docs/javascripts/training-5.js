@@ -276,11 +276,11 @@
     root.setAttribute("data-ready", "1");
     var qs = new URLSearchParams(window.location.search);
     var level = qs.get("s") === "hb9" ? "hb9" : "hb3";
-    var html = '<form class="tr-form"><fieldset><legend>Stufe</legend>' +
-      '<label><input type="radio" name="s" value="hb3"> HB3</label> <label><input type="radio" name="s" value="hb9"> HB9</label></fieldset>' +
-      '<fieldset><legend>Thema (eines wählen)</legend><div id="tr-themen"></div></fieldset>' +
-      '<fieldset><legend>Anzahl Aufgaben</legend><label><input type="radio" name="n" value="10"> 10</label> <label><input type="radio" name="n" value="20" checked> 20</label> <label><input type="radio" name="n" value="30"> 30</label></fieldset>' +
-      '<p><button type="submit" class="md-button md-button--primary">Blatt erzeugen</button></p></form><div id="tr-out"></div>';
+    var html = '<form class="tr-form"><div class="tr-grid"><div class="tr-links">' +
+      '<fieldset><legend>Stufe und Anzahl</legend><span class="tr-zeile"><label><input type="radio" name="s" value="hb3"> HB3</label> <label><input type="radio" name="s" value="hb9"> HB9</label>' +
+      ' <span class="tr-pipe">|</span> <label><input type="radio" name="n" value="10"> 10</label> <label><input type="radio" name="n" value="20" checked> 20</label> <label><input type="radio" name="n" value="30"> 30</label></span></fieldset>' +
+      '<p><button type="submit" class="md-button md-button--primary">Blatt erzeugen</button></p></div>' +
+      '<fieldset><legend>Thema (eines wählen)</legend><div id="tr-themen"></div></fieldset></div></form><div id="tr-out"></div>';
     root.innerHTML = html;
     var form = root.querySelector(".tr-form"), out = document.getElementById("tr-out");
     form.querySelector('input[name="s"][value="' + level + '"]').checked = true;

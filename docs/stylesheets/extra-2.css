@@ -328,3 +328,18 @@ body[data-area="hb9"] .md-typeset .md-button:not(.md-button--primary):hover { ba
 #pruefsim .ps-rev li { margin-bottom: 1rem; }
 #pruefsim .ps-richtig { border-left: 4px solid #4caf50; padding-left: .6rem; }
 #pruefsim .ps-falsch { border-left: 4px solid #e53935; padding-left: .6rem; }
+
+#pruefsim .ps-status { position: sticky; top: 3rem; z-index: 3; display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: .5rem .8rem; margin-bottom: 1rem; background: var(--md-primary-fg-color); color: var(--md-primary-bg-color); border-radius: .3rem; font-weight: 700; }
+#pruefsim .ps-zeit { font-variant-numeric: tabular-nums; font-size: 1.1rem; }
+#pruefsim .ps-nr.ps-vm { background: #F5D76E; color: #3A2C00; }
+#pruefsim .ps-nr.ps-ok { background: #B5D6A7; color: #1b3a12; }
+#pruefsim .ps-nr.ps-leer { background: var(--md-default-fg-color--lightest); }
+#pruefsim .ps-merk.ps-gemerkt { background: #F5D76E; color: #3A2C00; }
+#pruefsim .ps-res { padding: .8rem 1rem; border-radius: .3rem; font-size: 1.05rem; }
+#pruefsim .ps-kq { margin-bottom: 1.5rem; }
+
+#training .tr-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr); gap: 0 1.5rem; align-items: start; }
+#training .tr-pipe { margin: 0 .6rem; opacity: .5; }
+#training .tr-zeile { white-space: nowrap; }
+#training .tr-zeile label { margin-right: .4rem; }
+@media (max-width: 44.9375em) { #training .tr-grid { grid-template-columns: 1fr; } }

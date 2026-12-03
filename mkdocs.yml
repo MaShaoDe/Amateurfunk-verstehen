@@ -50,8 +50,8 @@ extra_javascript:
   - javascripts/print.js
   - javascripts/area-2.js
   - javascripts/mail.js
-  - javascripts/training-3.js
-  - javascripts/pruefung-2.js
+  - javascripts/training-5.js
+  - javascripts/pruefung-3.js
   - assets/mathjax/tex-mml-chtml.js
 nav:
   - Start: index.md
@@ -161,5 +161,5 @@ hooks:
   - hooks/fragen.py
 
 extra:
-  version: "1.22"
+  version: "1.25"
   generator: false
