@@ -1,0 +1,116 @@
+# Format: Thema | Frage | richtige Antwort | falsch 1 | falsch 2 | falsch 3 | Erklärung
+Grundlagen | Was überträgt Funk ohne Kabel? | Information mit Funkwellen | Strom mit Kupferleitungen | Wärme mit Infrarotstrahlen | Schall mit Luftdruck | Funk überträgt Information ohne Kabel mit Funkwellen.
+Grundlagen | Was sagt die Frequenz in Hz aus? | Wie oft die Welle pro Sekunde schwingt | Wie lang die Welle ist | Wie stark die Welle ist | Wie schnell sich die Welle ausbreitet | Die Frequenz zählt die Schwingungen pro Sekunde.
+Grundlagen | Welcher Faktor liegt zwischen kHz, MHz und GHz? | 1 000 | 10 | 100 | 1 024 | Jeder Schritt ist ein Faktor 1 000.
+Grundlagen | Wie wird die Wellenlänge in Metern berechnet, wenn die Frequenz in MHz gegeben ist? | 300 geteilt durch die Frequenz | 300 mal die Frequenz | Frequenz geteilt durch 300 | 3 000 geteilt durch die Frequenz | λ = 300 / f (f in MHz).
+Grundlagen | Was ist ein Frequenzband? | Ein für einen Zweck reservierter Frequenzbereich | Eine einzelne feste Frequenz | Ein Gerät zum Senden | Die Lautstärke eines Signals | Ein Band ist ein reservierter Frequenzbereich.
+Grundlagen | Woher stammt der Bandname «2 m»? | Von der gerundeten Wellenlänge | Von der Antennenlänge in Metern | Von der Sendeleistung | Von der Reichweite in Metern | Der Bandname ist die gerundete Wellenlänge.
+Grundlagen | Wie berechnet sich die Periodendauer? | T = 1 / f | T = f / 2 | T = f · 2 | T = 300 / f | Die Periodendauer ist der Kehrwert der Frequenz.
+Grundlagen | Welche Strecke läuft eine Welle in einer Periode? | Eine Wellenlänge | Eine halbe Wellenlänge | Zwei Wellenlängen | Einen Meter | In einer Periode läuft die Welle genau eine Wellenlänge weit.
+Grundlagen | Was erzeugt in einer Antenne die elektromagnetische Welle? | Ein schwingender Strom | Ein ruhender Gleichstrom | Ein ruhendes Magnetfeld | Ein statisches Feld | Ein schwingender Strom erzeugt die Welle.
+Elektrizität | Wie heisst die Einheit der Stromstärke? | Ampere | Volt | Ohm | Watt | Die Stromstärke I wird in Ampere gemessen.
+Elektrizität | Was treibt den Strom in einem Stromkreis an? | Die Spannung | Der Widerstand | Die Frequenz | Die Leistung | Die Spannung U treibt den Strom an.
+Elektrizität | Was bremst den Strom? | Der Widerstand | Die Spannung | Die Leistung | Die Frequenz | Der Widerstand R bremst den Strom.
+Elektrizität | Wie viele mA sind 0,5 A? | 500 mA | 5 mA | 50 mA | 5 000 mA | 1 A = 1 000 mA, also 0,5 A = 500 mA.
+Elektrizität | Wie viele Ω sind 4,7 kΩ? | 4 700 Ω | 47 Ω | 470 Ω | 47 000 Ω | 4,7 · 1 000 = 4 700.
+Elektrizität | Wie lautet das Ohmsche Gesetz? | U = R · I | U = R / I | U = I / R | U = R + I | Spannung gleich Widerstand mal Strom.
+Elektrizität | Wie lautet die Formel für die elektrische Leistung? | P = U · I | P = U / I | P = I / U | P = U + I | Leistung gleich Spannung mal Strom.
+Elektrizität | Welche Einheit hat die Leistung? | Watt | Joule | Volt | Ohm | Die Leistung wird in Watt gemessen.
+Elektrizität | Ein Widerstand von 100 Ω liegt an 5 V. Wie gross ist der Strom? | 50 mA | 20 mA | 500 mA | 5 A | I = U / R = 5 / 100 = 0,05 A = 50 mA.
+Elektrizität | An einem Gerät liegen 12 V bei 2 A. Wie gross ist die Leistung? | 24 W | 6 W | 14 W | 0,17 W | P = U · I = 12 · 2 = 24 W.
+Schaltungen | Was ist in einer Reihenschaltung überall gleich? | Der Strom | Die Spannung | Der Widerstand | Die Leistung | In Reihe fliesst überall derselbe Strom.
+Schaltungen | Was ist in einer Parallelschaltung an allen Zweigen gleich? | Die Spannung | Der Strom | Der Widerstand | Die Leistung | Parallel liegt an allen Zweigen dieselbe Spannung.
+Schaltungen | Was passiert mit dem Gesamtwiderstand, wenn man Widerstände parallel schaltet? | Er wird kleiner als der kleinste Einzelwiderstand | Er wird gleich der Summe | Er wird grösser als der grösste Einzelwiderstand | Er bleibt unverändert | Parallel wird der Gesamtwiderstand kleiner.
+Schaltungen | Wie gross ist der Gesamtwiderstand von 220 Ω und 330 Ω in Reihe? | 550 Ω | 132 Ω | 110 Ω | 72 600 Ω | In Reihe addieren sich die Widerstände.
+Schaltungen | Wie gross ist der Gesamtwiderstand zweier gleicher Widerstände von 100 Ω parallel? | 50 Ω | 200 Ω | 100 Ω | 25 Ω | Zwei gleiche Widerstände parallel ergeben die Hälfte.
+Schaltungen | Wie löst man eine gemischte Schaltung? | Schritt für Schritt von innen nach aussen | Alle Widerstände einfach addieren | Nur den grössten Widerstand betrachten | Alle Widerstände multiplizieren | Gemischte Schaltungen löst man von innen nach aussen.
+Wechselstrom | Was ist der Unterschied zwischen Gleich- und Wechselstrom? | Wechselstrom wechselt ständig die Richtung | Gleichstrom ist immer stärker | Wechselstrom fliesst nur in Kabeln | Gleichstrom hat immer eine höhere Frequenz | Gleichstrom fliesst in eine Richtung, Wechselstrom wechselt sie.
+Wechselstrom | Wie hängen Effektivwert und Scheitelwert zusammen? | Effektivwert = 0,707 · Scheitelwert | Effektivwert = 2 · Scheitelwert | Effektivwert = 1,414 · Scheitelwert | Effektivwert = 0,5 · Scheitelwert | Der Effektivwert ist 0,707 mal der Scheitelwert.
+Wechselstrom | Wie gross ist der Spitze-Spitze-Wert bei einem Scheitelwert von 10 V? | 20 V | 5 V | 14,1 V | 7,07 V | Spitze-Spitze ist 2 mal der Scheitelwert.
+Bauteile | Wie liest man den Wert eines Widerstands ab? | Am Farbcode | An der Länge der Anschlüsse | An der Temperatur | An der Dicke des Gehäuses | Der Farbcode hat 2 Ziffern, Multiplikator und Toleranz.
+Bauteile | Was passiert mit der Energie in einem Widerstand? | Sie wird zu Wärme | Sie wird gespeichert | Sie wird zu Licht | Sie wird zu Funkwellen | Ein Widerstand wandelt Energie in Wärme um.
+Bauteile | Welche Bedingung gilt für die Belastbarkeit eines Widerstands? | Sie muss grösser sein als die auftretende Leistung | Sie muss kleiner sein als die auftretende Leistung | Sie spielt keine Rolle | Sie muss genau gleich der Spannung sein | Die Belastbarkeit in Watt muss über P = U · I liegen.
+Bauteile | Was macht ein Kondensator mit Gleichstrom? | Er sperrt ihn | Er lässt ihn ungehindert durch | Er verstärkt ihn | Er wandelt ihn in Wechselstrom um | Ein Kondensator sperrt Gleichstrom und lässt Wechselstrom durch.
+Bauteile | Wie heisst die Einheit der Kapazität? | Farad | Henry | Ohm | Hertz | Die Kapazität wird in Farad angegeben.
+Bauteile | Wie verhalten sich Kapazitäten bei Parallelschaltung? | Sie addieren sich | Sie halbieren sich | Sie multiplizieren sich | Sie bleiben gleich | Parallel addieren sich die Kapazitäten.
+Bauteile | Was ist bei einem Elko zu beachten? | Er ist gepolt und darf nicht verkehrt angeschlossen werden | Er darf nur an Wechselspannung | Er hat keine Polung | Er braucht immer einen Vorwiderstand | Der Elko ist gepolt.
+Bauteile | Wo speichert eine Spule Energie? | Im Magnetfeld | Im elektrischen Feld | In einer Chemikalie | Im Kern als Wärme | Die Spule speichert Energie im Magnetfeld.
+Bauteile | Wie heisst die Einheit der Induktivität? | Henry | Farad | Ohm | Watt | Die Induktivität wird in Henry angegeben.
+Bauteile | Wie verhält sich eine Spule gegenüber Wechselstrom? | Sie bremst ihn, hohe Frequenzen stärker | Sie bremst ihn, tiefe Frequenzen stärker | Sie lässt ihn ungehindert durch | Sie verstärkt ihn | Je höher die Frequenz, desto stärker bremst die Spule.
+Bauteile | In welcher Richtung leitet eine Diode? | Von der Anode zur Kathode | Von der Kathode zur Anode | In beide Richtungen | Gar nicht | Die Diode leitet nur von der Anode zur Kathode.
+Bauteile | Was bewirkt ein Gleichrichter? | Er wandelt Wechselstrom in pulsierenden Gleichstrom um | Er wandelt Gleichstrom in Wechselstrom um | Er erhöht die Frequenz | Er verstärkt die Leistung | Gleichrichter machen aus Wechselstrom pulsierenden Gleichstrom.
+Bauteile | Wie heissen die 3 Anschlüsse eines Bipolartransistors? | Basis, Kollektor, Emitter | Gate, Drain, Source | Anode, Kathode, Gate | Plus, Minus, Masse | Basis, Kollektor und Emitter.
+Bauteile | Wie heissen die Anschlüsse eines FET? | Gate, Drain, Source | Basis, Kollektor, Emitter | Anode, Kathode, Steuer | Eingang, Ausgang, Masse | Gate, Drain, Source.
+Bauteile | Wozu dient ein Transistor als Verstärker? | Ein kleiner Strom steuert einen grossen | Er speichert Ladung | Er sperrt Gleichstrom | Er erzeugt Wärme | Ein kleiner Steuerstrom steuert einen grossen.
+Bauteile | Wozu braucht eine LED einen Vorwiderstand? | Er begrenzt den Strom | Er erhöht die Helligkeit | Er richtet die Spannung gleich | Er ersetzt die Batterie | Der Vorwiderstand begrenzt den Strom.
+Netzteil | Wie setzt ein Trafo die Wechselspannung um? | Nach dem Windungsverhältnis | Nach der Frequenz | Nach der Drahtfarbe | Nach der Kernlänge | Das Windungsverhältnis bestimmt die Spannung.
+Netzteil | Aus welchen Stufen besteht ein konventionelles Netzteil? | Trafo, Gleichrichter, Siebung, Regler | Antenne, Mischer, Filter, Lautsprecher | Oszillator, Verstärker, Modulator, Antenne | Quarz, Spule, Diode, Lampe | Trafo, Gleichrichter, Siebung und Regler.
+Netzteil | Was ist ein Nachteil des Schaltnetzteils? | Es kann Störungen verursachen | Es ist gross und schwer | Es braucht einen grossen Netztransformator | Es funktioniert nur mit Gleichstrom | Schaltnetzteile sind klein und leicht, können aber stören.
+Netzteil | Wozu dient die Siebung im Netzteil? | Sie glättet die pulsierende Gleichspannung | Sie erhöht die Frequenz | Sie wandelt Gleich- in Wechselspannung um | Sie verstärkt die Leistung | Die Siebung glättet.
+Schwingkreis | Was hat ein Schwingkreis aus L und C? | Eine Resonanzfrequenz | Eine Sendeleistung | Eine Wellenlänge von 300 m | Einen Gleichstromwiderstand von null | Ein Schwingkreis hat eine Resonanzfrequenz.
+Schwingkreis | Was passiert mit der Resonanzfrequenz, wenn L oder C grösser wird? | Sie wird tiefer | Sie wird höher | Sie bleibt gleich | Sie verschwindet | Mehr L oder C ergibt eine tiefere Frequenz.
+Schwingkreis | Welches Filter lässt nur hohe Frequenzen durch? | Hochpass | Tiefpass | Bandpass | Bandsperre | Der Hochpass lässt hohe Frequenzen durch.
+Schwingkreis | Welches Filter lässt nur einen bestimmten Bereich durch? | Bandpass | Tiefpass | Hochpass | Bandsperre | Der Bandpass lässt ein Band durch.
+Verstärker | Wie viel mehr Leistung entsprechen etwa 3 dB? | Doppelte Leistung | Zehnfache Leistung | Dreifache Leistung | Halbe Leistung | 3 dB sind etwa die doppelte Leistung.
+Verstärker | Wie viel mehr Leistung entsprechen 10 dB? | Zehnfache Leistung | Doppelte Leistung | Hundertfache Leistung | Dreifache Leistung | 10 dB sind die zehnfache Leistung.
+Verstärker | Wie addiert man Verstärkungen in dB? | Man addiert die dB-Werte | Man multipliziert die dB-Werte | Man subtrahiert die dB-Werte | Man bildet den Mittelwert | Dezibel werden addiert.
+Verstärker | Was verursacht eine Übersteuerung? | Verzerrungen und Oberwellen | Eine bessere Verständlichkeit | Eine tiefere Frequenz | Weniger Rauschen | Übersteuerung verzerrt und erzeugt Oberwellen.
+Verstärker | Ein Verstärker hat 20 dB, ein zweiter 10 dB. Wie gross ist die Gesamtverstärkung? | 30 dB | 200 dB | 15 dB | 10 dB | 20 + 10 = 30 dB.
+Oszillator | Wozu dient ein Oszillator? | Er erzeugt eine Frequenz selbst | Er verstärkt ein Signal | Er filtert Oberwellen | Er misst die Leistung | Ein Oszillator erzeugt die Frequenz selbst.
+Oszillator | Welche Eigenschaft hat ein Quarzoszillator? | Er ist sehr frequenzstabil | Er ist frei abstimmbar | Er driftet stark | Er braucht keine Spannung | Der Quarz ist stabil.
+Oszillator | Was kombiniert die PLL? | Stabilität und freie Einstellbarkeit | Hohe Leistung und kleine Grösse | Wechselstrom und Gleichstrom | Sender und Empfänger | Die PLL ist stabil und frei einstellbar.
+Modulation | Was ändert sich bei AM? | Die Amplitude | Die Frequenz | Die Phase | Die Polarisation | Bei AM ändert sich die Amplitude des Trägers.
+Modulation | Was ändert sich bei FM? | Die Frequenz | Die Amplitude | Die Länge der Antenne | Die Leistung am Netz | Bei FM ändert sich die Frequenz des Trägers.
+Modulation | Welche Betriebsart braucht die geringste Bandbreite? | SSB | FM | AM | Alle gleich viel | SSB sendet nur ein Seitenband.
+Modulation | Welche Betriebsart braucht die grösste Bandbreite? | FM | SSB | CW | Alle gleich viel | FM braucht am meisten Bandbreite.
+Modulation | Was wird bei der Modulation auf den Träger aufgebracht? | Die Niederfrequenz | Das Rufzeichen | Der Netzstrom | Die Antenne | Der hochfrequente Träger wird mit der NF moduliert.
+Empfänger | Was geschieht beim Superhet mit der Empfangsfrequenz? | Sie wird auf eine feste Zwischenfrequenz umgesetzt | Sie wird verdoppelt | Sie wird halbiert | Sie bleibt unverändert | Der Superhet mischt auf eine feste ZF.
+Empfänger | Was bestimmt die Selektivität eines Empfängers? | Die ZF-Filter | Die Länge des Netzkabels | Die Höhe der Antenne | Die Farbe des Gehäuses | Die ZF-Filter geben die Selektivität.
+Empfänger | Was bedeutet Empfindlichkeit? | Schwache Signale hören | Nachbarsignale trennen | Laute Signale dämpfen | Die Frequenz ablesen | Empfindlichkeit heisst schwache Signale hören.
+Empfänger | Was bedeutet Selektivität? | Benachbarte Signale trennen | Schwache Signale hören | Die Antenne anpassen | Die Leistung messen | Selektivität heisst Nachbarn trennen.
+Sender | Welche Aufgabe hat das Tiefpassfilter am Senderausgang? | Es dämpft Oberwellen | Es erhöht die Leistung | Es erzeugt den Träger | Es moduliert das Signal | Das Tiefpassfilter dämpft Oberwellen.
+Sender | Was geschieht mit dem Teil der Leistung, den die Endstufe nicht abgibt? | Er geht als Wärme verloren | Er wird als Funkwelle abgestrahlt | Er wird gespeichert | Er wird zurück ins Netz geleitet | Die Endstufe verliert einen Teil als Wärme.
+Sender | Ein Sender nimmt 100 W auf und gibt 50 W HF ab. Wie gross ist der Wirkungsgrad? | 50 % | 200 % | 5 % | 150 % | η = 50 / 100 = 0,5 = 50 %.
+SDR | Was macht ein SDR mit dem Signal? | Es digitalisiert es und verarbeitet es per Software | Es dämpft es mit einem Filter | Es sendet es unverändert weiter | Es speichert es in einem Kondensator | SDR heisst Software Defined Radio.
+SDR | Was ist ein Vorteil von SDR? | Flexibilität und eine Spektrumanzeige | Kein Stromverbrauch | Keine Rechenleistung nötig | Keine Übersteuerung möglich | SDR bringt Flexibilität und Spektrumanzeige.
+Antennen | Wie lang ist ein Halbwellendipol? | Eine halbe Wellenlänge | Eine ganze Wellenlänge | Eine viertel Wellenlänge | Zwei Wellenlängen | Der Dipol ist eine halbe Welle lang.
+Antennen | Wie lang ist eine Groundplane-Antenne (Strahler)? | Eine viertel Wellenlänge | Eine halbe Wellenlänge | Eine ganze Wellenlänge | Zehn Meter | Die Groundplane ist eine Viertelwelle mit Radialen.
+Antennen | Was gilt für die Polarisation von Sender und Empfänger? | Sie sollte gleich sein | Sie muss immer verschieden sein | Sie spielt nie eine Rolle | Sie ist immer zirkular | Sender und Empfänger brauchen dieselbe Polarisation.
+Antennen | Wie lang ist ein Halbwellendipol für 145 MHz etwa? | Etwa 1 m | Etwa 10 m | Etwa 0,1 m | Etwa 100 m | λ = 300 / 145 ≈ 2 m, halbe Welle ≈ 1 m.
+Kabel und SWR | Welchen Wellenwiderstand haben Sender, Kabel und Antenne im Amateurfunk üblicherweise? | 50 Ω | 75 Ω | 300 Ω | 600 Ω | Im Amateurfunk sind 50 Ω üblich.
+Kabel und SWR | Was bedeutet ein SWR von 1 : 1? | Ideale Anpassung, keine reflektierte Leistung | Alles wird reflektiert | Die Antenne strahlt nicht | Die Leitung ist unterbrochen | 1 : 1 ist ideal.
+Kabel und SWR | Wann dämpfen Kabel stärker? | Bei hoher Frequenz und grosser Länge | Bei tiefer Frequenz und kurzer Länge | Nur bei Regen | Nie | Dämpfung steigt mit Frequenz und Länge.
+Ausbreitung | Welche drei Ausbreitungsarten gibt es? | Bodenwelle, Raumwelle, Sichtverbindung | Direktwelle, Rückwelle, Netzwelle | Lichtwelle, Schallwelle, Bodenwelle | Kabelwelle, Funkwelle, Netzwelle | Bodenwelle, Raumwelle und Sichtverbindung.
+Ausbreitung | Was geschieht mit Kurzwellen an der Ionosphäre? | Sie werden zur Erde zurückgeworfen | Sie werden vollständig verschluckt | Sie werden verstärkt | Sie werden in Wärme umgewandelt | Die Ionosphäre wirft Kurzwellen zur Erde zurück.
+Ausbreitung | Was braucht UKW normalerweise für die Ausbreitung? | Sichtverbindung | Eine Ionosphärenreflexion | Eine Erdleitung | Ein Kabel | UKW breitet sich quasi-optisch aus.
+Messen | Wie misst man eine Spannung? | Parallel zum Bauteil | In Reihe zum Bauteil | Nur im ausgeschalteten Zustand | Mit dem Ohmmeter | Das Voltmeter wird parallel angeschlossen.
+Messen | Wie misst man einen Strom? | In Reihe zum Verbraucher | Parallel zum Verbraucher | Nur parallel zur Quelle | Mit dem Voltmeter | Das Amperemeter kommt in Reihe.
+Messen | Wie misst man einen Widerstand? | Spannungsfrei | Unter Spannung | Nur mit eingeschaltetem Gerät | Parallel zur Batterie | Widerstände misst man spannungsfrei.
+Messen | Was darf man mit einem Amperemeter nie tun? | Parallel zu einer Spannungsquelle schalten | In Reihe schalten | Mit Kabeln verbinden | Ausschalten | Das Amperemeter hat einen sehr kleinen Widerstand.
+Störungen | Woraus besteht eine Störung? | Quelle, Kopplungsweg und Senke | Sender, Empfänger und Antenne | Spannung, Strom und Widerstand | Band, Mode und Rufzeichen | Eine Störung hat Quelle, Kopplungsweg und Senke.
+Störungen | Was dämpft Oberwellen? | Ein Tiefpassfilter | Ein Hochpassfilter | Ein Kondensator in Reihe | Eine längere Antenne | Ein Tiefpass dämpft Oberwellen.
+Störungen | Wo sucht man bei Störungen zuerst? | Die Störquelle im eigenen Haus | Beim Nachbarn | Beim BAKOM | In der Antenne des Gegners | Zuerst im eigenen Haus suchen.
+Sicherheit | Welche Farbe hat der Schutzleiter? | Grün-gelb | Blau | Braun | Schwarz | Der Schutzleiter ist grün-gelb.
+Sicherheit | Was ist bei Gewitter zu tun? | Nicht senden und Antennen erden | Mit hoher Leistung senden | Antenne ausfahren | Nur im Freien arbeiten | Bei Gewitter nicht senden.
+Sicherheit | Was ist der beste Schutz vor NIS-Feldern? | Abstand | Dunkle Kleidung | Kürzere Kabel | Mehr Sendeleistung | Abstand ist der beste Schutz.
+Sicherheit | Was bewirken NIS-Felder im Gewebe? | Sie erwärmen es | Sie kühlen es | Sie färben es | Sie bauen es ab | NIS-Felder erwärmen Gewebe.
+Betrieb | Wann wird das Rufzeichen genannt? | Bei der Verbindungsaufnahme und danach alle 10 Minuten | Nur am Ende der Verbindung | Nur einmal pro Tag | Nur bei Störungen | Rufzeichen bei Beginn und alle 10 Minuten.
+Betrieb | Was bedeutet der Zusatz /P hinter dem Rufzeichen? | Portabel, an wechselndem Standort | Mobil im Fahrzeug | Auf einem Schiff | Im Flugzeug | /P steht für portabel.
+Betrieb | Was bedeutet der Zusatz /M? | Mobil | Maritim | Mittelwelle | Meldung | /M steht für mobil.
+Betrieb | Was bedeutet der Q-Code QRZ? | Wer ruft mich? | Ich habe Störungen | Meine Leistung ist gering | Ich gebe Rapport | QRZ fragt, wer ruft.
+Betrieb | Was bedeutet der Q-Code QTH? | Standort | Zeit | Frequenz | Leistung | QTH ist der Standort.
+Betrieb | Was bedeutet der Q-Code QRM? | Störung durch andere Stationen | Natürliche Störungen | Ich ändere die Frequenz | Ich schalte aus | QRM sind Störungen durch andere Stationen.
+Betrieb | Was bedeutet der Q-Code QRN? | Natürliche oder atmosphärische Störungen | Störungen durch Stationen | Ich bin beschäftigt | Ich empfange gut | QRN sind atmosphärische Störungen.
+Betrieb | Was bedeutet der Q-Code QSL? | Empfangsbestätigung | Schwund | Standortwechsel | Frequenzwechsel | QSL bestätigt den Empfang.
+Betrieb | Was bedeutet der Q-Code QSB? | Die Signalstärke schwankt | Ich bin im Standort | Ich habe eine Störung | Ich beende den Betrieb | QSB ist Schwund.
+Vorschriften | Wie heisst der HB3-Ausweis offiziell? | Fähigkeitszeugnis Amateurfunk Novice | Fähigkeitszeugnis Amateurfunk Expert | Funkerlaubnis Klasse E | Lizenz CEPT | HB3 ist die Novice-Stufe.
+Vorschriften | Darf ein HB3-Inhaber den Senderteil seines Geräts verändern? | Nein | Ja, für den Eigengebrauch | Ja, wenn er die Frequenzliste kennt | Ja, bei Tag | Am Senderteil darf mit HB3 nichts verändert werden.
+Vorschriften | Welche Geräte dürfen mit HB3 betrieben werden? | Nur im Handel erhältliche Funkanlagen | Auch selbstgebaute Sender | Nur Geräte aus dem Ausland | Nur Handfunkgeräte | HB3: nur handelsübliche Geräte.
+Vorschriften | Wie hoch ist die maximale Leistung für HB3 im 2-m-Band? | 50 W | 100 W | 10 W | 500 W | 144 bis 146 MHz mit 50 W PEP.
+Vorschriften | Wie hoch ist die maximale Leistung für HB3 im 10-m-Band? | 100 W | 50 W | 10 W | 500 W | 28 bis 29,7 MHz mit 100 W.
+Vorschriften | Darf ein HB3-Inhaber im 20-m-Band senden? | Nein | Ja | Nur mit 50 W | Nur tagsüber | Das 20-m-Band gehört nicht zu den HB3-Bändern.
+Vorschriften | Was bedeutet ein sekundärer Frequenzbereich? | Andere Funkdienste haben Vorrang | Der Amateurfunk hat Vorrang | Nur Notfunk ist erlaubt | Nur Empfang ist erlaubt | Im sekundären Bereich darf der Amateurfunk andere nicht stören.
+Vorschriften | Was bedeutet PEP? | Spitzenleistung am Senderausgang | Durchschnittsleistung am Netz | Eingangsleistung des Netzteils | Antennenleistung nach Dämpfung | PEP ist die Spitzenleistung am Senderausgang.
+Vorschriften | Welche Mitteilungen sind im Amateurfunk nicht erlaubt? | Geschäftliche Mitteilungen | Persönliche Mitteilungen | Technische Informationen | Mitteilungen in Notfällen | Geschäftliche Mitteilungen sind verboten.
+Vorschriften | Welche Quelle ist für Bänder und Leistungen verbindlich? | Die aktuelle BAKOM-Frequenzliste | Ein Lehrbuch von vor 10 Jahren | Ein Internetforum | Der Funkverein | Verbindlich ist die aktuelle Liste des BAKOM.
+Prüfung | Was ist bei der Prüfung erlaubt? | Ein nicht programmierbarer Taschenrechner | Ein Smartphone | Ein programmierbarer Taschenrechner | Ein Laptop | Erlaubt sind Formelsammlung, Frequenzliste und ein nicht programmierbarer Rechner.

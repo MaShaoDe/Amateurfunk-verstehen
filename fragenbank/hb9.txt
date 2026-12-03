@@ -1,0 +1,73 @@
+# Format: Thema | Frage | richtige Antwort | falsch 1 | falsch 2 | falsch 3 | Erklärung
+Grundlagen | Was ist elektrische Spannung? | Ein Potentialunterschied | Die Anzahl Ladungen pro Sekunde | Der Widerstand eines Leiters | Die Energie pro Zeit | Spannung ist ein Potentialunterschied.
+Grundlagen | Wann fliesst ein Strom? | Nur in einem geschlossenen Stromkreis | Immer, wenn eine Spannung vorhanden ist | Nur bei Wechselspannung | Nur durch Widerstände | Strom fliesst nur im geschlossenen Kreis.
+Grundlagen | Was gilt in der Reihenschaltung? | Der Strom ist überall gleich | Die Spannung ist überall gleich | Der Widerstand sinkt | Die Leistung ist gleich | In Reihe ist der Strom überall gleich.
+Grundlagen | Was gilt in der Parallelschaltung? | Die Spannung ist an allen Zweigen gleich | Der Strom ist in allen Zweigen gleich | Die Widerstände addieren sich | Es fliesst kein Strom | Parallel ist die Spannung gleich.
+Grundlagen | Was ist Leistung? | Energie pro Zeit | Energie mal Zeit | Spannung pro Strom | Strom pro Zeit | Leistung ist Energie pro Zeit.
+Grundlagen | Was ist der Unterschied zwischen Wh und Ah? | Wh ist Energie, Ah ist Ladung | Wh ist Ladung, Ah ist Energie | Beide sind Leistung | Es gibt keinen Unterschied | Wattstunde ist Energie, Amperestunde Ladung.
+Grundlagen | Wie gross ist die Leistung bei 230 V und 4 A? | 920 W | 57,5 W | 234 W | 226 W | P = U · I = 230 · 4 = 920 W.
+Wellen | Wie hängen Frequenz und Wellenlänge zusammen? | Je höher die Frequenz, desto kürzer die Welle | Je höher die Frequenz, desto länger die Welle | Sie sind unabhängig | Beide sind gleich gross | λ = c / f.
+Wellen | Wie berechnet man die Periodendauer? | Als Kehrwert der Frequenz | Als Produkt aus Frequenz und Wellenlänge | Als Quadrat der Frequenz | Als Frequenz geteilt durch 300 | T = 1 / f.
+Wellen | Ist die Wellenlänge im 2-m-Band genau 2 m? | Nein, der Bandname ist eine praktische Bezeichnung | Ja, immer genau | Nur bei 144 MHz | Nur bei 146 MHz | Bandnamen sind keine exakten Wellenlängen.
+Wellen | Wie gross ist die Wellenlänge bei 7 MHz etwa? | Etwa 43 m | Etwa 2 m | Etwa 430 m | Etwa 7 m | 300 / 7 ≈ 43 m.
+Wellen | Wie schnell breiten sich Funkwellen im Vakuum aus? | Etwa 300 000 000 m/s | Etwa 340 m/s | Etwa 3 000 m/s | Etwa 30 000 km/h | Lichtgeschwindigkeit.
+Wellen | Woraus bestehen Funkwellen? | Aus einem elektrischen und einem magnetischen Feld | Aus Schall | Aus geladenen Teilchen | Aus Wärme | Elektromagnetische Welle.
+Wellen | Was beschreibt die Polarisation? | Die Richtung des elektrischen Feldes | Die Frequenz | Die Sendeleistung | Die Reichweite | Die Polarisation beschreibt die Richtung des E-Feldes.
+Antennen | Wie lang ist jeder Schenkel eines Halbwellendipols? | Etwa eine Viertelwellenlänge | Etwa eine halbe Wellenlänge | Etwa eine Wellenlänge | Etwa zwei Wellenlängen | Der Dipol hat 2 Schenkel zu je λ/4.
+Antennen | Beweist ein gutes SWR eine gute Abstrahlung? | Nein, Anpassung ist nicht Abstrahlung | Ja, immer | Ja, bei jeder Frequenz | Nur bei Dipolen | Gute Anpassung beweist keine gute Abstrahlung.
+Antennen | Gelten die Eigenschaften einer Antenne nur beim Senden? | Nein, sie gelten auch beim Empfangen | Ja, nur beim Senden | Nur beim Empfangen | Nur bei Yagi-Antennen | Antennen sind reziprok.
+Antennen | Worauf bezieht sich dBi? | Auf den Isotropstrahler | Auf den Halbwellendipol | Auf die Yagi | Auf 1 mW | dBi bezieht sich auf den Isotropstrahler.
+Antennen | Worauf bezieht sich dBd? | Auf den Halbwellendipol | Auf den Isotropstrahler | Auf die Groundplane | Auf 1 W | dBd bezieht sich auf den Dipol.
+Antennen | Welchen Gewinn hat ein Halbwellendipol gegenüber dem Isotropstrahler? | 2,15 dB | 0 dB | 3 dB | 10 dB | Der Dipol hat 2,15 dBi.
+Antennen | Woher kommt der Gewinn einer Richtantenne? | Aus der Bündelung der vorhandenen Energie | Aus zusätzlicher Energie der Antenne | Aus dem Netzteil | Aus der Erdung | Gewinn entsteht durch Bündelung.
+Antennen | Wo liegt bei der Yagi der Reflektor? | Hinten | Vorne | Seitlich | In der Mitte | Der Reflektor liegt hinten, die Direktoren vorne.
+Antennen | In welche Richtung strahlt die Yagi hauptsächlich? | Zu den Direktoren | Zum Reflektor | Senkrecht nach oben | Gleichmässig in alle Richtungen | Die Hauptstrahlrichtung zeigt zu den Direktoren.
+Anpassung | Was ist Impedanz? | Der Wechselstromwiderstand | Der Gleichstromwiderstand | Die Leistung | Die Frequenz | Impedanz ist der Wechselstromwiderstand.
+Anpassung | Was geschieht bei Fehlanpassung? | Ein Teil der Welle wird reflektiert | Die Welle wird verstärkt | Die Frequenz ändert sich | Nichts | Bei Fehlanpassung wird reflektiert.
+Anpassung | Welchen kleinsten Wert kann das SWR haben? | 1 : 1 | 0 : 1 | 0,5 : 1 | 2 : 1 | Das SWR ist mindestens 1 : 1.
+Anpassung | Beweist ein SWR von 1 : 1 einen hohen Wirkungsgrad der Antenne? | Nein | Ja | Nur bei Kabel | Nur bei Dipolen | Ein gutes SWR sagt nichts über die Abstrahlung.
+Anpassung | Was macht ein Antennentuner? | Er transformiert Impedanzen | Er verändert die Antenne selbst | Er erhöht die Sendeleistung | Er verbessert die Abstrahlung | Der Tuner passt an, die Antenne bleibt gleich.
+Leitungen | Wovon hängt der Wellenwiderstand eines Kabels ab? | Vom Aufbau, nicht von der Länge | Von der Länge | Von der Sendeleistung | Von der Temperatur der Antenne | Der Wellenwiderstand ist vom Aufbau abhängig.
+Leitungen | Was ist der Verkürzungsfaktor? | Das Verhältnis der Ausbreitungsgeschwindigkeit im Kabel zu der im freien Raum | Die Kabellänge geteilt durch die Frequenz | Das Verhältnis der Leistungen | Die Dämpfung pro Meter | In Kabeln breiten sich Wellen langsamer aus.
+Leitungen | Wann ist die Kabeldämpfung grösser? | Bei höherer Frequenz und längerem Kabel | Bei tieferer Frequenz | Bei kürzerem Kabel | Bei kleinerer Leistung | Dämpfung steigt mit Frequenz und Länge.
+Leitungen | Wie viel Leistung bleibt nach 3 dB Dämpfung etwa übrig? | Etwa die Hälfte | Etwa ein Zehntel | Etwa das Doppelte | Etwa drei Viertel | 3 dB sind etwa eine Halbierung.
+Ausbreitung | Welche drei Ausbreitungsarten gibt es? | Bodenwelle, Raumwelle, Sichtverbindung | Direktwelle, Kabelwelle, Funkwelle | Raumwelle, Schallwelle, Lichtwelle | Netzwelle, Bodenwelle, Rückwelle | Die drei Grundarten.
+Ausbreitung | Was absorbiert die D-Schicht tagsüber? | Tiefe Frequenzen | Hohe Frequenzen | UKW | Mikrowellen | Die D-Schicht absorbiert tagsüber tiefe Frequenzen.
+Ausbreitung | Welche Schicht ermöglicht die grossen Entfernungen? | Die F-Schicht | Die D-Schicht | Die Troposphäre | Die Erdoberfläche | Die F-Schicht ermöglicht grosse Entfernungen.
+Ausbreitung | Was ist die MUF? | Die höchste nutzbare Frequenz | Die niedrigste nutzbare Frequenz | Die Sendeleistung | Die Antennenlänge | MUF = maximum usable frequency.
+Ausbreitung | Was ist die LUF? | Die niedrigste nutzbare Frequenz | Die höchste nutzbare Frequenz | Die Bandbreite | Die Empfindlichkeit | LUF = lowest usable frequency.
+Ausbreitung | Erhöht mehr Sendeleistung die MUF? | Nein | Ja | Nur bei SSB | Nur bei Nacht | Die MUF hängt von der Ionosphäre ab.
+Empfänger | Was ist die Spiegelfrequenz? | Eine unerwünschte Empfangsfrequenz beim Superhet | Die Sendefrequenz | Die Antennenfrequenz | Die Oberwelle | Die Spiegelfrequenz kann beim Superhet stören.
+Empfänger | Was bedeutet Empfindlichkeit? | Schwache Signale empfangen | Benachbarte Signale trennen | Die Frequenz anzeigen | Die Lautstärke ändern | Empfindlichkeit betrifft schwache Signale.
+Empfänger | Was bedeutet Selektivität? | Benachbarte Signale trennen | Schwache Signale empfangen | Die Ausgangsleistung | Die Dämpfung | Selektivität trennt benachbarte Signale.
+Modulation | Was ändert sich bei PM? | Die Phase | Die Amplitude | Die Frequenz | Die Leistung | PM ist Phasenmodulation.
+Modulation | Welche Betriebsart braucht für Sprache die geringste Bandbreite? | SSB | AM | FM | Alle gleich | SSB braucht viel weniger als AM.
+Modulation | Welche Betriebsart braucht sehr wenig Bandbreite? | CW | FM | AM | Breitband-FM | CW braucht sehr wenig Bandbreite.
+Modulation | Ist der Frequenzhub gleich der Modulationsfrequenz? | Nein | Ja | Nur bei AM | Nur bei SSB | Frequenzhub und Modulationsfrequenz sind verschieden.
+Bauteile | Wo speichert ein Kondensator Energie? | Im elektrischen Feld | Im magnetischen Feld | Im Kern | Als Wärme | Der Kondensator speichert im elektrischen Feld.
+Bauteile | Wo speichert eine Spule Energie? | Im magnetischen Feld | Im elektrischen Feld | Im Gehäuse | Als Wärme | Die Spule speichert im Magnetfeld.
+Bauteile | Wie ändert sich der kapazitive Blindwiderstand mit steigender Frequenz? | Er sinkt | Er steigt | Er bleibt gleich | Er wird null bei jeder Frequenz | X_C = 1 / (2π · f · C).
+Bauteile | Wie ändert sich der induktive Blindwiderstand mit steigender Frequenz? | Er steigt | Er sinkt | Er bleibt gleich | Er wird negativ | X_L = 2π · f · L.
+Bauteile | Welche Formel gilt für die Resonanzfrequenz eines Schwingkreises? | f = 1 / (2π · √(L · C)) | f = 2π · L · C | f = L / C | f = √(L · C) | Thomsonsche Schwingungsgleichung.
+Messtechnik | Womit misst man eine Spannung am besten? | Ein hochohmiges Voltmeter parallel | Ein niederohmiges Voltmeter parallel | Ein Amperemeter in Reihe | Ein Wattmeter in Reihe | Spannung misst man parallel mit hochohmigem Gerät.
+Messtechnik | Wie misst man Strom? | In Reihe mit einem niederohmigen Gerät | Parallel mit einem hochohmigen Gerät | Parallel mit einem niederohmigen Gerät | In Reihe mit einem hochohmigen Gerät | Strom misst man in Serie.
+Messtechnik | Was liest man mit dem Oszilloskop ab? | Die Periodendauer | Nur die Leistung | Nur den Widerstand | Nur den Gleichstrom | Aus der Periodendauer berechnet man die Frequenz.
+Antennenbau | Eine Antenne resoniert zu tief. Was ist die Ursache? | Sie ist zu lang | Sie ist zu kurz | Das Kabel ist zu dünn | Der Tuner ist defekt | Zu lang bedeutet zu tiefe Resonanz.
+Antennenbau | Eine Antenne resoniert zu hoch. Was ist die Ursache? | Sie ist zu kurz | Sie ist zu lang | Das SWR ist zu gut | Der Sender ist zu schwach | Zu kurz bedeutet zu hohe Resonanz.
+Antennenbau | Wie stimmt man eine Antenne ab? | In kleinen Schritten | In grossen Schritten | Ohne zu messen | Nur mit dem Tuner | Kleine Schritte beim Abstimmen.
+Funkbetrieb | Was gilt vor dem Senden? | Zuerst hören, dann senden | Sofort senden | Nur das Rufzeichen senden | Die Frequenz markieren | Zuerst hören.
+Funkbetrieb | Was bedeutet CQ? | Allgemeiner Anruf an alle | Wer ruft mich? | Ich beende | Ich habe Störungen | CQ ruft alle Stationen.
+Funkbetrieb | Was bedeutet QRZ? | Wer ruft mich? | Allgemeiner Anruf | Mein Standort | Ich bestätige | QRZ fragt, wer ruft.
+Funkbetrieb | Was ist ein Pile-up? | Viele Stationen rufen gleichzeitig eine gesuchte Station | Eine Störung durch den Nachbarn | Ein Antennenfehler | Ein Netzteilfehler | Im Pile-up zuerst zuhören.
+Funkbetrieb | Was bedeutet Split-Betrieb? | Sende- und Empfangsfrequenz liegen auseinander | Zwei Antennen gleichzeitig | Zwei Sender gleichzeitig | Das Band wird geteilt | Split heisst getrennte Frequenzen.
+Funkbetrieb | Was macht ein Relais? | Es empfängt auf einer und sendet auf einer anderen Frequenz | Es verstärkt nur den Empfang | Es verschlüsselt Gespräche | Es misst das SWR | Ein Relais ist ein Umsetzer.
+Funkbetrieb | Ist CTCSS eine Verschlüsselung? | Nein, es ist nur ein Zugriffston | Ja | Nur bei Relais | Nur bei FM | CTCSS ist keine Verschlüsselung.
+EMV | Was bedeutet EMV? | Geringe Störaussendung und ausreichende Störfestigkeit | Hohe Sendeleistung | Eine Antennenform | Ein Frequenzbereich | EMV ist elektromagnetische Verträglichkeit.
+EMV | Was sind Oberwellen? | Ganzzahlige Vielfache der Grundfrequenz | Die Hälfte der Grundfrequenz | Zufällige Frequenzen | Die Spiegelfrequenz | Oberwellen sind Vielfache.
+EMV | Was verursacht Splatter oft? | Übersteuerung | Zu wenig Leistung | Zu gutes SWR | Zu kurze Kabel | Splatter entsteht oft durch Übersteuerung.
+EMV | Wozu berechtigt die Amateurfunkzulassung nicht? | Zu Arbeiten an der Hausinstallation | Zum Senden im Amateurband | Zum Betrieb eigener Geräte | Zum Antennenbau | Netzarbeiten sind nicht erlaubt.
+Schweiz | Wann nennt man das Rufzeichen? | Bei der Verbindungsaufnahme und danach alle 10 Minuten | Nur am Ende | Nur bei DX | Nie in der Schweiz | Rufzeichen alle 10 Minuten.
+Schweiz | Was bedeutet /MM? | Maritim mobil | Mobil im Auto | Portabel | Im Flugzeug | /MM ist maritim mobil.
+Schweiz | Was bedeutet /AM? | Aeronautisch mobil | Amplitudenmodulation | Maritim mobil | Amateurmodus | /AM ist aeronautisch mobil.
+Schweiz | Welche Vorschriften sind verbindlich? | Die aktuellen des BAKOM | Ein altes Lehrbuch | Die Meinung des Clubs | Ein Forum | Verbindlich ist die aktuelle Fassung des BAKOM.
+Prüfung | Was ist bei Multiple-Choice-Fragen sinnvoll? | Genau lesen und falsche Antworten ausschliessen | Immer die längste Antwort wählen | Immer raten | Nur die erste Antwort wählen | Genaues Lesen und Ausschliessen.
