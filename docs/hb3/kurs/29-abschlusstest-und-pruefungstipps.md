@@ -13,11 +13,11 @@ description: "Abschlusstest und Prüfungstipps für die Amateurfunkprüfung HB3:
 
 ## So läuft die Prüfung
 
-Nach den Prüfungsvorschriften des BAKOM von 2024 (Ziffer 4.1) ist die Prüfung **schriftlich** und besteht aus **gemischten Multiple-Choice-Fragen**. Sie dauert **95 Minuten** und umfasst zwei Fächer: die Vorschriften und die Grundlagen der Elektro- und Funktechnik. Für den Einsteigerausweis (HB3) sind die Fragen technisch und rechnerisch weniger komplex (Ziffer 4.4).
+Nach den Prüfungsvorschriften des BAKOM von 2024 (Ziffer 4.1) besteht die Prüfung aus **gemischten Multiple-Choice-Fragen**. Sie findet am **Tablet** statt, die Anmeldung am Gerät läuft mit der FABER-Pin, die du vom BAKOM bekommst. Sie dauert **95 Minuten** und umfasst zwei Fächer: die Vorschriften und die Grundlagen der Elektro- und Funktechnik. Für den Einsteigerausweis (HB3) sind die Fragen technisch und rechnerisch weniger komplex (Ziffer 4.4).
 
 Wer schon den Einsteigerausweis hat und das volle Fähigkeitszeugnis will, macht eine kürzere Prüfung mit 75 Minuten, nur zu den Grundlagen. Ob die Prüfung für den Einsteigerausweis selbst gleich lange dauert, steht im Dokument nicht ausdrücklich. Frage das bei der Anmeldung beim BAKOM nach.
 
-Erlaubt sind ein **nicht programmierbarer Taschenrechner**, die **Formelsammlung** und die **Frequenzliste**.
+Erlaubt sind ein **nicht programmierbarer Taschenrechner**, die **Formelsammlung** und die **Frequenzliste**. Seit dem 1.1.2025 sind programmierbare Rechner und der Rechner im Smartphone nicht mehr erlaubt. Handys gibst du vor der Prüfung ab.
 
 Einen Überblick findest du auf der Seite [Die Prüfung auf einen Blick](../../allgemein/pruefung.md). Informationen zur Anmeldung gibt das [BAKOM](https://www.bakom.admin.ch/){ target="_blank" rel="noopener" }.
 
@@ -99,8 +99,8 @@ Viel Erfolg bei der Prüfung!
 
 ## Das Wichtigste in 3 Sätzen
 
-- Die Prüfung ist schriftlich mit Multiple Choice, die Dauer steht in den BAKOM-Vorschriften.
-- Formelsammlung, Frequenzliste und Taschenrechner sind erlaubt.
+- Die Prüfung läuft am Tablet mit Multiple Choice, die Dauer steht in den BAKOM-Vorschriften.
+- Formelsammlung, Frequenzliste und ein nicht programmierbarer Taschenrechner sind erlaubt, Handys nicht.
 - Zeit einteilen, genau lesen, Einheiten umrechnen.
 
 **Geschafft:** Du hast den HB3-Kurs durchgearbeitet.

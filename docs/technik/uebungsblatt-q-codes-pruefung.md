@@ -4,13 +4,14 @@ description: "Übungsblatt mit den Q-Codes, die du für die Amateurfunkprüfung 
 
 # Übungsblatt: Q-Codes für die Prüfung
 
-Das sind die 13 Q-Codes der Kernliste des [BAKOM](https://www.bakom.admin.ch/){ target="_blank" rel="noopener" }. Sie gelten für HB3 und HB9. Q-Codes sind keine Abkürzungen, sondern feststehende Drei-Buchstaben-Codes mit international festgelegter Bedeutung.
+Das sind die 14 wichtigsten Q-Codes für die Prüfung. Die Prüfungsvorschriften des [BAKOM](https://www.bakom.admin.ch/){ target="_blank" rel="noopener" } nennen «gebräuchliche Q-Codes», eine feste Liste gibt es nicht. Sie gelten für HB3 und HB9. Q-Codes sind keine Abkürzungen, sondern feststehende Drei-Buchstaben-Codes mit international festgelegter Bedeutung.
 
 Tipp zum Üben: Antwortspalte beim ersten Durchgang mit der Hand abdecken, den Code laut aussprechen oder die Bedeutung nennen, erst danach die Lösung aufdecken.
 
 <table class="uebungsblatt-table">
 <thead><tr><th>Q-Code</th><th class="antwortspalte">Deine Antwort</th><th>Bedeutung</th></tr></thead>
 <tbody>
+<tr><td><strong>QRL</strong></td><td class="antwortspalte"></td><td>beschäftigt, Frequenz belegt</td></tr>
 <tr><td><strong>QRM</strong></td><td class="antwortspalte"></td><td>Ich werde gestört beziehungsweise meine Übermittlung wird gestört</td></tr>
 <tr><td><strong>QRN</strong></td><td class="antwortspalte"></td><td>atmosphärische Störungen beeinträchtigen den Empfang</td></tr>
 <tr><td><strong>QRO</strong></td><td class="antwortspalte"></td><td>Sendeleistung erhöhen</td></tr>

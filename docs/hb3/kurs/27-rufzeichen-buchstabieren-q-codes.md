@@ -15,7 +15,7 @@ description: "Rufzeichen, Buchstabieren und Q-Codes im Amateurfunk: das Funkalph
 
 Das **Rufzeichen** identifiziert eine Funkstation eindeutig. Das BAKOM teilt es zu. Für Privatpersonen gibt es zwei Reihen:
 
-- **HB3...** für die Stufe HB3 (Novice)
+- **HB3...** für die Stufe HB3 (Einsteigerausweis)
 - **HB9...** für die Stufe HB9
 
 Zum Beispiel HB3ABC: HB steht für die Schweiz, die Ziffer 3 für die Stufe, dahinter folgen Buchstaben. Wunschrufzeichen gibt es für Privatpersonen nicht, das BAKOM vergibt sie fortlaufend.
@@ -44,7 +44,7 @@ Das ganze Alphabet zum Üben findest du im [Übungsblatt Buchstabieralphabet](..
 
 ## Q-Codes
 
-Q-Codes sind Kurzfragen und Kurzantworten, die in jeder Sprache gleich verstanden werden. Diese 14 Q-Codes solltest du für die Prüfung kennen (gilt für HB3 und HB9). Sie stammen aus dem Übungsblatt zur Kernliste und aus Kapitel 14 des HB9-Lehrwerks:
+Q-Codes sind Kurzfragen und Kurzantworten, die in jeder Sprache gleich verstanden werden. Diese 14 wichtigsten Q-Codes solltest du für die Prüfung kennen (gilt für HB3 und HB9). Die Prüfungsvorschriften nennen «gebräuchliche Q-Codes», eine feste Liste gibt es nicht. Diese Auswahl stützt sich auf das Übungsblatt und auf Kapitel 14 des HB9-Lehrwerks:
 
 | Q-Code | Bedeutung |
 | --- | --- |
@@ -65,7 +65,7 @@ Q-Codes sind Kurzfragen und Kurzantworten, die in jeder Sprache gleich verstande
 
 Merkhilfe: **QRM** kommt vom Menschen (andere Stationen, technische Störungen), **QRN** aus der Natur (Gewitter, atmosphärisch).
 
-Alle Q-Codes für später stehen auf dem Blatt [Alle Q-Codes](../../technik/uebungsblatt-q-codes-alle.md). Zum Üben der Kernliste dient das [Übungsblatt Q-Codes für die Prüfung](../../technik/uebungsblatt-q-codes-pruefung.md).
+Alle Q-Codes für später stehen auf dem Blatt [Alle Q-Codes](../../technik/uebungsblatt-q-codes-alle.md). Zum Üben der 14 wichtigsten dient das [Übungsblatt Q-Codes für die Prüfung](../../technik/uebungsblatt-q-codes-pruefung.md).
 
 ## Weitere gebräuchliche Abkürzungen
 

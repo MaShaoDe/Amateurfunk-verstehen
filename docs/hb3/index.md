@@ -2,7 +2,7 @@
 description: "Der Kurs für die schweizerische Amateurfunkprüfung HB3 (Einsteigerausweis): 29 Lektionen mit Vorkurs, Übungen und Prüfungshilfen, kostenlos."
 ---
 
-# HB3 (Novice)
+# HB3 (Einsteigerausweis)
 
 !!! tip "Neu hier?"
     Lies zuerst [So lernst du: dein eigener Plan](../allgemein/lernplan.md). Er zeigt dir, wo du anfängst.

@@ -87,7 +87,7 @@ beziehungsweise als Mitteilung:
 
 **Ich bin beschäftigt. Bitte nicht stören.**
 
-QRL gehört zu den praktisch nützlichen Q-Codes, auch wenn für die Prüfung insbesondere die vom BAKOM bezeichnete Kernliste wichtig ist.
+QRL ist im Funkbetrieb besonders nützlich und gehört zu den 14 wichtigsten Q-Codes für die Prüfung.
 
 ## CQ
 
@@ -468,25 +468,25 @@ Wichtig zum Verständnis: Q-Codes sind keine Abkürzungen englischer oder andere
 | **QRG** | genaue Frequenz | zusätzlich nützlich |
 | **QRH** | Frequenz schwankt | zusätzlich nützlich |
 | **QRK** | Verständlichkeit | zusätzlich nützlich |
-| **QRL** | beschäftigt, Frequenz belegt | zusätzlich nützlich |
-| **QRM** | Ich werde gestört beziehungsweise meine Übermittlung wird gestört | Kernliste (BAKOM) |
-| **QRN** | atmosphärische Störungen beeinträchtigen den Empfang | Kernliste (BAKOM) |
-| **QRO** | Sendeleistung erhöhen | Kernliste (BAKOM) |
-| **QRP** | Sendeleistung vermindern | Kernliste (BAKOM) |
+| **QRL** | beschäftigt, Frequenz belegt | wichtigste (Prüfung) |
+| **QRM** | Ich werde gestört beziehungsweise meine Übermittlung wird gestört | wichtigste (Prüfung) |
+| **QRN** | atmosphärische Störungen beeinträchtigen den Empfang | wichtigste (Prüfung) |
+| **QRO** | Sendeleistung erhöhen | wichtigste (Prüfung) |
+| **QRP** | Sendeleistung vermindern | wichtigste (Prüfung) |
 | **QRQ** | schneller geben | zusätzlich nützlich |
 | **QRS** | langsamer geben | zusätzlich nützlich |
-| **QRT** | Übermittlung einstellen | Kernliste (BAKOM) |
+| **QRT** | Übermittlung einstellen | wichtigste (Prüfung) |
 | **QRU** | keine weiteren Mitteilungen | zusätzlich nützlich |
-| **QRV** | Ich bin bereit | Kernliste (BAKOM) |
-| **QRX** | Ich werde Sie später beziehungsweise zu einer bestimmten Zeit wieder rufen | Kernliste (BAKOM) |
-| **QRZ** | Von wem werde ich gerufen? | Kernliste (BAKOM) |
-| **QSB** | Die Signalstärke schwankt | Kernliste (BAKOM) |
-| **QSL** | Empfangsbestätigung | Kernliste (BAKOM) |
-| **QSO** | Funkverbindung | Kernliste (BAKOM) |
-| **QSY** | auf eine andere Frequenz wechseln | Kernliste (BAKOM) |
-| **QTH** | Standort | Kernliste (BAKOM) |
+| **QRV** | Ich bin bereit | wichtigste (Prüfung) |
+| **QRX** | Ich werde Sie später beziehungsweise zu einer bestimmten Zeit wieder rufen | wichtigste (Prüfung) |
+| **QRZ** | Von wem werde ich gerufen? | wichtigste (Prüfung) |
+| **QSB** | Die Signalstärke schwankt | wichtigste (Prüfung) |
+| **QSL** | Empfangsbestätigung | wichtigste (Prüfung) |
+| **QSO** | Funkverbindung | wichtigste (Prüfung) |
+| **QSY** | auf eine andere Frequenz wechseln | wichtigste (Prüfung) |
+| **QTH** | Standort | wichtigste (Prüfung) |
 
-Die folgenden Abschnitte erklären zuerst die Kernliste im Detail, danach die zusätzlichen Codes.
+Die folgenden Abschnitte erklären zuerst die wichtigsten im Detail, danach die zusätzlichen Codes.
 
 ## Prüfungsrelevante Q-Codes
 
@@ -602,11 +602,10 @@ Damit ist nicht automatisch eine vollständige Wohnadresse gemeint.
 
 ## Weitere praktisch nützliche Q-Codes
 
-Neben der Kernliste begegnen einem im Funkbetrieb häufig weitere Q-Codes:
+Neben den wichtigsten begegnen einem im Funkbetrieb häufig weitere Q-Codes:
 
 | Q-Code | praktische Bedeutung |
 | --- | --- |
-| QRL | beschäftigt, Frequenz belegt |
 | QRS | langsamer geben |
 | QRQ | schneller geben |
 | QRG | genaue Frequenz |
@@ -614,7 +613,7 @@ Neben der Kernliste begegnen einem im Funkbetrieb häufig weitere Q-Codes:
 | QRK | Verständlichkeit |
 | QRU | keine weiteren Mitteilungen |
 
-Diese zusätzlichen Codes sind nützlich, aber für das Lernen sollte zuerst die BAKOM-Kernliste sicher sitzen.
+Diese zusätzlichen Codes sind nützlich, aber für das Lernen sollten zuerst die wichtigsten 14 sicher sitzen.
 
 ## Gebräuchliche Abkürzungen
 

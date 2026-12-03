@@ -255,3 +255,13 @@ body[data-area="technik"] { --md-primary-fg-color: #E9D07A; --md-primary-fg-colo
 @media screen {
   .md-typeset hr:has(+ p > em:only-child) { margin-top: 3.5rem; }
 }
+
+/* Feinschliff: HB9-Startseite, Knöpfe lesbar */
+body[data-area="hb9"] .md-typeset .md-button:not(.md-button--primary) { color: #1D4A19; border-color: #2E6B2E; }
+body[data-area="hb9"] .md-typeset .md-button:not(.md-button--primary):hover { background-color: #2E6B2E; border-color: #2E6B2E; color: #fff; }
+
+/* Feinschliff: breite Tabellen auf dem Handy nur selbst scrollen lassen */
+@media screen and (max-width: 60em) {
+  .md-typeset table:not(.uebungsblatt-table) { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .md-typeset .uebungsblatt-table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}

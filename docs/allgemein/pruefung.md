@@ -13,13 +13,13 @@ Hier steht, was du vor der Prüfung wissen musst: Ablauf, Kosten, erlaubte Hilfs
 
 | Frage | Antwort |
 | --- | --- |
-| Was wird geprüft? | Vorschriften und Grundlagen der Elektro- und Funktechnik, in einer gemeinsamen schriftlichen Prüfung mit Multiple-Choice-Fragen |
+| Was wird geprüft? | Vorschriften und Grundlagen der Elektro- und Funktechnik, in einer gemeinsamen Prüfung mit Multiple-Choice-Fragen, am Tablet |
 | Wie lange dauert sie? | 95 Minuten für die volle Zulassung (HB9, CEPT-Lizenz) |
-| Wie viele Fragen? | 40 Fragen mit je 4 Antworten, eine ist richtig (Angabe eines ETH-Vereins, Stand März 2024) |
+| Wie viele Fragen? | 40 Fragen mit je 4 Antworten, eine ist richtig |
 | Wie wird bewertet? | Die Prüfung muss als Ganzes bestanden werden. Vorschriften und Technik werden nicht einzeln bewertet (Angabe eines ETH-Vereins, Stand März 2024) |
 | Was ist bei HB3 anders? | Dieselben Themen, aber die Fragen sind technisch und rechnerisch weniger komplex |
 | In welcher Sprache? | Deutsch, Französisch oder Italienisch (Angabe eines ETH-Vereins, Stand März 2024) |
-| Was darf ich mitnehmen? | Einen nicht programmierbaren Taschenrechner. Die Formelsammlung und die Frequenzliste stellt das BAKOM zur Verfügung |
+| Was darf ich mitnehmen? | Einen nicht programmierbaren Taschenrechner, kein Handy. Die Formelsammlung und die Frequenzliste stellt das BAKOM zur Verfügung |
 
 ## Kosten
 
@@ -42,7 +42,7 @@ Die Prüfung findet beim BAKOM in Biel/Bienne statt, am häufigsten digital auf 
 
 ## Taschenrechner
 
-Erlaubt ist ein **nicht programmierbarer** Taschenrechner. Du brauchst keinen teuren.
+Erlaubt ist ein **nicht programmierbarer** Taschenrechner. Programmierbare Rechner und der Rechner im Smartphone sind seit dem 1.1.2025 nicht mehr erlaubt, Handys gibst du vor der Prüfung ab. Du brauchst keinen teuren.
 
 Wichtig sind diese Tasten:
 

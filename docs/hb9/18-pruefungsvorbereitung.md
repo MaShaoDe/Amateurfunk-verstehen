@@ -63,7 +63,7 @@ Die Vorbereitung lässt sich deshalb in vier Phasen einteilen:
 
 # 1. Wie läuft die Prüfung ab?
 
-Die aktuellen BAKOM-Prüfungsvorschriften sehen eine schriftliche Prüfung mit gemischten Multiple-Choice-Fragen vor.
+Die aktuellen BAKOM-Prüfungsvorschriften sehen eine Prüfung mit gemischten Multiple-Choice-Fragen vor. Sie findet am Tablet statt.
 
 Die reguläre Prüfung umfasst:
 
@@ -110,9 +110,7 @@ Die aktuellen Prüfungsvorschriften, die diesem Lehrwerk zugrunde liegen, nennen
 - zulässige Hilfsmittel
 - Prüfungsstoff
 
-Sie nennen dort jedoch **keine feste Anzahl Prüfungsfragen und keine allgemeine Bestehensquote in Prozent**.
-
-Dieses Lehrwerk gibt deshalb dafür bewusst keine erfundene Zahl an.
+Sie nennen dort jedoch keine feste Anzahl Prüfungsfragen und keine allgemeine Bestehensquote in Prozent. Nach Angaben aus der Praxis (ETH-Verein, mehrfach bestätigt) sind es **40 Fragen** mit je 4 Antworten, von denen eine richtig ist. Verbindlich bleibt das BAKOM.
 
 Massgebend sind die jeweils aktuellen Informationen des BAKOM beziehungsweise die konkrete Prüfungseinladung.
 

@@ -4,7 +4,7 @@ description: "Übungsblatt mit den wichtigsten Q-Codes im Amateurfunk und ihren 
 
 # Übungsblatt: Alle Q-Codes
 
-Alle 20 Q-Codes dieses Lehrwerks. Die mit **Prüfung** markierten gehören zur Kernliste des [BAKOM](https://www.bakom.admin.ch/){ target="_blank" rel="noopener" } und sind für HB3 und HB9 verlangt. Die übrigen sind im Funkbetrieb nützlich. Für die Prüfung genügt das Blatt [Q-Codes für die Prüfung](uebungsblatt-q-codes-pruefung.md).
+Alle 20 Q-Codes dieses Lehrwerks. Die 14 mit **Prüfung** markierten sind die wichtigsten für HB3 und HB9. Das [BAKOM](https://www.bakom.admin.ch/){ target="_blank" rel="noopener" } nennt in den Prüfungsvorschriften «gebräuchliche Q-Codes», eine feste Liste gibt es nicht. Die übrigen sind im Funkbetrieb nützlich. Für die Prüfung genügt das Blatt [Q-Codes für die Prüfung](uebungsblatt-q-codes-pruefung.md).
 
 Tipp zum Üben: Antwortspalte beim ersten Durchgang mit der Hand abdecken, den Code laut aussprechen oder die Bedeutung nennen, erst danach die Lösung aufdecken.
 
@@ -14,7 +14,7 @@ Tipp zum Üben: Antwortspalte beim ersten Durchgang mit der Hand abdecken, den C
 <tr><td><strong>QRG</strong></td><td class="antwortspalte"></td><td>genaue Frequenz</td><td>Funkbetrieb</td></tr>
 <tr><td><strong>QRH</strong></td><td class="antwortspalte"></td><td>Frequenz schwankt</td><td>Funkbetrieb</td></tr>
 <tr><td><strong>QRK</strong></td><td class="antwortspalte"></td><td>Verständlichkeit</td><td>Funkbetrieb</td></tr>
-<tr><td><strong>QRL</strong></td><td class="antwortspalte"></td><td>beschäftigt, Frequenz belegt</td><td>Funkbetrieb</td></tr>
+<tr><td><strong>QRL</strong></td><td class="antwortspalte"></td><td>beschäftigt, Frequenz belegt</td><td>Prüfung</td></tr>
 <tr><td><strong>QRM</strong></td><td class="antwortspalte"></td><td>Ich werde gestört beziehungsweise meine Übermittlung wird gestört</td><td>Prüfung</td></tr>
 <tr><td><strong>QRN</strong></td><td class="antwortspalte"></td><td>atmosphärische Störungen beeinträchtigen den Empfang</td><td>Prüfung</td></tr>
 <tr><td><strong>QRO</strong></td><td class="antwortspalte"></td><td>Sendeleistung erhöhen</td><td>Prüfung</td></tr>

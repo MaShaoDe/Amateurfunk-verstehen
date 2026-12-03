@@ -10,7 +10,7 @@ Hier findest du Tabellen, Übungsblätter und Hilfsmittel. Sie gelten für HB3 u
 
 - [Frequenztabelle HB3 und HB9](uebungsblatt-frequenztabelle.md), mit PDF zum Ausdrucken
 - [Buchstabieralphabet](uebungsblatt-buchstabieralphabet.md)
-- [Q-Codes für die Prüfung](uebungsblatt-q-codes-pruefung.md), die Kernliste für HB3 und HB9
+- [Q-Codes für die Prüfung](uebungsblatt-q-codes-pruefung.md), die 14 wichtigsten für HB3 und HB9
 - [Alle Q-Codes](uebungsblatt-q-codes-alle.md)
 - [Spannung, Strom, Widerstand und Leistung](uebungsblatt-spannung-strom-widerstand-leistung.md)
 

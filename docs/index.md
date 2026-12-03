@@ -13,7 +13,7 @@ Wähle deinen Weg:
 
 <div class="grid cards" markdown>
 
--   :material-radio-handheld:{ .lg .middle } **HB3 (Novice)**
+-   :material-radio-handheld:{ .lg .middle } **HB3 (Einsteigerausweis)**
 
     ---
 
