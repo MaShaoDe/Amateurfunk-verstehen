@@ -188,7 +188,22 @@
     return T("Ein Schwingkreis mit " + comma(String(Lz)) + NB + "µH soll bei " + comma(String(fz)) + NB + "MHz schwingen. Welche Kapazität braucht er?", "C = 1 / ((2π · f)² · L) = 1 / ((2π · " + comma(String(fz)) + "·10⁶)² · " + comma(String(Lz)) + "·10⁻⁶) = <b>" + eng(Cz, "F") + "</b>");
   }
 
+  function grund(l) {
+    var ri = function (a, b) { return a + rnd(b - a + 1); };
+    var v = rnd(l === "hb9" ? 7 : 6), a, b, c, d, e, k, s, show, js;
+    if (v === 0) { a = ri(2, 20); b = ri(2, 9); c = ri(2, 9); d = ri(1, 30); show = a + " + " + b + " \u00b7 " + c + " \u2212 " + d; js = a + "+" + b + "*" + c + "-" + d; }
+    else if (v === 1) { c = ri(2, 6); k = ri(2, 6); s = c * k; a = ri(1, s - 1); b = s - a; d = ri(2, 6); e = ri(2, 6); show = "(" + a + " + " + b + ") / " + c + " + " + d + " \u00b7 " + e; js = "(" + a + "+" + b + ")/" + c + "+" + d + "*" + e; }
+    else if (v === 2) { a = ri(20, 60); b = ri(2, 6); c = ri(2, 12); d = ri(2, 12); show = a + " \u2212 " + b + " \u00b7 (" + c + " + " + d + ")"; js = a + "-" + b + "*(" + c + "+" + d + ")"; }
+    else if (v === 3) { b = ri(2, 6); k = ri(2, 9); a = b * k; c = ri(2, 9); d = ri(2, 9); e = ri(1, 20); show = a + " / " + b + " + " + c + " \u00b7 " + d + " \u2212 " + e; js = a + "/" + b + "+" + c + "*" + d + "-" + e; }
+    else if (v === 4) { a = ri(2, 15); b = ri(2, 6); c = ri(2, 6); d = ri(1, 6); e = ri(2, 5); k = ri(2, 6); show = a + " + " + b + " \u00b7 (" + c + " \u2212 " + d + ") + " + (e * k) + " / " + e; js = a + "+" + b + "*(" + c + "-" + d + ")+" + (e * k) + "/" + e; if (c <= d) return grund(l); }
+    else if (v === 5) { a = ri(2, 9); b = ri(2, 9); c = ri(2, 12); d = ri(1, 20); show = a + " \u00b7 " + b + " + " + c + " \u00b7 " + c + " \u2212 " + d; js = a + "*" + b + "+" + c + "*" + c + "-" + d; }
+    else { a = ri(2, 12); b = ri(2, 6); c = ri(10, 50); show = a + "\u00b2 + " + b + " \u00b7 " + b + "\u00b3 \u2212 " + c; js = a + "*" + a + "+" + b + "*" + b + "*" + b + "*" + b + "-" + c; }
+    var r = Function("return " + js)();
+    return T("Berechne: " + show, "Zuerst Klammern, dann Potenzen, dann Punkt vor Strich.<br>" + show + " = <b>" + plain(r) + "</b>");
+  }
+
   var THEMEN = [
+    { id: "grund", g: "Mathematik", n: "Grundrechenarten mit Klammern", f: grund, s: ["hb3", "hb9"] },
     { id: "prozent", g: "Mathematik", n: "Prozentrechnen und Toleranz", f: prozent, s: ["hb3", "hb9"] },
     { id: "si", g: "Mathematik", n: "Vorsätze und Zehnerpotenzen", f: si, s: ["hb3", "hb9"] },
     { id: "umstellen", g: "Mathematik", n: "Formeln umstellen", f: umstellen, s: ["hb3", "hb9"] },
@@ -264,8 +279,15 @@
       if (mode === "druck") {
         h += '<p class="tr-kopf">Name: ______________________ &nbsp; Datum: ______________</p>';
         h += '<table class="tr-blatt"><tbody>';
-        aufg.forEach(function (a, i) { h += '<tr><td class="tr-frage"><strong>' + (i + 1) + ".</strong> " + a.q + '</td><td class="tr-platz"></td></tr>'; });
+        aufg.forEach(function (a, i) { h += '<tr><td class="tr-frage"><strong>' + (i + 1) + ".</strong> " + a.q + '</td><td class="tr-platz"><span class="tr-res">Resultat:</span></td></tr>'; });
         h += "</tbody></table>";
+        h += '<div class="tr-streifen"><p>Resultate zur Kontrolle (abschneiden oder umknicken)</p><table><tbody>';
+        var cols = 5;
+        for (var z = 0; z < aufg.length; z += cols) {
+          h += "<tr>"; aufg.slice(z, z + cols).forEach(function (a, j) { h += "<th>" + (z + j + 1) + ".</th>"; }); h += "</tr><tr>";
+          aufg.slice(z, z + cols).forEach(function (a) { var m = a.a.match(/<b>.*?<\/b>/g) || []; h += "<td>" + m.join(" bis ").replace(/<\/?b>/g, "").replace(/\u00a0/g, " ") + "</td>"; }); h += "</tr>";
+        }
+        h += "</tbody></table></div>";
       } else if (mode === "loesung") {
         h += "<ol>";
         aufg.forEach(function (a) { h += "<li>" + a.a + "</li>"; });

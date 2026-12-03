@@ -289,3 +289,13 @@ body[data-area="hb9"] .md-typeset .md-button:not(.md-button--primary):hover { ba
   #training .tr-blatt .tr-platz { height: 4.1cm; }
   .md-content__inner:has(#training) > h1, .md-content__inner:has(#training) > p, .md-content__inner:has(#training) > .admonition { display: none !important; }
 }
+
+#training .tr-platz { position: relative; }
+#training .tr-res { position: absolute; right: .6rem; bottom: .4rem; width: 38%; border-top: 1px solid var(--md-default-fg-color--lighter); font-size: .65rem; opacity: .7; padding-top: .1rem; }
+#training .tr-streifen { margin-top: 1.2rem; border-top: 1px dashed var(--md-default-fg-color--light); padding-top: .4rem; font-size: .65rem; }
+#training .tr-streifen table { display: table; width: 100%; table-layout: fixed; font-size: .65rem; }
+#training .tr-streifen th, #training .tr-streifen td { border: 1px solid var(--md-default-fg-color--lighter); padding: .15rem .3rem; text-align: left; }
+@media print {
+  @page { @bottom-center { content: "Amateurfunk verstehen \0000b7  \0000dcbungsblatt \0000b7  Seite " counter(page) " von " counter(pages); font-size: 9pt; font-family: sans-serif; } }
+  #training .tr-streifen { break-inside: avoid; }
+}
