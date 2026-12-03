@@ -9,7 +9,7 @@ description: "Spannung, Strom und Widerstand verstehen: die drei Grundgrössen d
     - Mit welchen Einheiten und Zeichen du sie schreibst
     - Wie du Vorsilben wie mA und kΩ umrechnest
 
-*Dauer: etwa 20 Minuten. Du brauchst nur einen Taschenrechner. Voraussetzung: [Lektion 3](03-wellen-und-periodendauer.md).*
+*Dauer: etwa 25 Minuten. Du brauchst nur einen Taschenrechner. Voraussetzung: [Lektion 3](03-wellen-und-periodendauer.md).*
 
 ## Das Wasserrohr als Vergleich
 

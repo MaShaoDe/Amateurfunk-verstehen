@@ -9,7 +9,7 @@ description: "Der Transistor als Schalter und Verstärker: Aufbau, Stromverstär
     - Wie er als Schalter funktioniert
     - Wie er als Verstärker funktioniert
 
-*Dauer: etwa 25 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 11](11-diode-und-gleichrichtung.md).*
+*Dauer: etwa 30 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 11](11-diode-und-gleichrichtung.md).*
 
 ## Das Bauteil
 

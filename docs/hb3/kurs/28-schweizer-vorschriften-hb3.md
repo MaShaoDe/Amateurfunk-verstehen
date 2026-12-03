@@ -9,7 +9,7 @@ description: "Die Schweizer Vorschriften für HB3: was Inhaber des Einsteigeraus
     - Aus der Frequenzliste die erlaubten Bänder und Leistungen zu bestimmen
     - Den Unterschied zwischen HB3 und HB9 zu erklären
 
-*Dauer: etwa 30 Minuten. Voraussetzung: [Lektion 27](27-rufzeichen-buchstabieren-q-codes.md).*
+*Dauer: etwa 40 Minuten. Voraussetzung: [Lektion 27](27-rufzeichen-buchstabieren-q-codes.md).*
 
 ## Was ist HB3?
 

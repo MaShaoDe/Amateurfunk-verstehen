@@ -9,7 +9,7 @@ description: "Der Empfänger: Geradeausempfänger und Superhet, Zwischenfrequenz
     - Was Mischer und Zwischenfrequenz tun
     - Was Empfindlichkeit und Selektivität bedeuten
 
-*Dauer: etwa 40 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 17](17-modulation.md).*
+*Dauer: etwa 50 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 17](17-modulation.md).*
 
 ## Das Blockschaltbild
 

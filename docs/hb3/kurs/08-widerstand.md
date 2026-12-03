@@ -9,7 +9,7 @@ description: "Der Widerstand als Bauteil: Aufbau, Farbcode, E-Reihe, Belastbarke
     - Wie du den Wert am Farbcode abliest
     - Warum die Belastbarkeit wichtig ist
 
-*Dauer: etwa 30 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 7](07-gleichstrom-und-wechselstrom.md).*
+*Dauer: etwa 40 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 7](07-gleichstrom-und-wechselstrom.md).*
 
 ## Wozu ein Widerstand?
 

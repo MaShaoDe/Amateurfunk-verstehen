@@ -9,7 +9,7 @@ description: "Messen im Amateurfunk: Multimeter, Messfehler, Oszilloskop und Spe
     - Die wichtigsten Messgeräte im Funkbetrieb zu kennen
     - Typische Fehler zu vermeiden
 
-*Dauer: etwa 30 Minuten. Voraussetzung: [Lektion 23](23-ausbreitung.md).*
+*Dauer: etwa 40 Minuten. Voraussetzung: [Lektion 23](23-ausbreitung.md).*
 
 ## Das Multimeter
 

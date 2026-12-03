@@ -9,7 +9,7 @@ description: "Reihen- und Parallelschaltung von Widerständen, Spannungsquellen,
     - Wie sich Strom und Spannung in der Parallelschaltung verhalten
     - Wie du den Gesamtwiderstand berechnest
 
-*Dauer: etwa 40 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 5](05-ohmsches-gesetz-und-leistung.md).*
+*Dauer: etwa 50 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 5](05-ohmsches-gesetz-und-leistung.md).*
 
 ## Die Reihenschaltung
 

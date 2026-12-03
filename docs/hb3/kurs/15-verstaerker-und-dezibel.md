@@ -9,7 +9,7 @@ description: "Verstärker und Dezibel: Verstärkung, Dämpfung und der Umgang mi
     - Wie du Verstärkung und Dämpfung in dB angibst
     - Was Übersteuerung ist und was sie anrichtet
 
-*Dauer: etwa 30 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 14](14-schwingkreis-und-filter.md).*
+*Dauer: etwa 40 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 14](14-schwingkreis-und-filter.md).*
 
 ## Der Verstärker
 

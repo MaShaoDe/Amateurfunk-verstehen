@@ -9,7 +9,7 @@ description: "Schwingkreis, Resonanzfrequenz und Filter (Tiefpass, Hochpass, Ban
     - Was Resonanz ist
     - Die vier Filterarten und wofür man sie braucht
 
-*Dauer: etwa 30 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 13](13-transformator-und-netzteil.md).*
+*Dauer: etwa 40 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 13](13-transformator-und-netzteil.md).*
 
 ## Der Schwingkreis
 

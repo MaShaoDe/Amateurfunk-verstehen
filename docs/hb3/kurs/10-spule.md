@@ -9,7 +9,7 @@ description: "Die Spule: Induktivität, Blindwiderstand und Verhalten bei hohen 
     - Wie sie sich bei Gleich- und Wechselstrom verhält
     - Den Unterschied zum Kondensator
 
-*Dauer: etwa 30 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 9](09-kondensator.md).*
+*Dauer: etwa 40 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 9](09-kondensator.md).*
 
 ## Aufbau und Aufgabe
 

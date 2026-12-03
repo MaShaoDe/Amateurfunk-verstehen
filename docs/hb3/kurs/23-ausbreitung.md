@@ -9,7 +9,7 @@ description: "Wie sich Funkwellen ausbreiten: Bodenwelle, Raumwelle, Ionosphäre
     - Zu wissen, was die Ionosphäre macht
     - Zu beurteilen, welches Band wann geeignet ist
 
-*Dauer: etwa 35 Minuten. Voraussetzung: [Lektion 22](22-kabel-anpassung-swr.md).*
+*Dauer: etwa 45 Minuten. Voraussetzung: [Lektion 22](22-kabel-anpassung-swr.md).*
 
 ## Die Wege einer Funkwelle
 

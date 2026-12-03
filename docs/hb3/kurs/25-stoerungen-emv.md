@@ -9,7 +9,7 @@ description: "Störungen und elektromagnetische Verträglichkeit (EMV): Ursachen
     - Was Oberwellen und Übersteuerung sind
     - Was du gegen Störungen tun kannst
 
-*Dauer: etwa 25 Minuten. Voraussetzung: [Lektion 24](24-messen.md).*
+*Dauer: etwa 30 Minuten. Voraussetzung: [Lektion 24](24-messen.md).*
 
 ## Was ist EMV?
 

@@ -9,7 +9,7 @@ description: "Elektromagnetische Wellen, Periodendauer und Wellenlänge verstän
     - Was die Periodendauer bedeutet
     - Wie du Frequenz und Periodendauer ineinander umrechnest
 
-*Dauer: etwa 25 Minuten. Du brauchst nur einen Taschenrechner. Voraussetzung: [Lektion 2](02-frequenz-und-baender.md).*
+*Dauer: etwa 30 Minuten. Du brauchst nur einen Taschenrechner. Voraussetzung: [Lektion 2](02-frequenz-und-baender.md).*
 
 ## Wie entsteht eine Funkwelle?
 

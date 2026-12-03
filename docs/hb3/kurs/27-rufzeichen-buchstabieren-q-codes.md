@@ -9,7 +9,7 @@ description: "Rufzeichen, Buchstabieren und Q-Codes im Amateurfunk: das Funkalph
     - Das Buchstabieralphabet zu benutzen
     - Die wichtigsten Q-Codes und Abkürzungen zu kennen
 
-*Dauer: etwa 30 Minuten. Voraussetzung: [Lektion 26](26-sicherheit-nis.md).*
+*Dauer: etwa 40 Minuten. Voraussetzung: [Lektion 26](26-sicherheit-nis.md).*
 
 ## Das Rufzeichen
 

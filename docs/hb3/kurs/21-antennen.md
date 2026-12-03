@@ -9,7 +9,7 @@ description: "Antennen für den Amateurfunk: Dipol, Strahlungsdiagramm, Polarisa
     - Dipol, Vertikalantenne und Richtantenne zu erkennen
     - Was Polarisation bedeutet
 
-*Dauer: etwa 40 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 20](20-sdr.md).*
+*Dauer: etwa 50 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 20](20-sdr.md).*
 
 ## Was macht eine Antenne?
 

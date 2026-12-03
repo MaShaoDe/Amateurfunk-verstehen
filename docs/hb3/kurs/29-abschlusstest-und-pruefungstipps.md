@@ -9,7 +9,7 @@ description: "Abschlusstest und Prüfungstipps für die Amateurfunkprüfung HB3:
     - Mit welchen Tipps du sie gut meisterst
     - Wo du dein Wissen mit einem Abschlusstest prüfst
 
-*Dauer: etwa 45 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 28](28-schweizer-vorschriften-hb3.md).*
+*Dauer: etwa 55 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 28](28-schweizer-vorschriften-hb3.md).*
 
 ## So läuft die Prüfung
 

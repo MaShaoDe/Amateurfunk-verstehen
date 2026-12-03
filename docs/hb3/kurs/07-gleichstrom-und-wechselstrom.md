@@ -9,7 +9,7 @@ description: "Gleichstrom und Wechselstrom: Effektivwert, Scheitelwert und Frequ
     - Was Scheitelwert, Spitze-Spitze-Wert und Effektivwert bedeuten
     - Wie du zwischen diesen Werten umrechnest
 
-*Dauer: etwa 25 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 6](06-reihen-und-parallelschaltung.md).*
+*Dauer: etwa 30 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 6](06-reihen-und-parallelschaltung.md).*
 
 ## Gleichstrom
 

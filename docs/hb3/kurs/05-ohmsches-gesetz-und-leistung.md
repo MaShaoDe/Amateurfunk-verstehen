@@ -9,7 +9,7 @@ description: "Das Ohmsche Gesetz und die elektrische Leistung: Formeln, Formeldr
     - Was elektrische Leistung ist und wie du sie berechnest
     - Wie du Formeln mit dem Formeldreieck umstellst
 
-*Dauer: etwa 30 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 4](04-spannung-strom-widerstand.md).*
+*Dauer: etwa 40 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 4](04-spannung-strom-widerstand.md).*
 
 ## Das Ohmsche Gesetz
 

@@ -9,7 +9,7 @@ description: "Transformator und Netzteil: Übersetzungsverhältnis, Spannungswan
     - Aus welchen Stufen ein Netzteil besteht
     - Den Unterschied zwischen konventionellem und Schaltnetzteil
 
-*Dauer: etwa 30 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 12](12-transistor.md).*
+*Dauer: etwa 40 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 12](12-transistor.md).*
 
 ## Der Transformator
 

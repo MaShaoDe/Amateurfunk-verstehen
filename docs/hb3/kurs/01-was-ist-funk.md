@@ -9,7 +9,7 @@ description: "Was Funk ist und wie ein Funksignal von der Antenne zum Empfänger
     - Was Frequenz und Wellenlänge bedeuten
     - Wie du beide mit einer einzigen Formel ineinander umrechnest
 
-*Dauer: etwa 20 Minuten. Du brauchst nur einen Taschenrechner.*
+*Dauer: etwa 25 Minuten. Du brauchst nur einen Taschenrechner.*
 
 ## Funk im Alltag
 

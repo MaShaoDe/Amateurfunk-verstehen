@@ -9,7 +9,7 @@ description: "SDR, Software Defined Radio: die Grundidee, wie ein digitaler Empf
     - Wie sich ein SDR vom klassischen Empfänger unterscheidet
     - Welche Vor- und Nachteile SDR hat
 
-*Dauer: etwa 20 Minuten. Voraussetzung: [Lektion 19](19-sender.md).*
+*Dauer: etwa 25 Minuten. Voraussetzung: [Lektion 19](19-sender.md).*
 
 ## Was ist SDR?
 

@@ -9,7 +9,7 @@ description: "Diode und Gleichrichtung: Aufbau, Durchlassrichtung, Gleichrichter
     - Wie eine Diode funktioniert
     - Wie Wechselstrom in Gleichstrom umgewandelt wird
 
-*Dauer: etwa 25 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 10](10-spule.md).*
+*Dauer: etwa 30 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 10](10-spule.md).*
 
 ## Leiter, Halbleiter, Isolator
 

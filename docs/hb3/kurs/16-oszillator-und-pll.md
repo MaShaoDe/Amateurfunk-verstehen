@@ -9,7 +9,7 @@ description: "Oszillator und PLL: wie ein Funkgerät seine Frequenz erzeugt und 
     - Warum Quarze für stabile Frequenzen sorgen
     - Das Grundprinzip der PLL in einem Satz
 
-*Dauer: etwa 25 Minuten. Voraussetzung: [Lektion 15](15-verstaerker-und-dezibel.md).*
+*Dauer: etwa 30 Minuten. Voraussetzung: [Lektion 15](15-verstaerker-und-dezibel.md).*
 
 ## Der Oszillator
 

@@ -9,7 +9,7 @@ description: "Sicherheit und nichtionisierende Strahlung (NIS): Schutz beim Umga
     - Schutzleiter und Sicherheitsregeln zu beachten
     - Zu verstehen, was NIS bedeutet und wie du dich schützt
 
-*Dauer: etwa 30 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 25](25-stoerungen-emv.md).*
+*Dauer: etwa 40 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 25](25-stoerungen-emv.md).*
 
 ## Elektrische Spannung
 

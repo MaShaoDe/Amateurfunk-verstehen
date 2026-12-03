@@ -9,7 +9,7 @@ description: "Kabel, Anpassung und Stehwellenverhältnis (SWR): Speiseleitungen,
     - Was 50 Ω und SWR bedeuten
     - Wie Kabeldämpfung wirkt
 
-*Dauer: etwa 40 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 21](21-antennen.md).*
+*Dauer: etwa 50 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 21](21-antennen.md).*
 
 ## Das Koaxialkabel
 

@@ -9,7 +9,7 @@ description: "Der Kondensator: Aufbau, Kapazität, Blindwiderstand und Verhalten
     - Wie er sich bei Gleich- und Wechselstrom verhält
     - Wie du Kapazitäten umrechnest und zusammenschaltest
 
-*Dauer: etwa 30 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 8](08-widerstand.md).*
+*Dauer: etwa 40 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 8](08-widerstand.md).*
 
 ## Aufbau und Aufgabe
 

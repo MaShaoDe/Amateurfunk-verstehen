@@ -9,7 +9,7 @@ description: "Modulation im Amateurfunk: AM, FM und SSB, Bandbreite, Modulations
     - Wie AM, FM und SSB funktionieren
     - Was Bandbreite bedeutet
 
-*Dauer: etwa 40 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 16](16-oszillator-und-pll.md).*
+*Dauer: etwa 50 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 16](16-oszillator-und-pll.md).*
 
 ## Träger und Modulation
 

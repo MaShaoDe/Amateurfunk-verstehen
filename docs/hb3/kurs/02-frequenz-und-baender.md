@@ -9,7 +9,7 @@ description: "Was Frequenz bedeutet, wie Frequenzbänder eingeteilt sind und wel
     - Was ein Frequenzband ist und woher sein Name kommt
     - Wie du aus der Frequenz den Bandnamen herausfindest
 
-*Dauer: etwa 20 Minuten. Du brauchst nur einen Taschenrechner. Voraussetzung: [Lektion 1](01-was-ist-funk.md).*
+*Dauer: etwa 25 Minuten. Du brauchst nur einen Taschenrechner. Voraussetzung: [Lektion 1](01-was-ist-funk.md).*
 
 ## Eine Strasse für jeden Zweck
 

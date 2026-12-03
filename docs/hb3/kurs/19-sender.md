@@ -9,7 +9,7 @@ description: "Der Sender: Aufbau, Endstufe, Filter und Regelung (ALC) von Amateu
     - Wozu Endstufe und Ausgangsfilter da sind
     - Was Ausgangsleistung und Wirkungsgrad bedeuten
 
-*Dauer: etwa 35 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 18](18-empfaenger.md).*
+*Dauer: etwa 45 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 18](18-empfaenger.md).*
 
 ## Das Blockschaltbild
 
