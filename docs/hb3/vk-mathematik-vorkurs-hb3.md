@@ -57,6 +57,17 @@ Ein Funkgerät benötigt bei 13,8 V einen Strom von 4 A.
 - [ ] Klammern richtig behandeln
 - [ ] Multiplikation und Division vor Addition und Subtraktion
 
+Die Rechentreppe: Stufe 1 kommt zuerst, Stufe 4 zuletzt.
+
+<div class="grafik" markdown="0"><svg style="width:480px;max-width:100%;height:auto;display:block;margin:1rem auto;" viewBox="0 0 480 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rechentreppe mit vier Stufen von oben nach unten: 1 Klammern, 2 Potenzen und Wurzeln, 3 Punkt (mal und geteilt), 4 Strich (plus und minus). Bei gleicher Stufe von links nach rechts."><g font-family="sans-serif" fill="currentColor"><rect x="2" y="4" width="396" height="52" rx="6" fill-opacity="0.04" stroke="currentColor" stroke-width="2"/><text x="16" y="28" font-size="17" font-weight="700">1. Klammern ( )</text><text x="16" y="46" font-size="13">Zuerst. Von innen nach aussen.</text><rect x="22" y="62" width="396" height="52" rx="6" fill-opacity="0.08" stroke="currentColor" stroke-width="2"/><text x="36" y="86" font-size="17" font-weight="700">2. Potenzen und Wurzeln (x², √x)</text><text x="36" y="104" font-size="13">Dann potenzieren und Wurzeln ziehen.</text><rect x="42" y="120" width="396" height="52" rx="6" fill-opacity="0.12" stroke="currentColor" stroke-width="2"/><text x="56" y="144" font-size="17" font-weight="700">3. Punktrechnung ( · und / )</text><text x="56" y="162" font-size="13">Mal und geteilt vor plus und minus.</text><rect x="62" y="178" width="396" height="52" rx="6" fill-opacity="0.16" stroke="currentColor" stroke-width="2"/><text x="76" y="202" font-size="17" font-weight="700">4. Strichrechnung ( + und − )</text><text x="76" y="220" font-size="13">Zuletzt addieren und subtrahieren.</text><text x="240" y="253" font-size="13" text-anchor="middle" font-style="italic">Auf gleicher Stufe: von links nach rechts.</text></g></svg></div>
+
+Beispiel Schritt für Schritt: `2 + 3 · (4 + 1)²`
+
+- Klammer: `2 + 3 · 5²`
+- Potenz: `2 + 3 · 25`
+- Punkt: `2 + 75`
+- Strich: `77`
+
 Beispiel:
 
 `2 × (5 + 3) = 16`
