@@ -2102,6 +2102,12 @@ Für HB9 sollte zusätzlich sicher beherrscht werden:
 
 Kondensatoren, Spulen, Blindwiderstände, Transformatoren und weiterführende Halbleiterschaltungen werden bewusst erst in Kapitel 11 behandelt.
 
+## Das Wichtigste in 3 Sätzen
+
+- Spannung ist ein Potentialunterschied, Strom fliesst nur im geschlossenen Kreis, und das Ohmsche Gesetz lautet U = R · I.
+- In der Reihenschaltung ist der Strom überall gleich, in der Parallelschaltung die Spannung.
+- Leistung ist Energie pro Zeit: Watt und Wattstunde, Ah und Wh sind nicht dasselbe.
+
 # Navigation
 
 [↑ Zurück zum Inhaltsverzeichnis](einfuehrung.md)

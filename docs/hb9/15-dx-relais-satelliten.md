@@ -1281,6 +1281,12 @@ Für das praktische Verständnis sind ausserdem wichtig:
 
 Die detaillierten schweizerischen Vorschriften und die aktuell zulässigen Frequenzbereiche folgen in Kapitel 17.
 
+## Das Wichtigste in 3 Sätzen
+
+- DX sind Verbindungen über grosse Entfernungen, dafür zählen der flache Abstrahlwinkel, die richtige Frequenz und die Ausbreitung mehr als zusätzliche Leistung.
+- Im Pile-up zuerst zuhören, beim Split-Betrieb liegen Sende- und Empfangsfrequenz auseinander.
+- Ein Relais empfängt auf einer und sendet auf einer anderen Frequenz, CTCSS ist keine Verschlüsselung.
+
 ## Navigation
 
 [← Kapitel 14: Funkbetrieb](14-funkbetrieb.md)

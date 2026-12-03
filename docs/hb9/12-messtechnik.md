@@ -911,6 +911,12 @@ Für HB9 kommen vertieftere Berechnungen hinzu, beispielsweise:
 - Messbereichserweiterung von Strommessern
 - Messfehler
 
+## Das Wichtigste in 3 Sätzen
+
+- Spannung misst man parallel mit einem hochohmigen Gerät.
+- Strom misst man in Serie mit einem niederohmigen Gerät, ein Amperemeter parallel ist gefährlich.
+- Mit dem Oszilloskop liest du die Periodendauer ab und berechnest daraus die Frequenz.
+
 ## Navigation
 
 [← Kapitel 11: Elektronische Bauteile und Schaltungen](11-elektronische-bauteile-schaltungen.md)

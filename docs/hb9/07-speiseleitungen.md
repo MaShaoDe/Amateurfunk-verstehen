@@ -905,6 +905,12 @@ Für HB9 sind zusätzlich vertieftere rechnerische Aufgaben zu erwarten, beispie
 
 Die dafür benötigten Grundformeln sind in der BAKOM-Formelsammlung enthalten.
 
+## Das Wichtigste in 3 Sätzen
+
+- Eine Speiseleitung transportiert die HF-Energie, ihr Wellenwiderstand hängt vom Aufbau ab und nicht von der Länge.
+- In einem Kabel breiten sich Wellen langsamer aus als im freien Raum, darum zählt der Verkürzungsfaktor.
+- Längere Leitungen und höhere Frequenzen bedeuten mehr Dämpfung, 3 dB sind ungefähr eine Halbierung der Leistung.
+
 ## Navigation
 
 [← Kapitel 6: Impedanz, Anpassung und SWR](06-impedanz-anpassung-swr.md)

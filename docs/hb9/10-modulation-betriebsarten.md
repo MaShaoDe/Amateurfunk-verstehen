@@ -1034,6 +1034,12 @@ In den schweizerischen Prüfungsunterlagen finden sich für HB3 und HB9 beispiel
 
 Für HB9 kommen insbesondere die rechnerischen Zusammenhänge zu AM, FM, Datenübertragung und Abtastung vertieft hinzu.
 
+## Das Wichtigste in 3 Sätzen
+
+- Modulation überträgt Information auf einen Träger: bei AM ändert sich die Amplitude, bei FM die Frequenz, bei PM die Phase.
+- SSB überträgt nur ein Seitenband und braucht für Sprache viel weniger Bandbreite als AM.
+- CW braucht sehr wenig Bandbreite, und der Frequenzhub ist nicht die Modulationsfrequenz.
+
 ## Navigation
 
 [← Kapitel 9: Sender und Empfänger](09-sender-empfaenger.md)

@@ -1055,6 +1055,12 @@ Für HB9 ist zusätzlich mit vertiefteren technischen und rechnerischen Frageste
 
 Die BAKOM-Formelsammlung stellt die dafür benötigten Formeln an der Prüfung zur Verfügung.
 
+## Das Wichtigste in 3 Sätzen
+
+- Impedanz ist der Wechselstromwiderstand, bei Fehlanpassung wird ein Teil der Welle reflektiert.
+- Das SWR ist mindestens 1:1, und ein SWR von 1:1 beweist keinen hohen Wirkungsgrad.
+- Ein Antennentuner transformiert Impedanzen, er verändert die Antenne selbst nicht.
+
 ## Navigation
 
 [← Kapitel 5: Antennenformen und Abstrahlung](05-antennenformen.md)

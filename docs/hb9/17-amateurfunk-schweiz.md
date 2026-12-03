@@ -1400,6 +1400,12 @@ Für dieses Kapitel sind insbesondere wichtig:
 
 Die Prüfung stellt die aktuelle Frequenz-Hilfstabelle zur Verfügung. Ziel ist deshalb nicht, jede einzelne Frequenzgrenze auswendig zu lernen, sondern die gesetzlichen Zusammenhänge zu verstehen und die Tabelle sicher anwenden zu können.
 
+## Das Wichtigste in 3 Sätzen
+
+- Das Rufzeichen nennst du bei der Verbindungsaufnahme und danach alle 10 Minuten.
+- Beweglicher oder abweichender Betrieb wird mit Zusätzen gekennzeichnet: /M, /MM, /AM und /P.
+- Verbindlich sind die Vorschriften des BAKOM, prüfe immer die aktuelle Fassung.
+
 # Navigation
 
 [← Kapitel 16: Sicherheit und EMV](16-sicherheit-emv.md)

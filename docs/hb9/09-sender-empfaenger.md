@@ -2493,6 +2493,12 @@ Für HB9 sollte zusätzlich sicher verstanden werden:
 
 Die Modulationsverfahren und Betriebsarten folgen in Kapitel 10.
 
+## Das Wichtigste in 3 Sätzen
+
+- Ein Empfänger wählt das Signal aus, verstärkt es und demoduliert es, ein Sender erzeugt und verstärkt ein sauberes moduliertes Signal.
+- Beim Superhet wird die Empfangsfrequenz auf eine feste Zwischenfrequenz umgesetzt, die Spiegelfrequenz kann dabei stören.
+- Empfindlichkeit betrifft schwache Signale, Selektivität die Trennung benachbarter Signale.
+
 # Navigation
 
 [← Kapitel 8: Funkwellenausbreitung](08-funkwellenausbreitung.md)

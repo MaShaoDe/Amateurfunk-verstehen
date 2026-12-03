@@ -1253,6 +1253,12 @@ Besonders wichtig sind:
 
 Für HB9 ist zusätzlich ein vertieftes Verständnis der Impedanz, des Blindanteils und des Zusammenwirkens von Antenne, Speiseleitung und Anpassnetzwerk sinnvoll.
 
+## Das Wichtigste in 3 Sätzen
+
+- Antennenformeln liefern Ausgangswerte, die fertige Antenne wird gemessen und abgestimmt.
+- Ist die Antenne zu lang, resoniert sie zu tief, ist sie zu kurz, resoniert sie zu hoch.
+- Beim Abstimmen nur in kleinen Schritten ändern, die Umgebung beeinflusst jede reale Antenne.
+
 ## Navigation
 
 [← Kapitel 12: Messtechnik](12-messtechnik.md)

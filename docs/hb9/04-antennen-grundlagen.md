@@ -1527,6 +1527,12 @@ Speiseleitungen folgen in Kapitel 7.
 
 Der praktische Antennenbau wird in Kapitel 13 zusammengeführt.
 
+## Das Wichtigste in 3 Sätzen
+
+- Resonanz und Anpassung sind nicht dasselbe, und gute Anpassung beweist keine gute Abstrahlung.
+- Der Halbwellendipol ist die wichtigste Referenzantenne, jeder Schenkel ist ungefähr eine Viertelwellenlänge lang.
+- Eine Antenne kann senden und empfangen, ihre Eigenschaften gelten in beide Richtungen.
+
 # Navigation
 
 [← Kapitel 3: Elektromagnetische Wellen](03-elektromagnetische-wellen.md)

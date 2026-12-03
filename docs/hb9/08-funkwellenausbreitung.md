@@ -886,6 +886,12 @@ Für HB9 ist ein vertieftes Verständnis der Zusammenhänge zwischen Frequenz, F
 
 Für HB3 stehen die grundlegenden Zusammenhänge und die sichere Zuordnung der wichtigsten Ausbreitungsarten im Vordergrund.
 
+## Das Wichtigste in 3 Sätzen
+
+- Es gibt Bodenwelle, Raumwelle und Sichtverbindung, Kurzwelle erreicht über die Ionosphäre weite Strecken.
+- Die D-Schicht absorbiert tagsüber tiefe Frequenzen, die F-Schicht ermöglicht die grossen Entfernungen.
+- MUF ist die höchste und LUF die niedrigste nutzbare Frequenz, mehr Sendeleistung erhöht die MUF nicht.
+
 ## Navigation
 
 [← Kapitel 7: Speiseleitungen](07-speiseleitungen.md)

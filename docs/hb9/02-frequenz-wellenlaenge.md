@@ -1393,6 +1393,12 @@ Vorhandene Schweizer Prüfungsunterlagen enthalten beispielsweise Aufgaben zur W
 
 Für HB9 sollte zusätzlich die sichere Anwendung der Formeln und Einheiten sowie das Verständnis der Kreisfrequenz vorhanden sein.
 
+## Das Wichtigste in 3 Sätzen
+
+- Frequenz und Wellenlänge gehören zusammen: Je höher die Frequenz, desto kürzer die Welle.
+- Die Periodendauer ist der Kehrwert der Frequenz.
+- Bandnamen wie 2 m oder 70 cm sind praktische Bezeichnungen und keine exakten Wellenlängen.
+
 # Navigation
 
 [← Kapitel 1: Elektrische Grundlagen](01-elektrische-grundlagen.md)

@@ -1807,6 +1807,12 @@ Für HB9 sollte zusätzlich sicher verstanden werden:
 
 Impedanz, Anpassung und SWR folgen in Kapitel 6.
 
+## Das Wichtigste in 3 Sätzen
+
+- Ein Strahlungsdiagramm zeigt die Richtwirkung, und Gewinn entsteht nur durch Bündelung der vorhandenen Energie.
+- dBi bezieht sich auf den Isotropstrahler, dBd auf den Halbwellendipol, und der Dipol hat 2,15 dB Gewinn gegenüber dem Isotropstrahler.
+- Bei der Yagi liegt der Reflektor hinten und die Direktoren vorne, die Hauptstrahlrichtung zeigt zu den Direktoren.
+
 # Navigation
 
 [← Kapitel 4: Grundlagen der Antennentechnik](04-antennen-grundlagen.md)

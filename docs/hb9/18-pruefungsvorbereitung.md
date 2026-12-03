@@ -1596,6 +1596,12 @@ Nach bestandener Prüfung beginnt der interessanteste Teil:
 
 **messen, bauen, hören, senden, experimentieren und weiterlernen.**
 
+## Das Wichtigste in 3 Sätzen
+
+- Die Formelsammlung des BAKOM ist erlaubt: Formeln erkennen und umstellen ist wichtiger als Auswendiglernen.
+- Einheiten, SI-Vorsätze und Zehnerpotenzen sind Teil jeder Aufgabe, schreib das Ergebnis immer mit Einheit.
+- Multiple-Choice-Fragen genau lesen, zuerst selbst überlegen und falsche Antworten ausschliessen.
+
 # Navigation
 
 [← Kapitel 17: Amateurfunk in der Schweiz](17-amateurfunk-schweiz.md)

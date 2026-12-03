@@ -1187,6 +1187,12 @@ ICAO-Buchstabieralphabet (NATO-Alphabet), Standard in Luftfahrt, Seefahrt und Am
 | UTC | Coordinated Universal Time, einheitliche Zeitbasis |
 | 73 | Beste Grüsse, Gesprächsschluss |
 
+## Das Wichtigste in 3 Sätzen
+
+- Zuerst hören, dann senden.
+- CQ ist ein allgemeiner Anruf, QRZ fragt «Wer ruft mich?».
+- Die wichtigsten Q-Codes (QSO, QSL, QTH, QRM, QRN, QSB) und das Buchstabieralphabet musst du sicher kennen.
+
 ## Navigation
 
 [← Kapitel 13: Praktischer Antennenbau](13-praktischer-antennenbau.md)

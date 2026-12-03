@@ -9,7 +9,14 @@ description: "Bücher, Quellen und Dank: Literatur, Unterlagen und Hilfe, auf de
 
 ## Bücher für die Prüfung
 
-**Eckart K. W. Moltrecht: Amateurfunk-Lehrgang.** Der Autor ist Deutscher, und die Bücher sind für die deutschen Prüfungen geschrieben. Die Technik ist trotzdem weitgehend dieselbe wie bei uns, weil beide Länder zur CEPT gehören und das Schweizer HB9 dem CEPT-Prüfungsstoff folgt. Die deutsche Novizenlizenz entspricht dem HB3. Vorschriften und Prüfungsablauf unterscheiden sich. Dafür gelten bei uns die Angaben des BAKOM.
+**Eckart K. W. Moltrecht: Amateurfunk-Lehrgang.** Für uns sind zwei Bücher wichtig:
+
+- **Amateurfunk-Lehrgang für das Amateurfunkzeugnis Klasse E.** Das deutsche Einsteigerzeugnis entspricht ungefähr dem HB3. Du brauchst es für den HB3-Kurs.
+- **Amateurfunk-Lehrgang Klasse A Technik.** Das deutsche Zeugnis Klasse A entspricht ungefähr dem HB9. Du brauchst es für Technik und Vertiefung bei HB9.
+
+Eine neuere Auflage ist meist besser. Frag im Shop nach der aktuellen.
+
+Der Autor ist Deutscher, und die Bücher sind für die deutschen Prüfungen geschrieben. Die Technik ist trotzdem weitgehend dieselbe wie bei uns, weil beide Länder zur CEPT gehören und das Schweizer HB9 dem CEPT-Prüfungsstoff folgt. Die deutsche Novizenlizenz entspricht dem HB3. Vorschriften und Prüfungsablauf unterscheiden sich. Dafür gelten bei uns die Angaben des BAKOM.
 
 Das Buch wird von vielen Seiten empfohlen, auch die Fachleute vom [Funkclub Idaburg (HB9ID)](https://hb9id.ch){ target="_blank" rel="noopener" } sind davon überzeugt. Ich habe es angeschafft, aber noch nicht genau durchgearbeitet.
 

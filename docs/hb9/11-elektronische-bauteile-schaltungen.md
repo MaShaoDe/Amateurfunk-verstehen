@@ -1644,6 +1644,12 @@ Für HB9 kommen vertieftere Berechnungen und das Zusammenspiel der Bauteile in S
 
 Die dafür wichtigen Formeln sind in der BAKOM-Formelsammlung enthalten.
 
+## Das Wichtigste in 3 Sätzen
+
+- Der Kondensator speichert Energie im elektrischen Feld, die Spule im magnetischen Feld.
+- Mit steigender Frequenz sinkt der kapazitive und steigt der induktive Blindwiderstand.
+- Ein Schwingkreis besteht aus Kapazität und Induktivität, Dioden leiten vor allem in einer Richtung, Transistoren verstärken oder schalten.
+
 ## Navigation
 
 [← Kapitel 10: Modulation und Betriebsarten](10-modulation-betriebsarten.md)

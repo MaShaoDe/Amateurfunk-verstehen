@@ -1213,6 +1213,12 @@ Für HB3 und HB9 sind insbesondere wichtig:
 
 Für HB9 sollte das Verständnis dieser Zusammenhänge sicher genug sein, um sie auch auf Antennen, Speiseleitungen, Induktion und einfache Feldberechnungen übertragen zu können.
 
+## Das Wichtigste in 3 Sätzen
+
+- Funkwellen sind elektromagnetische Wellen aus einem elektrischen und einem magnetischen Feld.
+- Sie breiten sich im Vakuum mit Lichtgeschwindigkeit aus, ungefähr 300 000 000 m/s.
+- Die Polarisation (vertikal, horizontal, zirkular) beschreibt die Richtung des elektrischen Feldes, und eine Antenne kann senden und empfangen.
+
 # Navigation
 
 [← Kapitel 2: Frequenz, Periodendauer und Wellenlänge](02-frequenz-wellenlaenge.md)

@@ -1517,6 +1517,12 @@ Die aktuelle BAKOM-Formelsammlung enthält ausdrücklich die Berechnungen für E
 
 Bei rechtlichen NIS- und Blitzschutzanforderungen sind immer die aktuellen schweizerischen Vorschriften und die zuständigen Fachstellen massgebend.
 
+## Das Wichtigste in 3 Sätzen
+
+- EMV heisst geringe Störaussendung und ausreichende Störfestigkeit, ein Störproblem hat Quelle, Kopplungsweg und Senke.
+- Oberwellen sind ganzzahlige Vielfache der Grundfrequenz, Splatter entsteht oft durch Übersteuerung.
+- Netzspannung ist lebensgefährlich, die Amateurfunkzulassung berechtigt nicht zu Arbeiten an der Hausinstallation.
+
 # Navigation
 
 [← Kapitel 15: DX, Relais und Satelliten](15-dx-relais-satelliten.md)
