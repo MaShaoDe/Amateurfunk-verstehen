@@ -61,7 +61,9 @@ Die Vorbereitung lässt sich deshalb in vier Phasen einteilen:
 3. **Üben**
 4. **Prüfung simulieren**
 
-# 1. Wie läuft die Prüfung ab?
+# Teil 1: Die Prüfung verstehen
+
+## 1. Wie läuft die Prüfung ab?
 
 Die aktuellen BAKOM-Prüfungsvorschriften sehen eine Prüfung mit gemischten Multiple-Choice-Fragen vor. Sie findet am Tablet statt.
 
@@ -84,7 +86,7 @@ Diese Ergänzungsprüfung umfasst nur:
 
 Für HB3 sind die technischen und rechnerischen Fragen gemäss BAKOM weniger komplex als für HB9.
 
-## Aktuelle Durchführung
+### Aktuelle Durchführung
 
 Die Prüfung wird derzeit elektronisch auf einem:
 
@@ -100,7 +102,7 @@ benötigt.
 
 Das Mobiltelefon muss im Prüfungsraum separat deponiert werden.
 
-## Was wir bewusst nicht behaupten
+### Was wir bewusst nicht behaupten
 
 Die aktuellen Prüfungsvorschriften, die diesem Lehrwerk zugrunde liegen, nennen:
 
@@ -114,7 +116,7 @@ Sie nennen dort jedoch keine feste Anzahl Prüfungsfragen und keine allgemeine B
 
 Massgebend sind die jeweils aktuellen Informationen des BAKOM beziehungsweise die konkrete Prüfungseinladung.
 
-# 2. Zugelassene Hilfsmittel
+## 2. Zugelassene Hilfsmittel
 
 An der Prüfung darf ein:
 
@@ -135,7 +137,7 @@ Das BAKOM stellt an der Prüfung zur Verfügung:
 - Notizpapier
 - Bleistift
 
-## Sehr wichtiger Lernhinweis
+### Sehr wichtiger Lernhinweis
 
 Trainiere bereits während der Vorbereitung mit:
 
@@ -158,7 +160,7 @@ Der Prüfungstag ist nicht der richtige Moment, um erstmals herauszufinden, wo s
 
 auf dem Taschenrechner befinden.
 
-# 3. Die BAKOM-Formelsammlung
+## 3. Die BAKOM-Formelsammlung
 
 Die seit dem 1. Januar 2025 gültige BAKOM-Formelsammlung enthält zwölf Seiten mit einem grossen Teil der für die technische Prüfung benötigten Beziehungen.
 
@@ -197,7 +199,9 @@ nützt wenig, wenn man nicht weiss:
 - wann diese Formel benötigt wird
 - welche Einheiten eingesetzt werden müssen
 
-# 4. Formeln nicht auswendig lernen, sondern erkennen
+# Teil 2: Rechnen können
+
+## 4. Formeln nicht auswendig lernen, sondern erkennen
 
 Viele Formeln werden an der Prüfung bereitgestellt.
 
@@ -227,7 +231,7 @@ X_L = 2\pi fL
 
 Das ist wesentlich wichtiger als die Fähigkeit, die Formel ohne Formelsammlung aufzusagen.
 
-# 5. Trotzdem müssen einige Beziehungen sitzen
+## 5. Trotzdem müssen einige Beziehungen sitzen
 
 Einige Zusammenhänge sollten so vertraut sein, dass man nicht für jede Kleinigkeit suchen muss.
 
@@ -277,11 +281,11 @@ sowie die grundlegenden Beziehungen:
 
 Solche Zusammenhänge sollten ohne Nachschlagen abrufbar sein.
 
-# 6. Der wichtigste Rechenablauf
+## 6. Der wichtigste Rechenablauf
 
 Bei fast jeder technischen Aufgabe hilft dasselbe Schema.
 
-## Schritt 1: Was ist gesucht?
+### Schritt 1: Was ist gesucht?
 
 Beispielsweise:
 
@@ -289,7 +293,7 @@ Beispielsweise:
 I=?
 \]
 
-## Schritt 2: Was ist gegeben?
+### Schritt 2: Was ist gegeben?
 
 Beispielsweise:
 
@@ -301,31 +305,31 @@ U=12\ \mathrm{V}
 R=4\ \Omega
 \]
 
-## Schritt 3: Passende Formel wählen
+### Schritt 3: Passende Formel wählen
 
 \[
 U=R\cdot I
 \]
 
-## Schritt 4: Nach der gesuchten Grösse umstellen
+### Schritt 4: Nach der gesuchten Grösse umstellen
 
 \[
 I=\frac{U}{R}
 \]
 
-## Schritt 5: Werte einsetzen
+### Schritt 5: Werte einsetzen
 
 \[
 I=\frac{12}{4}
 \]
 
-## Schritt 6: Rechnen
+### Schritt 6: Rechnen
 
 \[
 I=3\ \mathrm{A}
 \]
 
-## Schritt 7: Plausibilität prüfen
+### Schritt 7: Plausibilität prüfen
 
 12 V an 4 Ω ergeben 3 A.
 
@@ -333,7 +337,7 @@ Das Ergebnis ist grössenordnungsmässig sinnvoll.
 
 > **Nicht einfach Zahlen in den Taschenrechner tippen. Zuerst wissen, was gerechnet werden soll.**
 
-# 7. Einheiten sind Teil der Aufgabe
+## 7. Einheiten sind Teil der Aufgabe
 
 Viele Rechenfehler entstehen nicht durch die Formel, sondern durch falsche Einheiten.
 
@@ -365,7 +369,7 @@ als:
 
 in eine Formel einsetzt, erhält trotz richtiger Formel ein völlig falsches Ergebnis.
 
-# 8. SI-Vorsätze sicher beherrschen
+## 8. SI-Vorsätze sicher beherrschen
 
 Diese Grössen sollten ohne Zögern erkannt werden:
 
@@ -438,7 +442,7 @@ Unterschied.
 
 Gross- und Kleinschreibung ist deshalb technisch wichtig.
 
-# 9. Zehnerpotenzen
+## 9. Zehnerpotenzen
 
 Für HB9 sollte der Umgang mit wissenschaftlicher Schreibweise sicher sein.
 
@@ -464,7 +468,7 @@ Besonders bei:
 
 werden Zehnerpotenzen ständig benötigt.
 
-# 10. Formeln umstellen
+## 10. Formeln umstellen
 
 Für HB9 sollte eine einfache Formel umgestellt werden können.
 
@@ -508,7 +512,7 @@ Kompliziertere Formeln müssen nicht jedes Mal vollständig symbolisch umgestell
 
 Oft kann man mit der Formelsammlung bereits eine passende Variante finden.
 
-# 11. Quadrat und Wurzel
+## 11. Quadrat und Wurzel
 
 Diese Operationen kommen beispielsweise vor bei:
 
@@ -553,7 +557,7 @@ U = \sqrt{25\cdot4}
 U = 10\ \mathrm{V}
 \]
 
-# 12. Logarithmen und Dezibel
+## 12. Logarithmen und Dezibel
 
 Dezibelaufgaben wirken zunächst kompliziert, folgen aber wenigen festen Regeln.
 
@@ -581,7 +585,9 @@ Einige Grössenordnungen sollte man kennen:
 
 Damit können viele Antworten bereits auf Plausibilität geprüft werden.
 
-# 13. Die Hilfstabellen
+# Teil 3: Wissen und Tabellen
+
+## 13. Die Hilfstabellen
 
 Die BAKOM-Hilfstabellen werden an der Prüfung zur Verfügung gestellt.
 
@@ -595,7 +601,7 @@ Darin befinden sich unter anderem die aktuellen Amateurfunk-Frequenzbereiche mit
 - maximal zulässiger Leistung
 - ERP beziehungsweise EIRP bei besonderen Bereichen
 
-## Das Ziel ist nicht, jede Bandgrenze auswendig zu lernen
+### Das Ziel ist nicht, jede Bandgrenze auswendig zu lernen
 
 Wichtiger ist, die Tabelle schnell lesen zu können.
 
@@ -611,7 +617,7 @@ Dann lautet der Arbeitsweg:
 4. Nutzung prüfen.
 5. Leistungsgrenze beachten.
 
-## Nicht raten
+### Nicht raten
 
 Bei einer Frage nach einer genauen gesetzlichen Frequenz oder Leistung:
 
@@ -619,7 +625,7 @@ Bei einer Frage nach einer genauen gesetzlichen Frequenz oder Leistung:
 
 Nicht aus einer Erinnerung an einen alten Bandplan antworten.
 
-# 14. Vorschriften müssen teilweise tatsächlich gelernt werden
+## 14. Vorschriften müssen teilweise tatsächlich gelernt werden
 
 Nicht alles steht in der Frequenzliste.
 
@@ -641,7 +647,7 @@ Hier hilft keine Rechenformel.
 
 Diese Inhalte müssen verstanden und teilweise auswendig gelernt werden.
 
-# 15. Internationale Buchstabiertabelle
+## 15. Internationale Buchstabiertabelle
 
 Diese sollte vollständig und sicher sitzen.
 
@@ -663,7 +669,7 @@ Typische Stolperstellen sind:
 
 Wer lange überlegen muss, verliert unnötig Zeit.
 
-# 16. Q-Codes
+## 16. Q-Codes
 
 Besonders sicher sollten die im Lehrwerk behandelten Kernbegriffe sitzen:
 
@@ -699,13 +705,13 @@ Besonders häufig verwechselt werden:
 
 → allgemeiner Anruf
 
-# 17. Prüfungsschwerpunkte Technik
+## 17. Prüfungsschwerpunkte Technik
 
 Die BAKOM-Prüfungsvorschriften umfassen einen sehr breiten technischen Bereich.
 
 Dieses Lehrwerk hat ihn auf die Kapitel 1 bis 16 verteilt.
 
-## Kapitel 1: Elektrische Grundlagen
+### Kapitel 1: Elektrische Grundlagen
 
 Sicher beherrschen:
 
@@ -718,7 +724,7 @@ Sicher beherrschen:
 - Kirchhoff
 - Einheiten und Grössen
 
-## Kapitel 2: Frequenz und Wellenlänge
+### Kapitel 2: Frequenz und Wellenlänge
 
 Sicher beherrschen:
 
@@ -739,7 +745,7 @@ sowie:
 - MHz
 - GHz
 
-## Kapitel 3: Elektromagnetische Wellen
+### Kapitel 3: Elektromagnetische Wellen
 
 Verstehen:
 
@@ -748,7 +754,7 @@ Verstehen:
 - elektromagnetische Welle
 - Polarisation
 
-## Kapitel 4 und 5: Antennen
+### Kapitel 4 und 5: Antennen
 
 Verstehen:
 
@@ -762,7 +768,7 @@ Verstehen:
 - Polarisation
 - Strom- und Spannungsverteilung
 
-## Kapitel 6: Impedanz und SWR
+### Kapitel 6: Impedanz und SWR
 
 Besonders wichtig:
 
@@ -775,7 +781,7 @@ Besonders wichtig:
 - Unun
 - Viertelwellentransformator
 
-## Kapitel 7: Speiseleitungen
+### Kapitel 7: Speiseleitungen
 
 Beherrschen:
 
@@ -787,7 +793,7 @@ Beherrschen:
 - elektrische Länge
 - Mantelwellen
 
-## Kapitel 8: Funkwellenausbreitung
+### Kapitel 8: Funkwellenausbreitung
 
 Verstehen:
 
@@ -801,7 +807,7 @@ Verstehen:
 - Inversion
 - Sonnenfleckenzyklus
 
-## Kapitel 9: Sender und Empfänger
+### Kapitel 9: Sender und Empfänger
 
 Beherrschen:
 
@@ -814,7 +820,7 @@ Beherrschen:
 - Selektivität
 - SDR-Grundprinzip
 
-## Kapitel 10: Modulation
+### Kapitel 10: Modulation
 
 Sicher unterscheiden:
 
@@ -829,7 +835,7 @@ Sicher unterscheiden:
 - Modulationsgrad
 - Aussendungsbezeichnungen
 
-## Kapitel 11: Bauteile und Schaltungen
+### Kapitel 11: Bauteile und Schaltungen
 
 Beherrschen:
 
@@ -847,7 +853,7 @@ Beherrschen:
 - Operationsverstärker
 - einfache Digitallogik
 
-## Kapitel 12: Messtechnik
+### Kapitel 12: Messtechnik
 
 Sicher wissen:
 
@@ -863,7 +869,7 @@ Sicher wissen:
 - Spektrumanalysator
 - Kunstantenne
 
-## Kapitel 13
+### Kapitel 13
 
 Dieses Kapitel verbindet die Antennentheorie praktisch.
 
@@ -875,7 +881,7 @@ Wichtig sind vor allem:
 - Anpassung
 - systematische Fehlersuche
 
-## Kapitel 14
+### Kapitel 14
 
 Wichtig für die Vorschriften und Betriebspraxis:
 
@@ -886,7 +892,7 @@ Wichtig für die Vorschriften und Betriebspraxis:
 - RST
 - Rufzeichen
 
-## Kapitel 15
+### Kapitel 15
 
 Verbindet:
 
@@ -897,7 +903,7 @@ Verbindet:
 - Downlink
 - Dopplereffekt
 
-## Kapitel 16
+### Kapitel 16
 
 Sicherheitsrelevant und prüfungsrelevant:
 
@@ -910,7 +916,7 @@ Sicherheitsrelevant und prüfungsrelevant:
 - EIRP
 - Blitzschutz
 
-## Kapitel 17
+### Kapitel 17
 
 Der zentrale Vorschriftenteil:
 
@@ -923,7 +929,9 @@ Der zentrale Vorschriftenteil:
 - CEPT
 - schweizerische Vorschriften
 
-# 18. HB3 und HB9 richtig lernen
+# Teil 4: Lernen und Fehler vermeiden
+
+## 18. HB3 und HB9 richtig lernen
 
 Das BAKOM formuliert ausdrücklich:
 
@@ -943,7 +951,7 @@ vor.
 
 Für dieses Lehrwerk bedeutet das:
 
-### HB3
+#### HB3
 
 Schwerpunkt auf:
 
@@ -952,7 +960,7 @@ Schwerpunkt auf:
 - einfachere Berechnungen
 - sichere Anwendung grundlegender Beziehungen
 
-### HB9
+#### HB9
 
 zusätzlich:
 
@@ -963,7 +971,7 @@ zusätzlich:
 
 Die in diesem Buch verwendete Kennzeichnung **HB9-Vertiefung** ist deshalb eine didaktische Hilfe und keine offizielle BAKOM-Einzelabgrenzung.
 
-# 19. Wie lernt man effizient?
+## 19. Wie lernt man effizient?
 
 Nicht alle Kapitel immer wieder von vorne lesen.
 
@@ -971,11 +979,11 @@ Besser ist ein Kreislauf:
 
 **lernen → Fragen lösen → Fehler erkennen → gezielt nachlernen → erneut prüfen**
 
-## Schlechte Methode
+### Schlechte Methode
 
 Ein Kapitel fünfmal lesen.
 
-## Bessere Methode
+### Bessere Methode
 
 Kapitel einmal verstehen.
 
@@ -989,7 +997,7 @@ Genau diese Stelle nacharbeiten.
 
 Damit wird die Lernzeit auf tatsächliche Wissenslücken konzentriert.
 
-# 20. Fehlerbuch führen
+## 20. Fehlerbuch führen
 
 Für die letzten Wochen vor der Prüfung ist ein kleines Fehlerbuch sehr effektiv.
 
@@ -1033,27 +1041,27 @@ Nur:
 
 **die eigenen Fehler.**
 
-# 21. Fehlerarten unterscheiden
+## 21. Fehlerarten unterscheiden
 
 Ein falsches Prüfungsergebnis kann verschiedene Ursachen haben.
 
-## Wissensfehler
+### Wissensfehler
 
 Begriff nicht gekannt.
 
-## Verständnisfehler
+### Verständnisfehler
 
 Begriff gekannt, Zusammenhang aber falsch verstanden.
 
-## Rechenfehler
+### Rechenfehler
 
 Richtige Methode, falsch gerechnet.
 
-## Einheitenfehler
+### Einheitenfehler
 
 Beispielsweise MHz nicht in Hz umgerechnet.
 
-## Lesefehler
+### Lesefehler
 
 Nach:
 
@@ -1061,7 +1069,7 @@ Nach:
 
 gefragt, aber die richtige Aussage ausgewählt.
 
-## Taschenrechnerfehler
+### Taschenrechnerfehler
 
 Klammern oder Zehnerpotenzen falsch eingegeben.
 
@@ -1069,7 +1077,9 @@ Diese Unterscheidung ist wichtig.
 
 Ein Rechenfehler wird anders behoben als eine Wissenslücke.
 
-# 22. Multiple-Choice-Fragen richtig lesen
+# Teil 5: Prüfungstechnik
+
+## 22. Multiple-Choice-Fragen richtig lesen
 
 Bevor du auf die Antworten schaust:
 
@@ -1093,7 +1103,7 @@ Ein einziges:
 
 kann die gesamte Aufgabe umkehren.
 
-# 23. Zuerst selbst überlegen
+## 23. Zuerst selbst überlegen
 
 Bei einer Wissensfrage ist es oft sinnvoll, die Antwort zunächst selbst zu formulieren.
 
@@ -1111,7 +1121,7 @@ Zuerst denken:
 
 Dann Antworten ansehen.
 
-# 24. Falsche Antworten ausschliessen
+## 24. Falsche Antworten ausschliessen
 
 Bei Multiple Choice muss nicht immer sofort die richtige Antwort vollständig berechnet werden.
 
@@ -1142,7 +1152,7 @@ I=2\ \mathrm{A}
 
 Aber bereits eine Grössenordnungsprüfung schliesst mehrere Antworten aus.
 
-# 25. Plausibilitätsprüfung
+## 25. Plausibilitätsprüfung
 
 Nach jeder Rechnung kurz fragen:
 
@@ -1176,7 +1186,7 @@ Der Fehler liegt wahrscheinlich bei:
 
 Die Plausibilitätsprüfung rettet erstaunlich viele Punkte.
 
-# 26. Nicht an einer Aufgabe festbeissen
+## 26. Nicht an einer Aufgabe festbeissen
 
 Wenn eine einzelne Aufgabe viel Zeit benötigt:
 
@@ -1187,7 +1197,7 @@ Wenn eine einzelne Aufgabe viel Zeit benötigt:
 
 Eine schwierige Frage ist nicht wichtiger als mehrere einfache Fragen.
 
-# 27. Den Taschenrechner kontrollieren
+## 27. Den Taschenrechner kontrollieren
 
 Bei komplizierteren Formeln sind Klammern entscheidend.
 
@@ -1203,7 +1213,7 @@ Eine falsche Klammersetzung liefert unter Umständen einen völlig anderen Wert.
 
 Deshalb während der Vorbereitung exakt mit dem verwendeten Rechner üben.
 
-# 28. Ergebnisse mit Einheit notieren
+## 28. Ergebnisse mit Einheit notieren
 
 Nicht nur:
 
@@ -1225,7 +1235,7 @@ oder:
 
 Die Einheit hilft beim Denken und bei der Plausibilitätskontrolle.
 
-# 29. Formelsammlung navigieren lernen
+## 29. Formelsammlung navigieren lernen
 
 Vor der Prüfung solltest du ungefähr wissen:
 
@@ -1247,7 +1257,7 @@ Beispielsweise:
 
 Wer während jeder Frage die gesamte Formelsammlung durchsuchen muss, verliert Zeit.
 
-# 30. Eine Formel immer mit ihren Grössen lesen
+## 30. Eine Formel immer mit ihren Grössen lesen
 
 Die BAKOM-Formelsammlung enthält neben der Formel auch die Bedeutung der Variablen.
 
@@ -1267,11 +1277,13 @@ dann kontrolliere:
 
 So wird verhindert, dass eine Formel nur aufgrund ihrer optischen Ähnlichkeit verwendet wird.
 
-# 31. Sieben Tage vor der Prüfung
+# Teil 6: Die letzten Tage
+
+## 31. Sieben Tage vor der Prüfung
 
 Eine mögliche letzte Wiederholungsphase:
 
-## Tag 7
+### Tag 7
 
 Elektrische Grundlagen und Mathematik
 
@@ -1281,7 +1293,7 @@ Elektrische Grundlagen und Mathematik
 - Einheiten
 - Zehnerpotenzen
 
-## Tag 6
+### Tag 6
 
 Bauteile und Schaltungen
 
@@ -1294,7 +1306,7 @@ Bauteile und Schaltungen
 - Filter
 - Transformator
 
-## Tag 5
+### Tag 5
 
 Sender, Empfänger und Modulation
 
@@ -1306,7 +1318,7 @@ Sender, Empfänger und Modulation
 - FM
 - Bandbreite
 
-## Tag 4
+### Tag 4
 
 Antennen und Speiseleitungen
 
@@ -1318,7 +1330,7 @@ Antennen und Speiseleitungen
 - Kabel
 - Anpassung
 
-## Tag 3
+### Tag 3
 
 Ausbreitung, Messtechnik und EMV
 
@@ -1330,7 +1342,7 @@ Ausbreitung, Messtechnik und EMV
 - Sicherheit
 - NIS
 
-## Tag 2
+### Tag 2
 
 Vorschriften
 
@@ -1341,7 +1353,7 @@ Vorschriften
 - Hilfstabelle
 - CEPT
 
-## Tag 1
+### Tag 1
 
 Keine vollständige Theorie mehr neu lernen.
 
@@ -1353,7 +1365,7 @@ Nur:
 - wenige leichte Wiederholungsaufgaben
 - Taschenrechner kontrollieren
 
-# 32. Prüfungssimulation
+## 32. Prüfungssimulation
 
 Vor der echten Prüfung sollte mindestens einmal eine vollständige Simulation durchgeführt werden.
 
@@ -1384,7 +1396,7 @@ Man trainiert:
 - Taschenrechnerbedienung
 - Entscheidungsverhalten
 
-# 33. Nach der Simulation
+## 33. Nach der Simulation
 
 Nicht nur die Gesamtzahl der Fehler zählen.
 
@@ -1404,7 +1416,7 @@ Dann genau diese Bereiche nacharbeiten.
 
 Eine Simulation ist nur dann wirklich nützlich, wenn aus den Fehlern gelernt wird.
 
-# 34. Wann bist du prüfungsbereit?
+## 34. Wann bist du prüfungsbereit?
 
 Du solltest ohne Hilfe erklären können:
 
@@ -1442,7 +1454,7 @@ Und du solltest mit Hilfsmitteln zuverlässig berechnen können:
 - Modulationsbandbreite
 - typische HB9-Vertiefungsaufgaben
 
-# 35. Was du nicht können musst
+## 35. Was du nicht können musst
 
 Du musst kein:
 
@@ -1463,7 +1475,7 @@ Das Ziel der Amateurfunkprüfung ist ein solides technisches Verständnis, das e
 
 Die Prüfung ist der Beginn des praktischen Lernens und nicht dessen Abschluss.
 
-# 36. Letzte Kontrolle am Prüfungstag
+## 36. Letzte Kontrolle am Prüfungstag
 
 Vor dem Weg zur Prüfung:
 
@@ -1477,7 +1489,7 @@ Das Smartphone ist keine zulässige Rechenhilfe und muss nach den aktuellen BAKO
 
 Formelsammlung, Hilfstabellen, Notizpapier und Bleistift werden vom BAKOM bereitgestellt.
 
-# 37. Die letzten zehn Minuten vor Beginn
+## 37. Die letzten zehn Minuten vor Beginn
 
 Nicht mehr versuchen, ein ganzes Kapitel neu zu lernen.
 
