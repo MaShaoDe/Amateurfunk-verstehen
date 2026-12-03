@@ -18,7 +18,7 @@ Eine neuere Auflage ist meist besser. Frag im Shop nach der aktuellen.
 
 Der Autor ist Deutscher, und die Bücher sind für die deutschen Prüfungen geschrieben. Die Technik ist trotzdem weitgehend dieselbe wie bei uns, weil beide Länder zur CEPT gehören und das Schweizer HB9 dem CEPT-Prüfungsstoff folgt. Die deutsche Novizenlizenz entspricht dem HB3. Vorschriften und Prüfungsablauf unterscheiden sich. Dafür gelten bei uns die Angaben des BAKOM.
 
-Das Buch wird von vielen Seiten empfohlen, auch die Fachleute vom [Funkclub Idaburg (HB9ID)](https://hb9id.ch){ target="_blank" rel="noopener" } sind davon überzeugt. Ich habe es angeschafft, aber noch nicht genau durchgearbeitet.
+Das Buch wird von vielen Seiten empfohlen, auch die Fachleute vom [Funkverein Iddaburg (HB9ID)](https://hb9id.ch){ target="_blank" rel="noopener" } sind davon überzeugt. Ich habe es angeschafft, aber noch nicht genau durchgearbeitet.
 
 Lutz Electronics empfiehlt die Technikbände von Moltrecht als Vorbereitung auf HB3 und auf HB9. Das ist die Empfehlung des Händlers, auf den Büchern selbst steht es nicht. Als Ergänzung eignet sich ein zweites Buch:
 
@@ -46,7 +46,7 @@ Zum Nachschlagen eignen sich ausserdem «Dezibel-Praxis» und «Die 100 wichtigs
 
 ## Kurse und Vereine
 
-- [Funkclub Idaburg (HB9ID)](https://hb9id.ch){ target="_blank" rel="noopener" }: Referenz für die HB3- und HB9-Kurse dieses Lehrwerks. Kursangebot und Termine stehen dort.
+- [Funkverein Iddaburg (HB9ID)](https://hb9id.ch){ target="_blank" rel="noopener" }: Referenz für die HB3- und HB9-Kurse dieses Lehrwerks. Kursangebot und Termine stehen dort.
 - [Funk Club Hauenstein (HB9BC)](https://www.hb9bc.ch/amateurfunk-kurse/){ target="_blank" rel="noopener" }: Kurse für HB3, HB9 und den Umstieg von HB3 auf HB9, überwiegend online mit einzelnen Treffen. Preise und Termine stehen dort.
 - [HB9ZZ an der ETH Zürich](https://hb9zz.ethz.ch/de/afu-pruefung){ target="_blank" rel="noopener" }: Kurse und Prüfungsinformationen
 - [Lutz Electronics, Ausbildungskurse](https://lutz-electronics.ch/aus-und-weiterbildung/ausbildungskurse-hb9hb3/){ target="_blank" rel="noopener" }: Übersicht über Kursanbieter, zum Beispiel den Funkamateurclub Basel, und Einführungs-Workshops
@@ -71,7 +71,7 @@ Videos, Mathematik zum Üben und weitere Hilfen stehen auf [Lernvideos und Nachs
 
 ## Dank
 
-Ich danke dem **[Funkclub Idaburg (HB9ID)](https://hb9id.ch){ target="_blank" rel="noopener" }** und allen Instruktorinnen und Instruktoren von Herzen. Sie führen ihre Kurse mit grosser Kompetenz und Herzblut. Danke für die Zeit, das Wissen und die Hilfe.
+Ich danke dem **[Funkverein Iddaburg (HB9ID)](https://hb9id.ch){ target="_blank" rel="noopener" }** und allen Instruktorinnen und Instruktoren von Herzen. Sie führen ihre Kurse mit grosser Kompetenz und Herzblut. Danke für die Zeit, das Wissen und die Hilfe.
 
 *Marcel Sauder*
 
