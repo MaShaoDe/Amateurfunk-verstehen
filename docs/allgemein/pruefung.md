@@ -40,6 +40,9 @@ Wer einem Amateurfunkverein beitritt, kann mit dem Vereinsrufzeichen funken und 
 
 Die Prüfung findet beim BAKOM in Biel/Bienne statt, am häufigsten digital auf einem Tablet. Einige Kurse bieten einen Prüfungstermin direkt nach dem Kurs an.
 
+!!! tip "Kurs besuchen"
+    Der [Funkclub Idaburg (HB9ID)](https://hb9id.ch){ target="_blank" rel="noopener" } bietet HB3- und HB9-Kurse an, sehr erfolgreich. Ein ganzes Team hochkompetenter Amateurfunker unterrichtet dort didaktisch exzellent. Das ist meine Erfahrung und meine Empfehlung. Kursangebot und Termine stehen auf der Seite des Clubs.
+
 ## Taschenrechner
 
 Erlaubt ist ein **nicht programmierbarer** Taschenrechner. Programmierbare Rechner und der Rechner im Smartphone sind seit dem 1.1.2025 nicht mehr erlaubt, Handys gibst du vor der Prüfung ab. Du brauchst keinen teuren.
