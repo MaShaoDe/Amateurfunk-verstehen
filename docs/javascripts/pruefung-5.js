@@ -75,34 +75,52 @@
     return rz(g)();
   }
 
+  var STARTSEITE = "pruefungssimulator.html";
+
   function init() {
     var root = document.getElementById("pruefsim");
     if (!root || root.getAttribute("data-init")) return;
     root.setAttribute("data-init", "1");
-    var sc = document.querySelector('script[src*="pruefung-3.js"]');
-    var url = sc ? sc.src.replace("pruefung-3.js", "pruefung-fragen.json") : "";
-    fetch(url).then(function (r) { return r.json(); }).then(function (d) { daten = d; start(root); })
-      .catch(function () { root.innerHTML = "<p>Die Fragen konnten nicht geladen werden.</p>"; });
+    var sc = document.querySelector('script[src*="pruefung-5.js"]');
+    var url = sc ? sc.src.replace("pruefung-5.js", "pruefung-fragen.json") : "";
+    fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+      daten = d;
+      if (root.getAttribute("data-fenster")) {
+        var qs = new URLSearchParams(window.location.search);
+        var lv = qs.get("s") === "hb9" ? "hb9" : "hb3", n = parseInt(qs.get("n"), 10) === 20 ? 20 : SOLL;
+        lauf(root, lv, n);
+      } else start(root);
+    }).catch(function () { root.innerHTML = "<p>Die Fragen konnten nicht geladen werden.</p>"; });
   }
 
+  /* Startseite im normalen Layout: Auswahl und Knopf, der das Prüfungsfenster öffnet */
   function start(root) {
     root.innerHTML = '<form class="ps-form"><fieldset><legend>Stufe</legend>' +
       '<label><input type="radio" name="ps" value="hb3" checked> HB3</label> ' +
       '<label><input type="radio" name="ps" value="hb9"> HB9</label></fieldset>' +
-      '<p id="ps-info"></p><button class="md-button md-button--primary" type="submit">Simulation starten</button></form>';
+      '<fieldset><legend>Umfang</legend><label><input type="radio" name="pn" value="40" checked> Volle Prüfung (40 Fragen, volle Zeit)</label><br>' +
+      '<label><input type="radio" name="pn" value="20"> Kurz (20 Fragen, halbe Zeit)</label></fieldset>' +
+      '<p id="ps-info"></p><button class="md-button md-button--primary" type="submit">Simulation starten</button>' +
+      '<p class="ps-hinweis"><small>Die Prüfung öffnet sich in einem neuen Fenster. Falls nichts passiert, erlaube im Browser Pop-ups für diese Seite und klicke nochmals.</small></p></form>';
     var form = root.querySelector("form");
+    function wahl() { return { s: form.querySelector('input[name="ps"]:checked').value, n: parseInt(form.querySelector('input[name="pn"]:checked').value, 10) }; }
     function info() {
-      var lv = form.querySelector("input:checked").value;
-      document.getElementById("ps-info").textContent = SOLL + " Fragen, " + DAUER[lv] + " Minuten. Bestehensgrenze " + BESTEHEN + " %. Pool: " + daten[lv].length + " feste Fragen plus unbegrenzt viele Rechen- und Bänderfragen, bunt gemischt." +
-        " Dauer, Fragenzahl und Bestehensgrenze sind Annahmen.";
+      var w = wahl();
+      document.getElementById("ps-info").textContent = w.n + " Fragen, " + Math.round(DAUER[w.s] * w.n / SOLL) + " Minuten. Bestehensgrenze " + BESTEHEN + " %. Die Fragen sind bunt gemischt (Pool: " + daten[w.s].length + " feste Fragen plus unbegrenzt viele Rechen- und Bänderfragen). Dauer, Fragenzahl und Bestehensgrenze sind Annahmen.";
     }
     form.querySelectorAll("input").forEach(function (i) { i.addEventListener("change", info); });
     info();
-    form.addEventListener("submit", function (e) { e.preventDefault(); lauf(root, form.querySelector("input:checked").value); });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var w = wahl(), u = "pruefung-fenster.html?s=" + w.s + "&n=" + w.n;
+      var win = window.open(u, "pruefung", "popup=yes,width=1180,height=860");
+      if (!win) window.location.href = u;
+    });
   }
 
-  function lauf(root, lv) {
-    var n = SOLL, gen = Math.round(n * 0.35), pool = mischen(daten[lv].slice()), sel = [], seen = {};
+  /* Prüfungsfenster */
+  function lauf(root, lv, n) {
+    var gen = Math.round(n * 0.35), pool = mischen(daten[lv].slice()), sel = [], seen = {};
     function nimm(f) { if (!seen[f.q]) { seen[f.q] = 1; sel.push(f); } }
     for (var gi = 0; gi < 300 && sel.length < gen; gi++) nimm(genera(lv));
     for (var pi = 0; pi < pool.length && sel.length < n; pi++) nimm(pool[pi]);
@@ -112,43 +130,61 @@
       if (!fest) mischen(idx);
       return { q: f.q, o: idx.map(function (i) { return f.o[i]; }), a: idx.indexOf(f.a), e: f.e, g: -1, m: false, k: -2 };
     });
-    var total = DAUER[lv] * 60, t0 = Date.now(), pos = 0, fertig = false, timer, dauer = 0;
+    var total = Math.round(DAUER[lv] * n / SOLL) * 60, t0 = Date.now(), pos = 0, fertig = false, timer, dauer = 0;
+    var titel = "Prüfungssimulation " + lv.toUpperCase() + " · " + n + " Fragen";
+    document.title = titel;
+    var ZEIT = '<span class="ps-zeit" id="ps-zeit"></span>';
 
     function rest() { return total - (Date.now() - t0) / 1000; }
-    function stat() {
+    function tick() { var z = document.getElementById("ps-zeit"); if (z) { z.textContent = mmss(rest()); z.className = "ps-zeit" + (rest() < 300 ? " ps-knapp" : ""); } }
+    function rahmen(inhalt, fuss, modus) {
       var bea = fs.filter(function (x) { return x.g >= 0; }).length, vor = fs.filter(function (x) { return x.m; }).length;
-      return '<div class="ps-status" id="ps-status"><span>Frage ' + (pos + 1) + "/" + n + "</span><span>Beantwortet " + bea + "</span><span>Vorgemerkt " + vor + '</span><span class="ps-zeit" id="ps-zeit">' + mmss(rest()) + "</span></div>";
+      var h = '<div class="ps-ident"><span class="ps-logo">Amateurfunk verstehen</span><span>' + titel + "</span></div>";
+      h += '<div class="ps-titel"><div class="ps-tl">' + (modus === "frage" ? "Frage " + (pos + 1) + " von " + n : modus === "uebersicht" ? "Übersicht" : modus === "korrektur" ? "Nochmals beurteilen" : "Abschluss") + "</div>";
+      if (modus === "frage" || modus === "uebersicht") h += '<div class="ps-tm"><span>Beantwortet ' + bea + "/" + n + "</span><span>Vorgemerkt " + vor + "</span></div><div class=\"ps-tr\">" + ZEIT + "</div>";
+      h += '</div><div class="ps-balken"><div style="width:' + Math.round(100 * bea / n) + '%"></div></div>';
+      h += '<main class="ps-main">' + inhalt + "</main>";
+      if (fuss) h += '<footer class="ps-fuss">' + fuss + "</footer>";
+      root.innerHTML = h; window.scrollTo(0, 0); tick();
     }
-    function top() { var h = document.querySelector(".md-header"); var s = document.getElementById("ps-status"); if (h && s) s.style.top = Math.round(h.getBoundingClientRect().bottom) + "px"; }
-    function tick() { var z = document.getElementById("ps-zeit"); if (z) z.textContent = mmss(rest()); }
+    function abbrechen() {
+      if (!window.confirm("Simulation abbrechen? Dein Stand geht verloren.")) return;
+      clearInterval(timer);
+      if (window.opener && !window.opener.closed) window.close(); else window.location.href = STARTSEITE;
+      setTimeout(function () { window.location.href = STARTSEITE; }, 300);
+    }
 
     function frage() {
-      var f = fs[pos], h = stat() + '<p class="ps-frage">' + (pos + 1) + ". " + esc(f.q) + "</p>";
-      f.o.forEach(function (o, i) { h += '<label class="ps-opt"><input type="radio" name="a" value="' + i + '"' + (f.g === i ? " checked" : "") + "> " + "ABCD"[i] + ") " + esc(o) + "</label>"; });
-      h += '<p class="ps-nav"><button class="md-button" id="ps-zu">Zurück</button> <button class="md-button" id="ps-vor">Weiter</button> ' +
-        '<button class="md-button ps-merk' + (f.m ? " ps-gemerkt" : "") + '" id="ps-merk">' + (f.m ? "Vormerkung aufheben" : "Frage vormerken") + '</button> <button class="md-button md-button--primary" id="ps-uebers">Übersicht</button></p>';
-      root.innerHTML = h; top();
-      root.querySelectorAll('input[name="a"]').forEach(function (r) { r.addEventListener("change", function () { f.g = parseInt(r.value, 10); stat0(); }); });
-      function stat0() { var s = document.getElementById("ps-status"); if (s) { var tmp = document.createElement("div"); tmp.innerHTML = stat(); s.innerHTML = tmp.firstChild.innerHTML; top(); } }
+      var f = fs[pos], h = '<div class="ps-box"><p class="ps-q">' + esc(f.q) + '</p><div class="ps-antworten">';
+      f.o.forEach(function (o, i) { h += '<label class="ps-opt' + (f.g === i ? " ps-gew" : "") + '"><input type="radio" name="a" value="' + i + '"' + (f.g === i ? " checked" : "") + '><span class="ps-ring"></span><span>' + esc(o) + "</span></label>"; });
+      h += "</div></div>";
+      var fuss = '<button class="ps-btn" id="ps-zu"' + (pos === 0 ? " disabled" : "") + '>Zurück</button><button class="ps-btn ps-merk' + (f.m ? " ps-gemerkt" : "") + '" id="ps-merk">' + (f.m ? "Vormerkung aufheben" : "Vormerken") + '</button><button class="ps-btn" id="ps-uebers">Übersicht</button><button class="ps-btn ps-hell" id="ps-abbr">Abbrechen</button><button class="ps-btn" id="ps-vor">' + (pos === n - 1 ? "Zur Übersicht" : "Überspringen") + "</button>";
+      rahmen(h, fuss, "frage");
+      root.querySelectorAll('input[name="a"]').forEach(function (r) { r.addEventListener("change", function () {
+        f.g = parseInt(r.value, 10);
+        root.querySelectorAll(".ps-opt").forEach(function (l) { l.classList.remove("ps-gew"); }); r.closest(".ps-opt").classList.add("ps-gew");
+        setTimeout(function () { if (pos < n - 1) { pos++; frage(); } else uebersicht(); }, 260);
+      }); });
       document.getElementById("ps-zu").onclick = function () { if (pos > 0) { pos--; frage(); } };
       document.getElementById("ps-vor").onclick = function () { if (pos < n - 1) { pos++; frage(); } else uebersicht(); };
       document.getElementById("ps-merk").onclick = function () { f.m = !f.m; frage(); };
       document.getElementById("ps-uebers").onclick = uebersicht;
+      document.getElementById("ps-abbr").onclick = abbrechen;
     }
 
     function uebersicht() {
       var vor = fs.filter(function (x) { return x.m; }).length, offen = fs.filter(function (x) { return x.g < 0; }).length;
-      var h = stat() + "<h2>Übersicht</h2><p>Grün: beantwortet. Gelb: vorgemerkt, noch nicht endgültig entschieden. Grau: unbeantwortet.</p><p class=\"ps-raster\">";
+      var h = '<p class="ps-leg"><span class="ps-pt ps-ok"></span> beantwortet <span class="ps-pt ps-vm"></span> vorgemerkt <span class="ps-pt ps-leer"></span> unbeantwortet</p><div class="ps-raster">';
       fs.forEach(function (x, i) { h += '<button class="ps-nr ' + (x.m ? "ps-vm" : x.g >= 0 ? "ps-ok" : "ps-leer") + '" data-i="' + i + '">' + (i + 1) + "</button>"; });
-      h += "</p>";
-      if (vor) h += '<p><button class="md-button" id="ps-zvm">Vorgemerkte ansehen (' + vor + ")</button> ";
-      else h += "<p>";
-      if (offen) h += '<button class="md-button" id="ps-zoff">Unbeantwortete ansehen (' + offen + ")</button> ";
-      h += '<button class="md-button md-button--primary" id="ps-ende">Abgeben</button></p>';
-      root.innerHTML = h; top();
+      h += "</div>";
+      var fuss = (vor ? '<button class="ps-btn" id="ps-zvm">Vorgemerkte ansehen (' + vor + ")</button>" : "") + (offen ? '<button class="ps-btn" id="ps-zoff">Unbeantwortete ansehen (' + offen + ")</button>" : "") +
+        '<button class="ps-btn" id="ps-zf">Zurück zur Frage</button><button class="ps-btn ps-hell" id="ps-abbr">Abbrechen</button><button class="ps-btn ps-haupt" id="ps-ende">Abgeben</button>';
+      rahmen(h, fuss, "uebersicht");
       root.querySelectorAll(".ps-nr").forEach(function (b) { b.onclick = function () { pos = parseInt(b.getAttribute("data-i"), 10); frage(); }; });
       var zv = document.getElementById("ps-zvm"); if (zv) zv.onclick = function () { pos = fs.findIndex(function (x) { return x.m; }); frage(); };
       var zo = document.getElementById("ps-zoff"); if (zo) zo.onclick = function () { pos = fs.findIndex(function (x) { return x.g < 0; }); frage(); };
+      document.getElementById("ps-zf").onclick = frage;
+      document.getElementById("ps-abbr").onclick = abbrechen;
       document.getElementById("ps-ende").onclick = function () {
         var m = [];
         if (offen) m.push(offen + " unbeantwortet");
@@ -162,31 +198,32 @@
       if (!fertig) { fertig = true; clearInterval(timer); dauer = Math.min(total, (Date.now() - t0) / 1000); }
       var ok1 = fs.filter(function (x) { return x.g === x.a; }).length, ok2 = punkte(), p1 = Math.round(100 * ok1 / n), p2 = Math.round(100 * ok2 / n);
       var falsch = fs.filter(function (x) { return (x.k !== -2 ? x.k : x.g) !== x.a; });
-      var h = "<h2>Abschluss</h2>";
-      h += '<p class="ps-res ' + (p1 >= BESTEHEN ? "ps-richtig" : "ps-falsch") + '"><strong>' + (p1 >= BESTEHEN ? "Bestanden" : "Nicht bestanden") + "</strong><br>" + ok1 + " von " + n + " richtig (" + p1 + " %), " + (n - ok1) + " falsch (" + (100 - p1) + " % Fehler).<br>Zeit: " + mmss(dauer) + " von " + mmss(total) + " Minuten. Bestehensgrenze: " + BESTEHEN + " % (Annahme).</p>";
-      if (ok2 !== ok1) h += "<p>Nach deiner Korrektur: <strong>" + ok2 + " von " + n + " richtig (" + p2 + " %)</strong>. Das zählt nur zum Üben, nicht zur Prüfung.</p>";
-      h += '<div class="admonition note"><p class="admonition-title">Einordnung</p><p>Das ist eine spekulative Simulation. Anders als in der echten Prüfung siehst du hier danach, was falsch war.</p></div>';
+      var h = '<div class="ps-karte ps-res ' + (p1 >= BESTEHEN ? "ps-richtig" : "ps-falsch") + '"><strong class="ps-gross">' + (p1 >= BESTEHEN ? "Bestanden" : "Nicht bestanden") + "</strong>" + ok1 + " von " + n + " richtig (" + p1 + " %), " + (n - ok1) + " falsch (" + (100 - p1) + " % Fehler).<br>Zeit: " + mmss(dauer) + " von " + mmss(total) + " Minuten. Bestehensgrenze: " + BESTEHEN + " % (Annahme).</div>";
+      if (ok2 !== ok1) h += '<p class="ps-korrres">Nach deiner Korrektur: <strong>' + ok2 + " von " + n + " richtig (" + p2 + " %)</strong>. Das zählt nur zum Üben.</p>";
+      h += '<p class="ps-hinw">Spekulative Simulation. Anders als in der echten Prüfung siehst du hier danach, was falsch war.</p>';
       if (falsch.length) {
-        h += "<h3>Falsch oder unbeantwortet (" + falsch.length + ")</h3><ol class=\"ps-rev\">";
-        falsch.forEach(function (x) { var g = x.k !== -2 ? x.k : x.g; h += '<li class="ps-falsch"><strong>' + esc(x.q) + "</strong><br>Deine Antwort: " + (g < 0 ? "keine" : "ABCD"[g] + ") " + esc(x.o[g])) + "</li>"; });
-        h += '</ol><p><button class="md-button md-button--primary" id="ps-korr">Diese nochmals beurteilen</button> <button class="md-button" id="ps-lsg">Lösungen mit Erklärung</button></p>';
-      } else h += "<p><strong>Alles richtig.</strong></p>";
-      h += '<p><button class="md-button" id="ps-neu">Neue Serie starten</button></p>';
-      root.innerHTML = h; window.scrollTo(0, 0);
+        h += "<h2>Falsch oder unbeantwortet (" + falsch.length + ")</h2><ol class=\"ps-rev\">";
+        falsch.forEach(function (x) { var g = x.k !== -2 ? x.k : x.g; h += '<li class="ps-karte"><strong>' + esc(x.q) + "</strong><br>Deine Antwort: " + (g < 0 ? "keine" : "ABCD"[g] + ") " + esc(x.o[g])) + "</li>"; });
+        h += "</ol>";
+      } else h += "<h2>Alles richtig</h2>";
+      var fuss = (falsch.length ? '<button class="ps-btn ps-haupt" id="ps-korr">Diese nochmals beurteilen</button><button class="ps-btn" id="ps-lsg">Lösungen mit Erklärung</button>' : "") +
+        '<button class="ps-btn" id="ps-neu">Neue Serie</button><button class="ps-btn ps-hell" id="ps-zu2">Fenster schliessen</button>';
+      rahmen(h, fuss, "ende");
       var kb = document.getElementById("ps-korr"); if (kb) kb.onclick = function () { korrektur(falsch); };
       var lb = document.getElementById("ps-lsg"); if (lb) lb.onclick = function () { loesungen(falsch); };
-      document.getElementById("ps-neu").onclick = function () { start(root); window.scrollTo(0, 0); };
+      document.getElementById("ps-neu").onclick = function () { window.location.reload(); };
+      document.getElementById("ps-zu2").onclick = function () { if (window.opener && !window.opener.closed) window.close(); else window.location.href = STARTSEITE; setTimeout(function () { window.location.href = STARTSEITE; }, 300); };
     }
 
     function korrektur(liste) {
-      var h = "<h2>Nochmals beurteilen</h2><p>Hier gibt es kein Zeitlimit. Wähle neu und prüfe.</p>";
+      var h = '<p class="ps-hinw">Hier gibt es kein Zeitlimit. Wähle neu und prüfe.</p>';
       liste.forEach(function (x, qi) {
-        h += '<div class="ps-kq"><p class="ps-frage">' + (qi + 1) + ". " + esc(x.q) + "</p>";
-        x.o.forEach(function (o, i) { h += '<label class="ps-opt"><input type="radio" name="k' + qi + '" value="' + i + '"> ' + "ABCD"[i] + ") " + esc(o) + "</label>"; });
-        h += "</div>";
+        h += '<div class="ps-box ps-kq"><p class="ps-q">' + esc(x.q) + '</p><div class="ps-antworten">';
+        x.o.forEach(function (o, i) { h += '<label class="ps-opt"><input type="radio" name="k' + qi + '" value="' + i + '"><span class="ps-ring"></span><span>' + esc(o) + "</span></label>"; });
+        h += "</div></div>";
       });
-      h += '<p><button class="md-button md-button--primary" id="ps-pruef">Prüfen</button> <button class="md-button" id="ps-zab">Zurück zur Abschlussseite</button></p>';
-      root.innerHTML = h; window.scrollTo(0, 0);
+      rahmen(h, '<button class="ps-btn" id="ps-zab">Zurück zur Abschlussseite</button><button class="ps-btn ps-haupt" id="ps-pruef">Prüfen</button>', "korrektur");
+      root.querySelectorAll(".ps-opt input").forEach(function (r) { r.addEventListener("change", function () { r.closest(".ps-antworten").querySelectorAll(".ps-opt").forEach(function (l) { l.classList.remove("ps-gew"); }); r.closest(".ps-opt").classList.add("ps-gew"); }); });
       document.getElementById("ps-zab").onclick = ende;
       document.getElementById("ps-pruef").onclick = function () {
         liste.forEach(function (x, qi) { var c = root.querySelector('input[name="k' + qi + '"]:checked'); if (c) x.k = parseInt(c.value, 10); });
@@ -195,10 +232,10 @@
     }
 
     function loesungen(liste) {
-      var h = "<h2>Lösungen</h2><ol class=\"ps-rev\">";
-      liste.forEach(function (x) { h += '<li><strong>' + esc(x.q) + "</strong><br>Richtig: " + "ABCD"[x.a] + ") " + esc(x.o[x.a]) + "<br><em>" + esc(x.e) + "</em></li>"; });
-      root.innerHTML = h + '</ol><p><button class="md-button" id="ps-zab">Zurück zur Abschlussseite</button></p>';
-      window.scrollTo(0, 0); document.getElementById("ps-zab").onclick = ende;
+      var h = '<ol class="ps-rev">';
+      liste.forEach(function (x) { h += '<li class="ps-karte"><strong>' + esc(x.q) + "</strong><br>Richtig: " + "ABCD"[x.a] + ") " + esc(x.o[x.a]) + "<br><em>" + esc(x.e) + "</em></li>"; });
+      rahmen(h + "</ol>", '<button class="ps-btn ps-haupt" id="ps-zab">Zurück zur Abschlussseite</button>', "korrektur");
+      document.getElementById("ps-zab").onclick = ende;
     }
 
     timer = setInterval(function () { if (rest() <= 0) ende(); else tick(); }, 1000);
