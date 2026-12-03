@@ -32,4 +32,4 @@ Hier übst du das Rechnen, bis es sitzt. Du wählst die Themen, die Werkstatt er
 <div id="training"></div>
 
 !!! note "Hinweis"
-    Die Aufgaben sind frei erzeugt und haben keinen Bezug zu den echten Prüfungsfragen des BAKOM. Gerundet wird auf drei gültige Ziffern. Alles läuft in deinem Browser, es wird nichts gespeichert oder gesendet.
+    Die Aufgaben sind frei erzeugt und haben keinen Bezug zu den echten Prüfungsfragen des BAKOM. Gerundet wird auf 2 Stellen nach dem Komma. Alles läuft in deinem Browser, es wird nichts gespeichert oder gesendet.

@@ -14,6 +14,7 @@
   function rnd(n) { return Math.floor(rng() * n); }
   function pick(a) { return a[rnd(a.length)]; }
   function sig(x, n) { return x === 0 ? 0 : parseFloat(x.toPrecision(n)); }
+  function r2(x) { return Math.round((x + Number.EPSILON) * 100) / 100; }
   function comma(s) { return String(s).replace(".", ","); }
   function group(s) {
     var p = s.split(","); var i = p[0].replace(/\s/g, "");
@@ -31,11 +32,11 @@
     if (x === 0) return "0" + NB + u;
     var e = Math.floor(Math.log10(Math.abs(x)) / 3) * 3;
     e = Math.max(-12, Math.min(9, e));
-    var m = sig(x / Math.pow(10, e), 3);
-    if (Math.abs(m) >= 1000 && e < 9) { m = sig(m / 1000, 3); e += 3; }
+    var m = r2(x / Math.pow(10, e));
+    if (Math.abs(m) >= 1000 && e < 9) { m = r2(m / 1000); e += 3; }
     return group(comma(String(m))) + NB + PRE[e] + u;
   }
-  function g3(x) { return group(comma(String(sig(x, 3)))); }
+  function g3(x) { return group(comma(String(r2(x)))); }
   var SUP = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "-": "⁻" };
   function sup(n) { return String(n).split("").map(function (c) { return SUP[c]; }).join(""); }
 
@@ -166,8 +167,8 @@
     }
     var t2 = rnd(4);
     var ratio = pick([1.5, 2.5, 5, 8, 20, 50, 200, 500, 2000]);
-    if (t2 === 0) return T("Ein Verstärker erhöht die Leistung um den Faktor " + comma(String(ratio)) + ". Wie viel dB sind das?", "dB = 10 · log(P2 / P1) = 10 · log(" + comma(String(ratio)) + ") = <b>" + comma(String(sig(10 * Math.log10(ratio), 3))) + NB + "dB</b>");
-    if (t2 === 1) return T("Die Spannung steigt um den Faktor " + comma(String(ratio)) + ". Wie viel dB sind das?", "dB = 20 · log(U2 / U1) = 20 · log(" + comma(String(ratio)) + ") = <b>" + comma(String(sig(20 * Math.log10(ratio), 3))) + NB + "dB</b>");
+    if (t2 === 0) return T("Ein Verstärker erhöht die Leistung um den Faktor " + comma(String(ratio)) + ". Wie viel dB sind das?", "dB = 10 · log(P2 / P1) = 10 · log(" + comma(String(ratio)) + ") = <b>" + comma(String(r2(10 * Math.log10(ratio)))) + NB + "dB</b>");
+    if (t2 === 1) return T("Die Spannung steigt um den Faktor " + comma(String(ratio)) + ". Wie viel dB sind das?", "dB = 20 · log(U2 / U1) = 20 · log(" + comma(String(ratio)) + ") = <b>" + comma(String(r2(20 * Math.log10(ratio)))) + NB + "dB</b>");
     var x = pick([1, 2, 5, 7, 12, 15, 17, 23]);
     if (t2 === 2) return T(x + NB + "dB Verstärkung: Um welchen Leistungsfaktor wächst die Leistung?", "Faktor = 10^(dB / 10) = 10^(" + x + " / 10) = <b>" + g3(Math.pow(10, x / 10)) + "</b>");
     return T(x + NB + "dB: Um welchen Spannungsfaktor wächst die Spannung?", "Faktor = 10^(dB / 20) = 10^(" + x + " / 20) = <b>" + g3(Math.pow(10, x / 20)) + "</b>");
@@ -278,7 +279,7 @@
       var st = document.querySelector(".autor-fuss small");
       var kopf = '<div class="tr-id"><img src="../assets/images/favicon.png" alt="" width="40" height="40"><div><strong>Amateurfunk verstehen</strong><br>Lernen für HB3 und HB9 (Schweiz)<br><small>' + (st ? st.textContent.trim().replace(/\s+/g, " ") : "") + "</small></div></div>";
       if (mode !== "bild") h = kopf + h;
-      h += '<p class="tr-hinweis">Übungsblatt aus dem Lehrwerk. Auf drei gültige Ziffern gerundet. Die Aufgaben sind frei erzeugt und haben keinen Bezug zu den echten Prüfungsfragen des BAKOM.</p>';
+      h += '<p class="tr-hinweis">Übungsblatt aus dem Lehrwerk. Gerundet auf 2 Stellen nach dem Komma. Die Aufgaben sind frei erzeugt und haben keinen Bezug zu den echten Prüfungsfragen des BAKOM.</p>';
       if (mode === "druck") {
         h += '<p class="tr-kopf">Name: ______________________ &nbsp; Datum: ______________</p>';
         h += '<table class="tr-blatt"><tbody>';
