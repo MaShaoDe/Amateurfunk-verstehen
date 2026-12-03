@@ -303,15 +303,24 @@
       h += '<p class="tr-knoepfe">';
       if (mode === "bild") {
         h += '<button type="button" class="md-button" id="tr-neu">Noch ein Blatt</button> ';
-        h += '<a class="md-button" href="' + link(c, seed, "druck") + '">Zum Ausdrucken (ohne Lösungen)</a> ';
-        h += '<a class="md-button" href="' + link(c, seed, "loesung") + '">Lösungsblatt zum Ausdrucken</a>';
+        h += '<a class="md-button tr-mode" data-mode="druck" href="' + link(c, seed, "druck") + '">Zum Ausdrucken (ohne Lösungen)</a> ';
+        h += '<a class="md-button tr-mode" data-mode="loesung" href="' + link(c, seed, "loesung") + '">Lösungsblatt zum Ausdrucken</a>';
       } else {
         h += '<button type="button" class="md-button" onclick="window.print()">Drucken oder als PDF speichern</button> ';
-        if (mode === "druck") h += '<a class="md-button" href="' + link(c, seed, "loesung") + '">Lösungsblatt zu diesem Blatt</a> ';
-        h += '<a class="md-button" href="' + link(c, seed, "bild") + '">Am Bildschirm</a>';
+        if (mode === "druck") h += '<a class="md-button tr-mode" data-mode="loesung" href="' + link(c, seed, "loesung") + '">Lösungsblatt zu diesem Blatt</a> ';
+        h += '<a class="md-button tr-mode" data-mode="bild" href="' + link(c, seed, "bild") + '">Am Bildschirm</a>';
       }
       h += "</p>";
       out.innerHTML = h;
+      out.querySelectorAll("a.tr-mode").forEach(function (a) {
+        a.addEventListener("click", function (ev) {
+          ev.preventDefault(); ev.stopPropagation();
+          var m = a.getAttribute("data-mode");
+          try { window.history.replaceState(window.history.state, "", a.getAttribute("href")); } catch (e) {}
+          zeige(c, seed, m);
+          window.scrollTo(0, 0);
+        });
+      });
       var neu = document.getElementById("tr-neu");
       if (neu) neu.addEventListener("click", function () { zeige(aktuell(), Math.floor(Math.random() * 90000) + 10000, "bild"); });
       root.setAttribute("data-mode", mode);
