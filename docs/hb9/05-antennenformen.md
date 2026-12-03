@@ -1807,6 +1807,9 @@ Für HB9 sollte zusätzlich sicher verstanden werden:
 
 Impedanz, Anpassung und SWR folgen in Kapitel 6.
 
+!!! tip "Noch mehr üben?"
+    Zu diesem Thema (Dezibel) erzeugt dir die [Übungswerkstatt](../technik/uebungswerkstatt.md?s=hb9&t=db) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
+
 ## Das Wichtigste in 3 Sätzen
 
 - Ein Strahlungsdiagramm zeigt die Richtwirkung, und Gewinn entsteht nur durch Bündelung der vorhandenen Energie.

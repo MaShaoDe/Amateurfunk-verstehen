@@ -86,6 +86,9 @@ Gegenmittel: Eingangspegel oder Mikrofonverstärkung zurücknehmen und die Leist
 - 3 dB sind doppelte, 10 dB zehnfache Leistung, die dB werden addiert.
 - Übersteuerung verzerrt das Signal und erzeugt Oberwellen.
 
+!!! tip "Noch mehr üben?"
+    Zu diesem Thema (Dezibel) erzeugt dir die [Übungswerkstatt](../../technik/uebungswerkstatt.md?s=hb3&t=db) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
+
 **Weiter:** [Lektion 16: Oszillator und PLL](16-oszillator-und-pll.md)
 
 ---

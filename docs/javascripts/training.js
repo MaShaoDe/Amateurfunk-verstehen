@@ -318,6 +318,7 @@
     }
     form.addEventListener("submit", function (e) { e.preventDefault(); zeige(aktuell(), Math.floor(Math.random() * 90000) + 10000, "bild"); });
 
+    if (!qs.get("k") && qs.get("t")) { zeige(aktuell(), Math.floor(Math.random() * 90000) + 10000, "bild"); }
     if (qs.get("k")) {
       var cc = { s: level, t: (qs.get("t") || "").split(",").filter(Boolean), n: parseInt(qs.get("n"), 10) || 20 };
       var f = form.querySelector('input[name="n"][value="' + cc.n + '"]'); if (f) f.checked = true;

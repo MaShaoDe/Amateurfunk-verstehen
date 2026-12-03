@@ -127,6 +127,9 @@ Bei einem SWR bis etwa 1,5 : 1 ist meist alles in Ordnung. Wichtig ist, dass du 
 - Das SWR zeigt, wie gut die Anpassung ist, 1 : 1 ist ideal.
 - Kabel dämpfen, mehr bei hoher Frequenz und grosser Länge.
 
+!!! tip "Noch mehr üben?"
+    Zu diesem Thema (Frequenz und Wellenlänge, Dezibel) erzeugt dir die [Übungswerkstatt](../../technik/uebungswerkstatt.md?s=hb3&t=freq,db) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
+
 **Weiter:** [Lektion 23: Wie sich Funkwellen ausbreiten](23-ausbreitung.md)
 
 ---

@@ -1644,6 +1644,9 @@ Für HB9 kommen vertieftere Berechnungen und das Zusammenspiel der Bauteile in S
 
 Die dafür wichtigen Formeln sind in der BAKOM-Formelsammlung enthalten.
 
+!!! tip "Noch mehr üben?"
+    Zu diesem Thema (Blindwiderstand, Schwingkreis) erzeugt dir die [Übungswerkstatt](../technik/uebungswerkstatt.md?s=hb9&t=blind,schwing) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
+
 ## Das Wichtigste in 3 Sätzen
 
 - Der Kondensator speichert Energie im elektrischen Feld, die Spule im magnetischen Feld.

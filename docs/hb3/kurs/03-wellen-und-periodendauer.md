@@ -115,6 +115,9 @@ Die Wellenlänge kennst du aus Lektion 2: λ = 300 / f (f in MHz, λ in Metern).
 - Die Periodendauer ist die Zeit für eine Schwingung: T = 1 / f.
 - In einer Periode läuft die Welle genau eine Wellenlänge weit.
 
+!!! tip "Noch mehr üben?"
+    Zu diesem Thema (Frequenz und Wellenlänge) erzeugt dir die [Übungswerkstatt](../../technik/uebungswerkstatt.md?s=hb3&t=freq) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
+
 **Weiter:** [Lektion 4: Spannung, Strom und Widerstand](04-spannung-strom-widerstand.md)
 
 ---

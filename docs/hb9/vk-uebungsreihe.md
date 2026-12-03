@@ -685,6 +685,9 @@ Bestanden, wenn alle 20 Aufgaben ohne Nachschlagen gelöst werden. Danach direkt
 
     --8<-- "hb9-resultate.md:at"
 
+!!! tip "Noch mehr üben?"
+    In der [Übungswerkstatt](../technik/uebungswerkstatt.md?s=hb9&t=grund,prozent,si,umstellen) erzeugst du beliebig viele Aufgaben zu Grundrechenarten, Prozent, Vorsätzen und Formeln, mit Lösungen.
+
 ---
 
 *© 1984 bis 2026 Marcel Sauder aka FerienBSD. Lizenz: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Du darfst die Inhalte teilen und bearbeiten, wenn du den Urheber nennst.*

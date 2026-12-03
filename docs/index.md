@@ -39,7 +39,11 @@ Wähle deinen Weg:
 
 </div>
 
+!!! tip "Neu: Übungswerkstatt"
+    Rechnen üben, bis es sitzt: Die [Übungswerkstatt](technik/uebungswerkstatt.md) erzeugt dir beliebig viele Aufgaben mit Lösungen, am Bildschirm oder als Blatt zum Ausdrucken. Für HB3 und HB9.
+
 ## Gut zu wissen
+
 
 - [Wie das Lehrwerk entstand](allgemein/entstehung.md): die Geschichte seit 1984, von Karopapier bis KI
 - [Was ist Amateurfunk?](allgemein/was-ist-amateurfunk.md): was du damit machen kannst und wozu die Prüfung da ist

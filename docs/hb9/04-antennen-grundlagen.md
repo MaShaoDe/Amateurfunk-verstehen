@@ -1527,6 +1527,9 @@ Speiseleitungen folgen in Kapitel 7.
 
 Der praktische Antennenbau wird in Kapitel 13 zusammengeführt.
 
+!!! tip "Noch mehr üben?"
+    Zu diesem Thema (Frequenz und Wellenlänge) erzeugt dir die [Übungswerkstatt](../technik/uebungswerkstatt.md?s=hb9&t=freq) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
+
 ## Das Wichtigste in 3 Sätzen
 
 - Resonanz und Anpassung sind nicht dasselbe, und gute Anpassung beweist keine gute Abstrahlung.

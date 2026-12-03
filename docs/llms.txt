@@ -22,6 +22,8 @@ Das Lehrwerk besteht aus einem Kurs für HB3 mit 29 Lektionen und 18 Kapiteln f�
 
 ## Technisches
 
+- [Übungswerkstatt](https://www.sauder.ch/HAM-Radio/educ/lizkurs/technik/uebungswerkstatt.html): erzeugt beliebig viele Rechenaufgaben für HB3 und HB9 mit Lösungen und Druckblättern
+
 - [Technisches und Downloads](https://www.sauder.ch/HAM-Radio/educ/lizkurs/technik/index.html): Übungsblätter, Q-Codes, Buchstabieralphabet, Frequenztabelle
 
 ## Über das Projekt

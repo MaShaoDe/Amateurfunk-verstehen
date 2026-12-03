@@ -82,6 +82,9 @@ Das **Multimeter** misst Spannung, Strom und Widerstand. Es hat einen Wahlschalt
 - Ein Amperemeter nie parallel zu einer Spannungsquelle schalten.
 - Wattmeter, SWR-Meter und Kunstantenne gehören zur Station.
 
+!!! tip "Noch mehr üben?"
+    Zu diesem Thema (Ohmsches Gesetz) erzeugt dir die [Übungswerkstatt](../../technik/uebungswerkstatt.md?s=hb3&t=ohm) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
+
 **Weiter:** [Lektion 25: Störungen und EMV](25-stoerungen-emv.md)
 
 ---

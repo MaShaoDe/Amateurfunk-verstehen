@@ -9,6 +9,9 @@ description: "Das Lehrwerk für die Amateurfunkprüfung HB9: 18 Kapitel von den 
 
 Die HB9-Prüfung führt zur vollen Amateurfunkzulassung, auch CEPT-Lizenz genannt. Sie verlangt Technik, Betrieb und Vorschriften in der ganzen Tiefe.
 
+!!! tip "Rechnen üben"
+    In der [Übungswerkstatt](../technik/uebungswerkstatt.md?s=hb9) erzeugst du beliebig viele Aufgaben mit Lösungen, auch zum Ausdrucken.
+
 ## Wo startest du?
 
 <div class="grid cards" markdown>

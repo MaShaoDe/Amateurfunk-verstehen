@@ -123,6 +123,9 @@ Jeder Widerstand wird warm. Auf dem Gehäuse steht nicht, wie viel er aushält, 
 - Den Wert liest du am Farbcode ab: 2 Ziffern, Multiplikator, Toleranz.
 - Die Belastbarkeit in Watt muss grösser sein als die Leistung P = U · I.
 
+!!! tip "Noch mehr üben?"
+    Zu diesem Thema (Ohmsches Gesetz, Reihen- und Parallelschaltung) erzeugt dir die [Übungswerkstatt](../../technik/uebungswerkstatt.md?s=hb3&t=ohm,schaltung) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
+
 **Weiter:** [Lektion 9: Der Kondensator](09-kondensator.md)
 
 ---

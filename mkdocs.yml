@@ -146,6 +146,7 @@ nav:
           - Übungsfragen HB9: hb9/uebungsfragen-hb9.md
   - Technisches:
       - technik/index.md
+      - Übungswerkstatt: technik/uebungswerkstatt.md
       - Frequenztabelle: technik/uebungsblatt-frequenztabelle.md
       - Buchstabieralphabet: technik/uebungsblatt-buchstabieralphabet.md
       - Q-Codes für die Prüfung: technik/uebungsblatt-q-codes-pruefung.md
@@ -157,5 +158,5 @@ hooks:
   - hooks/stand.py
 
 extra:
-  version: "1.8"
+  version: "1.9"
   generator: false

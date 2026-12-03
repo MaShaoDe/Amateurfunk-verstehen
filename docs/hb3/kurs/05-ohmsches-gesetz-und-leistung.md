@@ -123,6 +123,9 @@ Die Einheit ist die **Wattsekunde (Ws)**, auch Joule genannt. Im Alltag nimmt ma
 
 Zum Üben gibt es das [Übungsblatt zu Spannung, Strom, Widerstand und Leistung](../../technik/uebungsblatt-spannung-strom-widerstand-leistung.md).
 
+!!! tip "Noch mehr üben?"
+    Zu diesem Thema (Ohmsches Gesetz, Leistung und Energie) erzeugt dir die [Übungswerkstatt](../../technik/uebungswerkstatt.md?s=hb3&t=ohm,leistung) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
+
 **Weiter:** [Lektion 6: Reihen- und Parallelschaltung](06-reihen-und-parallelschaltung.md)
 
 ---

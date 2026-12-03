@@ -148,6 +148,9 @@ Auf Akkus stehen zwei Angaben:
 
 Zum Üben gibt es das [Übungsblatt zu Spannung, Strom, Widerstand und Leistung](../../technik/uebungsblatt-spannung-strom-widerstand-leistung.md).
 
+!!! tip "Noch mehr üben?"
+    Zu diesem Thema (Reihen- und Parallelschaltung) erzeugt dir die [Übungswerkstatt](../../technik/uebungswerkstatt.md?s=hb3&t=schaltung) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
+
 **Weiter:** [Lektion 7: Gleichstrom und Wechselstrom](07-gleichstrom-und-wechselstrom.md)
 
 ---

@@ -85,6 +85,9 @@ Ein **Schaltnetzteil** arbeitet mit einer hohen Schaltfrequenz. Es ist viel klei
 - Das konventionelle Netzteil: Trafo, Gleichrichter, Siebung, Regler.
 - Das Schaltnetzteil ist klein und leicht, kann aber stören.
 
+!!! tip "Noch mehr üben?"
+    Zu diesem Thema (Transformator, Leistung und Energie) erzeugt dir die [Übungswerkstatt](../../technik/uebungswerkstatt.md?s=hb3&t=trafo,leistung) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
+
 **Weiter:** [Lektion 14: Schwingkreis und Filter](14-schwingkreis-und-filter.md)
 
 ---

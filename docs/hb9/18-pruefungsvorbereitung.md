@@ -1608,6 +1608,9 @@ Nach bestandener Prüfung beginnt der interessanteste Teil:
 
 **messen, bauen, hören, senden, experimentieren und weiterlernen.**
 
+!!! tip "Noch mehr üben?"
+    Zu diesem Thema (Grundrechenarten, Vorsätze und Zehnerpotenzen, Formeln umstellen) erzeugt dir die [Übungswerkstatt](../technik/uebungswerkstatt.md?s=hb9&t=grund,si,umstellen) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
+
 ## Das Wichtigste in 3 Sätzen
 
 - Die Formelsammlung des BAKOM ist erlaubt: Formeln erkennen und umstellen ist wichtiger als Auswendiglernen.

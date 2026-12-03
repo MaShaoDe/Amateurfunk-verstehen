@@ -905,6 +905,9 @@ Für HB9 sind zusätzlich vertieftere rechnerische Aufgaben zu erwarten, beispie
 
 Die dafür benötigten Grundformeln sind in der BAKOM-Formelsammlung enthalten.
 
+!!! tip "Noch mehr üben?"
+    Zu diesem Thema (Frequenz und Wellenlänge, Dezibel) erzeugt dir die [Übungswerkstatt](../technik/uebungswerkstatt.md?s=hb9&t=freq,db) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
+
 ## Das Wichtigste in 3 Sätzen
 
 - Eine Speiseleitung transportiert die HF-Energie, ihr Wellenwiderstand hängt vom Aufbau ab und nicht von der Länge.

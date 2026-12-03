@@ -25,6 +25,8 @@ Lern Vorschriften, Frequenztabelle und Rechnen so sicher, dass du sie ohne Nachd
 
 Du musst nicht alles der Reihe nach durcharbeiten. Wer schon einiges kennt, arbeitet parallel: heute eine Stunde Mathematik, morgen eine Lektion über Antennen, am Wochenende die Vorschriften. Fang mit dem an, was dir leichtfällt. Das gibt Schwung, und aus Schwung wird Routine.
 
+Rechnen sitzt nur durch Üben. Dafür gibt es die [Übungswerkstatt](../technik/uebungswerkstatt.md): beliebig viele Aufgaben mit Lösungen.
+
 Kurze, regelmässige Einheiten bringen mehr als ein langer Abend. Eine Stunde pro Tag oder zwei Stunden pro Woche sind ein guter Anfang.
 
 ## Taktik: Zeit ist ein Punkt

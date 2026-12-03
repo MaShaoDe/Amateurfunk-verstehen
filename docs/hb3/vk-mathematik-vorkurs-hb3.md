@@ -355,6 +355,9 @@ Wenn dies zuverlässig funktioniert, sollte keine weitere allgemeine Mathematik 
 
 Wer nach der HB3-Zulassung später auf HB9 aufsteigen möchte, findet die vertiefte Fassung im [HB9-Mathematik-Vorkurs](../hb9/vk-mathematik-vorkurs.md). Die dort zusätzlichen Abschnitte (Quadrat, Quadratwurzel, Kehrwerte, Logarithmen, Trigonometrie, Betrag) sind genau die Stellen, die für den Aufstieg zusätzlich gelernt werden müssen.
 
+!!! tip "Noch mehr üben?"
+    In der [Übungswerkstatt](../technik/uebungswerkstatt.md?s=hb3&t=grund,prozent,si,umstellen) erzeugst du beliebig viele Aufgaben zu Grundrechenarten, Prozent, Vorsätzen und Formeln, mit Lösungen.
+
 ---
 
 *© 1984 bis 2026 Marcel Sauder aka FerienBSD. Lizenz: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Du darfst die Inhalte teilen und bearbeiten, wenn du den Urheber nennst.*

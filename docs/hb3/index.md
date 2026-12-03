@@ -19,6 +19,8 @@ Die HB3-Prüfung ist der Einstieg in den Amateurfunk. Du darfst damit auf ausgew
 
 ## Das brauchst du für HB3
 
+- **Mehr Rechenaufgaben:** die [Übungswerkstatt](../technik/uebungswerkstatt.md?s=hb3) erzeugt dir beliebig viele Aufgaben mit Lösungen
+
 - **Mathematik-Vorkurs:** [Vorkurs HB3](vk-mathematik-vorkurs-hb3.md) und die [Übungsreihe HB3](vk-uebungsreihe-hb3.md) mit den [Resultaten](vk-uebungsreihe-hb3-resultate.md)
 - **Prüfungsthemen:** die [Lerncheckliste HB3](vk-lerncheckliste-hb3.md)
 - **Aussendungsarten:** das [Übungsblatt für HB3](uebungsblatt-aussendungsarten-hb3.md)

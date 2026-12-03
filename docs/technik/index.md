@@ -6,6 +6,9 @@ description: "Technisches zum Amateurfunk: Übungsblätter, Tabellen, Q-Codes, B
 
 Hier findest du Tabellen, Übungsblätter und Hilfsmittel. Sie gelten für HB3 und HB9.
 
+!!! tip "Übungswerkstatt"
+    Aufgaben zu Ohmschem Gesetz, Schaltungen, Dezibel, Schwingkreis und mehr, immer neu erzeugt, mit Lösungen und zum Ausdrucken: [zur Übungswerkstatt](uebungswerkstatt.md).
+
 ## Tabellen und Übungsblätter
 
 - [Frequenztabelle HB3 und HB9](uebungsblatt-frequenztabelle.md), mit PDF zum Ausdrucken

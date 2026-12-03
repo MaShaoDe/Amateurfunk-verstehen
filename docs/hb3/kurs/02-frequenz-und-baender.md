@@ -80,6 +80,9 @@ Die Namen sind also gerundet. Die genauen Frequenzen eines Bands stehen in der [
 - Zwischen kHz, MHz und GHz liegt immer der Faktor 1 000.
 - Der Bandname ist die gerundete Wellenlänge: λ = 300 / f (in MHz).
 
+!!! tip "Noch mehr üben?"
+    Zu diesem Thema (Frequenz und Wellenlänge, Vorsätze und Zehnerpotenzen) erzeugt dir die [Übungswerkstatt](../../technik/uebungswerkstatt.md?s=hb3&t=freq,si) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
+
 **Weiter:** [Lektion 3: Elektromagnetische Wellen und Periodendauer](03-wellen-und-periodendauer.md)
 
 ---

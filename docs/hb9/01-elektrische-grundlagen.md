@@ -2102,6 +2102,9 @@ Für HB9 sollte zusätzlich sicher beherrscht werden:
 
 Kondensatoren, Spulen, Blindwiderstände, Transformatoren und weiterführende Halbleiterschaltungen werden bewusst erst in Kapitel 11 behandelt.
 
+!!! tip "Noch mehr üben?"
+    Zu diesem Thema (Ohmsches Gesetz, Leistung und Energie, Reihen- und Parallelschaltung) erzeugt dir die [Übungswerkstatt](../technik/uebungswerkstatt.md?s=hb9&t=ohm,leistung,schaltung) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
+
 ## Das Wichtigste in 3 Sätzen
 
 - Spannung ist ein Potentialunterschied, Strom fliesst nur im geschlossenen Kreis, und das Ohmsche Gesetz lautet U = R · I.
