@@ -46,6 +46,7 @@ Zum Nachschlagen eignen sich ausserdem «Dezibel-Praxis» und «Die 100 wichtigs
 
 ## Kurse und Vereine
 
+- [Funkclub Idaburg (HB9ID)](https://hb9id.ch){ target="_blank" rel="noopener" }: Referenz für die HB3- und HB9-Kurse dieses Lehrwerks. Kursangebot und Termine stehen dort.
 - [Funk Club Hauenstein (HB9BC)](https://www.hb9bc.ch/amateurfunk-kurse/){ target="_blank" rel="noopener" }: Kurse für HB3, HB9 und den Umstieg von HB3 auf HB9, überwiegend online mit einzelnen Treffen. Preise und Termine stehen dort.
 - [HB9ZZ an der ETH Zürich](https://hb9zz.ethz.ch/de/afu-pruefung){ target="_blank" rel="noopener" }: Kurse und Prüfungsinformationen
 - [Lutz Electronics, Ausbildungskurse](https://lutz-electronics.ch/aus-und-weiterbildung/ausbildungskurse-hb9hb3/){ target="_blank" rel="noopener" }: Übersicht über Kursanbieter, zum Beispiel den Funkamateurclub Basel, und Einführungs-Workshops
