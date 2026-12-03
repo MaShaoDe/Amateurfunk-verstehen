@@ -71,10 +71,9 @@ Videos, Mathematik zum Üben und weitere Hilfen stehen auf [Lernvideos und Nachs
 
 ## Dank
 
-Mein Dank geht an den **[Funkclub Idaburg (HB9ID)](https://hb9id.ch){ target="_blank" rel="noopener" }**.
+Ich danke dem **[Funkclub Idaburg (HB9ID)](https://hb9id.ch){ target="_blank" rel="noopener" }** und allen Instruktorinnen und Instruktoren von Herzen. Sie führen ihre Kurse mit grosser Kompetenz und Herzblut. Danke für die Zeit, das Wissen und die Hilfe.
 
-!!! info "Offen"
-    Hier fehlt noch dein persönlicher Dank in eigenen Worten: wofür du dem Club dankst.
+*Marcel Sauder*
 
 ---
 
