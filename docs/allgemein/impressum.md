@@ -9,7 +9,6 @@ description: "Impressum und Datenschutz von Amateurfunk verstehen: Verantwortlic
 | Angabe | Inhalt |
 | --- | --- |
 | Name | Marcel Sauder |
-| Rufzeichen | HE9QCU |
 | Anschrift | Zürcherstrasse 270, 8500 Frauenfeld, Schweiz |
 | E-Mail | <span class="mailschutz" data-u="marcel" data-d="marcelsauder" data-t="ch">marcel (at) marcelsauder (punkt) ch</span> |
 
