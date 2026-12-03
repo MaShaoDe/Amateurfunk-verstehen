@@ -69,7 +69,7 @@ Bei Funkfrequenzen sind die Zeiten winzig. Darum gibt es wieder Vorsilben:
 | Einheit | Zeichen | Wert in Sekunden |
 | --- | --- | --- |
 | Millisekunde | ms | 0,001 |
-| Mikrosekunde | µs | 0,000 001 |
+| Mikrosekunde (µ gesprochen «My») | µs | 0,000 001 |
 | Nanosekunde | ns | 0,000 000 001 |
 
 !!! example "Beispiel"

@@ -40,7 +40,7 @@ Die **Frequenz** des Trägers ändert sich im Takt der NF. Die Höhe bleibt glei
 - Die belegte Bandbreite hängt vom Frequenzhub und von der NF-Frequenz ab. Für Schmalband-FM (Sprechfunk) sind Empfangsfilter mit etwa 12 bis 15 kHz üblich. Das ist nicht dasselbe wie der Kanalabstand.
 - Wenig empfindlich gegen Störungen, die die Höhe verändern, darum klare Wiedergabe
 - Üblich auf VHF und UHF, zum Beispiel über Relais (Repeater)
-- Der **Frequenzhub** Δf ist die Abweichung der Trägerfrequenz von der Mittenfrequenz. Er hängt von der Lautstärke ab, nicht von der Tonhöhe.
+- Der **Frequenzhub** Δf (Δ gesprochen «Delta», es steht für «Änderung») ist die Abweichung der Trägerfrequenz von der Mittenfrequenz. Er hängt von der Lautstärke ab, nicht von der Tonhöhe.
 - Die Bandbreite rechnest du näherungsweise nach **Carson**: B = 2 · (Δf + f<sub>NF</sub>). Die Formel steht in der BAKOM-Formelsammlung.
 
 !!! example "Beispiel Bandbreite"

@@ -30,6 +30,8 @@ In der Endstufe wird nicht alle zugeführte Energie zu Sendeleistung. Der Rest w
 
 $$\eta = \frac{P_{HF}}{P_{zu}}$$
 
+η (gesprochen «Eta») ist der Wirkungsgrad.
+
 !!! example "Beispiel"
     Eine Endstufe gibt 50 W HF ab und nimmt 100 W aus der Stromversorgung auf.
 

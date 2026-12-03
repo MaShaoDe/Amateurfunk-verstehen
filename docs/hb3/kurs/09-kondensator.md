@@ -43,6 +43,8 @@ Der Widerstand eines Kondensators für Wechselstrom heisst **Blindwiderstand** (
 
 $$X_C = \frac{1}{2\pi \cdot f \cdot C}$$
 
+π (gesprochen «Pi») ist die Kreiszahl, etwa 3,14.
+
 Je höher die Frequenz f oder die Kapazität C, desto kleiner ist X<sub>C</sub>.
 
 !!! example "Beispiel"

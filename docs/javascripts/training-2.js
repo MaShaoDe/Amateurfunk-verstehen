@@ -221,8 +221,13 @@
     ["m", "Milli", "10\u207b\u00b3", "ein Tausendstel", 3], ["k", "Kilo", "10\u00b3", "tausend", 3], ["M", "Mega", "10\u2076", "eine Million", 3], ["\u00b5", "Mikro", "10\u207b\u2076", "ein Millionstel", 3],
     ["p", "Piko", "10\u207b\u00b9\u00b2", "ein Billionstel", 9], ["n", "Nano", "10\u207b\u2079", "ein Milliardstel", 9], ["G", "Giga", "10\u2079", "eine Milliarde", 9]
   ];
+  var GRIECH = [
+    ["\u03bb", "Lambda", "Wellenlänge", 3], ["\u03a9", "Omega (gross)", "die Einheit Ohm", 3], ["\u00b5", "My", "der Vorsatz Mikro", 3], ["\u03c0", "Pi", "die Kreiszahl (etwa 3,14)", 3],
+    ["\u03b7", "Eta", "der Wirkungsgrad", 3], ["\u03b2", "Beta", "die Stromverstärkung des Transistors", 3], ["\u0394", "Delta (gross)", "eine Änderung oder Abweichung, zum Beispiel \u0394f", 3],
+    ["\u03c1", "Rho", "der spezifische Widerstand", 9], ["\u03c9", "Omega (klein)", "die Kreisfrequenz (2\u03c0 \u00b7 f)", 9], ["\u03b5", "Epsilon", "die Permittivität", 9]
+  ];
   function kuerzel(l) {
-    var lv = l === "hb9" ? 9 : 3, t = rnd(6);
+    var lv = l === "hb9" ? 9 : 3, t = rnd(8);
     var ei = EINH.filter(function (x) { return x[3] <= lv; }), fo = FORMELZ.filter(function (x) { return x[3] <= lv; }), vo = VORS.filter(function (x) { return x[4] <= lv; });
     var e, f, v;
     if (t === 0) { e = pick(ei); return T("Was bedeutet das Einheitenzeichen \u00ab" + e[0] + "\u00bb?", "<b>" + e[1] + "</b>, die Einheit der Grösse " + e[2] + "."); }
@@ -230,6 +235,8 @@
     if (t === 2) { f = pick(fo); return T("Wofür steht das Formelzeichen \u00ab" + f[0].replace("X_L", "X\u2097") + "\u00bb" + (f[0] === "W" ? " (als Grösse, nicht als Einheit)" : "") + "?", "<b>" + f[1] + "</b>, gemessen in " + f[2] + "."); }
     if (t === 3) { f = pick(fo); return T("Mit welchem Formelzeichen schreibt man " + f[1] + "?", "<b>" + f[0] + "</b> (Einheit: " + f[2] + ")"); }
     if (t === 4) { v = pick(vo); return T("Was bedeutet der Vorsatz \u00ab" + v[0] + "\u00bb, zum Beispiel in " + v[0] + "Hz?", "<b>" + v[1] + "</b>, das heisst " + v[2] + " (" + v[3] + ")."); }
+    if (t === 6) { var g = pick(GRIECH.filter(function (x) { return x[3] <= lv; })); return T("Wie heisst der griechische Buchstabe \u00ab" + g[0] + "\u00bb?", "<b>" + g[1] + "</b>"); }
+    if (t === 7) { var h = pick(GRIECH.filter(function (x) { return x[3] <= lv; })); return T("Wofür steht der griechische Buchstabe " + h[1] + " (" + h[0] + ") in der Technik?", "<b>" + h[2] + "</b>"); }
     v = pick(vo); return T("Welcher Vorsatz steht für " + v[2] + " (" + v[3] + ")?", "<b>" + v[1] + " (" + v[0] + ")</b>");
   }
 

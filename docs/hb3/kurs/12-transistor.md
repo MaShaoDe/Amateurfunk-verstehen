@@ -31,7 +31,7 @@ So schaltet ein winziger Strom ein grosses Relais oder eine Lampe.
 
 ## Der Transistor als Verstärker
 
-Im Bereich dazwischen folgt der Kollektorstrom dem Basisstrom, aber viel grösser. Das Verhältnis ist die **Stromverstärkung** β (auch h<sub>FE</sub> genannt):
+Im Bereich dazwischen folgt der Kollektorstrom dem Basisstrom, aber viel grösser. Das Verhältnis ist die **Stromverstärkung** β (gesprochen «Beta») (auch h<sub>FE</sub> genannt):
 
 $$\beta = \frac{I_C}{I_B}$$
 

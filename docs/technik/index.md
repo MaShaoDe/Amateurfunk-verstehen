@@ -13,6 +13,7 @@ Hier findest du Tabellen, Übungsblätter und Hilfsmittel. Sie gelten für HB3 u
 
 ## Tabellen und Übungsblätter
 
+- [Griechische Buchstaben](griechische-buchstaben.md): Name und Bedeutung von λ, Ω, η, Δ und Co.
 - [Frequenztabelle HB3 und HB9](uebungsblatt-frequenztabelle.md), mit PDF zum Ausdrucken
 - [Buchstabieralphabet](uebungsblatt-buchstabieralphabet.md)
 - [Q-Codes für die Prüfung](uebungsblatt-q-codes-pruefung.md), die 14 wichtigsten für HB3 und HB9

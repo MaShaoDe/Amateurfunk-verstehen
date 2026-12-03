@@ -262,6 +262,9 @@ Beispiel:
 
 ## C. Arbeiten mit Formeln
 
+!!! info "Griechische Buchstaben"
+    In Formeln stehen oft λ, Ω, η oder Δ. Wie sie heissen und was sie bedeuten, steht im [Merkblatt Griechische Buchstaben](../technik/griechische-buchstaben.md).
+
 ### 12. Formeln lesen
 
 - [ ] Variablen erkennen

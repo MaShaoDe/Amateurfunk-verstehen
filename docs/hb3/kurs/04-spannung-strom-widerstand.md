@@ -19,7 +19,7 @@ Stell dir einen Wasserbehälter vor, aus dem ein Rohr nach unten führt.
 | --- | --- | --- | --- |
 | Wasserdruck | **Spannung** | U | Volt (V) |
 | Wassermenge, die pro Sekunde fliesst | **Strom** | I | Ampere (A) |
-| Engstelle im Rohr | **Widerstand** | R | Ohm (Ω) |
+| Engstelle im Rohr | **Widerstand** | R | Ohm (Ω, gesprochen «Omega») |
 
 - Mehr Druck (mehr Spannung) drückt mehr Wasser durch das Rohr.
 - Eine Engstelle (mehr Widerstand) lässt weniger Wasser durch.
