@@ -1,6 +1,6 @@
 # Lizenz
 
-Copyright 2026 FerienBSD aka Marcel Sauder
+Copyright 2026 Marcel Sauder aka FerienBSD
 
 Alle Inhalte dieses Repositorys (Texte, Übungen, Tabellen, Grafiken, Dokumentation) stehen unter der Lizenz **Creative Commons Namensnennung 4.0 International (CC BY 4.0)**.
 

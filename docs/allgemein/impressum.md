@@ -25,7 +25,7 @@ Es ist **keine amtliche Publikation**. Verbindlich sind allein die Angaben des B
 
 Die Inhalte dieser Seiten stehen unter der Lizenz [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Du darfst sie teilen und bearbeiten, wenn du den Urheber nennst:
 
-> © 1984 bis 2026 FerienBSD aka Marcel Sauder, Lizenz CC BY 4.0
+> © 1984 bis 2026 Marcel Sauder aka FerienBSD, Lizenz CC BY 4.0
 
 Material des BAKOM und anderer Stellen ist davon ausgenommen. Es wird nur verlinkt.
 
@@ -49,4 +49,4 @@ Fehler gefunden oder Verbesserungsvorschlag? Melde dich unter der E-Mail-Adresse
 
 ---
 
-*© 1984 bis 2026 FerienBSD aka Marcel Sauder. Lizenz: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de).*
+*© 1984 bis 2026 Marcel Sauder aka FerienBSD. Lizenz: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de).*

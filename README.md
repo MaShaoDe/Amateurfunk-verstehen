@@ -23,4 +23,4 @@ Die Seite ist dann unter http://127.0.0.1:8000 erreichbar. Mit `mkdocs build` en
 
 ## Lizenz
 
-Inhalte: [CC BY 4.0](LICENSE.md). Autor: FerienBSD aka Marcel Sauder.
+Inhalte: [CC BY 4.0](LICENSE.md). Autor: Marcel Sauder aka FerienBSD.
