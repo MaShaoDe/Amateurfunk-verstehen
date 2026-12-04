@@ -26,7 +26,7 @@ document$.subscribe(function () {
   }
   window.addEventListener("beforeprint", function () {
     weg();
-    if (document.documentElement.classList.contains("tr-druckmodus")) return;
+    if (document.documentElement.classList.contains("tr-druckmodus") || document.documentElement.classList.contains("pdf-modus")) return;
     var art = document.querySelector("article.md-content__inner");
     if (!art) return;
     var h1 = art.querySelector("h1"), st = document.querySelector(".autor-fuss small");

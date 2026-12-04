@@ -365,3 +365,13 @@ body[data-area="hb9"] .md-typeset .md-button:not(.md-button--primary):hover { ba
   #training .tr-seite { height: 245mm; min-height: 0; overflow: hidden; border: 0; border-radius: 0; padding: 0; margin: 0; background: none; page-break-after: always; break-after: page; }
   #training .tr-seite:last-child { page-break-after: auto; break-after: auto; }
 }
+
+/* PDF und Druck: Umbruchregeln, nichts Wichtiges auseinanderreissen */
+@media print {
+  .md-typeset h1, .md-typeset h2, .md-typeset h3, .md-typeset h4 { page-break-after: avoid; break-after: avoid; }
+  .md-typeset p:has(+ .arithmatex), .md-typeset p:has(+ p > .arithmatex:only-child) { page-break-after: avoid; break-after: avoid; }
+  .arithmatex, .md-typeset .admonition, .md-typeset details, .md-typeset figure, .grafik, .md-typeset pre, .md-typeset blockquote { page-break-inside: avoid; break-inside: avoid; }
+  .md-typeset p { orphans: 3; widows: 3; }
+  .md-typeset li { page-break-inside: avoid; break-inside: avoid; }
+  html.pdf-modus .autor-fuss, html.pdf-modus .print-button-bar, html.pdf-modus a.print-button, html.pdf-modus .md-button { display: none !important; }
+}
