@@ -164,5 +164,5 @@ hooks:
   - hooks/umleitungen.py
 
 extra:
-  version: "1.59"
+  version: "1.60"
   generator: false

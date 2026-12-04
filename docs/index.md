@@ -10,7 +10,7 @@ hide:
 <h1>Amateurfunk verstehen</h1>
 <p><strong>Lernen für die schweizerischen Prüfungen HB3 und HB9.</strong> Schritt für Schritt, verständlich und frei nutzbar.</p>
 </div>
-<img class="start-hero-bild" src="images/startbild.jpg" width="1000" height="1000" alt="Gezeichneter Funkplatz vor Schweizer Bergen: Stapel von Lehrbüchern, Funkgerät, Morsetaste und Notizbuch mit der Übersicht über die Lektionen und Kapitel von «Amateurfunk verstehen»" fetchpriority="high">
+<img class="start-hero-bild" src="images/startbild-2.jpg" width="1000" height="1000" alt="Gezeichneter Funkplatz vor Schweizer Bergen: Stapel von Lehrbüchern, Funkgerät, Morsetaste und Notizbuch mit der Übersicht über die Lektionen und Kapitel von «Amateurfunk verstehen»" fetchpriority="high">
 </div>
 
 Wähle deinen Weg:
