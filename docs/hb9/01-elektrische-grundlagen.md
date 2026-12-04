@@ -1214,6 +1214,143 @@ Praktisch bedeutet dies beispielsweise:
 
 Die Quellenspannung entspricht in einem einfachen Stromkreis der Summe der Spannungsabfälle.
 
+## So wendest du die Maschenregel an
+
+1. Zeichne die Masche und wähle eine **Umlaufrichtung**, zum Beispiel im Uhrzeigersinn.
+2. Zeichne den **Strom** ein. Ausserhalb der Quelle fliesst er von Plus nach Minus.
+3. Gehe die Masche entlang und schreibe jede Spannung mit Vorzeichen auf:
+    - Eine Quelle, die du von Minus nach Plus durchläufst, zählt **plus**.
+    - Ein Widerstand, den du in Stromrichtung durchläufst, zählt **minus** (Spannungsabfall).
+4. Setze die Summe gleich **null**.
+5. Ersetze die Spannungen an den Widerständen durch \(U = R \cdot I\) und löse nach der gesuchten Grösse auf.
+6. Kontrolliere das Resultat: Die Abfälle müssen zusammen die Quellenspannung ergeben.
+
+<div class="grafik" markdown="0"><svg role="img" aria-label="Masche mit Umlaufrichtung im Uhrzeigersinn, Quellenspannung Uq und Spannungsabfällen U1 und U2" style="width:380px;max-width:100%;height:auto;display:block;margin:1rem auto;" viewbox="-25 0 385 180" xmlns="http://www.w3.org/2000/svg"><line stroke="currentColor" stroke-width="2" x1="40" x2="96" y1="30" y2="30"></line><line stroke="currentColor" stroke-width="2" x1="144" x2="196" y1="30" y2="30"></line><line stroke="currentColor" stroke-width="2" x1="244" x2="290" y1="30" y2="30"></line><line stroke="currentColor" stroke-width="2" x1="40" x2="290" y1="150" y2="150"></line><line stroke="currentColor" stroke-width="2" x1="290" x2="290" y1="30" y2="150"></line><line stroke="currentColor" stroke-width="2" x1="40" x2="40" y1="30" y2="85"></line><line stroke="currentColor" stroke-width="2" x1="40" x2="40" y1="105" y2="150"></line><line stroke="currentColor" stroke-width="3" x1="30" x2="50" y1="95" y2="95"></line><line stroke="currentColor" stroke-width="3" x1="35" x2="45" y1="105" y2="105"></line><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="start" x="58" y="91">+</text><polyline fill="none" stroke="currentColor" stroke-width="2" points="96.0,30 102.0,20 112.0,40 122.0,20 132.0,40 138.0,20 144.0,30"></polyline><polyline fill="none" stroke="currentColor" stroke-width="2" points="196.0,30 202.0,20 212.0,40 222.0,20 232.0,40 238.0,20 244.0,30"></polyline><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="middle" x="120" y="16">R1 = 100 Ω</text><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="middle" x="220" y="16">R2 = 200 Ω</text><line stroke="currentColor" stroke-width="2" x1="95" x2="145" y1="52" y2="52"></line><polygon fill="currentColor" points="145,52 136.0,56.3 136.0,47.7"></polygon><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="middle" x="120" y="70">U1</text><line stroke="currentColor" stroke-width="2" x1="195" x2="245" y1="52" y2="52"></line><polygon fill="currentColor" points="245,52 236.0,56.3 236.0,47.7"></polygon><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="middle" x="220" y="70">U2</text><line stroke="currentColor" stroke-width="2" x1="24" x2="24" y1="125" y2="70"></line><polygon fill="currentColor" points="24,70 28.3,79.0 19.7,79.0"></polygon><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="end" x="10" y="100">Uq</text><text fill="currentColor" font-family="sans-serif" font-size="36" text-anchor="middle" x="165" y="115">↻</text><text fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="middle" x="165" y="138">Umlauf (Uhrzeigersinn)</text><line stroke="currentColor" stroke-width="2" x1="268" x2="268" y1="60" y2="120"></line><polygon fill="currentColor" points="268,120 263.7,111.0 272.3,111.0"></polygon><text fill="currentColor" font-family="sans-serif" font-size="15" text-anchor="start" x="278" y="95">I</text></svg></div>
+
+### Beispiel 1: einfacher Stromkreis
+
+Eine Quelle mit \(12\ \mathrm{V}\) speist \(R_1 = 100\ \Omega\) und \(R_2 = 200\ \Omega\) in Reihe. Gesucht sind der Strom und die Spannungen.
+
+Umlauf im Uhrzeigersinn, beginnend an der Quelle. Du gehst durch die Quelle von Minus nach Plus (plus), danach in Stromrichtung durch \(R_1\) und \(R_2\) (jeweils minus):
+
+\[
++U_q - U_1 - U_2 = 0
+\]
+
+Die Spannungen an den Widerständen ersetzt du durch das Ohmsche Gesetz:
+
+\[
+12\ \mathrm{V} - R_1 \cdot I - R_2 \cdot I = 0
+\]
+
+\[
+12\ \mathrm{V} = (100\ \Omega + 200\ \Omega) \cdot I
+\]
+
+\[
+I = \frac{12\ \mathrm{V}}{300\ \Omega} = 0{,}04\ \mathrm{A} = 40\ \mathrm{mA}
+\]
+
+Damit sind die Spannungen an den Widerständen:
+
+\[
+U_1 = 100\ \Omega \cdot 0{,}04\ \mathrm{A} = 4\ \mathrm{V}
+\qquad
+U_2 = 200\ \Omega \cdot 0{,}04\ \mathrm{A} = 8\ \mathrm{V}
+\]
+
+Kontrolle mit der Maschenregel:
+
+\[
+12\ \mathrm{V} - 4\ \mathrm{V} - 8\ \mathrm{V} = 0
+\]
+
+### Beispiel 2: eine unbekannte Spannung
+
+In einem Stromkreis mit \(24\ \mathrm{V}\) Quellenspannung liegen drei Widerstände in Reihe. An \(R_1\) misst du \(10\ \mathrm{V}\), an \(R_2\) misst du \(6\ \mathrm{V}\). Der Strom beträgt \(2\ \mathrm{A}\). Wie gross sind \(U_3\) und \(R_3\)?
+
+Maschenregel:
+
+\[
++24\ \mathrm{V} - 10\ \mathrm{V} - 6\ \mathrm{V} - U_3 = 0
+\]
+
+\[
+U_3 = 24\ \mathrm{V} - 10\ \mathrm{V} - 6\ \mathrm{V} = 8\ \mathrm{V}
+\]
+
+Der Widerstand folgt aus dem Ohmschen Gesetz:
+
+\[
+R_3 = \frac{U_3}{I} = \frac{8\ \mathrm{V}}{2\ \mathrm{A}} = 4\ \Omega
+\]
+
+Zur Kontrolle: \(R_1 = 5\ \Omega\), \(R_2 = 3\ \Omega\) und \(R_3 = 4\ \Omega\) ergeben zusammen \(12\ \Omega\), und \(24\ \mathrm{V} / 12\ \Omega = 2\ \mathrm{A}\).
+
+### Beispiel 3: Knoten und Maschen zusammen
+
+Die Schaltung hat \(U = 12\ \mathrm{V}\), \(R_1 = 100\ \Omega\) in Reihe zu \(R_2 = 200\ \Omega\) und \(R_3 = 300\ \Omega\) parallel. Gesucht sind alle Ströme und Spannungen.
+
+<div class="grafik" markdown="0"><svg role="img" aria-label="Netzwerk: R1 in Reihe zur Parallelschaltung von R2 und R3, mit Knoten K und den Maschen M1 und M2" style="width:400px;max-width:100%;height:auto;display:block;margin:1rem auto;" viewbox="0 0 400 225" xmlns="http://www.w3.org/2000/svg"><line stroke="currentColor" stroke-width="2" x1="40" x2="86" y1="40" y2="40"></line><line stroke="currentColor" stroke-width="2" x1="134" x2="310" y1="40" y2="40"></line><line stroke="currentColor" stroke-width="2" x1="40" x2="310" y1="190" y2="190"></line><line stroke="currentColor" stroke-width="2" x1="40" x2="40" y1="40" y2="105"></line><line stroke="currentColor" stroke-width="2" x1="40" x2="40" y1="125" y2="190"></line><line stroke="currentColor" stroke-width="3" x1="30" x2="50" y1="110" y2="110"></line><line stroke="currentColor" stroke-width="3" x1="35" x2="45" y1="120" y2="120"></line><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="start" x="58" y="106">+</text><polyline fill="none" stroke="currentColor" stroke-width="2" points="86.0,40 92.0,30 102.0,50 112.0,30 122.0,50 128.0,30 134.0,40"></polyline><line stroke="currentColor" stroke-width="2" x1="134" x2="134" y1="40" y2="40"></line><line stroke="currentColor" stroke-width="2" x1="230" x2="230" y1="40" y2="90"></line><polyline fill="none" stroke="currentColor" stroke-width="2" points="230,90.0 220,96.0 240,106.0 220,116.0 240,126.0 220,132.0 230,140.0"></polyline><line stroke="currentColor" stroke-width="2" x1="230" x2="230" y1="140" y2="190"></line><line stroke="currentColor" stroke-width="2" x1="310" x2="310" y1="40" y2="90"></line><polyline fill="none" stroke="currentColor" stroke-width="2" points="310,90.0 300,96.0 320,106.0 300,116.0 320,126.0 300,132.0 310,140.0"></polyline><line stroke="currentColor" stroke-width="2" x1="310" x2="310" y1="140" y2="190"></line><circle cx="230" cy="40" r="5" fill="currentColor"></circle><circle cx="230" cy="190" r="5" fill="currentColor"></circle><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="middle" x="110" y="24">R1 = 100 Ω</text><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="end" x="212" y="118">R2</text><text fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="end" x="212" y="134">200 Ω</text><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="start" x="328" y="118">R3</text><text fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="start" x="328" y="134">300 Ω</text><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="start" font-weight="bold" x="60" y="150">U = 12 V</text><text fill="currentColor" font-family="sans-serif" font-size="20" text-anchor="middle" x="135" y="125">M1 ↻</text><text fill="currentColor" font-family="sans-serif" font-size="20" text-anchor="middle" x="270" y="95">M2 ↻</text><text fill="currentColor" font-family="sans-serif" font-size="15" text-anchor="start" font-weight="bold" x="236" y="34">K</text><text fill="currentColor" font-family="sans-serif" font-size="15" text-anchor="start" font-weight="bold" x="236" y="212">K'</text></svg></div>
+
+**Schritt 1: Ersatzwiderstand der Parallelschaltung**
+
+\[
+R_{23} = \frac{R_2 \cdot R_3}{R_2 + R_3} = \frac{200 \cdot 300}{500}\ \Omega = 120\ \Omega
+\]
+
+**Schritt 2: Gesamtwiderstand und Gesamtstrom**
+
+\[
+R_{ges} = R_1 + R_{23} = 220\ \Omega
+\qquad
+I = \frac{U}{R_{ges}} = \frac{12\ \mathrm{V}}{220\ \Omega} \approx 54{,}55\ \mathrm{mA}
+\]
+
+**Schritt 3: Spannung an R1**
+
+\[
+U_1 = R_1 \cdot I = 100\ \Omega \cdot 54{,}55\ \mathrm{mA} \approx 5{,}45\ \mathrm{V}
+\]
+
+**Schritt 4: Spannung an der Parallelschaltung mit der Maschenregel**
+
+Masche M1 enthält die Quelle, \(R_1\) und \(R_2\):
+
+\[
++U - U_1 - U_2 = 0
+\qquad
+U_2 = 12\ \mathrm{V} - 5{,}45\ \mathrm{V} = 6{,}55\ \mathrm{V}
+\]
+
+Masche M2 enthält \(R_2\) und \(R_3\). Die beiden liegen parallel, also an derselben Spannung:
+
+\[
+-U_2 + U_3 = 0
+\qquad
+U_3 = U_2 = 6{,}55\ \mathrm{V}
+\]
+
+**Schritt 5: Die Zweigströme**
+
+\[
+I_2 = \frac{6{,}55\ \mathrm{V}}{200\ \Omega} \approx 32{,}73\ \mathrm{mA}
+\qquad
+I_3 = \frac{6{,}55\ \mathrm{V}}{300\ \Omega} \approx 21{,}82\ \mathrm{mA}
+\]
+
+**Schritt 6: Kontrolle mit der Knotenregel am Knoten K**
+
+\[
+I = I_2 + I_3 = 32{,}73\ \mathrm{mA} + 21{,}82\ \mathrm{mA} = 54{,}55\ \mathrm{mA}
+\]
+
+Das ist genau der Gesamtstrom. Die Schaltung ist richtig gerechnet.
+
+!!! tip "Merke dir"
+    Die **Knotenregel** prüft die Ströme, die **Maschenregel** prüft die Spannungen. Mit beiden zusammen kannst du jede Widerstandsschaltung kontrollieren, auch wenn sie schon sehr verzweigt aussieht.
+
+
 ---
 
 # Elektrische Leistung
@@ -2103,14 +2240,16 @@ Für HB9 sollte zusätzlich sicher beherrscht werden:
 Kondensatoren, Spulen, Blindwiderstände, Transformatoren und weiterführende Halbleiterschaltungen werden bewusst erst in Kapitel 11 behandelt.
 
 !!! tip "Noch mehr üben?"
-    Zu diesem Thema (Ohmsches Gesetz, Leistung und Energie, Reihen- und Parallelschaltung) erzeugt dir die [Übungswerkstatt](../technik/uebungswerkstatt.md?s=hb9&t=ohm,leistung,schaltung) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
+    Zu diesem Thema (Ohmsches Gesetz, Leistung und Energie, Reihen- und Parallelschaltung, Kirchhoffsche Regeln) erzeugt dir die [Übungswerkstatt](../technik/uebungswerkstatt.md?s=hb9&t=ohm) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
 
-    [:octicons-arrow-right-24: Aufgaben erzeugen](../technik/uebungswerkstatt.md?s=hb9&t=ohm,leistung,schaltung){ .md-button .md-button--primary .werkstatt }
+    [:octicons-arrow-right-24: Aufgaben erzeugen](../technik/uebungswerkstatt.md?s=hb9&t=ohm){ .md-button .md-button--primary .werkstatt }
+
+    Knoten und Maschen üben: [:octicons-arrow-right-24: Kirchhoffsche Regeln](../technik/uebungswerkstatt.md?s=hb9&t=kirchhoff){ .md-button .werkstatt }
 
 ## Das Wichtigste in 3 Sätzen
 
 - Spannung ist ein Potentialunterschied, Strom fliesst nur im geschlossenen Kreis, und das Ohmsche Gesetz lautet U = R · I.
-- In der Reihenschaltung ist der Strom überall gleich, in der Parallelschaltung die Spannung.
+- In der Reihenschaltung ist der Strom überall gleich, in der Parallelschaltung die Spannung. Die Kirchhoffschen Regeln erklären das: Knoten für die Ströme, Maschen für die Spannungen.
 - Leistung ist Energie pro Zeit: Watt und Wattstunde, Ah und Wh sind nicht dasselbe.
 
 # Navigation

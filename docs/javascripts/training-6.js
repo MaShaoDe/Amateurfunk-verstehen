@@ -139,6 +139,30 @@
     var u = pick([5, 9, 12, 24, 48]);
     return T("Spannungsteiler: " + eng(u, "V") + " an " + eng(a, "Ω") + " (R1) in Reihe mit " + eng(b, "Ω") + " (R2). Welche Spannung liegt an R2?", "U2 = U · R2 / (R1 + R2) = " + eng(u, "V") + " · " + plain(b) + " / " + plain(a + b) + " = <b>" + eng(u * b / (a + b), "V") + "</b>");
   }
+  /* Kirchhoffsche Regeln: Knoten (Ströme) und Maschen (Spannungen) */
+  function kirchhoff(l) {
+    var t = rnd(l === "hb9" ? 8 : 4), a, b, c, d, u, i, rp;
+    if (t === 0) { a = 1 + rnd(8); b = 1 + rnd(8); c = 1 + rnd(a + b - 1); d = a + b - c;
+      return T("In einen Knoten fliessen " + a + NB + "A und " + b + NB + "A hinein. Heraus fliessen " + c + NB + "A und der Strom I4. Wie gross ist I4?", "Hinein: " + a + " + " + b + " = " + (a + b) + NB + "A. Heraus muss gleich viel sein.<br>I4 = " + (a + b) + " − " + c + " = <b>" + d + NB + "A</b>"); }
+    if (t === 1) { var P = pick([[10, 10], [20, 5], [30, 60], [12, 4], [10, 40], [15, 30], [20, 30], [100, 25], [12, 6]]); i = pick([1, 1, 2, 3]); rp = P[0] * P[1] / (P[0] + P[1]); u = rp * i;
+      var w = rnd(2), rw = P[w];
+      return T(i + NB + "A fliesst in eine Parallelschaltung aus R1 = " + P[0] + NB + "Ω und R2 = " + P[1] + NB + "Ω. Wie gross ist der Strom durch R" + (w + 1) + "?", "R = (R1 · R2) / (R1 + R2) = " + g3(rp) + NB + "Ω<br>U = R · I = " + g3(rp) + " · " + i + " = " + g3(u) + NB + "V<br>I" + (w + 1) + " = U / R" + (w + 1) + " = " + g3(u) + " / " + rw + " = <b>" + g3(u / rw) + NB + "A</b>"); }
+    if (t === 2) { var Q = pick([[5, 10], [10, 20], [20, 40], [100, 200], [10, 30], [12, 24]]); u = pick([6, 9, 12, 15, 24]); var rs = Q[0] + Q[1]; i = u / rs; var w2 = rnd(2);
+      return T("An " + u + NB + "V liegen R1 = " + Q[0] + NB + "Ω und R2 = " + Q[1] + NB + "Ω in Reihe. Welche Spannung liegt an R" + (w2 + 1) + "?", "R = R1 + R2 = " + rs + NB + "Ω<br>U" + (w2 + 1) + " = U · R" + (w2 + 1) + " / R = " + u + " · " + Q[w2] + " / " + rs + " = <b>" + g3(Q[w2] * u / rs) + NB + "V</b><br>Kontrolle: U1 + U2 = " + u + NB + "V"); }
+    if (t === 3) { u = pick([9, 12, 15, 24, 48]); a = 1 + rnd(Math.floor(u / 3)); b = 1 + rnd(Math.floor((u - a) / 2)); d = u - a - b;
+      return T("Eine Quelle hat " + u + NB + "V. Drei Widerstände liegen in Reihe. An R1 liegen " + a + NB + "V, an R2 " + b + NB + "V. Welche Spannung liegt an R3?", "Maschenregel: U = U1 + U2 + U3<br>U3 = " + u + " − " + a + " − " + b + " = <b>" + d + NB + "V</b>"); }
+    if (t === 4) { var R3 = pick([[10, 20, 20], [100, 200, 200], [30, 60, 60], [12, 12, 6], [20, 20, 10]]); i = pick([1, 2, 3]); rp = 1 / (1 / R3[0] + 1 / R3[1] + 1 / R3[2]); u = rp * i; var w3 = rnd(3);
+      return T(i + NB + "A fliesst in drei parallele Widerstände mit " + R3[0] + NB + "Ω, " + R3[1] + NB + "Ω und " + R3[2] + NB + "Ω. Wie gross ist der Strom durch den Widerstand mit " + R3[w3] + NB + "Ω (Nummer " + (w3 + 1) + ")?", "1/R = 1/" + R3[0] + " + 1/" + R3[1] + " + 1/" + R3[2] + " → R = " + g3(rp) + NB + "Ω<br>U = R · I = " + g3(u) + NB + "V<br>I" + (w3 + 1) + " = " + g3(u) + " / " + R3[w3] + " = <b>" + g3(u / R3[w3]) + NB + "A</b>"); }
+    var N = pick([[100, 300, 600, 24], [100, 100, 100, 12], [50, 100, 100, 10], [200, 300, 600, 24], [60, 100, 150, 12], [20, 30, 60, 12], [30, 60, 60, 18], [100, 200, 200, 10]]);
+    var r1 = N[0], r2 = N[1], r3 = N[2]; u = N[3]; var r23 = r2 * r3 / (r2 + r3), rg = r1 + r23; i = u / rg; var u1 = r1 * i, u2 = u - u1;
+    var head = "Eine Quelle mit " + u + NB + "V speist R1 = " + r1 + NB + "Ω in Reihe zur Parallelschaltung aus R2 = " + r2 + NB + "Ω und R3 = " + r3 + NB + "Ω. ";
+    var rest = "R23 = " + g3(r23) + NB + "Ω, R = " + g3(rg) + NB + "Ω<br>I = U / R = " + g3(i * 1000) + NB + "mA<br>U1 = R1 · I = " + g3(u1) + NB + "V<br>Maschenregel: U2 = " + u + " − " + g3(u1) + " = ";
+    if (t === 5) return T(head + "Welche Spannung liegt an der Parallelschaltung?", rest + "<b>" + g3(u2) + NB + "V</b>");
+    if (t === 6) return T(head + "Wie gross ist der Strom durch R3?", rest + g3(u2) + NB + "V<br>I3 = U2 / R3 = " + g3(u2) + " / " + r3 + " = <b>" + g3(u2 / r3 * 1000) + NB + "mA</b>");
+    a = 120; b = 80; c = 150; d = 90;
+    var in1 = pick([60, 80, 120, 150, 200]), in2 = pick([40, 90, 100, 250]), out1 = pick([30, 70, 90, 110]), tot = in1 + in2 - out1;
+    return T("In einen Knoten fliessen " + in1 + NB + "mA und " + in2 + NB + "mA hinein. Heraus fliessen " + out1 + NB + "mA und ein weiterer Strom. Wie gross ist dieser?", "Hinein: " + in1 + " + " + in2 + " = " + (in1 + in2) + NB + "mA<br>Heraus: " + out1 + " + I = " + (in1 + in2) + NB + "mA<br>I = <b>" + tot + NB + "mA</b>");
+  }
   function freq(l) {
     var fs = [1.8, 3.6, 7.1, 14.2, 21.3, 28.5, 50.2, 145.5, 433.5];
     var f = pick(fs), t = rnd(l === "hb9" ? 5 : 3);
@@ -248,6 +272,7 @@
     { id: "ohm", g: "Technik", n: "Ohmsches Gesetz", f: ohm, s: ["hb3", "hb9"] },
     { id: "leistung", g: "Technik", n: "Leistung und Energie", f: leistung, s: ["hb3", "hb9"] },
     { id: "schaltung", g: "Technik", n: "Reihen- und Parallelschaltung", f: schaltung, s: ["hb3", "hb9"] },
+    { id: "kirchhoff", g: "Technik", n: "Kirchhoffsche Regeln (Knoten und Masche)", f: kirchhoff, s: ["hb3", "hb9"] },
     { id: "freq", g: "Technik", n: "Frequenz, Wellenlänge und Antennenlänge", f: freq, s: ["hb3", "hb9"] },
     { id: "trafo", g: "Technik", n: "Transformator", f: trafo, s: ["hb3", "hb9"] },
     { id: "db", g: "Technik", n: "Dezibel", f: db, s: ["hb3", "hb9"] },

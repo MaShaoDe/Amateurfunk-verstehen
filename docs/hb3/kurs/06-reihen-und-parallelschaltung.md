@@ -8,8 +8,9 @@ description: "Reihen- und Parallelschaltung von Widerständen, Spannungsquellen,
     - Wie sich Strom und Spannung in der Reihenschaltung verhalten
     - Wie sich Strom und Spannung in der Parallelschaltung verhalten
     - Wie du den Gesamtwiderstand berechnest
+    - Was Knoten und Maschen sind und wie du damit Ströme und Spannungen findest
 
-*Dauer: etwa 50 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 5](05-ohmsches-gesetz-und-leistung.md).*
+*Dauer: etwa 70 Minuten. Du brauchst einen Taschenrechner. Voraussetzung: [Lektion 5](05-ohmsches-gesetz-und-leistung.md).*
 
 ## Die Reihenschaltung
 
@@ -82,6 +83,71 @@ So gehst du vor:
 !!! tip "Prüfungstipp"
     Schätze zuerst: Parallel muss das Ergebnis kleiner sein als der kleinste Widerstand. Wenn dein Resultat grösser ist, hast du dich verrechnet.
 
+## Knoten und Masche: warum das so ist
+
+Zwei einfache Regeln erklären alles in dieser Lektion. Sie heissen **Kirchhoffsche Regeln**. Du kennst sie schon, nur ohne Namen. Mit ihnen kannst du jede Schaltung kontrollieren.
+
+### Die Knotenregel: der Strom
+
+Ein **Knoten** ist ein Punkt, an dem sich Leitungen treffen. Strom geht nicht verloren und entsteht nicht aus dem Nichts. Darum gilt:
+
+!!! note "Knotenregel"
+    Was in einen Knoten hineinfliesst, fliesst auch wieder hinaus. Die Summe der zufliessenden Ströme ist gleich der Summe der abfliessenden Ströme.
+
+<div class="grafik" markdown="0"><svg role="img" aria-label="Knoten mit vier Leitungen: 3 A und 2 A fliessen hinein, 4 A und I4 fliessen heraus" style="width:300px;max-width:100%;height:auto;display:block;margin:1rem auto;" viewbox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><line stroke="currentColor" stroke-width="2" x1="20" x2="280" y1="100" y2="100"></line><line stroke="currentColor" stroke-width="2" x1="150" x2="150" y1="10" y2="190"></line><circle cx="150" cy="100" r="7" fill="currentColor"></circle><line stroke="currentColor" stroke-width="2.5" x1="50" x2="105" y1="100" y2="100"></line><polygon fill="currentColor" points="105,100 96.0,104.3 96.0,95.7"></polygon><text fill="currentColor" font-family="sans-serif" font-size="15" text-anchor="middle" x="78" y="86">3 A</text><line stroke="currentColor" stroke-width="2.5" x1="150" x2="150" y1="30" y2="78"></line><polygon fill="currentColor" points="150,78 145.7,69.0 154.3,69.0"></polygon><text fill="currentColor" font-family="sans-serif" font-size="15" text-anchor="start" x="172" y="58">2 A</text><line stroke="currentColor" stroke-width="2.5" x1="195" x2="250" y1="100" y2="100"></line><polygon fill="currentColor" points="250,100 241.0,104.3 241.0,95.7"></polygon><text fill="currentColor" font-family="sans-serif" font-size="15" text-anchor="middle" x="222" y="86">4 A</text><line stroke="currentColor" stroke-width="2.5" x1="150" x2="150" y1="122" y2="175"></line><polygon fill="currentColor" points="150,175 145.7,166.0 154.3,166.0"></polygon><text fill="currentColor" font-family="sans-serif" font-size="15" text-anchor="start" x="160" y="158">I4 = ?</text></svg></div>
+
+!!! example "Beispiel: ein Strom fehlt"
+    In den Knoten fliessen 3 A und 2 A hinein. Heraus fliessen 4 A und der unbekannte Strom I4.
+
+    Hinein: 3 A + 2 A = 5 A. Heraus muss auch 5 A sein. Also I4 = 5 A − 4 A = **1 A**.
+
+### Der Strom teilt sich auf
+
+Im Knoten vor einer Parallelschaltung teilt sich der Strom. An allen parallelen Widerständen liegt **dieselbe Spannung**. Darum fliesst durch den kleineren Widerstand mehr Strom.
+
+<div class="grafik" markdown="0"><svg role="img" aria-label="Stromteilung: 1 A fliesst in zwei parallele Widerstände mit 10 Ω und 5 Ω" style="width:400px;max-width:100%;height:auto;display:block;margin:1rem auto;" viewbox="0 0 360 190" xmlns="http://www.w3.org/2000/svg"><line stroke="currentColor" stroke-width="2" x1="40" x2="330" y1="40" y2="40"></line><line stroke="currentColor" stroke-width="2" x1="40" x2="330" y1="160" y2="160"></line><line stroke="currentColor" stroke-width="2" x1="40" x2="40" y1="40" y2="90"></line><line stroke="currentColor" stroke-width="2" x1="40" x2="40" y1="110" y2="160"></line><line stroke="currentColor" stroke-width="3" x1="30" x2="50" y1="95" y2="95"></line><line stroke="currentColor" stroke-width="3" x1="35" x2="45" y1="105" y2="105"></line><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="start" x="58" y="91">+</text><line stroke="currentColor" stroke-width="2" x1="120" x2="120" y1="40" y2="81"></line><polyline fill="none" stroke="currentColor" stroke-width="2" points="120,81.0 110,87.0 130,97.0 110,107.0 130,117.0 110,123.0 120,129.0"></polyline><line stroke="currentColor" stroke-width="2" x1="120" x2="120" y1="129" y2="160"></line><line stroke="currentColor" stroke-width="2" x1="250" x2="250" y1="40" y2="81"></line><polyline fill="none" stroke="currentColor" stroke-width="2" points="250,81.0 240,87.0 260,97.0 240,107.0 260,117.0 240,123.0 250,129.0"></polyline><line stroke="currentColor" stroke-width="2" x1="250" x2="250" y1="129" y2="160"></line><line stroke="currentColor" stroke-width="2" x1="330" x2="330" y1="40" y2="160"></line><circle cx="120" cy="40" r="5" fill="currentColor"></circle><circle cx="250" cy="40" r="5" fill="currentColor"></circle><circle cx="120" cy="160" r="5" fill="currentColor"></circle><circle cx="250" cy="160" r="5" fill="currentColor"></circle><line stroke="currentColor" stroke-width="2.5" x1="60" x2="100" y1="28" y2="28"></line><polygon fill="currentColor" points="100,28 91.0,32.3 91.0,23.7"></polygon><text fill="currentColor" font-family="sans-serif" font-size="15" text-anchor="middle" x="80" y="18">I = 1 A</text><line stroke="currentColor" stroke-width="2" x1="120" x2="120" y1="50" y2="74"></line><polygon fill="currentColor" points="120,74 115.7,65.0 124.3,65.0"></polygon><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="start" x="132" y="66">I1</text><line stroke="currentColor" stroke-width="2" x1="250" x2="250" y1="50" y2="74"></line><polygon fill="currentColor" points="250,74 245.7,65.0 254.3,65.0"></polygon><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="start" x="262" y="66">I2</text><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="start" x="136" y="110">R1 = 10 Ω</text><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="start" x="266" y="110">R2 = 5 Ω</text></svg></div>
+
+!!! example "Beispiel: 1 A teilt sich auf 10 Ω und 5 Ω auf"
+    1 A fliesst in zwei parallele Widerstände mit 10 Ω und 5 Ω. So rechnest du:
+
+    1. Gesamtwiderstand: R = (10 · 5) / (10 + 5) = 50 / 15 = 3,33 Ω
+    2. Gemeinsame Spannung: U = R · I = 3,33 Ω · 1 A = 3,33 V
+    3. Strom durch R1: I1 = U / R1 = 3,33 V / 10 Ω = **0,33 A**
+    4. Strom durch R2: I2 = U / R2 = 3,33 V / 5 Ω = **0,67 A**
+    5. Kontrolle mit der Knotenregel: 0,33 A + 0,67 A = 1 A. Das stimmt.
+
+    Der 5-Ω-Widerstand ist halb so gross und bekommt darum doppelt so viel Strom.
+
+!!! example "Beispiel: drei Widerstände parallel"
+    Wieder fliesst 1 A hinein, nun in 10 Ω, 20 Ω und 20 Ω parallel.
+
+    Gesamtwiderstand: 1/R = 1/10 + 1/20 + 1/20 = 0,2 und damit R = 5 Ω. Spannung: U = 5 Ω · 1 A = 5 V.
+
+    Ströme: I1 = 5 / 10 = **0,5 A**, I2 = 5 / 20 = **0,25 A**, I3 = 5 / 20 = **0,25 A**. Zusammen sind das wieder 1 A.
+
+### Die Maschenregel: die Spannung
+
+Eine **Masche** ist ein geschlossener Weg durch die Schaltung, der wieder am Anfang ankommt. Das ist wie eine Wanderung im Kreis: Du steigst auf und ab, am Ende bist du auf derselben Höhe. Die Quelle hebt die Spannung an, die Widerstände verbrauchen sie wieder.
+
+!!! note "Maschenregel"
+    Die Spannung der Quelle ist gleich der Summe der Spannungen an den Widerständen in der Masche.
+
+<div class="grafik" markdown="0"><svg role="img" aria-label="Reihenschaltung als Masche: 15 V Quelle, 5 Ω und 10 Ω, Umlauf im Uhrzeigersinn" style="width:330px;max-width:100%;height:auto;display:block;margin:1rem auto;" viewbox="0 0 330 180" xmlns="http://www.w3.org/2000/svg"><line stroke="currentColor" stroke-width="2" x1="40" x2="96" y1="30" y2="30"></line><line stroke="currentColor" stroke-width="2" x1="144" x2="196" y1="30" y2="30"></line><line stroke="currentColor" stroke-width="2" x1="244" x2="290" y1="30" y2="30"></line><line stroke="currentColor" stroke-width="2" x1="40" x2="290" y1="150" y2="150"></line><line stroke="currentColor" stroke-width="2" x1="290" x2="290" y1="30" y2="150"></line><line stroke="currentColor" stroke-width="2" x1="40" x2="40" y1="30" y2="85"></line><line stroke="currentColor" stroke-width="2" x1="40" x2="40" y1="105" y2="150"></line><line stroke="currentColor" stroke-width="3" x1="30" x2="50" y1="95" y2="95"></line><line stroke="currentColor" stroke-width="3" x1="35" x2="45" y1="105" y2="105"></line><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="start" x="58" y="91">+</text><polyline fill="none" stroke="currentColor" stroke-width="2" points="96.0,30 102.0,20 112.0,40 122.0,20 132.0,40 138.0,20 144.0,30"></polyline><polyline fill="none" stroke="currentColor" stroke-width="2" points="196.0,30 202.0,20 212.0,40 222.0,20 232.0,40 238.0,20 244.0,30"></polyline><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="middle" x="120" y="64">R1 = 5 Ω</text><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="middle" x="220" y="64">R2 = 10 Ω</text><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="middle" font-weight="bold" x="120" y="84">U1 = 5 V</text><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="middle" font-weight="bold" x="220" y="84">U2 = 10 V</text><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="start" font-weight="bold" x="76" y="128">U = 15 V</text><text fill="currentColor" font-family="sans-serif" font-size="34" text-anchor="middle" x="165" y="125">↻</text><text fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="middle" x="165" y="146">Umlauf</text></svg></div>
+
+!!! example "Beispiel: 5 Ω und 10 Ω in Reihe"
+    An 15 V liegen 5 Ω und 10 Ω in Reihe.
+
+    1. Gesamtwiderstand: R = 5 + 10 = 15 Ω
+    2. Strom: I = U / R = 15 V / 15 Ω = **1 A**. Er ist überall gleich.
+    3. Spannung an R1: U1 = 5 Ω · 1 A = **5 V**
+    4. Spannung an R2: U2 = 10 Ω · 1 A = **10 V**
+    5. Kontrolle mit der Maschenregel: 5 V + 10 V = 15 V. Das ist genau die Quellenspannung.
+
+    Die Spannung teilt sich im Verhältnis der Widerstände auf: 5 Ω zu 10 Ω ist 1 zu 2, und 5 V zu 10 V ist auch 1 zu 2.
+
+!!! tip "Merke dir den Unterschied"
+    **Knoten** gehören zu den **Strömen**: hinein gleich hinaus. **Maschen** gehören zu den **Spannungen**: Quelle gleich Summe der Abfälle. Wenn eine der beiden Regeln nicht aufgeht, hast du dich verrechnet.
+
 ## Die Spannungsquelle
 
 Eine **Spannungsquelle** liefert eine Spannung, zum Beispiel eine Batterie, ein Akku, ein Netzgerät oder eine Solarzelle. Eine ideale Quelle hält ihre Spannung konstant, egal wie viel Strom fliesst.
@@ -125,6 +191,10 @@ Auf Akkus stehen zwei Angaben:
 7. Vier Zellen mit je 1,2 V liegen in Reihe. Wie gross ist die Gesamtspannung?
 8. Ein Akku hat 12 V und 7 Ah. Wie viele Wattstunden sind das?
 9. Was hält eine Stromquelle konstant?
+10. In einen Knoten fliessen 4 A und 1 A hinein. Heraus fliessen 2 A und ein weiterer Strom. Wie gross ist dieser Strom?
+11. 1 A fliesst in eine Parallelschaltung mit 10 Ω und 5 Ω. Wie gross sind die beiden Zweigströme?
+12. An 15 V liegen 5 Ω und 10 Ω in Reihe. Welche Spannung liegt an jedem Widerstand?
+13. Eine Quelle hat 12 V. An R1 in Reihe liegen 7 V. Welche Spannung liegt an R2?
 
 ??? success "Resultate anzeigen"
 
@@ -139,12 +209,16 @@ Auf Akkus stehen zwei Angaben:
     | 7 | 4 · 1,2 = 4,8 V |
     | 8 | 12 · 7 = 84 Wh |
     | 9 | den Strom |
+    | 10 | 4 A + 1 A = 5 A hinein, also 5 A − 2 A = 3 A |
+    | 11 | R = 3,33 Ω, U = 3,33 V, I1 = 0,33 A, I2 = 0,67 A |
+    | 12 | I = 1 A, U1 = 5 V, U2 = 10 V |
+    | 13 | 12 V − 7 V = 5 V |
 
 ## Das Wichtigste in 3 Sätzen
 
 - In Reihe ist der Strom gleich, die Spannung teilt sich auf, die Widerstände addieren sich.
 - Parallel ist die Spannung gleich, der Strom teilt sich auf, der Gesamtwiderstand wird kleiner.
-- Gemischte Schaltungen löst du Schritt für Schritt von innen nach aussen.
+- Gemischte Schaltungen löst du Schritt für Schritt von innen nach aussen, und mit Knotenregel (Ströme) und Maschenregel (Spannungen) kontrollierst du das Resultat.
 
 Zum Üben gibt es das [Übungsblatt zu Spannung, Strom, Widerstand und Leistung](../../technik/uebungsblatt-spannung-strom-widerstand-leistung.md).
 
@@ -152,6 +226,8 @@ Zum Üben gibt es das [Übungsblatt zu Spannung, Strom, Widerstand und Leistung]
     Zu diesem Thema (Reihen- und Parallelschaltung) erzeugt dir die [Übungswerkstatt](../../technik/uebungswerkstatt.md?s=hb3&t=schaltung) beliebig viele neue Aufgaben mit Lösungen, auch zum Ausdrucken.
 
     [:octicons-arrow-right-24: Aufgaben erzeugen](../../technik/uebungswerkstatt.md?s=hb3&t=schaltung){ .md-button .md-button--primary .werkstatt }
+
+    Knoten und Maschen üben: [:octicons-arrow-right-24: Kirchhoffsche Regeln](../../technik/uebungswerkstatt.md?s=hb3&t=kirchhoff){ .md-button .werkstatt }
 
 **Weiter:** [Lektion 7: Gleichstrom und Wechselstrom](07-gleichstrom-und-wechselstrom.md)
 
