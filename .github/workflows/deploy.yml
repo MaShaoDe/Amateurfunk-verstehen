@@ -38,6 +38,13 @@ jobs:
       - name: Seite bauen
         run: mkdocs build --strict -d site
 
+      - name: PDFs erzeugen (Chromium)
+        continue-on-error: true
+        run: |
+          pip install playwright
+          python3 -m playwright install --with-deps chromium
+          python3 tools/pdf_erzeugen.py site site/pdf
+
       - name: Per FTP hochladen
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:

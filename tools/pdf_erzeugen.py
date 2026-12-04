@@ -19,7 +19,7 @@ def seiten():
     for r, _, fs in os.walk(site):
         for f in fs:
             p = os.path.relpath(os.path.join(r, f), site)
-            if f.endswith(".html") and not p.startswith(("assets", "404", "search", "technik/pruefung-fenster")):
+            if f.endswith(".html") and not p.startswith(("assets", "404", "search", "pdf", "technik/pruefung-fenster", "technik/pruefungssimulator", "technik/uebungswerkstatt")):
                 out.append(p)
     return sorted(out)
 
@@ -34,12 +34,14 @@ with sync_playwright() as pw:
     b = pw.chromium.launch()
     pg = b.new_page()
     for s in seiten():
-        pg.goto(f"http://127.0.0.1:{port}/{s}", wait_until="load")
-        try:
-            pg.evaluate("window.MathJax && MathJax.startup && MathJax.startup.promise ? MathJax.startup.promise : null")
-            pg.wait_for_timeout(300)
-        except Exception:
-            pass
+        pg.goto(f"http://127.0.0.1:{port}/{s}", wait_until="networkidle")
+        if pg.query_selector(".arithmatex"):
+            try:
+                pg.evaluate("async () => { if (window.MathJax && MathJax.startup && MathJax.startup.promise) { await MathJax.startup.promise; await MathJax.typesetPromise(); } }")
+            except Exception as e:
+                print("WARNUNG MathJax", s, e)
+            if not pg.query_selector("mjx-container"):
+                print("WARNUNG: Formeln nicht gesetzt in", s)
         pg.emulate_media(media="print")
         h1 = pg.query_selector("article h1")
         titel = re.sub(r"[¶]", "", h1.inner_text()).strip() if h1 else ""
