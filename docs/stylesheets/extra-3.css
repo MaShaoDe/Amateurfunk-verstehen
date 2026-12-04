@@ -343,3 +343,5 @@ body[data-area="hb9"] .md-typeset .md-button:not(.md-button--primary):hover { ba
 #training .tr-zeile { white-space: nowrap; }
 #training .tr-zeile label { margin-right: .4rem; }
 @media (max-width: 44.9375em) { #training .tr-grid { grid-template-columns: 1fr; } }
+
+@media print { .tr-druckmodus .md-typeset .grid.cards, .tr-druckmodus .md-typeset > h1 { display: none !important; } }

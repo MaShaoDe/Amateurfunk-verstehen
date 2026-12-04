@@ -368,8 +368,8 @@
       h += '<p class="tr-knoepfe">';
       if (mode === "bild") {
         h += '<button type="button" class="md-button" id="tr-neu">Noch ein Blatt</button> ';
-        h += '<a class="md-button tr-neu" target="_blank" rel="noopener" data-mode="druck" href="' + link(c, seed, "druck") + '">Zum Ausdrucken (ohne Lösungen)</a> ';
-        h += '<a class="md-button tr-neu" target="_blank" rel="noopener" data-mode="loesung" href="' + link(c, seed, "loesung") + '">Lösungsblatt zum Ausdrucken</a>';
+        h += '<button type="button" class="md-button tr-druckknopf" data-mode="druck">Aufgabenblatt drucken</button> ';
+        h += '<button type="button" class="md-button tr-druckknopf" data-mode="loesung">Lösungsblatt drucken</button>';
       } else {
         h += '<button type="button" class="md-button" onclick="window.print()">Drucken oder als PDF speichern</button> ';
         if (mode === "druck") h += '<a class="md-button tr-mode" data-mode="loesung" href="' + link(c, seed, "loesung") + '">Lösungsblatt zu diesem Blatt</a> ';
@@ -386,10 +386,21 @@
           window.scrollTo(0, 0);
         });
       });
+      out.querySelectorAll("button.tr-druckknopf").forEach(function (bt) {
+        bt.addEventListener("click", function () {
+          var m = bt.getAttribute("data-mode");
+          try { window.history.replaceState(window.history.state, "", link(c, seed, m)); } catch (e) {}
+          zeige(c, seed, m);
+          window.scrollTo(0, 0);
+          setTimeout(function () { window.print(); }, 250);
+        });
+      });
       var neu = document.getElementById("tr-neu");
       if (neu) neu.addEventListener("click", function () { zeige(aktuell(), Math.floor(Math.random() * 90000) + 10000, "bild"); });
       root.setAttribute("data-mode", mode);
     }
+    window.addEventListener("beforeprint", function () { document.documentElement.classList.add("tr-druckmodus"); });
+    window.addEventListener("afterprint", function () { document.documentElement.classList.remove("tr-druckmodus"); });
     form.addEventListener("submit", function (e) { e.preventDefault(); zeige(aktuell(), Math.floor(Math.random() * 90000) + 10000, "bild"); });
 
     if (!qs.get("k") && qs.get("t")) { zeige(aktuell(), Math.floor(Math.random() * 90000) + 10000, "bild"); }
