@@ -423,14 +423,23 @@
       var neu = document.getElementById("tr-neu");
       if (neu) neu.addEventListener("click", function () { zeige(aktuell(), Math.floor(Math.random() * 90000) + 10000, "bild"); });
       root.setAttribute("data-mode", mode);
+      window.__trLetzte = { fn: zeige, c: c, seed: seed, temp: false };
     }
     if (!window.__trDruck) {
       window.__trDruck = true;
       window.addEventListener("beforeprint", function () {
-        var r = document.getElementById("training"), m = r && r.getAttribute("data-mode");
+        var r = document.getElementById("training"), L = window.__trLetzte;
+        if (!r || !L || !L.fn) return;
+        var m = r.getAttribute("data-mode");
+        if (m === "bild") { L.fn(L.c, L.seed, "druck"); window.__trLetzte.temp = true; }
+        m = r.getAttribute("data-mode");
         if (m === "druck" || m === "loesung") document.documentElement.classList.add("tr-druckmodus");
       });
-      window.addEventListener("afterprint", function () { document.documentElement.classList.remove("tr-druckmodus"); });
+      window.addEventListener("afterprint", function () {
+        document.documentElement.classList.remove("tr-druckmodus");
+        var L = window.__trLetzte;
+        if (L && L.temp && L.fn && document.getElementById("training")) { L.temp = false; L.fn(L.c, L.seed, "bild"); }
+      });
     }
     form.addEventListener("submit", function (e) { e.preventDefault(); zeige(aktuell(), Math.floor(Math.random() * 90000) + 10000, "bild"); });
 
