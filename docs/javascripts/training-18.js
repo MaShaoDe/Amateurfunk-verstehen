@@ -180,22 +180,47 @@
     var is = pick([0.5, 1, 2, 5]);
     return T("Ein Trafo mit Windungsverhältnis Np : Ns = " + np + " : " + ns + " gibt sekundär " + eng(is, "A") + " ab. Wie gross ist der Primärstrom?", "Ip = Is · Ns / Np = " + plain(is) + " · " + ns + " / " + np + " = <b>" + eng(is * ns / np, "A") + "</b>");
   }
+  var DBZ = [[6, "3 + 3", "2 · 2", 4], [9, "3 + 3 + 3", "2 · 2 · 2", 8], [13, "10 + 3", "10 · 2", 20], [16, "10 + 3 + 3", "10 · 2 · 2", 40], [7, "10 − 3", "10 / 2", 5], [17, "20 − 3", "100 / 2", 50], [23, "20 + 3", "100 · 2", 200], [26, "20 + 3 + 3", "100 · 2 · 2", 400]];
+  function dbzerl(t) {
+    var z = pick(DBZ);
+    if (t === 0) return T("Welchem Leistungsfaktor entsprechen etwa " + z[0] + NB + "dB? Zerlege in 3" + NB + "dB und 10" + NB + "dB.", z[0] + NB + "dB = " + z[1] + NB + "dB, also " + z[2] + " = Faktor <b>" + group(String(z[3])) + "</b>");
+    return T("Wie viel dB entsprechen etwa dem Leistungsfaktor " + group(String(z[3])) + "? Zerlege in 2 und 10.", "Faktor " + group(String(z[3])) + " = " + z[2] + ", also " + z[1] + " = <b>" + z[0] + NB + "dB</b>");
+  }
   function db(l) {
     if (l === "hb3") {
       var tab = [[0, 1], [3, 2], [6, 4], [10, 10], [20, 100], [30, 1000], [-3, 0.5], [-10, 0.1], [-20, 0.01]];
-      var e = pick(tab), t = rnd(3);
+      var e = pick(tab), t = rnd(5);
+      if (t >= 3) return dbzerl(t - 3);
       if (t === 0) return T("Wie viel dB sind ein Leistungsfaktor von " + comma(String(e[1])) + "?", "Aus der Tabelle: Faktor " + comma(String(e[1])) + " = <b>" + e[0] + NB + "dB</b>");
       if (t === 1) return T("Wie gross ist der Leistungsfaktor bei " + e[0] + NB + "dB?", "Aus der Tabelle: " + e[0] + NB + "dB = Faktor <b>" + comma(String(e[1])) + "</b>");
       var a = pick([3, 6, 10, 20]), b = pick([3, 6, 10]);
       return T("Ein Verstärker bringt +" + a + NB + "dB, danach dämpft ein Kabel um " + b + NB + "dB. Wie gross ist die Gesamtverstärkung in dB?", "dB werden addiert: " + a + " − " + b + " = <b>" + (a - b) + NB + "dB</b>");
     }
-    var t2 = rnd(4);
+    var t2 = rnd(6);
+    if (t2 >= 4) return dbzerl(t2 - 4);
     var ratio = pick([1.5, 2.5, 5, 8, 20, 50, 200, 500, 2000]);
     if (t2 === 0) return T("Ein Verstärker erhöht die Leistung um den Faktor " + comma(String(ratio)) + ". Wie viel dB sind das?", "dB = 10 · log(P2 / P1) = 10 · log(" + comma(String(ratio)) + ") = <b>" + comma(String(r2(10 * Math.log10(ratio)))) + NB + "dB</b>");
     if (t2 === 1) return T("Die Spannung steigt um den Faktor " + comma(String(ratio)) + ". Wie viel dB sind das?", "dB = 20 · log(U2 / U1) = 20 · log(" + comma(String(ratio)) + ") = <b>" + comma(String(r2(20 * Math.log10(ratio)))) + NB + "dB</b>");
     var x = pick([1, 2, 5, 7, 12, 15, 17, 23]);
     if (t2 === 2) return T(x + NB + "dB Verstärkung: Um welchen Leistungsfaktor wächst die Leistung?", "Faktor = 10^(dB / 10) = 10^(" + x + " / 10) = <b>" + g3(Math.pow(10, x / 10)) + "</b>");
     return T(x + NB + "dB: Um welchen Spannungsfaktor wächst die Spannung?", "Faktor = 10^(dB / 20) = 10^(" + x + " / 20) = <b>" + g3(Math.pow(10, x / 20)) + "</b>");
+  }
+  function kapspule(l) {
+    var t = rnd(l === "hb9" ? 6 : 4);
+    var P = pick([[10, 40], [30, 60], [12, 24], [15, 30], [20, 30], [40, 60], [100, 100], [22, 22], [10, 15], [100, 300]]);
+    var a = P[0], b = P[1];
+    if (t < 4) {
+      var sc = pick([1e-12, 1e-9, 1e-6]), u = sc === 1e-12 ? "pF" : (sc === 1e-9 ? "nF" : "µF");
+      var A = eng(a * sc, "F"), B = eng(b * sc, "F");
+      if (t === 0) return T("Zwei Kondensatoren mit " + A + " und " + B + " liegen parallel. Wie gross ist die Gesamtkapazität?", "Parallel wird addiert: C = C1 + C2 = " + A + " + " + B + " = <b>" + eng((a + b) * sc, "F") + "</b>");
+      if (t === 1) return T("Zwei Kondensatoren mit " + A + " und " + B + " liegen in Reihe. Wie gross ist die Gesamtkapazität?", "C = (C1 · C2) / (C1 + C2) = (" + a + " · " + b + ") / (" + a + " + " + b + ")" + NB + u + " = " + plain(a * b) + " / " + plain(a + b) + NB + u + " = <b>" + eng(a * b / (a + b) * sc, "F") + "</b>");
+      if (t === 2) return T("Zwei gleiche Kondensatoren mit je " + A + " liegen in Reihe. Wie gross ist die Gesamtkapazität?", "Zwei gleiche Kondensatoren in Reihe ergeben die Hälfte: " + A + " / 2 = <b>" + eng(a * sc / 2, "F") + "</b>");
+      return T("Zwei Kondensatoren mit " + A + " und " + B + " liegen in Reihe. Ist die Gesamtkapazität grösser oder kleiner als " + A + "?", "In Reihe wird die Kapazität <b>kleiner</b> als die kleinste Einzelkapazität. Hier sind es " + eng(a * b / (a + b) * sc, "F") + ".");
+    }
+    var sl = pick([1e-6, 1e-3]), ul = sl === 1e-6 ? "µH" : "mH";
+    var LA = eng(a * sl, "H"), LB = eng(b * sl, "H");
+    if (t === 4) return T("Zwei Spulen mit " + LA + " und " + LB + " liegen in Reihe, ohne gemeinsames Magnetfeld. Wie gross ist die Gesamtinduktivität?", "In Reihe wird addiert: L = L1 + L2 = " + LA + " + " + LB + " = <b>" + eng((a + b) * sl, "H") + "</b>");
+    return T("Zwei Spulen mit " + LA + " und " + LB + " liegen parallel, ohne gemeinsames Magnetfeld. Wie gross ist die Gesamtinduktivität?", "L = (L1 · L2) / (L1 + L2) = (" + a + " · " + b + ") / (" + a + " + " + b + ")" + NB + ul + " = " + plain(a * b) + " / " + plain(a + b) + NB + ul + " = <b>" + eng(a * b / (a + b) * sl, "H") + "</b>");
   }
   function blind() {
     var t = rnd(2), f = pick([0.5, 1.8, 3.6, 7.1, 14.2, 28.5, 145.5]);
@@ -272,6 +297,7 @@
     { id: "ohm", g: "Technik", n: "Ohmsches Gesetz", f: ohm, s: ["hb3", "hb9"] },
     { id: "leistung", g: "Technik", n: "Leistung und Energie", f: leistung, s: ["hb3", "hb9"] },
     { id: "schaltung", g: "Technik", n: "Reihen- und Parallelschaltung", f: schaltung, s: ["hb3", "hb9"] },
+    { id: "kapspule", g: "Technik", n: "Kondensatoren und Spulen zusammenschalten", f: kapspule, s: ["hb3", "hb9"] },
     { id: "kirchhoff", g: "Technik", n: "Kirchhoffsche Regeln (Knoten und Masche)", f: kirchhoff, s: ["hb3", "hb9"] },
     { id: "freq", g: "Technik", n: "Frequenz, Wellenlänge und Antennenlänge", f: freq, s: ["hb3", "hb9"] },
     { id: "trafo", g: "Technik", n: "Transformator", f: trafo, s: ["hb3", "hb9"] },
