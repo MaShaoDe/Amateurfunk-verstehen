@@ -286,7 +286,7 @@ body[data-area="hb9"] .md-typeset .md-button:not(.md-button--primary):hover { ba
   @page { size: A4; margin: 1.5cm; }
   #training .tr-blatt tr { break-inside: avoid; }
   #training .tr-blatt td { border-color: #999; }
-  #training .tr-blatt .tr-platz { height: 3.5cm; box-sizing: border-box; }
+  #training .tr-blatt .tr-platz { height: 3cm; box-sizing: border-box; }
   #training .tr-blatt td { box-sizing: border-box; }
   .md-content__inner:has(#training) > h1, .md-content__inner:has(#training) > p, .md-content__inner:has(#training) > .admonition { display: none !important; }
 }
@@ -357,5 +357,5 @@ body[data-area="hb9"] .md-typeset .md-button:not(.md-button--primary):hover { ba
 @media print {
   html.tr-druckmodus body { page: tr; }
   #training .tr-seite { height: 250mm; min-height: 0; overflow: hidden; border: 0; border-radius: 0; padding: 0; margin: 0; background: none; break-after: page; break-inside: avoid; }
-  #training .tr-seite:last-child { break-after: auto; }
+  #training .tr-seite:last-child { page-break-after: auto; break-after: auto; }
 }
