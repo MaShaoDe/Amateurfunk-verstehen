@@ -1,5 +1,7 @@
 # Amateurfunk verstehen. Lernen für HB3 und HB9 (Schweiz)
 
+<p align="center"><a href="https://www.sauder.ch/HAM-Radio/educ/lizkurs/"><img src="docs/images/startbild-2.jpg" alt="Amateurfunk verstehen. Lernen für HB3 und HB9 (Schweiz)" width="420"></a></p>
+
 Freies Lernmaterial für die schweizerischen Amateurfunkprüfungen **HB3** (Novice) und **HB9**.
 
 Das Material führt Schritt für Schritt durch Mathematik-Vorkurs, Grundlagen, Technik, Betriebstechnik und Vorschriften. Es enthält Übungsreihen mit separaten Resultaten, Lernchecklisten und Merkblätter.
