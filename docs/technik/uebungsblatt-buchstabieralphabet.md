@@ -4,7 +4,7 @@ description: "Übungsblatt zum Buchstabieralphabet im Amateurfunk, zum Ausdrucke
 
 # Übungsblatt: Buchstabieralphabet
 
-Ein ausdruckbares Blatt zum Auswendiglernen der internationalen Buchstabiertabelle. Sie gilt für HB3 und HB9. Ausführlich erklärt wird sie in [Kapitel 14: Funkbetrieb](../hb9/14-funkbetrieb.md).
+Ein ausdruckbares Blatt zum Auswendiglernen der internationalen Buchstabiertabelle. Sie gilt für HB3 und HB9. Ausführlich erklärt wird sie in [HB9-Kapitel 14: Funkbetrieb](../hb9/14-funkbetrieb.md).
 
 Tipp zum Üben: Antwortspalte beim ersten Durchgang mit der Hand abdecken, den Code laut aussprechen oder die Bedeutung nennen, erst danach die Lösung aufdecken.
 

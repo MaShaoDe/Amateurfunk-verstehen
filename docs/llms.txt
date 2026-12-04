@@ -12,7 +12,7 @@ Das Lehrwerk besteht aus einem Kurs für HB3 mit 29 Lektionen und 18 Kapiteln f�
 
 ## HB3: Kurs für den Einsteigerausweis
 
-- [Kursübersicht HB3](https://www.sauder.ch/HAM-Radio/educ/lizkurs/hb3/kurs/index.html): 29 Lektionen in 10 Etappen von Funkgrundlagen und Rechnen über Bauteile, Sender, Empfänger, Antennen und Ausbreitung bis zu Vorschriften und Prüfungstipps
+- [Kursübersicht HB3](https://www.sauder.ch/HAM-Radio/educ/lizkurs/hb3/kurs/index.html): 29 Lektionen in 10 Kapiteln von Funkgrundlagen und Rechnen über Bauteile, Sender, Empfänger, Antennen und Ausbreitung bis zu Vorschriften und Prüfungstipps
 - [Übungsfragen HB3](https://www.sauder.ch/HAM-Radio/educ/lizkurs/hb3/uebungsfragen-hb3.html): 20 eigene Übungsfragen mit Lösungen
 
 ## HB9: Kapitel für die volle Prüfung

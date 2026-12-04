@@ -13,7 +13,7 @@ Geh die Lerncheckliste durch, [für HB3](../hb3/vk-lerncheckliste-hb3.md) oder [
 ## Schritt 2: Such dir deinen Typ
 
 **Ich fange bei null an.**
-Aller Anfang ist Mathematik. Starte mit dem Mathematik-Vorkurs und geh dann die Etappen der Reihe nach durch.
+Aller Anfang ist Mathematik. Starte mit dem Mathematik-Vorkurs und geh dann die Kapitel der Reihe nach durch.
 
 **Ich kenne mich mit Elektronik aus.**
 Dir fällt die Technik leicht. Neu für dich sind meist die Vorschriften, die Frequenztabelle und die Funksprache. Starte dort, die Technik überfliegst du später.

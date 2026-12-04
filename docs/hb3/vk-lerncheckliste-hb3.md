@@ -171,7 +171,7 @@ Das BAKOM legt für HB3 grundsätzlich dieselben Themenbereiche wie für HB9 fes
 - [ ] gebräuchliche Q-Codes kennen
 - [ ] gebräuchliche Amateurfunkabkürzungen kennen
 
-**Ziel:** Die in der Prüfung verwendete Funksprache sicher verstehen, dieser Block wird für HB3 ebenfalls nicht vereinfacht, siehe [Kapitel 14](../hb9/14-funkbetrieb.md).
+**Ziel:** Die in der Prüfung verwendete Funksprache sicher verstehen, dieser Block wird für HB3 ebenfalls nicht vereinfacht, siehe [HB9-Kapitel 14](../hb9/14-funkbetrieb.md).
 
 # 20. Schweizer Amateurfunkvorschriften für HB3
 
@@ -182,7 +182,7 @@ Das BAKOM legt für HB3 grundsätzlich dieselben Themenbereiche wie für HB9 fes
 - [ ] Regeln für Rufzeichen kennen
 - [ ] mit der an der Prüfung abgegebenen Frequenzliste sicher arbeiten können
 
-**Ziel:** Konkrete Prüfungsfälle für die eingeschränkten HB3-Rechte richtig beurteilen können, siehe [Kapitel 17](../hb9/17-amateurfunk-schweiz.md).
+**Ziel:** Konkrete Prüfungsfälle für die eingeschränkten HB3-Rechte richtig beurteilen können, siehe [HB9-Kapitel 17](../hb9/17-amateurfunk-schweiz.md).
 
 # Wann ist ein Themenblock abgeschlossen?
 
