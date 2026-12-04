@@ -286,8 +286,7 @@ body[data-area="hb9"] .md-typeset .md-button:not(.md-button--primary):hover { ba
   @page { size: A4; margin: 1.5cm; }
   #training .tr-blatt tr { break-inside: avoid; }
   #training .tr-blatt td { border-color: #999; }
-  #training .tr-blatt .tr-platz { height: 4.4cm; box-sizing: border-box; }
-  #training .tr-blatt tr.tr-umbruch { break-after: page; }
+  #training .tr-blatt .tr-platz { height: 3.8cm; box-sizing: border-box; }
   #training .tr-blatt td { box-sizing: border-box; }
   .md-content__inner:has(#training) > h1, .md-content__inner:has(#training) > p, .md-content__inner:has(#training) > .admonition { display: none !important; }
 }
@@ -347,3 +346,16 @@ body[data-area="hb9"] .md-typeset .md-button:not(.md-button--primary):hover { ba
 @media (max-width: 44.9375em) { #training .tr-grid { grid-template-columns: 1fr; } }
 
 @media print { .tr-druckmodus .md-typeset .grid.cards, .tr-druckmodus .md-typeset > h1 { display: none !important; } }
+
+/* Druckbogen: Kopf und Fuss als echte Elemente, funktioniert in allen Browsern */
+#training .tr-seite { display: flex; flex-direction: column; box-sizing: border-box; min-height: 250mm; border: 1px solid var(--md-default-fg-color--lightest); border-radius: .2rem; padding: .6rem .9rem; margin: 0 0 1.2rem; background: var(--md-default-bg-color); }
+#training .tr-inhalt { flex: 1 1 auto; }
+#training .tr-kz, #training .tr-fz { display: flex; justify-content: space-between; gap: 1rem; font: 7.5pt sans-serif; color: #666; }
+#training .tr-kz { border-bottom: 1px solid #ccc; padding-bottom: 2mm; margin-bottom: 3mm; }
+#training .tr-fz { border-top: 1px solid #ccc; padding-top: 2mm; margin-top: 3mm; font-size: 7pt; color: #777; }
+@page tr { size: A4; margin: 1.5cm 1.5cm; @top-left { content: none; } @top-right { content: none; } @bottom-left { content: none; } @bottom-right { content: none; } }
+@media print {
+  html.tr-druckmodus body { page: tr; }
+  #training .tr-seite { height: 250mm; min-height: 0; overflow: hidden; border: 0; border-radius: 0; padding: 0; margin: 0; background: none; break-after: page; break-inside: avoid; }
+  #training .tr-seite:last-child { break-after: auto; }
+}

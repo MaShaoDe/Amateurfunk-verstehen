@@ -342,28 +342,48 @@
       var h = '<h2>' + (mode === "loesung" ? "Lösungsblatt" : "Aufgabenblatt") + " " + c.s.toUpperCase() + " (Nr. " + seed + ")</h2>";
       var st = document.querySelector(".autor-fuss small");
       var kopf = '<div class="tr-id"><img src="../assets/images/favicon.png" alt="" width="40" height="40"><div><strong>Amateurfunk verstehen</strong><br>Lernen für HB3 und HB9 (Schweiz)<br><small>' + (st ? st.textContent.trim().replace(/\s+/g, " ") : "") + "</small></div></div>";
-      if (mode !== "bild") h = kopf + h;
-      h += '<p class="tr-hinweis">Übungsblatt aus dem Lehrwerk. Gerundet auf 2 Stellen nach dem Komma. Die Aufgaben sind frei erzeugt und haben keinen Bezug zu den echten Prüfungsfragen des BAKOM.</p>';
+      var hinw = '<p class="tr-hinweis">Übungsblatt aus dem Lehrwerk. Gerundet auf 2 Stellen nach dem Komma. Die Aufgaben sind frei erzeugt und haben keinen Bezug zu den echten Prüfungsfragen des BAKOM.</p>';
+      var label = (mode === "loesung" ? "Lösungsblatt " : "Aufgabenblatt ") + c.s.toUpperCase() + " \u00b7 Nr. " + seed;
+      function bogen(teile) {
+        var N = teile.length;
+        return '<div class="tr-bogen">' + teile.map(function (p, k) {
+          return '<section class="tr-seite"><div class="tr-kz"><span>Amateurfunk verstehen \u00b7 Lernen für HB3 und HB9 (Schweiz)</span><span>' + label + '</span></div><div class="tr-inhalt">' + p + '</div><div class="tr-fz"><span>\u00a9 1984 bis 2026 Marcel Sauder aka FerienBSD \u00b7 CC BY 4.0 \u00b7 www.sauder.ch/HAM-Radio/educ/lizkurs/</span><span>Seite ' + (k + 1) + " von " + N + "</span></div></section>";
+        }).join("") + "</div>";
+      }
       if (mode === "druck") {
-        h += '<p class="tr-kopf">Name: ______________________ &nbsp; Datum: ______________</p>';
-        h += '<table class="tr-blatt"><tbody>';
         var n = aufg.length, P = 2; while (4 + 6 * (P - 2) + 4 < n) P++;
-        var L = n <= 4 ? n : Math.min(4, Math.max(3, n - 4 - 6 * (P - 2))), ende = {}, pos = Math.min(4, n);
-        if (n > 4) { ende[pos] = 1; var mitte = n - pos - L; while (mitte > 0) { pos += Math.min(6, mitte); mitte -= Math.min(6, mitte); ende[pos] = 1; } }
-        aufg.forEach(function (a, i) { h += '<tr' + (ende[i + 1] ? ' class="tr-umbruch"' : "") + '><td class="tr-frage"><strong>' + (i + 1) + ".</strong> " + a.q + '</td><td class="tr-platz"><span class="tr-res">Resultat:</span></td></tr>'; });
-        h += "</tbody></table>";
-        h += '<div class="tr-streifen"><p>Resultate zur Kontrolle (abschneiden oder umknicken)</p><table><tbody>';
-        var cols = 5;
-        for (var z = 0; z < aufg.length; z += cols) {
-          h += "<tr>"; aufg.slice(z, z + cols).forEach(function (a, j) { h += "<th>" + (z + j + 1) + ".</th>"; }); h += "</tr><tr>";
-          aufg.slice(z, z + cols).forEach(function (a) { var m = a.a.match(/<b>.*?<\/b>/g) || []; h += "<td>" + m.join(" bis ").replace(/<\/?b>/g, "").replace(/\u00a0/g, " ") + "</td>"; }); h += "</tr>";
-        }
-        h += "</tbody></table></div>";
+        var L = n <= 4 ? n : Math.min(4, Math.max(3, n - 4 - 6 * (P - 2))), gr = [Math.min(4, n)];
+        if (n > 4) { var mitte = n - gr[0] - L; while (mitte > 0) { var s = Math.min(6, mitte); gr.push(s); mitte -= s; } gr.push(L); }
+        var teile = [], pos = 0;
+        gr.forEach(function (g, k) {
+          var r = "";
+          if (k === 0) r += kopf + h + hinw + '<p class="tr-kopf">Name: ______________________ &nbsp; Datum: ______________</p>';
+          r += '<table class="tr-blatt"><tbody>';
+          aufg.slice(pos, pos + g).forEach(function (a, i) { r += '<tr><td class="tr-frage"><strong>' + (pos + i + 1) + ".</strong> " + a.q + '</td><td class="tr-platz"><span class="tr-res">Resultat:</span></td></tr>'; });
+          r += "</tbody></table>"; pos += g;
+          if (k === gr.length - 1) {
+            r += '<div class="tr-streifen"><p>Resultate zur Kontrolle (abschneiden oder umknicken)</p><table><tbody>';
+            for (var z = 0; z < aufg.length; z += 5) {
+              r += "<tr>"; aufg.slice(z, z + 5).forEach(function (a, j) { r += "<th>" + (z + j + 1) + ".</th>"; }); r += "</tr><tr>";
+              aufg.slice(z, z + 5).forEach(function (a) { var m = a.a.match(/<b>.*?<\/b>/g) || []; r += "<td>" + m.join(" bis ").replace(/<\/?b>/g, "").replace(/\u00a0/g, " ") + "</td>"; }); r += "</tr>";
+            }
+            r += "</tbody></table></div>";
+          }
+          teile.push(r);
+        });
+        h = bogen(teile);
       } else if (mode === "loesung") {
-        h += "<ol>";
-        aufg.forEach(function (a) { h += "<li>" + a.a + "</li>"; });
-        h += "</ol>";
+        var m1 = Math.min(10, aufg.length), rest = aufg.length - m1, pg = Math.max(1, Math.ceil(rest / 16)), sz = pg ? Math.ceil(rest / pg) : 0;
+        var tl = [], q0 = 0, gs = [m1];
+        for (var u = 0; u < rest; u += sz) gs.push(Math.min(sz, rest - u));
+        gs.forEach(function (g, k) {
+          var r = k === 0 ? kopf + h + hinw : "";
+          r += '<ol start="' + (q0 + 1) + '">' + aufg.slice(q0, q0 + g).map(function (a) { return "<li>" + a.a + "</li>"; }).join("") + "</ol>";
+          q0 += g; tl.push(r);
+        });
+        h = bogen(tl);
       } else {
+        h += hinw;
         h += "<ol>";
         aufg.forEach(function (a) { h += '<li>' + a.q + '<details class="success"><summary>Lösung</summary><p>' + a.a + "</p></details></li>"; });
         h += "</ol>";
@@ -403,12 +423,14 @@
       if (neu) neu.addEventListener("click", function () { zeige(aktuell(), Math.floor(Math.random() * 90000) + 10000, "bild"); });
       root.setAttribute("data-mode", mode);
     }
-    window.addEventListener("beforeprint", function () {
-      document.documentElement.classList.add("tr-druckmodus");
-      var r = document.getElementById("training"), b = r && r.getAttribute("data-blatt");
-      if (b) document.documentElement.style.setProperty("--tr-blatt", '"' + b + '"');
-    });
-    window.addEventListener("afterprint", function () { document.documentElement.classList.remove("tr-druckmodus"); document.documentElement.style.removeProperty("--tr-blatt"); });
+    if (!window.__trDruck) {
+      window.__trDruck = true;
+      window.addEventListener("beforeprint", function () {
+        var r = document.getElementById("training"), m = r && r.getAttribute("data-mode");
+        if (m === "druck" || m === "loesung") document.documentElement.classList.add("tr-druckmodus");
+      });
+      window.addEventListener("afterprint", function () { document.documentElement.classList.remove("tr-druckmodus"); });
+    }
     form.addEventListener("submit", function (e) { e.preventDefault(); zeige(aktuell(), Math.floor(Math.random() * 90000) + 10000, "bild"); });
 
     if (!qs.get("k") && qs.get("t")) { zeige(aktuell(), Math.floor(Math.random() * 90000) + 10000, "bild"); }
