@@ -347,7 +347,10 @@
       if (mode === "druck") {
         h += '<p class="tr-kopf">Name: ______________________ &nbsp; Datum: ______________</p>';
         h += '<table class="tr-blatt"><tbody>';
-        aufg.forEach(function (a, i) { h += '<tr><td class="tr-frage"><strong>' + (i + 1) + ".</strong> " + a.q + '</td><td class="tr-platz"><span class="tr-res">Resultat:</span></td></tr>'; });
+        var n = aufg.length, P = 2; while (4 + 6 * (P - 2) + 4 < n) P++;
+        var L = n <= 4 ? n : Math.min(4, Math.max(3, n - 4 - 6 * (P - 2))), ende = {}, pos = Math.min(4, n);
+        if (n > 4) { ende[pos] = 1; var mitte = n - pos - L; while (mitte > 0) { pos += Math.min(6, mitte); mitte -= Math.min(6, mitte); ende[pos] = 1; } }
+        aufg.forEach(function (a, i) { h += '<tr' + (ende[i + 1] ? ' class="tr-umbruch"' : "") + '><td class="tr-frage"><strong>' + (i + 1) + ".</strong> " + a.q + '</td><td class="tr-platz"><span class="tr-res">Resultat:</span></td></tr>'; });
         h += "</tbody></table>";
         h += '<div class="tr-streifen"><p>Resultate zur Kontrolle (abschneiden oder umknicken)</p><table><tbody>';
         var cols = 5;
