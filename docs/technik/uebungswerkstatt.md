@@ -32,7 +32,7 @@ Hier übst du Rechnen, Formeln umstellen und die Kürzel (Einheiten, Formelzeich
 <div id="training"></div>
 
 !!! note "Hinweis"
-    Die Aufgaben sind frei erzeugt und haben keinen Bezug zu den echten Prüfungsfragen des BAKOM. Gerundet wird auf 2 Stellen nach dem Komma. Alles läuft in deinem Browser, es wird nichts gespeichert oder gesendet.
+    Gerundet wird auf 2 Stellen nach dem Komma. Alles läuft in deinem Browser, es wird nichts gespeichert oder gesendet.
 
 !!! question "Deine Meinung zählt"
     Was gefällt dir, was fehlt, wo stimmt eine Aufgabe nicht? Schreib mir: [hamradio@sauder.ch](mailto:hamradio@sauder.ch?subject=R%C3%BCckmeldung%20%C3%9Cbungswerkstatt).
