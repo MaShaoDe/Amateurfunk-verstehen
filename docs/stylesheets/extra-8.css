@@ -286,7 +286,7 @@ body[data-area="hb9"] .md-typeset .md-button:not(.md-button--primary):hover { ba
   @page { size: A4; margin: 1.5cm; }
   #training .tr-blatt tr { break-inside: avoid; }
   #training .tr-blatt td { border-color: #999; }
-  #training .tr-blatt .tr-platz { height: 3.8cm; box-sizing: border-box; }
+  #training .tr-blatt .tr-platz { height: 3.5cm; box-sizing: border-box; }
   #training .tr-blatt td { box-sizing: border-box; }
   .md-content__inner:has(#training) > h1, .md-content__inner:has(#training) > p, .md-content__inner:has(#training) > .admonition { display: none !important; }
 }
@@ -348,7 +348,7 @@ body[data-area="hb9"] .md-typeset .md-button:not(.md-button--primary):hover { ba
 @media print { .tr-druckmodus .md-typeset .grid.cards, .tr-druckmodus .md-typeset > h1 { display: none !important; } }
 
 /* Druckbogen: Kopf und Fuss als echte Elemente, funktioniert in allen Browsern */
-#training .tr-seite { display: flex; flex-direction: column; box-sizing: border-box; min-height: 250mm; border: 1px solid var(--md-default-fg-color--lightest); border-radius: .2rem; padding: .6rem .9rem; margin: 0 0 1.2rem; background: var(--md-default-bg-color); }
+#training .tr-seite { display: flex; flex-direction: column; box-sizing: border-box; min-height: 232mm; border: 1px solid var(--md-default-fg-color--lightest); border-radius: .2rem; padding: .6rem .9rem; margin: 0 0 1.2rem; background: var(--md-default-bg-color); }
 #training .tr-inhalt { flex: 1 1 auto; }
 #training .tr-kz, #training .tr-fz { display: flex; justify-content: space-between; gap: 1rem; font: 7.5pt sans-serif; color: #666; }
 #training .tr-kz { border-bottom: 1px solid #ccc; padding-bottom: 2mm; margin-bottom: 3mm; }
