@@ -1,12 +1,12 @@
 ---
 title: Prüfungssimulator (Beta)
-description: "Beta: Simulation einer Amateurfunkprüfung für HB3 und HB9 mit eigenen Fragen, Zeitlimit, Vormerken und Auswertung."
+description: "Beta: Simulation einer Amateurfunkprüfung für HB3 und HB9 mit selbst geschriebenen Fragen, Zeitlimit, Vormerken und Auswertung."
 ---
 
 # Prüfungssimulator (Beta)
 
 !!! warning "Beta-Version und reine Simulation"
-    Das ist eine **Beta-Version**. Sie ist eine **spekulative Simulation** mit eigenen Fragen des Lehrwerks. Sie erreicht nicht das Qualitätsniveau der Prüfungssimulation des [Funkvereins Iddaburg (HB9ID)](https://hb9id.ch){ target="_blank" rel="noopener" } und hat keinen Bezug zu den echten Fragen des BAKOM. Als Nebeneffekt kann sie trotzdem beim Lernen helfen.
+    Das ist eine **Beta-Version**. Sie ist eine **spekulative Simulation** mit Fragen, die ich in diesem Lehrwerk selbst geschrieben habe. Sie erreicht nicht das Qualitätsniveau der Prüfungssimulation des [Funkvereins Iddaburg (HB9ID)](https://hb9id.ch){ target="_blank" rel="noopener" } und hat keinen Bezug zu den echten Fragen des BAKOM. Als Nebeneffekt kann sie trotzdem beim Lernen helfen.
 
 Du bekommst zufällige, bunt gemischte Fragen, eine Uhr läuft mit, und du kannst Fragen vormerken. Am Ende siehst du Prozent, Zeit und alle falschen Fragen, die du nochmals beurteilen kannst. Die Prüfung öffnet sich in einem neuen Fenster, mit Abbrechen jederzeit.
 
