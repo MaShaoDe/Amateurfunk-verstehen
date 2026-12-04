@@ -44,7 +44,7 @@ markdown_extensions:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
 extra_css:
-  - stylesheets/extra-16.css
+  - stylesheets/extra-17.css
 extra_javascript:
   - javascripts/mathjax.js
   - javascripts/print-4.js
@@ -163,5 +163,5 @@ hooks:
   - hooks/umleitungen.py
 
 extra:
-  version: "1.46"
+  version: "1.48"
   generator: false

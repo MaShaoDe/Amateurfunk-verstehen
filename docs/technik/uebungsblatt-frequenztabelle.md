@@ -25,7 +25,7 @@ description: "Übungsblatt mit Frequenztabelle: Amateurfunkbänder und Wellenlä
 ## 2. Amateurfunkbänder Schweiz: HB9 und HB3
 
 <table class="uebungsblatt-table uebungsblatt-table-compact">
-<colgroup><col style="width:10%"><col style="width:27%"><col style="width:10%"><col style="width:12%"><col style="width:12%"><col style="width:11%"><col style="width:7%"><col style="width:11%"></colgroup>
+<colgroup><col style="width:10%"><col style="width:25%"><col style="width:9%"><col style="width:13%"><col style="width:13%"><col style="width:11%"><col style="width:6%"><col style="width:13%"></colgroup>
 <thead><tr><th>Band</th><th>Frequenz</th><th>Bereich</th><th>HB9 Status</th><th>Satellit</th><th>HB9 Leistung</th><th>HB3</th><th>HB3 Leistung</th></tr></thead>
 <tbody>
 <tr><td><strong>2200 m</strong></td><td>135,7 bis 137,8 kHz</td><td>LF</td><td>sekundär</td><td>nicht zulässig</td><td>1 W ERP</td><td>–</td><td>–</td></tr>
