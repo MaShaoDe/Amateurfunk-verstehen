@@ -125,3 +125,17 @@ Elektrotechnik | Mit welchem Formelbuchstaben wird die Leistung bezeichnet? | P 
 Elektrotechnik | Was bedeutet die Vorsilbe µ (mikro)? | Ein Millionstel | Ein Tausendstel | Eine Million | Ein Milliardstel | µ steht für 10 hoch minus 6, also ein Millionstel.
 Elektrotechnik | Was bedeutet das grosse M in MHz? | Mega, eine Million | Milli, ein Tausendstel | Kilo, tausend | Giga, eine Milliarde | M steht für Mega (10 hoch 6), m kleingeschrieben für milli.
 Elektrotechnik | 100 nF sind wie viele µF? | 0,1 µF | 10 µF | 0,001 µF | 100 µF | Eine Stufe hinauf: 100 nF / 1 000 = 0,1 µF.
+Schaltungen | Wie gross ist der Gesamtwiderstand von 30 Ω und 60 Ω parallel? | 20 Ω | 90 Ω | 45 Ω | 1 800 Ω | (30 · 60) / (30 + 60) = 20 Ω. Parallel muss das Ergebnis kleiner sein als 30 Ω.
+Schaltungen | Wie gross ist der Gesamtwiderstand von 10 Ω, 20 Ω und 30 Ω in Reihe? | 60 Ω | 5,5 Ω | 20 Ω | 6 000 Ω | In Reihe werden die Widerstände addiert: 10 + 20 + 30 = 60 Ω.
+Schaltungen | Zwei Widerstände parallel ergeben 10 Ω. Einer hat 20 Ω. Wie gross ist der andere? | 20 Ω | 10 Ω | 30 Ω | 5 Ω | Zwei gleiche Widerstände parallel ergeben die Hälfte. 20 Ω parallel 20 Ω sind 10 Ω.
+Bauteile | Zwei Kondensatoren mit 10 nF und 22 nF liegen parallel. Wie gross ist die Gesamtkapazität? | 32 nF | 7 nF | 12 nF | 220 nF | Parallel addieren sich die Kapazitäten: 10 + 22 = 32 nF.
+Bauteile | Zwei Kondensatoren mit je 100 nF liegen in Reihe. Wie gross ist die Gesamtkapazität? | 50 nF | 200 nF | 100 nF | 10 000 nF | In Reihe wird die Kapazität kleiner. Zwei gleiche halbieren sich: 50 nF.
+Bauteile | Zwei Kondensatoren mit 10 nF und 40 nF liegen in Reihe. Wie gross ist die Gesamtkapazität? | 8 nF | 50 nF | 30 nF | 400 nF | (10 · 40) / (10 + 40) = 8 nF. Das ist kleiner als der kleinste Einzelwert.
+Bauteile | Wie verändert sich die Gesamtkapazität bei Kondensatoren in Reihe? | Sie wird kleiner als die kleinste Einzelkapazität | Sie ist die Summe aller Kapazitäten | Sie wird grösser als die grösste Einzelkapazität | Sie bleibt gleich der ersten Kapazität | Bei Kondensatoren verhält es sich umgekehrt wie bei Widerständen: In Reihe wird die Kapazität kleiner.
+Verstärker | Wie viel mehr Leistung entsprechen 6 dB? | Vierfache Leistung | Doppelte Leistung | Sechsfache Leistung | Zehnfache Leistung | 6 dB sind 3 dB + 3 dB, also 2 · 2 = Faktor 4.
+Verstärker | Welchem Leistungsfaktor entsprechen 13 dB? | Etwa 20 | 13 | 30 | 130 | 13 dB = 10 dB + 3 dB, also 10 · 2 = Faktor 20.
+Verstärker | 50 W gehen durch ein Kabel mit 10 dB Dämpfung. Wie viel Leistung kommt an? | 5 W | 40 W | 25 W | 500 W | 10 dB Dämpfung bedeutet ein Zehntel der Leistung.
+Verstärker | Ein Signal wird von 1 W auf 1 000 W verstärkt. Wie viele dB sind das? | 30 dB | 1 000 dB | 100 dB | 10 dB | Faktor 1 000 sind 3 · 10 dB = 30 dB.
+Verstärker | Ein Kabel dämpft um 3 dB, danach verstärkt ein Verstärker um 6 dB. Wie gross ist die Gesamtwirkung? | +3 dB, also doppelte Leistung | +9 dB | -3 dB | +18 dB | Die dB werden addiert: -3 + 6 = +3 dB. Das ist doppelte Leistung.
+Verstärker | Was bedeutet ein negativer dB-Wert bei einer Stufe? | Das Signal wird gedämpft | Das Signal wird verstärkt | Das Signal bleibt gleich | Die Stufe ist defekt | Minus steht für Dämpfung: Am Ausgang ist weniger Leistung als am Eingang.
+Verstärker | Wie viel mehr Spannung entsprechen 6 dB? | Doppelte Spannung | Vierfache Spannung | Sechsfache Spannung | Zehnfache Spannung | Bei der Spannung zählt der Faktor im Quadrat. 6 dB sind vierfache Leistung, aber doppelte Spannung.

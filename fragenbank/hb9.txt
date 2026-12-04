@@ -78,3 +78,18 @@ Elektrotechnik | Welche Einheit hat der Leitwert? | Siemens | Ohm | Farad | Henr
 Elektrotechnik | In welcher Einheit wird die magnetische Feldstärke angegeben? | Ampere pro Meter | Volt pro Meter | Henry pro Meter | Watt pro Meter | Die magnetische Feldstärke H hat die Einheit A/m.
 Elektrotechnik | Was bedeutet das d in dB? | dezi, ein Zehntel | Dämpfung | direkt | digital | Dezibel ist ein Zehntel Bel.
 Elektrotechnik | 0,000 047 A entsprechen: | 47 µA | 47 mA | 47 nA | 4,7 mA | Zwei Stufen hinunter: 0,000 047 A = 47 µA.
+Elektrotechnik | Wie gross ist der Gesamtwiderstand von 100 Ω und 300 Ω parallel? | 75 Ω | 400 Ω | 200 Ω | 30 000 Ω | (100 · 300) / (100 + 300) = 75 Ω. Das ist kleiner als der kleinste Einzelwert.
+Bauteile | Zwei Kondensatoren mit 30 nF und 60 nF liegen in Reihe. Wie gross ist die Gesamtkapazität? | 20 nF | 90 nF | 45 nF | 1 800 nF | (30 · 60) / (30 + 60) = 20 nF.
+Bauteile | Zwei Kondensatoren mit 30 nF und 60 nF liegen parallel. Wie gross ist die Gesamtkapazität? | 90 nF | 20 nF | 45 nF | 1 800 nF | Parallel addieren sich die Kapazitäten: 30 + 60 = 90 nF.
+Bauteile | Zwei Spulen mit 4 µH und 12 µH liegen in Reihe, ohne gemeinsames Magnetfeld. Wie gross ist die Gesamtinduktivität? | 16 µH | 3 µH | 8 µH | 48 µH | In Reihe addieren sich die Induktivitäten: 4 + 12 = 16 µH.
+Bauteile | Zwei Spulen mit 6 µH und 12 µH liegen parallel, ohne gemeinsames Magnetfeld. Wie gross ist die Gesamtinduktivität? | 4 µH | 18 µH | 9 µH | 72 µH | (6 · 12) / (6 + 12) = 4 µH. Parallel wird die Induktivität kleiner als die kleinste.
+Bauteile | Welche Aussage über das Zusammenschalten von R, C und L ist richtig? | R und L addieren sich in Reihe, C addiert sich parallel | R, C und L addieren sich immer in Reihe | C addiert sich in Reihe, R und L parallel | Alle addieren sich nur parallel | Der Kondensator verhält sich umgekehrt zu Widerstand und Spule.
+Elektrotechnik | Welchem Leistungsfaktor entsprechen 16 dB? | 40 | 16 | 160 | 4 | 16 dB = 10 + 3 + 3 dB, also 10 · 2 · 2 = Faktor 40.
+Elektrotechnik | Welchem Leistungsfaktor entsprechen 17 dB? | 50 | 17 | 170 | 5 | 17 dB = 20 dB - 3 dB, also 100 / 2 = Faktor 50.
+Elektrotechnik | Welchem Leistungsfaktor entsprechen 7 dB? | 5 | 7 | 70 | 2 | 7 dB = 10 dB - 3 dB, also 10 / 2 = Faktor 5.
+Elektrotechnik | Welchem Spannungsfaktor entsprechen 20 dB? | 10 | 100 | 20 | 2 | Bei der Spannung gilt 20 dB als Faktor 10. Bei der Leistung wäre es Faktor 100.
+Elektrotechnik | Welchem Spannungsfaktor entsprechen 6 dB? | 2 | 4 | 6 | 1,4 | 6 dB sind vierfache Leistung, aber nur doppelte Spannung.
+Elektrotechnik | Die Spannung steigt auf das 100-Fache. Wie viele dB sind das? | 40 dB | 20 dB | 100 dB | 10 dB | Spannungsfaktor 10 sind 20 dB. Faktor 100 sind 2 · 20 dB = 40 dB.
+Elektrotechnik | Ein Signal wird von 1 W auf 400 W verstärkt. Wie viele dB sind das? | 26 dB | 40 dB | 400 dB | 20 dB | Faktor 400 = 4 · 100 = 6 dB + 20 dB = 26 dB.
+Elektrotechnik | 100 W gehen durch eine Leitung mit 13 dB Dämpfung. Wie viel Leistung kommt etwa an? | 5 W | 13 W | 87 W | 50 W | 13 dB = 10 + 3 dB, also Faktor 20. 100 W / 20 = 5 W.
+Elektrotechnik | Zwei Stufen haben +12 dB und -5 dB. Wie gross ist die Gesamtwirkung? | +7 dB | +17 dB | -7 dB | +60 dB | Die dB-Werte werden addiert: 12 - 5 = +7 dB.
