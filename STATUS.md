@@ -1,0 +1,75 @@
+# Status: Amateurfunk verstehen. Lernen für HB3 und HB9 (Schweiz)
+
+Stand: 4. Dezember 2026, Version 1.61 (auf `main`). Diese Datei ist für Marcel und für neue Chats. Sie wird nicht auf der Website veröffentlicht.
+
+## Was das ist
+
+Offenes Lehrwerk von Marcel Sauder aka FerienBSD, CC BY 4.0. Live unter https://www.sauder.ch/HAM-Radio/educ/lizkurs/. Technik: MkDocs 1.6 mit Material, `--strict`, `use_directory_urls: false`, `navigation.instant`.
+
+## Veröffentlichen
+
+- Push auf `main` startet die GitHub Action `.github/workflows/deploy.yml`: Seite bauen, MathJax holen, PDFs erzeugen (Chromium, Schritt darf scheitern), per FTPS hochladen (nur der Ordner lizkurs).
+- Dauer etwa 7 Minuten. Ein neuer Push bricht einen laufenden Lauf ab. Darum Änderungen sammeln und einmal pushen.
+- Arbeitskopie: Clone in `/tmp/rev`, Branch `feinschliff`, Push mit `git push origin feinschliff:main`. Nie Force Push.
+- Commit-Nachrichten enden mit den zwei Attributionszeilen aus der Sitzung.
+- `extra.version` in `mkdocs.yml` bei jedem Push um 1 erhöhen.
+- Browser-Cache: Skripte und CSS bei Verhaltensänderung umbenennen (aktuell `extra-23.css`, `training-17.js`, `pruefung-8.js`, `print-5.js`) und `mkdocs.yml` anpassen.
+
+## Aufbau
+
+- `docs/hb3/` (29 Lektionen unter `kurs/`), `docs/hb9/` (18 Kapitel), `docs/allgemein/`, `docs/technik/` (Übungsblätter, Griechische Buchstaben, Grössen, Einheiten und Vorsilben, Frequenztabelle, Übungswerkstatt, Prüfungssimulator).
+- `hooks/`: `stand.py` (Stand und Bauzeit), `fragen.py` (baut `pruefung-fragen.json` aus Übungsfragen und `fragenbank/`), `umleitungen.py` (38 alte Adressen).
+- `overrides/`: `main.html` (Fuss mit Version, Rückmeldung), `pruefung.html` (Prüfungsfenster).
+- `tools/pdf_erzeugen.py`: erzeugt zu jeder Seite ein PDF mit Kopf, Fuss und Seitenzahl nach `site/pdf/`.
+- `tools/werkstatt_pdf.py`: erzeugt 5 Aufgaben- und Lösungsblätter pro Thema und Stufe nach `site/pdf/werkstatt/`.
+- `fragenbank/hb3.txt`, `hb9.txt`: feste Simulatorfragen. Format: `Thema | Frage | richtig | falsch1 | falsch2 | falsch3 | Erklärung`, richtige Antwort immer zuerst. Aktuell 127 und 80 Zeilen.
+
+## Beschlossene Regeln
+
+- Drucken: Es gibt keine Druckknöpfe mehr. Jede Seite hat am Ende «PDF herunterladen» (Link auf `pdf/…`). Ausnahmen: Werkstatt (eigene PDF-Blätter pro Thema, ohne Thema «Alle»), Prüfungssimulator und Prüfungsfenster.
+- Funktionsknöpfe stehen immer am Ende einer Seite, nie oben.
+- Texte in Ich-Form: «Fragen, die ich in diesem Lehrwerk selbst geschrieben habe».
+- Keine Fragen und Texte des Funkvereins Iddaburg (HB9ID) übernehmen. Nur Themenvergleich.
+- Schreibregeln: Deutsch mit Umlauten, «ss» statt «ß», keine Gedankenstriche, Zahlen als Ziffern, knapp.
+- Rufzeichen: vorläufig überall entfernt. Das neue Rufzeichen wird nach Zuteilung wieder in Fuss und Impressum eingetragen (Marcel nennt es).
+- Keine Microsoft-Formate, wenn Office, dann LibreOffice.
+
+## Zuletzt erledigt
+
+- Kirchhoff: Knotenregel, Stromteilung, Maschenregel mit Grafiken in HB3 Lektion 6 und HB9 Kapitel 1, Werkstatt-Thema und Simulatorfragen.
+- Seite «Grössen, Einheiten und Vorsilben» mit Stellenwerttafel.
+- PDF-Erzeugung für alle Seiten und die Werkstatt, Druckknöpfe entfernt.
+- Titelbild auf der Startseite und neues Vorschaubild für Link-Vorschauen.
+- Frequenztabelle: Spaltenbreiten, Band und Frequenz ohne Umbruch.
+
+## Offen
+
+- iPad-Version (installierbare PWA) des Simulators.
+- Nächste Fragenrunde: mehr feste Fragen (Vorschriften, Betrieb, Sicherheit), Ziel über 1 000 Fragen. HB3-Dauer, Fragenzahl und Bestehensgrenze klären (Annahme: 95 Minuten, 40 Fragen, 75 Prozent).
+- Weitere didaktische Tafeln: Reihen- und Parallelschaltung von R, C, L, Dämpfung in dB.
+- Dualzahlen nur, wenn sie zum Prüfungsstoff gehören (Marcel prüft).
+- Hinweis im Prüfungsfenster, dass es eine Beta-Simulation ist.
+- Optional: unbenutzte Bilder nach `Archiv/` verschieben, alte Branches (`v2`, `seo`, `spenden`) löschen (nur auf Zuruf), Hell/Dunkel-Umschalter, Search Console und Bing, MathJax-Konsolenmeldung beim lokalen Test.
+- GitHub: Social Preview Bild in den Repository-Einstellungen hochladen (Datei hat Marcel).
+
+## Start-Prompt für einen frischen Chat
+
+```
+Wir arbeiten am Lehrwerk «Amateurfunk verstehen. Lernen für HB3 und HB9 (Schweiz)»
+(Repo MaShaoDe/Amateurfunk-verstehen, MkDocs Material, live unter
+https://www.sauder.ch/HAM-Radio/educ/lizkurs/). Lies zuerst STATUS.md im Repo.
+Dort stehen Aufbau, Deploy, Regeln und offene Punkte.
+
+Arbeitsweise:
+- Klone das Repo, arbeite auf dem Branch «feinschliff», pushe mit
+  «git push origin feinschliff:main». Änderungen sammeln und einmal pushen,
+  weil ein neuer Push einen laufenden Build abbricht. Version in mkdocs.yml
+  jeweils um 1 erhöhen, Skripte und CSS bei Änderung umbenennen.
+- Vor jedem Push «mkdocs build --strict». Seiten im Browser prüfen (Playwright).
+- Ich bin Marcel, du/Du, Deutsch, Umlaute korrekt, «ss» statt «ß», keine
+  Gedankenstriche, Zahlen als Ziffern, knapp und lösungsorientiert, keine
+  Microsoft-Formate. Gib mir Links direkt und zeig mir Ergebnisse nach dem Push.
+- Funktionsknöpfe stehen immer am Seitenende. Kein Drucken, nur «PDF herunterladen».
+
+Als Nächstes: [hier eintragen, zum Beispiel «nächste Fragenrunde» oder «iPad-Version»]
+```

@@ -391,8 +391,8 @@ body[data-area="hb9"] .md-typeset .md-button:not(.md-button--primary):hover { ba
 }
 
 /* Startseite: Titelbild neben dem Text */
-.start-hero { display: grid; grid-template-columns: 1fr minmax(0, 440px); gap: 1.6rem; align-items: center; margin: 0 0 1rem; }
+.start-hero { display: grid; grid-template-columns: 1fr minmax(0, 220px); gap: 1.6rem; align-items: center; margin: 0 0 1rem; }
 .start-hero-text h1 { margin-top: 0; }
 .start-hero-bild { width: 100%; height: auto; border-radius: .5rem; box-shadow: 0 .4rem 1.4rem rgba(0, 0, 0, .22); }
-@media (max-width: 60em) { .start-hero { grid-template-columns: 1fr; } .start-hero-bild { order: -1; max-width: 520px; margin: 0 auto; } }
+@media (max-width: 60em) { .start-hero { grid-template-columns: 1fr; } .start-hero-bild { order: -1; max-width: 260px; margin: 0 auto; } }
 @media print { .start-hero { grid-template-columns: 1fr; } .start-hero-bild { max-width: 9cm; box-shadow: none; } }
