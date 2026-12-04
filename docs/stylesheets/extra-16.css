@@ -375,3 +375,6 @@ body[data-area="hb9"] .md-typeset .md-button:not(.md-button--primary):hover { ba
   .md-typeset li { page-break-inside: avoid; break-inside: avoid; }
   html.pdf-modus .autor-fuss, html.pdf-modus .print-button-bar, html.pdf-modus a.print-button, html.pdf-modus .md-button { display: none !important; }
 }
+
+.uebungsblatt-table-compact { table-layout: fixed; width: 100%; }
+.uebungsblatt-table-compact th, .uebungsblatt-table-compact td { padding-left: .35rem !important; padding-right: .35rem !important; }
