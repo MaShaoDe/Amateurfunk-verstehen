@@ -30,6 +30,7 @@
     function () { var u = rz([5, 9, 12, 13.8, 24]), i = rz([0.5, 1, 2, 3, 5, 10]), p = u * i; return mk("Rechnen", "Ein Gerät nimmt bei " + zahl(u) + " V einen Strom von " + zahl(i) + " A auf. Wie gross ist die Leistung?", p, [u / i, u + i, p * 1000], "W", "P = U · I = " + zahl(u) + " · " + zahl(i) + " = " + zahl(p) + " W"); },
     function () { var a = rz([100, 150, 220, 330, 470]), b = rz([220, 330, 680, 1000]), r = a + b; return mk("Rechnen", "Zwei Widerstände mit " + a + " Ω und " + b + " Ω liegen in Reihe. Wie gross ist der Gesamtwiderstand?", r, [a * b / (a + b), a * b, Math.abs(b - a)], "Ω", "In Reihe addieren sich die Widerstände: " + a + " + " + b + " = " + r + " Ω"); },
     function () { var a = rz([100, 220, 330, 470, 1000]), b = rz([100, 220, 470, 680]); if (a === b) b = b + 100; var r = a * b / (a + b); return mk("Rechnen", "Zwei Widerstände mit " + a + " Ω und " + b + " Ω liegen parallel. Wie gross ist der Gesamtwiderstand ungefähr?", r, [a + b, Math.min(a, b) * 2, (a + b) / 2], "Ω", "R = (R1 · R2) / (R1 + R2) ≈ " + zahl(r) + " Ω"); },
+    function () { var w = rz([[3300, "Ω", "kΩ", 3.3], [4700, "Ω", "kΩ", 4.7], [22, "mA", "A", 0.022], [250, "mA", "A", 0.25], [7100, "kHz", "MHz", 7.1], [3500, "kHz", "MHz", 3.5], [145, "MHz", "GHz", 0.145], [100, "nF", "µF", 0.1], [2200, "pF", "nF", 2.2], [47, "µA", "mA", 0.047], [0.5, "µA", "nA", 500], [1.8, "MHz", "kHz", 1800]]), r = w[3]; return mk("Rechnen", zahl(w[0]) + " " + w[1] + " sind wie viele " + w[2] + "?", r, [r * 1000, r / 1000, r * 100], w[2], "Zwischen benachbarten Vorsilben liegt der Faktor 1 000. " + zahl(w[0]) + " " + w[1] + " = " + zahl(r) + " " + w[2]); },
     function () { var p = rz([[10, 10], [20, 5], [30, 60], [12, 4], [10, 40], [15, 30]]), a = p[0], b = p[1], i = rz([1, 2, 3]), w = rz([0, 1]), u = i * a * b / (a + b), r = w ? u / b : u / a; return mk("Rechnen", i + " A fliesst in eine Parallelschaltung aus R1 = " + a + " Ω und R2 = " + b + " Ω. Wie gross ist der Strom durch R" + (w ? 2 : 1) + "?", r, [i / 2, i * a / b, u], "A", "Parallel: U = I · R_ges = " + zahl(u) + " V. Strom durch R" + (w ? 2 : 1) + " = " + zahl(u) + " / " + (w ? b : a) + " = " + zahl(r) + " A"); },
     function () { var p = rz([[5, 10], [10, 20], [100, 200], [20, 30], [10, 50]]), a = p[0], b = p[1], u = rz([6, 12, 15, 24, 30]), w = rz([0, 1]), x = u * (w ? b : a) / (a + b); return mk("Rechnen", "R1 = " + a + " Ω und R2 = " + b + " Ω liegen in Reihe an " + u + " V. Wie gross ist die Spannung an R" + (w ? 2 : 1) + "?", x, [u / 2, u - x, u * (w ? a : b) / (a + b) * 2], "V", "I = U / (R1 + R2). Die Spannung teilt sich im Verhältnis der Widerstände. U" + (w ? 2 : 1) + " = " + zahl(x) + " V"); },
     function () { var a = rz([2, 3, 4, 5]), b = rz([1, 2, 3]), c = rz([1, 2]); return mk("Rechnen", "In einen Knoten fliessen " + a + " A und " + b + " A hinein. Heraus fliessen " + c + " A und ein unbekannter Strom I. Wie gross ist I?", a + b - c, [a + b + c, a + b, a - b + c], "A", "Knotenregel: Was hineinfliesst, fliesst auch heraus. I = " + a + " + " + b + " − " + c + " = " + (a + b - c) + " A"); },
@@ -84,8 +85,8 @@
     var root = document.getElementById("pruefsim");
     if (!root || root.getAttribute("data-init")) return;
     root.setAttribute("data-init", "1");
-    var sc = document.querySelector('script[src*="pruefung-7.js"]');
-    var url = sc ? sc.src.replace("pruefung-7.js", "pruefung-fragen.json") : "";
+    var sc = document.querySelector('script[src*="pruefung-8.js"]');
+    var url = sc ? sc.src.replace("pruefung-8.js", "pruefung-fragen.json") : "";
     fetch(url).then(function (r) { return r.json(); }).then(function (d) {
       daten = d;
       if (root.getAttribute("data-fenster")) {

@@ -74,3 +74,7 @@ Prüfung | Was ist bei Multiple-Choice-Fragen sinnvoll? | Genau lesen und falsch
 Elektrotechnik | Was gilt für die Teilströme an einem Knoten? | Die Summe der zufliessenden Ströme entspricht der Summe der abfliessenden Ströme | Die Summe aller Teilspannungen ergibt null Ampere | Alle Teilströme sind gleich gross | Die Teilströme addieren sich zur Quellenspannung | Knotenregel (1. Kirchhoffsches Gesetz).
 Elektrotechnik | Eine Quelle von 24 V speist zwei in Reihe liegende Widerstände. An R1 liegen 10 V, an R2 6 V, ein dritter Widerstand R3 ist im Kreis. Wie gross ist die Spannung an R3? | 8 V | 16 V | 40 V | 4 V | Maschenregel: 24 V − 10 V − 6 V = 8 V.
 Elektrotechnik | 12 V liegen an R1 = 100 Ω in Reihe mit R2 = 200 Ω parallel zu R3 = 300 Ω. Wie gross ist der Gesamtstrom ungefähr? | 54,5 mA | 40 mA | 120 mA | 32,7 mA | R23 = 120 Ω, Rges = 220 Ω, I = 12 V / 220 Ω ≈ 54,5 mA.
+Elektrotechnik | Welche Einheit hat der Leitwert? | Siemens | Ohm | Farad | Henry | Der Leitwert G ist der Kehrwert des Widerstands und wird in Siemens (S) gemessen.
+Elektrotechnik | In welcher Einheit wird die magnetische Feldstärke angegeben? | Ampere pro Meter | Volt pro Meter | Henry pro Meter | Watt pro Meter | Die magnetische Feldstärke H hat die Einheit A/m.
+Elektrotechnik | Was bedeutet das d in dB? | dezi, ein Zehntel | Dämpfung | direkt | digital | Dezibel ist ein Zehntel Bel.
+Elektrotechnik | 0,000 047 A entsprechen: | 47 µA | 47 mA | 47 nA | 4,7 mA | Zwei Stufen hinunter: 0,000 047 A = 47 µA.

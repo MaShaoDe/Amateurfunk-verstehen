@@ -119,3 +119,9 @@ Elektrotechnik | Was sagt die Maschenregel? | Die Teilspannungen in einer Masche
 Elektrotechnik | Zwei Widerstände liegen in Reihe an 15 V. R1 hat 5 Ω, R2 hat 10 Ω. Wie gross ist die Spannung an R2? | 10 V | 5 V | 7,5 V | 15 V | I = 15 V / 15 Ω = 1 A, also U2 = 10 Ω · 1 A = 10 V.
 Elektrotechnik | In einen Knoten fliessen 3 A und 2 A hinein. Heraus fliessen 4 A und ein weiterer Strom I. Wie gross ist I? | 1 A | 9 A | 5 A | 4 A | I = 3 A + 2 A − 4 A = 1 A.
 Elektrotechnik | 1 A fliesst in eine Parallelschaltung aus 10 Ω und 5 Ω. Durch welchen Widerstand fliesst der grössere Strom? | Durch den Widerstand mit 5 Ω | Durch den Widerstand mit 10 Ω | Durch beide gleich viel | Durch keinen von beiden | Der Strom teilt sich umgekehrt zum Widerstand auf: 0,67 A durch 5 Ω und 0,33 A durch 10 Ω.
+Elektrotechnik | Welche Einheit hat die Kapazität? | Farad | Henry | Siemens | Coulomb | Die Kapazität C wird in Farad (F) gemessen.
+Elektrotechnik | Welche Einheit hat die Induktivität? | Henry | Farad | Ohm | Hertz | Die Induktivität L wird in Henry (H) gemessen.
+Elektrotechnik | Mit welchem Formelbuchstaben wird die Leistung bezeichnet? | P | L | W | E | Die Leistung heisst P und wird in Watt (W) gemessen.
+Elektrotechnik | Was bedeutet die Vorsilbe µ (mikro)? | Ein Millionstel | Ein Tausendstel | Eine Million | Ein Milliardstel | µ steht für 10 hoch minus 6, also ein Millionstel.
+Elektrotechnik | Was bedeutet das grosse M in MHz? | Mega, eine Million | Milli, ein Tausendstel | Kilo, tausend | Giga, eine Milliarde | M steht für Mega (10 hoch 6), m kleingeschrieben für milli.
+Elektrotechnik | 100 nF sind wie viele µF? | 0,1 µF | 10 µF | 0,001 µF | 100 µF | Eine Stufe hinauf: 100 nF / 1 000 = 0,1 µF.

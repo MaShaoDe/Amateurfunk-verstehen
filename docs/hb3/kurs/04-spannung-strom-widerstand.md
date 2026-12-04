@@ -57,6 +57,9 @@ Die Vorsilben kennst du schon von Hertz. Sie funktionieren hier genauso:
 
 Die Regel ist dieselbe wie bei MHz und kHz: Zwischen den Einheiten liegt der Faktor 1 000.
 
+!!! info "Alle Vorsilben und die Stellenwerttafel"
+    Die vollständige Tabelle von piko bis Tera, alle Formelbuchstaben mit Einheiten und die Stellenwerttafel zum Umrechnen findest du unter [Grössen, Einheiten und Vorsilben](../../technik/groessen-einheiten-vorsilben.md).
+
 !!! tip "Prüfungstipp"
     Achte in Aufgaben auf die Einheit. Wer 250 mA mit 250 A verwechselt, liegt um den Faktor 1 000 daneben. Rechne darum vor jeder Rechnung in **V, A und Ω** um.
 

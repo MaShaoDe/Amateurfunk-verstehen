@@ -178,6 +178,8 @@ Wirkungsgrad:
 
 Die Grössenordnung sollte verstanden werden. Die Tabelle muss nicht mechanisch auswendig gelernt werden.
 
+Die vollständige Tabelle von piko bis Tera mit der Stellenwerttafel steht unter [Grössen, Einheiten und Vorsilben](../technik/groessen-einheiten-vorsilben.md).
+
 ---
 
 ### 10. Zehnerpotenzen

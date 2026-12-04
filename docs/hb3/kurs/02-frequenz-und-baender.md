@@ -40,6 +40,9 @@ Zwischen den Einheiten liegt immer der Faktor **1 000**:
     - 3 500 kHz = 3 500 / 1 000 = **3,5 MHz**
     - 0,145 GHz = 0,145 · 1 000 = **145 MHz**
 
+!!! info "Mehr zu Vorsilben"
+    Alle Vorsilben, die Treppe in 3er-Schritten und eine Stellenwerttafel findest du unter [Grössen, Einheiten und Vorsilben](../../technik/groessen-einheiten-vorsilben.md).
+
 ## Woher kommt der Bandname?
 
 Die Bänder heissen nach ihrer ungefähren **Wellenlänge**. Die Formel aus Lektion 1 kennst du schon:
