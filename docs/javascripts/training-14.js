@@ -352,8 +352,8 @@
         }).join("") + "</div>";
       }
       if (mode === "druck") {
-        var n = aufg.length, P = 2; while (4 + 6 * (P - 2) + 4 < n) P++;
-        var L = n <= 4 ? n : Math.min(4, Math.max(3, n - 4 - 6 * (P - 2))), gr = [Math.min(4, n)];
+        var n = aufg.length, LC = n > 20 ? 2 : 4, LM = n > 20 ? 2 : 3, P = 2; while (4 + 6 * (P - 2) + LC < n) P++;
+        var L = n <= 4 ? n : Math.min(LC, Math.max(LM, n - 4 - 6 * (P - 2))), gr = [Math.min(4, n)];
         if (n > 4) { var mitte = n - gr[0] - L; while (mitte > 0) { var s = Math.min(6, mitte); gr.push(s); mitte -= s; } gr.push(L); }
         var teile = [], pos = 0;
         gr.forEach(function (g, k) {

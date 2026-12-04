@@ -285,7 +285,7 @@ body[data-area="hb9"] .md-typeset .md-button:not(.md-button--primary):hover { ba
 @media print {
   #training .tr-blatt tr { break-inside: avoid; }
   #training .tr-blatt td { border-color: #999; }
-  #training .tr-blatt .tr-platz { height: 3.6cm; box-sizing: border-box; }
+  #training .tr-blatt .tr-platz { height: 3.2cm; box-sizing: border-box; }
   #training .tr-blatt td { box-sizing: border-box; }
   .md-content__inner:has(#training) > h1, .md-content__inner:has(#training) > p, .md-content__inner:has(#training) > .admonition { display: none !important; }
 }
