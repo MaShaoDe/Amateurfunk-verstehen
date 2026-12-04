@@ -306,10 +306,10 @@ body[data-area="hb9"] .md-typeset .md-button:not(.md-button--primary):hover { ba
 #training .tr-id small { font-size: .7rem; opacity: .75; }
 @media print {
   @page {
-    @top-left { content: "Amateurfunk verstehen \0000b7  HB3 und HB9"; font-size: 8pt; font-family: sans-serif; color: #444; }
-    @top-right { content: "www.sauder.ch/HAM-Radio/educ/lizkurs/"; font-size: 8pt; font-family: sans-serif; color: #444; }
-    @bottom-left { content: "\0000a9  1984 bis 2026 Marcel Sauder aka FerienBSD \0000b7  CC BY 4.0"; font-size: 8pt; font-family: sans-serif; color: #444; }
-    @bottom-right { content: "Seite " counter(page) " von " counter(pages); font-size: 8pt; font-family: sans-serif; color: #444; }
+    @top-left { content: "Amateurfunk verstehen \0000b7  Lernen für HB3 und HB9 (Schweiz)"; font-size: 7.5pt; font-family: sans-serif; color: #555; }
+    @top-right { content: var(--tr-blatt, "www.sauder.ch/HAM-Radio/educ/lizkurs/"); font-size: 7.5pt; font-family: sans-serif; color: #555; }
+    @bottom-left { content: "\0000a9  1984 bis 2026 Marcel Sauder aka FerienBSD \0000b7  CC BY 4.0 \0000b7  www.sauder.ch/HAM-Radio/educ/lizkurs/"; font-size: 7pt; font-family: sans-serif; color: #777; }
+    @bottom-right { content: "Seite " counter(page) " von " counter(pages); font-size: 7pt; font-family: sans-serif; color: #777; }
   }
 }
 

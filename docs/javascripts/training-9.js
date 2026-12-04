@@ -379,6 +379,7 @@
         h += '<a class="md-button tr-mode" data-mode="bild" href="' + link(c, seed, "bild") + '">Am Bildschirm</a>';
       }
       h += "</p>";
+      root.setAttribute("data-blatt", (mode === "loesung" ? "Lösungsblatt" : "Aufgabenblatt") + " " + c.s.toUpperCase() + " \u00b7 Nr. " + seed);
       out.innerHTML = h;
       out.querySelectorAll("a.tr-mode").forEach(function (a) {
         a.addEventListener("click", function (ev) {
@@ -402,8 +403,12 @@
       if (neu) neu.addEventListener("click", function () { zeige(aktuell(), Math.floor(Math.random() * 90000) + 10000, "bild"); });
       root.setAttribute("data-mode", mode);
     }
-    window.addEventListener("beforeprint", function () { document.documentElement.classList.add("tr-druckmodus"); });
-    window.addEventListener("afterprint", function () { document.documentElement.classList.remove("tr-druckmodus"); });
+    window.addEventListener("beforeprint", function () {
+      document.documentElement.classList.add("tr-druckmodus");
+      var r = document.getElementById("training"), b = r && r.getAttribute("data-blatt");
+      if (b) document.documentElement.style.setProperty("--tr-blatt", '"' + b + '"');
+    });
+    window.addEventListener("afterprint", function () { document.documentElement.classList.remove("tr-druckmodus"); document.documentElement.style.removeProperty("--tr-blatt"); });
     form.addEventListener("submit", function (e) { e.preventDefault(); zeige(aktuell(), Math.floor(Math.random() * 90000) + 10000, "bild"); });
 
     if (!qs.get("k") && qs.get("t")) { zeige(aktuell(), Math.floor(Math.random() * 90000) + 10000, "bild"); }
