@@ -188,12 +188,16 @@ in:
 **elektromagnetische Strahlung**
 
 Beim Empfang verhält sie sich ähnlich wie ein Mikrofon, das eine Welle aufnimmt und daraus ein elektrisches Signal erzeugt.
+
+<div style="text-align:center;"><img alt="Abbildung 4-1" src="../images/abbildung_1-1.jpg" loading="lazy" style="width:60%; height:auto;"></div>
+
+**Abbildung 4-1:** Wandler setzen eine Energieform in eine andere um. Mikrofon und Lautsprecher wandeln zwischen Schall und elektrischem Signal, eine Antenne wandelt zwischen leitungsgebundener Hochfrequenz und elektromagnetischer Welle.
 .
 .
 
-<div style="text-align:center;"><img alt="Abbildung 4-1" src="../images/abbildung_4-1.jpg" style="width:60%; height:auto;"></div>
+<div style="text-align:center;"><img loading="lazy" alt="Abbildung 4-2" src="../images/abbildung_4-1.jpg" style="width:60%; height:auto;"></div>
 
-**Abbildung 4-1:** Eine Antenne wirkt als Koppelelement zwischen leitungsgebundener Hochfrequenzenergie und elektromagnetischer Energie im freien Raum.
+**Abbildung 4-2:** Eine Antenne wirkt als Koppelelement zwischen leitungsgebundener Hochfrequenzenergie und elektromagnetischer Energie im freien Raum.
 .
 .
 .
