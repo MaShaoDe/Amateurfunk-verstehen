@@ -391,15 +391,20 @@
       }
       h += '<p class="tr-knoepfe">';
       if (mode === "bild") {
-        h += '<button type="button" class="md-button" id="tr-neu">Noch ein Blatt</button> ';
-        h += '<button type="button" class="md-button tr-druckknopf" data-mode="druck">Aufgabenblatt drucken</button> ';
-        h += '<button type="button" class="md-button tr-druckknopf" data-mode="loesung">Lösungsblatt drucken</button>';
+        h += '<button type="button" class="md-button werkstatt" id="tr-neu">Noch ein Blatt</button>';
       } else {
-        h += '<button type="button" class="md-button" onclick="window.print()">Drucken oder als PDF speichern</button> ';
-        if (mode === "druck") h += '<a class="md-button tr-mode" data-mode="loesung" href="' + link(c, seed, "loesung") + '">Lösungsblatt zu diesem Blatt</a> ';
         h += '<a class="md-button tr-mode" data-mode="bild" href="' + link(c, seed, "bild") + '">Am Bildschirm</a>';
       }
       h += "</p>";
+      if (mode === "bild" && c.t.length === 1) {
+        var sc = window.__md_scope || new URL("../", location.href);
+        var pf = function (nr, l) { return new URL("pdf/werkstatt/" + c.s + "-" + c.t[0] + "-" + nr + (l ? "-loesung" : "") + ".pdf", sc).href; };
+        h += '<div class="tr-pdf"><h3>Als PDF herunterladen</h3><p>Fertige Blätter mit je 20 Aufgaben, Platz zum Schreiben und Kontrollstreifen. Dazu das passende Lösungsblatt.</p><table><tbody>';
+        for (var nr = 1; nr <= 5; nr++) {
+          h += "<tr><th>Blatt " + nr + '</th><td><a class="md-button werkstatt" download target="_blank" rel="noopener" href="' + pf(nr, false) + '">Aufgaben (PDF)</a></td><td><a class="md-button werkstatt" download target="_blank" rel="noopener" href="' + pf(nr, true) + '">Lösungen (PDF)</a></td></tr>';
+        }
+        h += "</tbody></table></div>";
+      }
       root.setAttribute("data-blatt", (mode === "loesung" ? "Lösungsblatt" : "Aufgabenblatt") + " " + c.s.toUpperCase() + " \u00b7 Nr. " + seed);
       out.innerHTML = h;
       out.querySelectorAll("a.tr-mode").forEach(function (a) {

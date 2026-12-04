@@ -44,6 +44,7 @@ jobs:
           pip install playwright
           python3 -m playwright install --with-deps chromium
           python3 tools/pdf_erzeugen.py site site/pdf
+          python3 tools/werkstatt_pdf.py site site/pdf/werkstatt 5
 
       - name: Per FTP hochladen
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5

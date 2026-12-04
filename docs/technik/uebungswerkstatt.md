@@ -21,11 +21,11 @@ Hier übst du Rechnen, Formeln umstellen und die Kürzel (Einheiten, Formelzeich
 
     Am Bildschirm deckst du die Lösung unter jeder Aufgabe auf und prüfst dein Resultat oder deine Antwort.
 
--   :material-numeric-3-circle:{ .lg .middle } **Ausdrucken**
+-   :material-numeric-3-circle:{ .lg .middle } **PDF**
 
     ---
 
-    Aufgabenblatt mit Platz zum Schreiben und ein separates Lösungsblatt, beide als PDF speicherbar.
+    Zu jedem Thema gibt es fertige Aufgabenblätter mit Platz zum Schreiben und das passende Lösungsblatt zum Herunterladen.
 
 </div>
 
