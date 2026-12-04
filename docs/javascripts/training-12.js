@@ -342,7 +342,8 @@
       var h = '<h2>' + (mode === "loesung" ? "Lösungsblatt" : "Aufgabenblatt") + " " + c.s.toUpperCase() + " (Nr. " + seed + ")</h2>";
       var st = document.querySelector(".autor-fuss small");
       var kopf = '<div class="tr-id"><img src="../assets/images/favicon.png" alt="" width="40" height="40"><div><strong>Amateurfunk verstehen</strong><br>Lernen für HB3 und HB9 (Schweiz)<br><small>' + (st ? st.textContent.trim().replace(/\s+/g, " ") : "") + "</small></div></div>";
-      var hinw = '<p class="tr-hinweis">Übungsblatt aus dem Lehrwerk. Gerundet auf 2 Stellen nach dem Komma. Die Aufgaben sind frei erzeugt und haben keinen Bezug zu den echten Prüfungsfragen des BAKOM.</p>';
+      var tn = c.t.indexOf("alle") >= 0 ? "Alle Themen gemischt" : THEMEN.filter(function (x) { return c.t.indexOf(x.id) >= 0 && x.s.indexOf(c.s) >= 0; }).map(function (x) { return x.n; }).join(", ");
+      var hinw = '<p class="tr-hinweis"><strong>Thema:</strong> ' + tn + ". " + c.n + " Übungsaufgaben aus dem Lehrwerk. Gerundet auf 2 Stellen nach dem Komma.</p>";
       var label = (mode === "loesung" ? "Lösungsblatt " : "Aufgabenblatt ") + c.s.toUpperCase() + " \u00b7 Nr. " + seed;
       function bogen(teile) {
         var N = teile.length;
