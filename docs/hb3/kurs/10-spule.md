@@ -69,6 +69,9 @@ Je höher die Frequenz f oder die Induktivität L, desto grösser ist X<sub>L</s
 !!! tip "Prüfungstipp"
     Merke dir das Gegensatzpaar: Spule lässt tiefe Frequenzen und Gleichstrom durch, Kondensator lässt hohe Frequenzen durch.
 
+!!! info "Alles auf einen Blick"
+    Die Formeln für R, C und L in Reihe und parallel und die dB-Leiter stehen auf einer Seite: [Tafeln: Reihe, Parallel und Dezibel](../../technik/tafeln-reihe-parallel-db.md).
+
 ## Mini-Übung
 
 1. Rechne 10 µH in nH um.

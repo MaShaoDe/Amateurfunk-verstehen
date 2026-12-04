@@ -180,6 +180,9 @@ Auf Akkus stehen zwei Angaben:
 !!! example "Beispiel"
     Ein Akku mit 12 V und 5 Ah enthält W = 12 · 5 = **60 Wh**.
 
+!!! info "Alles auf einen Blick"
+    Die Formeln für R, C und L in Reihe und parallel und die dB-Leiter stehen auf einer Seite: [Tafeln: Reihe, Parallel und Dezibel](../../technik/tafeln-reihe-parallel-db.md).
+
 ## Mini-Übung
 
 1. Widerstände mit 47 Ω, 100 Ω und 220 Ω liegen in Reihe. Wie gross ist der Gesamtwiderstand?

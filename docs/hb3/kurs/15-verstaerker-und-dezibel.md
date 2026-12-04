@@ -62,6 +62,9 @@ Gegenmittel: Eingangspegel oder Mikrofonverstärkung zurücknehmen und die Leist
 !!! tip "Prüfungstipp"
     Achte, ob nach Leistung oder Spannung gefragt ist. 6 dB bedeuten vierfache Leistung, aber nur doppelte Spannung.
 
+!!! info "Alles auf einen Blick"
+    Die Formeln für R, C und L in Reihe und parallel und die dB-Leiter stehen auf einer Seite: [Tafeln: Reihe, Parallel und Dezibel](../../technik/tafeln-reihe-parallel-db.md).
+
 ## Mini-Übung
 
 1. Ein Verstärker macht aus 1 W am Eingang 100 W am Ausgang. Wie viele dB sind das?

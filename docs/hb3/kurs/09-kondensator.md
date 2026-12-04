@@ -77,6 +77,9 @@ Beim Kondensator ist es umgekehrt wie beim Widerstand:
 !!! tip "Prüfungstipp"
     Elko in der Aufgabe heisst: grosse Kapazität, gepolt. Die Umrechnung zwischen µF, nF und pF ist eine häufige Aufgabe. Immer in Schritten von 1 000.
 
+!!! info "Alles auf einen Blick"
+    Die Formeln für R, C und L in Reihe und parallel und die dB-Leiter stehen auf einer Seite: [Tafeln: Reihe, Parallel und Dezibel](../../technik/tafeln-reihe-parallel-db.md).
+
 ## Mini-Übung
 
 1. Rechne 2,2 µF in nF um.
