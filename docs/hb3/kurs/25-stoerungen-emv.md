@@ -50,6 +50,21 @@ Bei Empfangsstörungen empfiehlt das BAKOM, zuerst im eigenen Haushalt nach der 
 !!! tip "Prüfungstipp"
     Oberwellen bekämpfst du mit einem Tiefpass am Senderausgang. Übersteuerung bekämpfst du mit weniger Pegel am Mikrofon.
 
+## Funkenlöscher
+
+Öffnest du einen Kontakt, durch den Strom in eine **Spule** fliesst (Relais, Motor, Klingel), entsteht durch **Selbstinduktion** eine **Spannungsspitze**. Sie lässt am Kontakt einen **Funken** überspringen. Der Funke ist ein kurzer Störimpuls auf vielen Frequenzen. Im Radio hörst du ihn als **Knacken**.
+
+Dagegen hilft ein **Funkenlöscher**. Das ist ein **RC-Glied** aus Widerstand und Kondensator in Reihe, **parallel zum Kontakt**.
+
+<div class="grafik" markdown="0"><svg role="img" aria-label="Funkenlöscher: Schalter in Reihe mit einer Spule, parallel zum Schalter ein Widerstand und ein Kondensator in Reihe" style="width:380px;max-width:100%;height:auto;display:block;margin:1rem auto;" viewbox="0 0 380 215" xmlns="http://www.w3.org/2000/svg"><line stroke="currentColor" stroke-width="2" x1="40" x2="110" y1="90" y2="90"></line><circle cx="110" cy="90" r="4" fill="currentColor"></circle><circle cx="235" cy="90" r="4" fill="currentColor"></circle><line stroke="currentColor" stroke-width="2" x1="110" x2="222" y1="90" y2="64"></line><line stroke="currentColor" stroke-width="2" x1="235" x2="330" y1="90" y2="90"></line><line stroke="currentColor" stroke-width="2" x1="110" x2="110" y1="90" y2="35"></line><line stroke="currentColor" stroke-width="2" x1="110" x2="140" y1="35" y2="35"></line><rect x="140" y="27" width="40" height="16" fill="none" stroke="currentColor" stroke-width="2"></rect><line stroke="currentColor" stroke-width="2" x1="180" x2="196" y1="35" y2="35"></line><line stroke="currentColor" stroke-width="3" x1="196" x2="196" y1="21" y2="49"></line><line stroke="currentColor" stroke-width="3" x1="206" x2="206" y1="21" y2="49"></line><line stroke="currentColor" stroke-width="2" x1="206" x2="235" y1="35" y2="35"></line><line stroke="currentColor" stroke-width="2" x1="235" x2="235" y1="35" y2="90"></line><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="middle" x="160" y="18">R</text><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="middle" x="201" y="14">C</text><text fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="middle" x="172" y="118">Schalter</text><text fill="currentColor" font-family="sans-serif" font-size="12" text-anchor="end" x="100" y="56">Funkenlöscher</text><line stroke="currentColor" stroke-width="2" x1="40" x2="40" y1="90" y2="120"></line><line stroke="currentColor" stroke-width="3" x1="28" x2="52" y1="120" y2="120"></line><line stroke="currentColor" stroke-width="3" x1="34" x2="46" y1="130" y2="130"></line><line stroke="currentColor" stroke-width="2" x1="40" x2="40" y1="130" y2="190"></line><text fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="start" x="58" y="116">+</text><line stroke="currentColor" stroke-width="2" x1="330" x2="330" y1="90" y2="110"></line><path d="M330 110 a10 10 0 0 1 0 20 a10 10 0 0 1 0 20 a10 10 0 0 1 0 20" fill="none" stroke="currentColor" stroke-width="2"></path><line stroke="currentColor" stroke-width="2" x1="330" x2="330" y1="170" y2="190"></line><line stroke="currentColor" stroke-width="2" x1="40" x2="330" y1="190" y2="190"></line><text fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="start" x="352" y="145">Spule</text><text fill="currentColor" font-family="sans-serif" font-size="12" text-anchor="start" x="352" y="161">(Relais)</text></svg></div>
+
+- Der **Kondensator** nimmt die Spannungsspitze auf.
+- Der **Widerstand** begrenzt den Strom beim Laden und Entladen.
+- Der Funke wird klein oder bleibt ganz aus.
+
+!!! tip "Bei Gleichstrom-Relais"
+    Eine **Diode parallel zur Spule**, in Sperrrichtung zur Betriebsspannung, schützt ebenfalls (Freilaufdiode).
+
 ## Mini-Übung
 
 1. Welche drei Teile hat ein Störproblem?
@@ -57,6 +72,7 @@ Bei Empfangsstörungen empfiehlt das BAKOM, zuerst im eigenen Haushalt nach der 
 3. Womit dämpft man Oberwellen am Sender?
 4. Nenne zwei Störquellen im Haushalt.
 5. Was machst du zuerst, wenn dein Empfang gestört ist?
+6. Wie ist ein Funkenlöscher aufgebaut?
 
 ??? success "Resultate anzeigen"
 
@@ -67,6 +83,7 @@ Bei Empfangsstörungen empfiehlt das BAKOM, zuerst im eigenen Haushalt nach der 
     | 3 | mit einem Tiefpassfilter |
     | 4 | zum Beispiel Schaltnetzteil und LED-Lampe |
     | 5 | Quelle im eigenen Haushalt suchen, Geräte einzeln ausschalten |
+    | 6 | RC-Glied (Widerstand und Kondensator in Reihe) parallel zum Kontakt |
 
 ## Das Wichtigste in 3 Sätzen
 

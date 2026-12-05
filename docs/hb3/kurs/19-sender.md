@@ -64,6 +64,19 @@ Auch Übersteuerung (Lektion 15) erzeugt Verzerrungen und Oberwellen. Darum beim
 !!! tip "Prüfungstipp"
     Das Filter am Senderausgang ist ein Tiefpass. Es lässt die Sendefrequenz durch und dämpft die höheren Oberwellen.
 
+## Das Pi-Filter am Senderausgang
+
+Oberwellen werden am Senderausgang von einem **Tiefpass** gedämpft. Bewährt hat sich das **Pi-Filter**. Es heisst so, weil die Schaltung wie der griechische Buchstabe **π** aussieht.
+
+<div class="grafik" markdown="0"><svg role="img" aria-label="Pi-Filter: Eingang, Kondensator C1 gegen Masse, Spule L im Signalweg, Kondensator C2 gegen Masse, Ausgang" style="width:340px;max-width:100%;height:auto;display:block;margin:1rem auto;" viewbox="0 0 360 185" xmlns="http://www.w3.org/2000/svg"><line stroke="currentColor" stroke-width="2" x1="30" x2="150" y1="45" y2="45"></line><path d="M150 45 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0" fill="none" stroke="currentColor" stroke-width="2"></path><line stroke="currentColor" stroke-width="2" x1="210" x2="330" y1="45" y2="45"></line><line stroke="currentColor" stroke-width="2" x1="30" x2="330" y1="140" y2="140"></line><line stroke="currentColor" stroke-width="2" x1="100" x2="100" y1="45" y2="86"></line><line stroke="currentColor" stroke-width="3" x1="86" x2="114" y1="86" y2="86"></line><line stroke="currentColor" stroke-width="3" x1="86" x2="114" y1="98" y2="98"></line><line stroke="currentColor" stroke-width="2" x1="100" x2="100" y1="98" y2="140"></line><line stroke="currentColor" stroke-width="2" x1="260" x2="260" y1="45" y2="86"></line><line stroke="currentColor" stroke-width="3" x1="246" x2="274" y1="86" y2="86"></line><line stroke="currentColor" stroke-width="3" x1="246" x2="274" y1="98" y2="98"></line><line stroke="currentColor" stroke-width="2" x1="260" x2="260" y1="98" y2="140"></line><circle cx="100" cy="45" r="4" fill="currentColor"></circle><circle cx="100" cy="140" r="4" fill="currentColor"></circle><circle cx="260" cy="45" r="4" fill="currentColor"></circle><circle cx="260" cy="140" r="4" fill="currentColor"></circle><circle cx="30" cy="45" r="5" fill="none" stroke="currentColor" stroke-width="2"></circle><circle cx="30" cy="140" r="5" fill="none" stroke="currentColor" stroke-width="2"></circle><circle cx="330" cy="45" r="5" fill="none" stroke="currentColor" stroke-width="2"></circle><circle cx="330" cy="140" r="5" fill="none" stroke="currentColor" stroke-width="2"></circle><text fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="middle" x="30" y="28">Eingang</text><text fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="middle" x="330" y="28">Ausgang</text><text fill="currentColor" font-family="sans-serif" font-size="15" text-anchor="end" x="78" y="98">C1</text><text fill="currentColor" font-family="sans-serif" font-size="15" text-anchor="start" x="282" y="98">C2</text><text fill="currentColor" font-family="sans-serif" font-size="15" text-anchor="middle" x="180" y="28">L</text><text fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="middle" x="180" y="165">Masse</text></svg></div>
+
+- Die **Spule** im Signalweg lässt tiefe Frequenzen durch und bremst hohe.
+- Die beiden **Kondensatoren** gegen Masse leiten hohe Frequenzen ab.
+- Ergebnis: Die Sendefrequenz kommt durch, die **Oberwellen** werden gedämpft.
+
+!!! tip "So erkennst du ein Pi-Filter"
+    Spule in der Mitte, je ein Kondensator nach Masse am Eingang und am Ausgang. Merke: **C, L, C**. Hat die Schaltung zwei Spulen im Signalweg und einen Kondensator nach Masse, ist es ein T-Filter.
+
 ## Mini-Übung
 
 1. Wie lautet die Reihenfolge der Stufen im Sender?
@@ -73,6 +86,7 @@ Auch Übersteuerung (Lektion 15) erzeugt Verzerrungen und Oberwellen. Darum beim
 5. Wofür steht PEP?
 6. Wozu dient die ALC?
 7. Wozu dient eine Pufferstufe?
+8. Wie ist ein Pi-Filter aufgebaut, und wozu dient es am Senderausgang?
 
 ??? success "Resultate anzeigen"
 
@@ -85,6 +99,7 @@ Auch Übersteuerung (Lektion 15) erzeugt Verzerrungen und Oberwellen. Darum beim
     | 5 | Spitzenleistung der Hüllkurve (peak envelope power) |
     | 6 | sie begrenzt die Aussteuerung, damit die Endstufe nicht übersteuert |
     | 7 | sie trennt den Oszillator von den folgenden Stufen |
+    | 8 | Spule im Signalweg, je ein Kondensator nach Masse am Eingang und Ausgang. Es ist ein Tiefpass und dämpft Oberwellen |
 
 ## Das Wichtigste in 3 Sätzen
 

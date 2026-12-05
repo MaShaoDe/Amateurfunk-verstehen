@@ -42,6 +42,19 @@ Ein idealer Trafo gibt gleich viel Leistung ab, wie er aufnimmt. Wird die Spannu
 
     I<sub>p</sub> = 2 · 50 / 1 000 = **0,1 A**
 
+## Warum der Kern aus Blechen besteht
+
+Der Wechselstrom in der Primärwicklung erzeugt im Eisenkern ein **wechselndes Magnetfeld**. Dieses Feld induziert im leitenden Eisen selbst Spannungen. Im Eisen fliessen deshalb kleine Kreisströme, die **Wirbelströme**. Sie sind nutzlos und **erwärmen den Kern**. Das sind **Verluste**.
+
+Das Gegenmittel: Der Kern besteht aus **dünnen Blechen**, die gegeneinander **isoliert** sind (**Blechpaket**). Die Isolierschichten unterbrechen die grossen Kreise, die Wirbelströme bleiben klein.
+
+<div class="grafik" markdown="0"><svg role="img" aria-label="Vergleich: massiver Eisenkern mit grossen Wirbelströmen, Blechpaket mit kleinen Wirbelströmen in jedem Blech" style="width:460px;max-width:100%;height:auto;display:block;margin:1rem auto;" viewbox="0 0 460 200" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="25" width="170" height="110" fill="none" stroke="currentColor" stroke-width="2"></rect><circle cx="80" cy="82" r="26" fill="none" stroke="currentColor" stroke-width="2"></circle><polygon fill="currentColor" points="84,52 77,56 84,60"></polygon><circle cx="150" cy="82" r="26" fill="none" stroke="currentColor" stroke-width="2"></circle><polygon fill="currentColor" points="154,52 147,56 154,60"></polygon><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="middle" font-weight="bold" x="115" y="158">Massiver Kern</text><text fill="currentColor" font-family="sans-serif" font-size="12" text-anchor="middle" x="115" y="178">grosse Wirbelströme, viel Wärme</text><rect x="262" y="25" width="16" height="110" fill="none" stroke="currentColor" stroke-width="2"></rect><circle cx="270" cy="82" r="5.5" fill="none" stroke="currentColor" stroke-width="2"></circle><polygon fill="currentColor" points="274,72.5 267,76.5 274,80.5"></polygon><rect x="288" y="25" width="16" height="110" fill="none" stroke="currentColor" stroke-width="2"></rect><circle cx="296" cy="82" r="5.5" fill="none" stroke="currentColor" stroke-width="2"></circle><polygon fill="currentColor" points="300,72.5 293,76.5 300,80.5"></polygon><rect x="314" y="25" width="16" height="110" fill="none" stroke="currentColor" stroke-width="2"></rect><circle cx="322" cy="82" r="5.5" fill="none" stroke="currentColor" stroke-width="2"></circle><polygon fill="currentColor" points="326,72.5 319,76.5 326,80.5"></polygon><rect x="340" y="25" width="16" height="110" fill="none" stroke="currentColor" stroke-width="2"></rect><circle cx="348" cy="82" r="5.5" fill="none" stroke="currentColor" stroke-width="2"></circle><polygon fill="currentColor" points="352,72.5 345,76.5 352,80.5"></polygon><rect x="366" y="25" width="16" height="110" fill="none" stroke="currentColor" stroke-width="2"></rect><circle cx="374" cy="82" r="5.5" fill="none" stroke="currentColor" stroke-width="2"></circle><polygon fill="currentColor" points="378,72.5 371,76.5 378,80.5"></polygon><rect x="392" y="25" width="16" height="110" fill="none" stroke="currentColor" stroke-width="2"></rect><circle cx="400" cy="82" r="5.5" fill="none" stroke="currentColor" stroke-width="2"></circle><polygon fill="currentColor" points="404,72.5 397,76.5 404,80.5"></polygon><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="middle" font-weight="bold" x="345" y="158">Blechpaket</text><text fill="currentColor" font-family="sans-serif" font-size="12" text-anchor="middle" x="345" y="178">kleine Wirbelströme, wenig Wärme</text></svg></div>
+
+Bei hohen Frequenzen nimmt man statt Eisenblech **Ferrit**. Dieses Material leitet den Strom kaum, darum gibt es dort fast keine Wirbelströme.
+
+!!! note "Merksatz"
+    Massiver Eisenkern: grosse Wirbelströme, viel Wärme. Blechpaket: kleine Wirbelströme, wenig Wärme.
+
 ## Das Netzteil
 
 Ein **konventionelles Netzteil** wandelt die 230 V der Steckdose in die Gleichspannung um, die das Funkgerät braucht (oft 13,8 V):
@@ -68,6 +81,7 @@ Ein **Schaltnetzteil** arbeitet mit einer hohen Schaltfrequenz. Es ist viel klei
 3. Wie lautet die Reihenfolge im konventionellen Netzteil?
 4. Der Trafo gibt 5 A bei 10 : 1 Windungsverhältnis (primär zu sekundär) ab. Wie gross ist der Primärstrom?
 5. Welchen Vorteil hat ein Schaltnetzteil, welchen Nachteil?
+6. Warum besteht der Kern eines Netztransformators aus isolierten Blechen?
 
 ??? success "Resultate anzeigen"
 
@@ -78,6 +92,7 @@ Ein **Schaltnetzteil** arbeitet mit einer hohen Schaltfrequenz. Es ist viel klei
     | 3 | Trafo, Gleichrichter, Siebung, Regler |
     | 4 | I<sub>p</sub> = 5 / 10 = 0,5 A |
     | 5 | klein und leicht, kann aber Störungen verursachen |
+    | 6 | Damit die Wirbelstromverluste klein bleiben |
 
 ## Das Wichtigste in 3 Sätzen
 

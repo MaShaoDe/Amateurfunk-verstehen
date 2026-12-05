@@ -1726,6 +1726,23 @@ und:
 
 ---
 
+# Das Pi-Filter
+
+Das **Pi-Filter** ist ein weit verbreiteter **Tiefpass** am Senderausgang. Es besteht aus **zwei Kondensatoren gegen Masse** und einer **Spule im Signalweg**. Die Form der Schaltung erinnert an den griechischen Buchstaben π.
+
+<div class="grafik" markdown="0"><svg role="img" aria-label="Pi-Filter: Eingang, Kondensator C1 gegen Masse, Spule L im Signalweg, Kondensator C2 gegen Masse, Ausgang" style="width:340px;max-width:100%;height:auto;display:block;margin:1rem auto;" viewbox="0 0 360 185" xmlns="http://www.w3.org/2000/svg"><line stroke="currentColor" stroke-width="2" x1="30" x2="150" y1="45" y2="45"></line><path d="M150 45 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0 a10 10 0 0 1 20 0" fill="none" stroke="currentColor" stroke-width="2"></path><line stroke="currentColor" stroke-width="2" x1="210" x2="330" y1="45" y2="45"></line><line stroke="currentColor" stroke-width="2" x1="30" x2="330" y1="140" y2="140"></line><line stroke="currentColor" stroke-width="2" x1="100" x2="100" y1="45" y2="86"></line><line stroke="currentColor" stroke-width="3" x1="86" x2="114" y1="86" y2="86"></line><line stroke="currentColor" stroke-width="3" x1="86" x2="114" y1="98" y2="98"></line><line stroke="currentColor" stroke-width="2" x1="100" x2="100" y1="98" y2="140"></line><line stroke="currentColor" stroke-width="2" x1="260" x2="260" y1="45" y2="86"></line><line stroke="currentColor" stroke-width="3" x1="246" x2="274" y1="86" y2="86"></line><line stroke="currentColor" stroke-width="3" x1="246" x2="274" y1="98" y2="98"></line><line stroke="currentColor" stroke-width="2" x1="260" x2="260" y1="98" y2="140"></line><circle cx="100" cy="45" r="4" fill="currentColor"></circle><circle cx="100" cy="140" r="4" fill="currentColor"></circle><circle cx="260" cy="45" r="4" fill="currentColor"></circle><circle cx="260" cy="140" r="4" fill="currentColor"></circle><circle cx="30" cy="45" r="5" fill="none" stroke="currentColor" stroke-width="2"></circle><circle cx="30" cy="140" r="5" fill="none" stroke="currentColor" stroke-width="2"></circle><circle cx="330" cy="45" r="5" fill="none" stroke="currentColor" stroke-width="2"></circle><circle cx="330" cy="140" r="5" fill="none" stroke="currentColor" stroke-width="2"></circle><text fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="middle" x="30" y="28">Eingang</text><text fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="middle" x="330" y="28">Ausgang</text><text fill="currentColor" font-family="sans-serif" font-size="15" text-anchor="end" x="78" y="98">C1</text><text fill="currentColor" font-family="sans-serif" font-size="15" text-anchor="start" x="282" y="98">C2</text><text fill="currentColor" font-family="sans-serif" font-size="15" text-anchor="middle" x="180" y="28">L</text><text fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="middle" x="180" y="165">Masse</text></svg></div>
+
+- Die **Spule** hat bei hohen Frequenzen einen grossen Blindwiderstand und bremst sie.
+- Die **Kondensatoren** haben bei hohen Frequenzen einen kleinen Blindwiderstand und leiten sie nach Masse ab.
+- Drei Bauteile ergeben eine **steilere Flanke** als ein einfaches LC-Glied aus zwei Bauteilen.
+- Das Filter wirkt nur richtig, wenn Eingang und Ausgang mit der vorgesehenen Impedanz (meist 50 Ω) abgeschlossen sind.
+
+**Pi-Kreis als Anpassung:** Die gleiche Schaltung wird in Röhren-Endstufen mit **einstellbaren Kondensatoren** als Anpassglied verwendet. Sie transformiert die hohe Anodenimpedanz der Röhre auf die 50 Ω der Antenne und filtert dabei zugleich Oberwellen.
+
+**Erkennen in der Prüfung:** Spule in der Mitte, je ein Kondensator nach Masse an beiden Seiten gleich Pi-Filter. Zwei Spulen im Signalweg und ein Kondensator nach Masse gleich T-Filter.
+
+---
+
 # Oberwellen
 
 Oberwellen sind ganzzahlige Vielfache der Grundfrequenz.

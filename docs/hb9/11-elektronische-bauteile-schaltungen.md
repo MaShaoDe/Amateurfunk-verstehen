@@ -186,6 +186,27 @@ Ein Widerstand besitzt grundsätzlich keine absichtliche Energiespeicherung.
 
 Er unterscheidet sich damit wesentlich von Kondensator und Spule.
 
+## Temperaturkoeffizient des Widerstands
+
+Der Widerstandswert ändert sich mit der Temperatur. Der **Temperaturkoeffizient** α gibt an, um wie viele Ω sich ein Widerstand von 1 Ω ändert, wenn die Temperatur um 1 K (gleich 1 °C) steigt. Häufig steht er in **ppm/K**.
+
+$$R = R_{20} \cdot \left(1 + \alpha \cdot \Delta T\right) \qquad \Delta R = R_{20} \cdot \alpha \cdot \Delta T$$
+
+- **α positiv (PTC):** Der Widerstand steigt mit der Temperatur. So verhalten sich Metalle, zum Beispiel Kupferdraht.
+- **α negativ (NTC):** Der Widerstand sinkt mit der Temperatur. So verhalten sich Heissleiter und meist Kohleschichtwiderstände.
+- **Kleines α:** stabiler Wert. Metallfilmwiderstände haben deutlich kleinere Koeffizienten als Kohleschichtwiderstände.
+
+!!! example "Beispiel 1: Kupferwicklung"
+    Eine Kupferspule hat bei 20 °C einen Drahtwiderstand von 10 Ω. Kupfer hat α = 0,0039 pro K. Die Spule erwärmt sich auf 60 °C.
+
+    R = 10 Ω · (1 + 0,0039 · 40) = **11,56 Ω**. Der Widerstand ist um 1,56 Ω gestiegen.
+
+!!! example "Beispiel 2: ppm/K"
+    Ein 1-kΩ-Widerstand hat 50 ppm/K. Die Temperatur steigt um 60 K.
+
+    ΔR = 1 000 Ω · 50 · 10⁻⁶ · 60 = **3 Ω**.
+
+
 ## Kondensator
 
 Ein Kondensator besteht grundsätzlich aus zwei leitenden Flächen, die durch einen Isolator voneinander getrennt sind.
@@ -583,6 +604,20 @@ Es gilt:
 
 Das kennen wir bereits aus Kapitel 6 bei Balun und Unun.
 
+## Verluste im Eisenkern: Wirbelströme
+
+Das Wechselfeld induziert im leitenden Eisenkern Spannungen. Es fliessen **Wirbelströme**, die den Kern **erwärmen**. Zusammen mit den **Ummagnetisierungsverlusten (Hysterese)** bilden sie die **Eisenverluste**. Der Widerstand der Wicklungen verursacht zusätzlich die **Kupferverluste**.
+
+<div class="grafik" markdown="0"><svg role="img" aria-label="Vergleich: massiver Eisenkern mit grossen Wirbelströmen, Blechpaket mit kleinen Wirbelströmen in jedem Blech" style="width:460px;max-width:100%;height:auto;display:block;margin:1rem auto;" viewbox="0 0 460 200" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="25" width="170" height="110" fill="none" stroke="currentColor" stroke-width="2"></rect><circle cx="80" cy="82" r="26" fill="none" stroke="currentColor" stroke-width="2"></circle><polygon fill="currentColor" points="84,52 77,56 84,60"></polygon><circle cx="150" cy="82" r="26" fill="none" stroke="currentColor" stroke-width="2"></circle><polygon fill="currentColor" points="154,52 147,56 154,60"></polygon><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="middle" font-weight="bold" x="115" y="158">Massiver Kern</text><text fill="currentColor" font-family="sans-serif" font-size="12" text-anchor="middle" x="115" y="178">grosse Wirbelströme, viel Wärme</text><rect x="262" y="25" width="16" height="110" fill="none" stroke="currentColor" stroke-width="2"></rect><circle cx="270" cy="82" r="5.5" fill="none" stroke="currentColor" stroke-width="2"></circle><polygon fill="currentColor" points="274,72.5 267,76.5 274,80.5"></polygon><rect x="288" y="25" width="16" height="110" fill="none" stroke="currentColor" stroke-width="2"></rect><circle cx="296" cy="82" r="5.5" fill="none" stroke="currentColor" stroke-width="2"></circle><polygon fill="currentColor" points="300,72.5 293,76.5 300,80.5"></polygon><rect x="314" y="25" width="16" height="110" fill="none" stroke="currentColor" stroke-width="2"></rect><circle cx="322" cy="82" r="5.5" fill="none" stroke="currentColor" stroke-width="2"></circle><polygon fill="currentColor" points="326,72.5 319,76.5 326,80.5"></polygon><rect x="340" y="25" width="16" height="110" fill="none" stroke="currentColor" stroke-width="2"></rect><circle cx="348" cy="82" r="5.5" fill="none" stroke="currentColor" stroke-width="2"></circle><polygon fill="currentColor" points="352,72.5 345,76.5 352,80.5"></polygon><rect x="366" y="25" width="16" height="110" fill="none" stroke="currentColor" stroke-width="2"></rect><circle cx="374" cy="82" r="5.5" fill="none" stroke="currentColor" stroke-width="2"></circle><polygon fill="currentColor" points="378,72.5 371,76.5 378,80.5"></polygon><rect x="392" y="25" width="16" height="110" fill="none" stroke="currentColor" stroke-width="2"></rect><circle cx="400" cy="82" r="5.5" fill="none" stroke="currentColor" stroke-width="2"></circle><polygon fill="currentColor" points="404,72.5 397,76.5 404,80.5"></polygon><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="middle" font-weight="bold" x="345" y="158">Blechpaket</text><text fill="currentColor" font-family="sans-serif" font-size="12" text-anchor="middle" x="345" y="178">kleine Wirbelströme, wenig Wärme</text></svg></div>
+
+Gegenmittel gegen Wirbelströme:
+
+- **Blechpaket:** dünne, gegeneinander isolierte Bleche unterbrechen die Strombahnen.
+- **Ferrit oder Pulverkern:** das Material leitet kaum, darum eignet es sich für höhere Frequenzen.
+
+Mit steigender Frequenz nehmen die Wirbelstromverluste stark zu. Darum haben Netztransformatoren (50 Hz) Blechkerne und HF-Übertrager Ferrit- oder Luftkerne.
+
+
 ## Netztransformator und HF-Transformator
 
 Transformatoren können je nach Frequenz sehr unterschiedlich aufgebaut sein.
@@ -969,6 +1004,24 @@ Dabei kann je nach Anwendung hauptsächlich verstärkt werden:
 - Leistung
 
 Ein idealer linearer Verstärker verändert die Form des Eingangssignals nicht, sondern nur dessen Grösse.
+
+## Klirrfaktor
+
+Ein idealer Verstärker ändert nur die Grösse des Signals. Ein realer Verstärker verzerrt auch. Dabei entstehen **Oberwellen**, also ganzzahlige Vielfache der Grundfrequenz. Der **Klirrfaktor k** misst diesen Anteil:
+
+$$k = \frac{\sqrt{U_2^2 + U_3^2 + U_4^2 + \dots}}{U_1}$$
+
+U₁ ist die Spannung der Grundwelle, U₂, U₃ und so weiter sind die Spannungen der Oberwellen. Der Klirrfaktor wird in Prozent angegeben. Ein reiner Sinus hat k = 0.
+
+!!! example "Beispiel 1: Klirrfaktor berechnen"
+    Grundwelle 1 V, 2. Oberwelle 30 mV, 3. Oberwelle 40 mV.
+
+    k = √(0,03² + 0,04²) / 1 = 0,05 / 1 = 0,05, also **5 Prozent**.
+
+!!! example "Beispiel 2: Klirrfaktor in dB"
+    Liegen die Oberwellen 40 dB unter der Grundwelle, ist das Spannungsverhältnis 1 : 100. Der Klirrfaktor beträgt **1 Prozent**. Bei 20 dB sind es 10 Prozent, bei 60 dB sind es 0,1 Prozent.
+
+Messen kann man die Oberwellen mit einem **Spektrumanalysator** oder einem Klirrfaktormessgerät. Starke Verzerrung entsteht vor allem bei **Übersteuerung** (siehe unten). Bei Sendern gehören Oberwellen mit einem Tiefpass am Ausgang unterdrückt.
 
 ## Übersteuerung
 

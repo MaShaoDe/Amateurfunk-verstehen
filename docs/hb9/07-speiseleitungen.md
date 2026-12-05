@@ -564,6 +564,38 @@ Deshalb kann ein Kabel, das auf Kurzwelle problemlos funktioniert, bei hohen VHF
 
 Die Auswahl der Speiseleitung wird mit steigender Frequenz immer wichtiger.
 
+## Skin-Effekt
+
+Gleichstrom verteilt sich über den ganzen Leiterquerschnitt. Hochfrequenter Wechselstrom verdrängt sich selbst an die **Oberfläche** («skin» gleich Haut). Dieser **Skin-Effekt** entsteht, weil das Wechselfeld im Innern des Leiters Gegenspannungen induziert.
+
+<div class="grafik" markdown="0"><svg role="img" aria-label="Skin-Effekt: Bei Gleichstrom fliesst der Strom im ganzen Querschnitt, bei hoher Frequenz nur in einer dünnen Randschicht" style="width:480px;max-width:100%;height:auto;display:block;margin:1rem auto;" viewbox="0 0 480 205" xmlns="http://www.w3.org/2000/svg"><circle cx="120" cy="80" r="60" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="2"></circle><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="middle" font-weight="bold" x="120" y="163">Gleichstrom</text><text fill="currentColor" font-family="sans-serif" font-size="12" text-anchor="middle" x="120" y="183">Strom füllt den ganzen Querschnitt</text><circle cx="360" cy="80" r="60" fill="none" stroke="currentColor" stroke-width="2"></circle><circle cx="360" cy="80" r="55" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="10"></circle><text fill="currentColor" font-family="sans-serif" font-size="12" text-anchor="middle" x="360" y="85">kein Strom</text><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="middle" font-weight="bold" x="360" y="163">Hohe Frequenz</text><text fill="currentColor" font-family="sans-serif" font-size="12" text-anchor="middle" x="360" y="183">Strom nur in der Randschicht</text></svg></div>
+
+Die **Eindringtiefe δ** ist die Tiefe, bis zu der der Strom merklich fliesst. Sie sinkt mit der Wurzel der Frequenz. Für Kupfer gilt näherungsweise:
+
+$$\delta \approx \frac{66\ \mu\text{m}}{\sqrt{f / \text{MHz}}}$$
+
+| Frequenz | Eindringtiefe in Kupfer |
+| --- | --- |
+| 1 MHz | etwa 66 µm |
+| 3,5 MHz | etwa 35 µm |
+| 14 MHz | etwa 18 µm |
+| 144 MHz | etwa 5,5 µm |
+| 432 MHz | etwa 3,2 µm |
+
+Bei **vierfacher Frequenz** halbiert sich die Eindringtiefe.
+
+!!! example "Beispiel: Draht mit 2 mm Durchmesser bei 14 MHz"
+    Radius r = 1 mm, δ ≈ 0,018 mm. Der Strom fliesst nur im äusseren Ring.
+
+    Wirksame Fläche ≈ 2 · π · r · δ ≈ 0,11 mm² statt 3,14 mm². Der HF-Widerstand ist damit etwa **28-mal grösser** als der Gleichstromwiderstand.
+
+Folgen für die Praxis:
+
+- Der Widerstand und damit die **Dämpfung** eines Kabels **steigen mit der Frequenz**.
+- Das Innere eines Leiters trägt bei HF kaum Strom. **Rohre** und **versilberte Oberflächen** sind darum gut geeignet. Eine versilberte Oberfläche leitet besser als blankes Kupfer.
+- Ein dickerer Leiter hilft bei HF nur, weil sein **Umfang** wächst, nicht wegen des grösseren Querschnitts.
+
+
 ## Dämpfung auf die Leitungslänge umrechnen
 
 Wird beispielsweise angegeben:

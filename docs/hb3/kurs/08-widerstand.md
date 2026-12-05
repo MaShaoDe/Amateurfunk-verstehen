@@ -99,6 +99,22 @@ Jeder Widerstand wird warm. Auf dem Gehäuse steht nicht, wie viel er aushält, 
 !!! tip "Prüfungstipp"
     Beim Farbcode zählst du die Ziffern der ersten beiden Ringe zusammen und hängst so viele Nullen an, wie der dritte Ring sagt. Der Goldring steht immer am Ende.
 
+## Der Temperaturkoeffizient
+
+Ein Widerstand ändert seinen Wert, wenn er wärmer oder kälter wird. Wie stark, sagt der **Temperaturkoeffizient**. Er gibt an, **um wie viele Ω sich ein Widerstand von 1 Ω ändert, wenn sich die Temperatur um 1 °C ändert.** Oft steht er in **ppm pro °C**. ppm heisst Millionstel, 100 ppm sind also 0,01 Prozent (mehr dazu in [Lektion 16](16-oszillator-und-pll.md)).
+
+- **Positiver** Koeffizient: Der Widerstand wird beim Erwärmen **grösser**. Das gilt für Metalle, zum Beispiel für den Draht einer Kupferspule.
+- **Negativer** Koeffizient: Der Widerstand wird beim Erwärmen **kleiner**. Das gilt für Heissleiter (NTC) und meist für Kohleschichtwiderstände.
+- Je **kleiner** der Koeffizient, desto **stabiler** bleibt der Wert. Für genaue Schaltungen nimmt man deshalb Widerstände mit kleinem Koeffizienten.
+
+!!! example "Beispiel"
+    Ein Widerstand von 100 Ω hat einen Temperaturkoeffizienten von 100 ppm pro °C. Er wird um 50 °C wärmer.
+
+    Änderung = 100 Ω · 0,0001 · 50 = **0,5 Ω**. Der Wert ist jetzt 100,5 Ω.
+
+!!! note "Merksatz"
+    Der Temperaturkoeffizient sagt, wie stark sich der Widerstandswert pro Grad Temperaturänderung verändert.
+
 ## Mini-Übung
 
 1. Ein Widerstand hat die Ringe braun, schwarz, orange, gold. Welchen Wert und welche Toleranz hat er?
@@ -106,6 +122,7 @@ Jeder Widerstand wird warm. Auf dem Gehäuse steht nicht, wie viel er aushält, 
 3. Welche drei ersten Ringe hat ein Widerstand mit 330 Ω?
 4. Ein Widerstand hat 1 kΩ und 10 % Toleranz. In welchem Bereich liegt der Wert?
 5. Ein Widerstand mit 100 Ω und 0,25 W liegt an 12 V. Hält er das aus?
+6. Was gibt der Temperaturkoeffizient eines Widerstands an?
 
 ??? success "Resultate anzeigen"
 
@@ -116,6 +133,7 @@ Jeder Widerstand wird warm. Auf dem Gehäuse steht nicht, wie viel er aushält, 
     | 3 | orange, orange, braun (33 · 10) |
     | 4 | 900 Ω bis 1 100 Ω |
     | 5 | Nein. P = 12 · 0,12 = 1,44 W, das ist viel mehr als 0,25 W |
+    | 6 | Wie stark sich der Widerstandswert pro Grad Temperaturänderung ändert |
 
 ## Das Wichtigste in 3 Sätzen
 

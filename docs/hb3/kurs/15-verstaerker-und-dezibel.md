@@ -89,6 +89,21 @@ Gegenmittel: Eingangspegel oder Mikrofonverstärkung zurücknehmen und die Leist
 !!! tip "Prüfungstipp"
     Achte, ob nach Leistung oder Spannung gefragt ist. 6 dB bedeuten vierfache Leistung, aber nur doppelte Spannung.
 
+## Verzerrung und Klirrfaktor
+
+Ein Verstärker soll das Signal nur **grösser** machen und nicht **verändern**. Ist seine Kennlinie nicht gerade oder wird er übersteuert, ändert sich die Kurvenform. Das Signal ist **verzerrt**.
+
+Eine Verzerrung erzeugt **Oberwellen**. Das sind ganzzahlige Vielfache der Grundfrequenz. Der **Klirrfaktor** gibt an, **wie gross dieser Anteil** ist, in Prozent. Ein reiner Sinus hat 0 Prozent.
+
+- **Kleiner** Klirrfaktor: sauberes Signal, geringe Verzerrung
+- **Grosser** Klirrfaktor: starke Verzerrung, das Signal klingt rau
+
+!!! example "Beispiel"
+    Ein NF-Verstärker hat 1 Prozent Klirrfaktor, ein zweiter 10 Prozent. Der erste verzerrt viel weniger.
+
+!!! note "Merksatz"
+    Der Klirrfaktor sagt, wie gross die Verzerrungen eines Signals sind. Verzerrungen erzeugen Oberwellen.
+
 !!! info "Alles auf einen Blick"
     Die Formeln für R, C und L in Reihe und parallel und die dB-Leiter stehen auf einer Seite: [Tafeln: Reihe, Parallel und Dezibel](../../technik/tafeln-reihe-parallel-db.md).
 
@@ -100,6 +115,7 @@ Gegenmittel: Eingangspegel oder Mikrofonverstärkung zurücknehmen und die Leist
 4. Zwei Stufen verstärken um 12 dB und 8 dB. Wie viele dB sind es zusammen?
 5. Wie viele dBm sind 100 mW?
 6. Was passiert bei Übersteuerung eines Senders?
+7. Was sagt der Klirrfaktor eines Signals aus?
 
 ??? success "Resultate anzeigen"
 
@@ -111,6 +127,7 @@ Gegenmittel: Eingangspegel oder Mikrofonverstärkung zurücknehmen und die Leist
     | 4 | 20 dB |
     | 5 | 20 dBm (0 dBm sind 1 mW, 10 dB mehr gibt 10 mW, 20 dB mehr gibt 100 mW) |
     | 6 | Das Signal wird verzerrt, es entstehen Oberwellen, das Signal wird breiter und kann stören |
+    | 7 | Wie gross die Verzerrungen (der Anteil an Oberwellen) sind |
 
 ## Das Wichtigste in 3 Sätzen
 

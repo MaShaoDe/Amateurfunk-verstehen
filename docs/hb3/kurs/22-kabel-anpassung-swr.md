@@ -35,6 +35,29 @@ Jedes Kabel schluckt einen Teil der Leistung. Das heisst **Dämpfung** und wird 
 
 Darum nimmt man auf UKW kurze Kabel mit guter Qualität.
 
+## Der Skin-Effekt
+
+Gleichstrom nutzt den ganzen Querschnitt eines Drahts. **Hochfrequenter Wechselstrom** nicht: Er fliesst nur in einer dünnen Schicht an der **Oberfläche**. «Skin» ist englisch und heisst Haut. Darum heisst das **Skin-Effekt**.
+
+<div class="grafik" markdown="0"><svg role="img" aria-label="Skin-Effekt: Bei Gleichstrom fliesst der Strom im ganzen Querschnitt, bei hoher Frequenz nur in einer dünnen Randschicht" style="width:480px;max-width:100%;height:auto;display:block;margin:1rem auto;" viewbox="0 0 480 205" xmlns="http://www.w3.org/2000/svg"><circle cx="120" cy="80" r="60" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="2"></circle><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="middle" font-weight="bold" x="120" y="163">Gleichstrom</text><text fill="currentColor" font-family="sans-serif" font-size="12" text-anchor="middle" x="120" y="183">Strom füllt den ganzen Querschnitt</text><circle cx="360" cy="80" r="60" fill="none" stroke="currentColor" stroke-width="2"></circle><circle cx="360" cy="80" r="55" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="10"></circle><text fill="currentColor" font-family="sans-serif" font-size="12" text-anchor="middle" x="360" y="85">kein Strom</text><text fill="currentColor" font-family="sans-serif" font-size="14" text-anchor="middle" font-weight="bold" x="360" y="163">Hohe Frequenz</text><text fill="currentColor" font-family="sans-serif" font-size="12" text-anchor="middle" x="360" y="183">Strom nur in der Randschicht</text></svg></div>
+
+Je **höher die Frequenz**, desto **dünner** ist die Schicht, in der der Strom fliesst. Bei Kupfer sieht das so aus:
+
+| Frequenz | Dicke der stromführenden Schicht |
+| --- | --- |
+| 1 MHz | etwa 66 µm |
+| 14 MHz | etwa 18 µm |
+| 144 MHz | etwa 5,5 µm |
+
+Folgen für dich:
+
+- Der Strom nutzt nur wenig Querschnitt, der Widerstand des Leiters **steigt mit der Frequenz**.
+- Deshalb nimmt auch die **Kabeldämpfung mit der Frequenz zu**.
+- Ein Rohr leitet HF fast so gut wie ein Vollstab, denn im Innern fliesst ohnehin kein Strom.
+
+!!! note "Merksatz"
+    Skin-Effekt: Ein HF-Strom fliesst an der Oberfläche des Leiters. Je höher die Frequenz, desto stärker.
+
 ## Verkürzungsfaktor
 
 In einem Kabel breitet sich die Welle **langsamer** aus als im freien Raum. Das Verhältnis heisst **Verkürzungsfaktor** k<sub>v</sub>. Für Koaxkabel mit Polyethylen-Isolation ist er etwa **0,66**. Die Wellenlänge im Kabel ist darum kürzer.
@@ -107,6 +130,7 @@ Bei einem SWR bis etwa 1,5 : 1 ist meist alles in Ordnung. Wichtig ist, dass du 
 6. Ein Koaxkabel hat k<sub>v</sub> = 0,66. Wie lang ist eine Wellenlänge im Kabel bei einer Wellenlänge von 10 m im freien Raum?
 7. Ist ein Koaxkabel symmetrisch oder unsymmetrisch?
 8. Wie viel Prozent der Leistung werden bei SWR 2 : 1 reflektiert?
+9. Was bedeutet Skin-Effekt?
 
 ??? success "Resultate anzeigen"
 
@@ -120,6 +144,7 @@ Bei einem SWR bis etwa 1,5 : 1 ist meist alles in Ordnung. Wichtig ist, dass du 
     | 6 | 10 · 0,66 = 6,6 m |
     | 7 | unsymmetrisch |
     | 8 | etwa 11 % |
+    | 9 | Ein HF-Strom fliesst nur an der Oberfläche des Leiters |
 
 ## Das Wichtigste in 3 Sätzen
 
