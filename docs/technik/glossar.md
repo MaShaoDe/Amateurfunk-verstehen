@@ -1,6 +1,6 @@
 ---
 title: "Glossar"
-description: "Glossar und Stichwortverzeichnis für HB3 und HB9: über 130 Begriffe der Amateurfunkprüfung kurz erklärt, durchsuchbar, mit Links in die Lektionen."
+description: "Glossar und Stichwortverzeichnis für HB3 und HB9: über 200 Begriffe der Amateurfunkprüfung kurz erklärt, durchsuchbar, mit Links in die Lektionen."
 ---
 
 # Glossar und Stichwortverzeichnis

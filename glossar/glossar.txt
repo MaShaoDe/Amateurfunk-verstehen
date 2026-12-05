@@ -153,3 +153,53 @@ Datenübertragungsrate | 9 | Bits pro Sekunde. R_D = R_S · n. | 9/10 | Bitrate
 Abtasttheorem | 9 | Die Abtastfrequenz muss grösser als das Doppelte der höchsten Signalfrequenz sein. | 9/10 | Nyquist
 Signal-Rausch-Verhältnis | 3 | Verhältnis von Nutzsignal zu Rauschen in dB. Bei Leistungen 10 · lg, bei Spannungen 20 · lg. | 3/18#Rauschen und Signal-Rausch-Verhältnis; 9/09 | SNR
 Thermisches Rauschen | 9 | Rauschleistung P = k · T · B. Sie wächst mit der Bandbreite. | 9/09 |
+Elektrische Ladung | 9 | Eigenschaft von Teilchen, die Kräfte im elektrischen Feld erfährt. Getrennte Ladungen erzeugen Spannung, bewegte Ladungen sind Strom. | 9/01 |
+Leiter, Isolator, Halbleiter | 3 | Leiter lassen Strom gut durch, Isolatoren fast nicht. Halbleiter liegen dazwischen und bilden die Basis von Diode und Transistor. | 3/11#Leiter, Halbleiter, Isolator; 9/01 | Isolator
+Kurzschluss | 3 | Direkte Verbindung ohne Last. Der Strom wird sehr gross und kann Quelle und Leitungen zerstören. | 3/06#Die Spannungsquelle; 9/01 |
+Innenwiderstand | 3 | Widerstand in der Spannungsquelle selbst. Unter Last sinkt die Klemmenspannung. | 3/06#Die Spannungsquelle; 9/01 |
+Spannungsabfall | 9 | Spannung, die an einem Widerstand oder einer Leitung im Stromkreis abfällt. U = R · I. | 9/01 |
+Arbeit und Energie | 3 | Leistung mal Zeit. Die Einheit ist Wattsekunde, im Alltag Kilowattstunde. | 3/05#Arbeit und Energie | Kilowattstunde
+Elektromagnetische Welle | 3 | Sich ausbreitendes elektrisches und magnetisches Wechselfeld. Funkwellen sind solche Wellen. | 3/03#Wie entsteht eine Funkwelle?; 9/03 | Funkwelle
+Elektrische und magnetische Feldstärke | 9 | Mass für die Stärke des elektrischen Felds in V/m und des magnetischen Felds in A/m. | 9/03 |
+Elektromagnetische Induktion | 3 | Ein sich änderndes Magnetfeld erzeugt Spannung in einer Spule. Darauf beruhen Transformator und Antennen. | 3/03#Felder und Induktion; 9/03 | Induktion
+Quarz | 3 | Kristall mit sehr genauer Eigenfrequenz. Er hält Oszillatoren stabil. | 3/16#Quarzoszillator; 9/11 | Quarzoszillator
+Mantelwellen | 3 | Ströme, die ausserhalb am Kabelmantel fliessen. Sie strahlen und stören. Dagegen helfen Mantelwellensperre und Balun. | 3/22#Symmetrisch und unsymmetrisch; 9/07 |
+Kabeldämpfung | 3 | Leistungsverlust im Kabel. Sie steigt mit Länge und Frequenz. | 3/22#Kabeldämpfung; 9/07 |
+Anpassung | 3 | Last und Quelle haben denselben Widerstand, meist 50 Ω. Dann wird die Leistung optimal übertragen. | 3/22#Anpassung; 9/06 |
+Strahlungsdiagramm | 9 | Zeigt, in welche Richtung eine Antenne wie stark strahlt. | 9/05 | Richtdiagramm
+Hauptkeule | 9 | Richtung des stärksten Gewinns im Strahlungsdiagramm. Der Öffnungswinkel beschreibt ihre Breite. | 9/05 | Nebenkeule; Öffnungswinkel
+Vor-Rück-Verhältnis | 9 | Verhältnis der Strahlung nach vorn zu der nach hinten, in dB. | 9/05 |
+Vertikalantenne | 3 | Senkrechter Strahler, meist λ/4 mit Radials. Er strahlt rundum. | 3/21#Die Vertikalantenne; 9/13 |
+Richtantenne | 3 | Bündelt die Strahlung in eine Richtung und hat Gewinn. Beispiel: Yagi. | 3/21#Die Richtantenne; 9/05 | Beam
+Elektrische Länge | 9 | Länge einer Antenne oder Leitung in Wellenlängen oder Grad. Sie weicht von der mechanischen Länge ab. | 9/04 |
+Sporadic E | 3 | Dichte Wolken in der E-Schicht. Sie reflektieren Kurzwelle und VHF unregelmässig über weite Strecken. | 3/23#E-Schicht und Sporadic E; 9/08 | Es; Short Skip
+Bodenwelle | 9 | Welle, die dem Boden folgt. Ihre Reichweite ist begrenzt. | 9/08 |
+Sonnenfleckenzyklus | 9 | Rund 11 Jahre dauernde Schwankung der Sonnenaktivität. Sie bestimmt die Kurzwellenausbreitung. | 9/08 |
+Tote Zone | 9 | Gebiet zwischen Ende der Bodenwelle und erstem Raumwellen-Aufprall. Dort ist kein Empfang möglich. | 9/08 | Sprungdistanz
+DX | 9 | Funkverbindung über grosse Entfernung. | 9/15 |
+Pile-up | 9 | Viele Stationen rufen gleichzeitig eine begehrte Station an. | 9/15 |
+Split-Betrieb | 9 | Senden und Empfangen auf verschiedenen Frequenzen. | 9/15 |
+Relais-Ablage | 9 | Frequenzabstand zwischen Eingabe und Ausgabe eines Relais. | 9/15 | Shift
+Direktmischempfänger | 9 | Empfänger, der das Signal in einem Schritt auf Niederfrequenz mischt. | 9/09 |
+BFO | 9 | Hilfsoszillator, der SSB und CW im Empfänger hörbar macht. | 9/09 | Beat Frequency Oscillator
+Demodulator | 9 | Holt die Nachricht aus dem modulierten Signal zurück. | 9/09 |
+Vorselektion | 9 | Filter vor dem Mischer. Es schwächt Spiegelfrequenz und starke Fremdsignale. | 9/09 |
+Intermodulation | 9 | Zwei starke Signale bilden in einer nichtlinearen Stufe neue Frequenzen, die stören. | 9/16 |
+Blocking | 9 | Ein sehr starkes Signal drückt die Empfindlichkeit des Empfängers herunter. | 9/16 |
+Splatter | 9 | Breite Störungen neben dem Signal durch übersteuerte Sender. | 9/16 |
+Ferrit | 9 | Magnetischer Werkstoff als Ring oder Perle. Er dämpft Störströme auf Leitungen. | 9/16 |
+Multimeter | 3 | Vielfachmessgerät für Spannung, Strom und Widerstand. | 3/24#Das Multimeter; 9/12 |
+Messfehler | 3 | Abweichung des Messwerts. Ursachen sind Gerät, Signalform und Belastung. | 3/24#Messfehler und Signalform; 9/12 |
+Oszilloskop | 9 | Zeigt den Spannungsverlauf über die Zeit. Man misst damit auch Frequenz und Spitzenwert. | 9/12 |
+True RMS | 9 | Messung, die den Effektivwert auch bei nicht sinusförmigen Signalen richtig anzeigt. | 9/12 | TRMS
+Antennenanalysator | 9 | Zeigt SWR und Resonanz einer Antenne über einen Frequenzbereich. | 9/13 |
+Signalrapport | 9 | Beurteilung des Signals mit Lesbarkeit, Signalstärke und Tonqualität. | 9/14 | RST
+QSO | 9 | Funkverbindung zwischen zwei Stationen. | 9/14 |
+Buchstabieralphabet | 3 | Internationale Buchstabiertabelle, mit der man Rufzeichen eindeutig übermittelt. | 3/27#Das Buchstabieralphabet; 9/14 |
+HB3 und HB9 | 3 | Die zwei Schweizer Amateurfunk-Rufzeichenklassen. Sie unterscheiden sich in Frequenzbereichen und Leistung. | 3/28#HB3 und HB9 im Vergleich; 9/17 |
+Fähigkeitszeugnis | 9 | Amtlicher Ausweis, der nach bestandener Prüfung ausgestellt wird. | 9/17 |
+Frequenzband | 3 | Zugewiesener Frequenzbereich für einen Funkdienst. | 3/02#Eine Strasse für jeden Zweck | Band
+Modulationsindex | 9 | Bei FM das Verhältnis von Frequenzhub zu Modulationsfrequenz. | 9/10 |
+Capture-Effekt | 9 | Bei FM setzt sich das stärkere Signal durch, das schwächere wird unterdrückt. | 9/10 |
+FSK, AFSK, PSK | 9 | Digitale Verfahren: Umtastung von Frequenz, Tonfrequenz oder Phase. | 9/10 | Umtastung
+Netzteil | 3 | Wandelt Netzspannung in Gleichspannung für das Gerät. | 3/13#Das Netzteil; 9/11 |
