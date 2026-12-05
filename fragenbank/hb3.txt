@@ -176,3 +176,8 @@ Digitaltechnik | Wie arbeitet ein NOT-Tor? | Es kehrt den Eingang um | Es verbin
 Verstärker | Welche Eigenschaft hat der Minus-Eingang eines Operationsverstärkers? | Er ist der invertierende Eingang | Er ist der Ausgang | Er ist der Anschluss für die Speisung | Er ist der nicht invertierende Eingang | Das Ausgangssignal ist gegenüber dem Minus-Eingang um 180 Grad gedreht.
 Blockschaltbilder | Welche Funktion hat ein Quadrat mit einem Kreuz? | Mischer | Verstärker | Oszillator | Tiefpass | Das Kreuz ist das Zeichen für einen Mischer.
 Blockschaltbilder | In einem Filterzeichen ist die obere von zwei Wellen durchgestrichen. Welches Filter ist es? | Tiefpass | Hochpass | Bandpass | Bandsperre | Die obere, hohe Frequenz wird gesperrt. Tiefe Frequenzen kommen durch.
+Sender | Die Trägerleistung eines AM-Senders beträgt 100 W. Er wird mit 100 Prozent moduliert. Welche PEP zeigt das Wattmeter? | 400 W | 200 W | 300 W | 100 W | PEP = P_T · (1 + m)² = 100 W · 4 = 400 W.
+Sender | Welche Formel gilt für die PEP eines AM-Senders mit Träger? | PEP = Trägerleistung · (1 + m) im Quadrat | PEP = Trägerleistung · m | PEP = Trägerleistung / (1 + m) | PEP = Trägerleistung + m | Die Spannung steigt auf das (1 + m)-Fache, die Leistung auf dessen Quadrat.
+Sender | Wie gross ist die PEP eines AM-Senders mit 25 W Träger bei 100 Prozent Modulation? | 100 W | 50 W | 75 W | 25 W | 25 W · 4 = 100 W.
+Sender | Das Leistungslimit beträgt 100 W PEP. Wie gross darf der AM-Träger bei 100 Prozent Modulation höchstens sein? | 25 W | 50 W | 100 W | 400 W | Bei voller Modulation ist die PEP das 4-Fache des Trägers.
+Sender | Um welchen Faktor ist die PEP bei 100 Prozent AM grösser als die Trägerleistung? | 4 | 2 | 1,5 | 3 | (1 + 1)² = 4.

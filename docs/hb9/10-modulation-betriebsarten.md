@@ -192,6 +192,40 @@ entspricht dies:
 
 **100 Prozent Modulation**
 
+## Leistung bei AM
+
+Bei AM mit Träger verteilt sich die Leistung auf den Träger und zwei Seitenbänder. Die BAKOM-Formelsammlung nennt:
+
+\[
+\bar P_\mathrm{AM} = P_T + 2 \cdot P_\mathrm{SSB}
+\]
+
+\[
+\bar P_\mathrm{AM} = \left(1 + \frac{m^2}{2}\right) \cdot P_T
+\]
+
+Gleichsetzen ergibt die Leistung eines Seitenbandes:
+
+\[
+P_\mathrm{SSB} = \frac{m^2}{4} \cdot P_T
+\]
+
+Die **Spitzenleistung der Hüllkurve (PEP)** entsteht, wenn Träger und Seitenbänder in Phase addieren. Die Spannung ist dann \(\hat U_T \cdot (1+m)\), die Leistung also:
+
+\[
+\mathrm{PEP} = P_T \cdot (1+m)^2
+\]
+
+!!! example "Beispiel"
+    Träger \(P_T = 40\ \mathrm{W}\), Modulationsgrad \(m = 0{,}8\).
+
+    - Mittlere Leistung: \(40 \cdot (1 + 0{,}64/2) = 40 \cdot 1{,}32 = 52{,}8\ \mathrm{W}\)
+    - Je Seitenband: \(0{,}64/4 \cdot 40 = 6{,}4\ \mathrm{W}\) (Kontrolle: \(40 + 2 \cdot 6{,}4 = 52{,}8\ \mathrm{W}\))
+    - PEP: \(40 \cdot 1{,}8^2 = 40 \cdot 3{,}24 = 129{,}6\ \mathrm{W}\)
+
+!!! info "Zwei Merkwerte bei 100 Prozent"
+    Bei \(m = 1\) ist die PEP das **4-Fache** des Trägers und die mittlere Leistung das **1,5-Fache**. Zwei Drittel der mittleren Leistung stecken im Träger, der keine Information trägt. Deshalb ist SSB sparsamer.
+
 ## Übermodulation
 
 Wird der Modulationsgrad bei klassischer AM grösser als 100 Prozent, kann die Hüllkurve verzerrt werden.

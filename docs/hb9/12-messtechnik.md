@@ -383,6 +383,18 @@ R_S = \frac{R_M}{n-1}
 
 Ein grosser Teil des Stromes fliesst dadurch am Messwerk vorbei.
 
+!!! example "Beispiel: Shunt und Vorwiderstand"
+    Ein Messwerk hat \(R_M = 100\ \Omega\) und Vollausschlag bei \(I_M = 1\ \mathrm{mA}\). Die Spannung am Messwerk ist dann \(U_M = 100\ \Omega \cdot 1\ \mathrm{mA} = 100\ \mathrm{mV}\).
+
+    **Strom bis 10 mA:** Der Faktor ist \(n = 10 / 1 = 10\). Der Shunt ist \(R_S = R_M / (n-1) = 100 / 9 = 11{,}1\ \Omega\). Kontrolle: Durch den Shunt fliessen 9 mA bei 100 mV, also \(0{,}1\ \mathrm{V} / 9\ \mathrm{mA} = 11{,}1\ \Omega\).
+
+    **Spannung bis 10 V:** Der Faktor ist \(n = 10 / 0{,}1 = 100\). Der Vorwiderstand ist \(R_V = (n-1) \cdot R_M = 99 \cdot 100\ \Omega = 9{,}9\ \mathrm{k\Omega}\).
+
+    **Empfindlichkeit:** \(E_M = 1 / I_M = 1\ \mathrm{k\Omega/V}\).
+
+!!! tip "Merkhilfe"
+    Der **Shunt liegt parallel** zum Messwerk und ist **niederohmig**. Der **Vorwiderstand liegt in Reihe** und ist **hochohmig**. Ein Strommesser soll wenig Spannung abfallen lassen (kleiner Innenwiderstand), ein Spannungsmesser wenig Strom ziehen (grosser Innenwiderstand).
+
 ## Messfehler
 
 Kein Messgerät zeigt einen mathematisch vollkommen exakten Wert an.
@@ -400,6 +412,17 @@ Ursachen können sein:
 - Frequenzbereich des Messgerätes
 
 Ein Messwert darf deshalb nie genauer interpretiert werden, als es das verwendete Messgerät erlaubt.
+
+### Relativer maximaler Fehler
+
+Die **Genauigkeitsklasse** \(G\) eines Zeigerinstruments bezieht sich auf den **Endwert** des Messbereichs. Je kleiner der abgelesene Wert, desto grösser der relative Fehler:
+
+\[
+F_W = \pm \frac{G}{100} \cdot \frac{W_E}{W_M}
+\]
+
+!!! example "Beispiel"
+    Klasse 1,5, Endwert 10 V, abgelesen 5 V: \(F_W = \pm 0{,}015 \cdot 10 / 5 = \pm 0{,}03\), also **±3 Prozent**. Bei Vollausschlag wären es nur ±1,5 Prozent. Darum liest man möglichst im oberen Drittel der Skala ab.
 
 ## Das Oszilloskop
 
@@ -613,6 +636,9 @@ oder Spitzen-Hüllkurvenleistung.
 PEP ist besonders bei modulierten Signalen wie SSB wichtig.
 
 Sie darf nicht mit der über längere Zeit gemittelten Sendeleistung verwechselt werden.
+
+!!! example "Beispiel PEP-Messung bei AM"
+    Ein AM-Sender hat 50 W Träger. Ein PEP-Wattmeter zeigt ohne Modulation 50 W. Bei 100 Prozent Modulation zeigt es \(50 \cdot (1+1)^2 = 200\ \mathrm{W}\). Die Formeln stehen in [Kapitel 10](10-modulation-betriebsarten.md).
 
 ## SWR-Meter
 

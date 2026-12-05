@@ -50,7 +50,7 @@ extra_javascript:
   - javascripts/print-5.js
   - javascripts/area-2.js
   - javascripts/mail.js
-  - javascripts/training-19.js
+  - javascripts/training-20.js
   - javascripts/pruefung-8.js
   - assets/mathjax/tex-mml-chtml.js
 nav:
@@ -166,5 +166,5 @@ hooks:
   - hooks/umleitungen.py
 
 extra:
-  version: "1.68"
+  version: "1.69"
   generator: false

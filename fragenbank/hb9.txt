@@ -140,3 +140,15 @@ Blockschaltbilder | Welches Filter zeigt zwei durchgestrichene Wellen oben und u
 Blockschaltbilder | Welches Filter zeigt nur die mittlere von drei Wellen durchgestrichen? | Bandsperre | Bandpass | Tiefpass | Hochpass | Die mittlere Frequenz wird gesperrt.
 Blockschaltbilder | Ein Quadrat enthält eine Diagonale mit 1 oben links und x unten rechts. Was bedeutet es? | Frequenzvervielfacher | Frequenzteiler | Mischer | Verstärker | Der Eingang steht oben links, der Ausgang unten rechts. «1 zu x» vervielfacht die Frequenz.
 Messtechnik | Wie gross ist die mittlere Spannung bei PWM mit 12 V Spitze und 25 Prozent Tastverhältnis? | 3 V | 6 V | 9 V | 4 V | 12 V · 0,25 = 3 V.
+Modulation | Wie gross ist die PEP bei einem AM-Träger von 40 W und m = 0,8? | 129,6 W | 72 W | 64 W | 52,8 W | PEP = 40 W · 1,8² = 129,6 W.
+Modulation | Wie gross ist die mittlere Leistung bei 40 W Träger und m = 0,8? | 52,8 W | 129,6 W | 64 W | 40 W | P = (1 + m² / 2) · P_T = (1 + 0,32) · 40 W = 52,8 W.
+Modulation | Wie gross ist die mittlere Leistung bei AM mit 100 Prozent Modulation im Verhältnis zum Träger? | 1,5-fach | 2-fach | 4-fach | 1-fach | (1 + 1² / 2) = 1,5.
+Modulation | Wie gross ist die Leistung eines Seitenbandes bei m = 1 und 100 W Träger? | 25 W | 50 W | 100 W | 12,5 W | P_SSB = m² / 4 · P_T = 25 W.
+Modulation | Welcher Anteil der mittleren Leistung steckt bei 100 Prozent AM im Träger? | Zwei Drittel | Die Hälfte | Ein Drittel | Alles | Der Träger hat 100 W von 150 W, das sind zwei Drittel.
+Messtechnik | Ein Messwerk hat 100 Ω und Vollausschlag bei 1 mA. Es soll bis 10 mA messen. Wie gross ist der Shunt? | 11,1 Ω | 10 Ω | 9 Ω | 100 Ω | R_S = R_M / (n − 1) = 100 / 9 = 11,1 Ω.
+Messtechnik | Ein Messinstrument hat 50 Ω Innenwiderstand und 2 mA Vollausschlag. Es soll 15 mA anzeigen. Wie gross ist der Shunt? | 7,7 Ω | 6,7 Ω | 25 Ω | 3,8 Ω | U = 50 Ω · 2 mA = 100 mV. Shunt-Strom 13 mA. R_S = 100 mV / 13 mA = 7,7 Ω.
+Messtechnik | Wie wird ein Shunt geschaltet? | Parallel zum Messwerk, niederohmig | In Reihe zum Messwerk, niederohmig | Parallel zum Messwerk, hochohmig | In Reihe zum Messwerk, hochohmig | Der Shunt leitet den überschüssigen Strom am Messwerk vorbei.
+Messtechnik | Ein Messwerk hat 100 Ω und Vollausschlag bei 1 mA. Es soll bis 10 V messen. Wie gross ist der Vorwiderstand? | 9,9 kΩ | 10 kΩ | 9,8 kΩ | 99 kΩ | R_V = (U − U_M) / I_M = (10 V − 0,1 V) / 1 mA = 9,9 kΩ.
+Messtechnik | Wie gross ist die Empfindlichkeit eines Drehspulinstruments mit 50 µA Vollausschlag? | 20 kΩ/V | 50 kΩ/V | 2 kΩ/V | 200 kΩ/V | E = 1 / I = 1 / 50 µA = 20 kΩ/V.
+Messtechnik | Klasse 1,5, Endwert 10 V, abgelesen 5 V. Wie gross ist der relative maximale Fehler? | ±3 Prozent | ±1,5 Prozent | ±0,75 Prozent | ±15 Prozent | F = 1,5 / 100 · 10 / 5 = 0,03, also ±3 Prozent.
+Messtechnik | Wie soll ein Spannungsmesser möglichst beschaffen sein? | Hochohmig | Niederohmig | Mit Shunt | Ohne Messwerk | Ein grosser Innenwiderstand belastet die Schaltung wenig.

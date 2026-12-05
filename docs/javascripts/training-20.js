@@ -245,6 +245,23 @@
     if (t === 2) { var z = pick([1, 10, 100, 1000]); return T("Wie viel Prozent sind " + group(String(z)) + NB + "ppm?", "1" + NB + "ppm = 0,0001" + NB + "%. " + group(String(z)) + NB + "ppm = <b>" + comma(String(z * 0.0001)) + NB + "%</b>"); }
     return T("Ein Zähler hat ±" + comma(String(q)) + NB + "ppm. Welche Anzeige ist bei " + F + " höchstens zu erwarten (Abweichung in Hz)?", "f in MHz · ppm = " + comma(String(f)) + " · " + comma(String(q)) + " = <b>±" + g3(dev) + NB + "Hz</b>");
   }
+  function pep(l) {
+    var t = rnd(l === "hb9" ? 4 : 3), Pc = pick([10, 20, 25, 40, 50, 100]), m = pick([0.5, 1, 1, 0.8]), pp = Pc * Math.pow(1 + m, 2);
+    var M = m === 1 ? "100" + NB + "%" : comma(String(m * 100)) + NB + "%";
+    if (t === 0) return T("Ein AM-Sender hat " + Pc + NB + "W Trägerleistung und wird mit " + M + " moduliert. Welche Leistung zeigt ein PEP-Wattmeter?", "PEP = P_T · (1 + m)² = " + Pc + NB + "W · (1 + " + comma(String(m)) + ")² = <b>" + g3(pp) + NB + "W</b>");
+    if (t === 1) { var lim = pick([50, 100, 400]); return T("Ein AM-Sender darf höchstens " + lim + NB + "W PEP abgeben. Wie gross darf der Träger bei 100" + NB + "% Modulation sein?", "PEP = 4 · P_T, also P_T = " + lim + " / 4 = <b>" + g3(lim / 4) + NB + "W</b>"); }
+    if (t === 2) return T("Ein AM-Sender mit " + Pc + NB + "W Träger wird mit 100" + NB + "% moduliert. Das Wattmeter zeigt den Träger ohne Modulation. Um welchen Faktor steigt die PEP?", "PEP = P_T · (1 + 1)² = 4 · P_T, also <b>Faktor 4</b> (" + Pc + NB + "W werden " + g3(4 * Pc) + NB + "W)");
+    return T("Ein AM-Sender hat " + Pc + NB + "W Träger und " + M + " Modulation. Wie gross ist die mittlere Leistung?", "P = (1 + m² / 2) · P_T = (1 + " + comma(String(m)) + "² / 2) · " + Pc + NB + "W = <b>" + g3((1 + m * m / 2) * Pc) + NB + "W</b>");
+  }
+  function shunt(l) {
+    var Ri = pick([10, 50, 100, 200, 500]), IM = pick([0.1, 0.5, 1, 2, 5]), n = pick([2, 5, 10, 20, 100]), t = rnd(4);
+    var UM = Ri * IM / 1000, im = eng(IM / 1000, "A"), ri = eng(Ri, "Ω");
+    if (t === 0) return T("Ein Messwerk hat " + ri + " und Vollausschlag bei " + im + ". Es soll bis " + eng(n * IM / 1000, "A") + " messen. Wie gross ist der Shunt?", "n = " + n + ", R_S = R_M / (n − 1) = " + Ri + " / " + (n - 1) + " = <b>" + eng(Ri / (n - 1), "Ω") + "</b>");
+    if (t === 1) { var U = pick([5, 10, 15, 30, 100]); return T("Ein Messwerk hat " + ri + " und Vollausschlag bei " + im + ". Es soll bis " + U + NB + "V messen. Wie gross ist der Vorwiderstand?", "U_M = R_M · I_M = " + eng(UM, "V") + "<br>R_V = (U − U_M) / I_M = (" + U + " − " + comma(String(UM)) + ") / " + comma(String(IM / 1000)) + " = <b>" + eng((U - UM) / (IM / 1000), "Ω") + "</b>"); }
+    if (t === 2) return T("Ein Drehspulinstrument hat Vollausschlag bei " + im + ". Wie gross ist die Empfindlichkeit?", "E = 1 / I_i = 1 / " + comma(String(IM / 1000)) + NB + "A = <b>" + g3(1000 / IM) + NB + "Ω/V</b>");
+    var G = pick([1, 1.5, 2.5]), WE = pick([10, 30, 100]), WM = WE / pick([2, 4, 5]), F = G / 100 * WE / WM * 100;
+    return T("Ein Instrument der Klasse " + comma(String(G)) + " hat den Endwert " + WE + NB + "V. Abgelesen werden " + comma(String(WM)) + NB + "V. Wie gross ist der relative maximale Fehler?", "F = ± G / 100 · W_E / W_M = ± " + comma(String(G)) + " / 100 · " + WE + " / " + comma(String(WM)) + " = <b>±" + g3(F) + NB + "%</b>");
+  }
   function blind() {
     var t = rnd(2), f = pick([0.5, 1.8, 3.6, 7.1, 14.2, 28.5, 145.5]);
     var PI2 = 2 * Math.PI;
@@ -327,7 +344,9 @@
     { id: "db", g: "Technik", n: "Dezibel", f: db, s: ["hb3", "hb9"] },
     { id: "pegel", g: "Technik", n: "Pegel in dBm und dBu", f: pegel, s: ["hb3", "hb9"] },
     { id: "ppm", g: "Technik", n: "Frequenzgenauigkeit in ppm", f: ppm, s: ["hb3", "hb9"] },
+    { id: "pep", g: "Technik", n: "PEP und mittlere Leistung bei AM", f: pep, s: ["hb3", "hb9"] },
     { id: "kuerzel", g: "Mathematik", n: "Kürzel, Einheiten und Formelzeichen", f: kuerzel, s: ["hb3", "hb9"] },
+    { id: "shunt", g: "Technik", n: "Messbereich erweitern (Shunt, Vorwiderstand)", f: shunt, s: ["hb9"] },
     { id: "blind", g: "Technik", n: "Blindwiderstand (Spule, Kondensator)", f: blind, s: ["hb9"] },
     { id: "schwing", g: "Technik", n: "Schwingkreis", f: schwing, s: ["hb9"] }
   ];

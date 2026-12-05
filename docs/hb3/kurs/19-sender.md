@@ -45,6 +45,26 @@ Die Ausgangsleistung wird in Watt angegeben. Bei SSB schwankt sie mit der Sprach
 
 Wie viel Leistung du senden darfst, hängt von deiner Zulassung ab (Lektion 28).
 
+### PEP bei AM rechnen
+
+Bei AM mit Träger steigt die Hüllkurve beim Modulieren über die Trägeramplitude. Bei 100 % Modulation **verdoppelt** sich die Spannung an der Spitze. Die Leistung wächst mit dem Quadrat der Spannung, also auf das **Vierfache**.
+
+**PEP = P<sub>T</sub> · (1 + m)²**
+
+P<sub>T</sub> ist die Trägerleistung, m der Modulationsgrad (100 % entspricht m = 1).
+
+| Modulationsgrad m | Faktor (1 + m)² | PEP bei 25 W Träger |
+|:-:|:-:|:-:|
+| 0 (nur Träger) | 1 | 25 W |
+| 0,5 (50 %) | 2,25 | 56,25 W |
+| 1 (100 %) | 4 | 100 W |
+
+!!! example "Beispiel"
+    Ein AM-Sender gibt 100 W Träger ab. Du modulierst ihn mit 100 %. Das PEP-Wattmeter zeigt: PEP = 100 W · (1 + 1)² = 100 W · 4 = **400 W**.
+
+!!! warning "Wichtig für die Zulassung"
+    Das Leistungslimit gilt als **PEP**. Bei einem Limit von 100 W PEP darf der AM-Träger bei voller Modulation also höchstens **25 W** haben.
+
 ## Pufferstufe und ALC
 
 - **Pufferstufe:** trennt den Oszillator von den folgenden Stufen. So beeinflusst die Last die Frequenz nicht.
@@ -87,6 +107,8 @@ Oberwellen werden am Senderausgang von einem **Tiefpass** gedämpft. Bewährt ha
 6. Wozu dient die ALC?
 7. Wozu dient eine Pufferstufe?
 8. Wie ist ein Pi-Filter aufgebaut, und wozu dient es am Senderausgang?
+9. Ein AM-Sender hat 20 W Träger und wird mit 100 % moduliert. Welche PEP zeigt das Wattmeter?
+10. Das Limit ist 50 W PEP. Wie gross darf der AM-Träger bei 100 % Modulation sein?
 
 ??? success "Resultate anzeigen"
 
@@ -100,6 +122,8 @@ Oberwellen werden am Senderausgang von einem **Tiefpass** gedämpft. Bewährt ha
     | 6 | sie begrenzt die Aussteuerung, damit die Endstufe nicht übersteuert |
     | 7 | sie trennt den Oszillator von den folgenden Stufen |
     | 8 | Spule im Signalweg, je ein Kondensator nach Masse am Eingang und Ausgang. Es ist ein Tiefpass und dämpft Oberwellen |
+    | 9 | 20 W · (1 + 1)² = 80 W |
+    | 10 | 50 W / 4 = 12,5 W |
 
 ## Das Wichtigste in 3 Sätzen
 
