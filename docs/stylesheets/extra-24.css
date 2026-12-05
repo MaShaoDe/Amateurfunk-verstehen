@@ -396,3 +396,40 @@ body[data-area="hb9"] .md-typeset .md-button:not(.md-button--primary):hover { ba
 .start-hero-bild { width: 100%; height: auto; border-radius: .5rem; box-shadow: 0 .4rem 1.4rem rgba(0, 0, 0, .22); }
 @media (max-width: 60em) { .start-hero { grid-template-columns: 1fr; } .start-hero-bild { order: -1; max-width: 260px; margin: 0 auto; } }
 @media print { .start-hero { grid-template-columns: 1fr; } .start-hero-bild { max-width: 9cm; box-shadow: none; } }
+
+/* Glossar */
+.gl-bedienung { padding: .6rem 0 .4rem; border-bottom: 1px solid var(--md-default-fg-color--lightest); }
+.gl-suche { width: 100%; box-sizing: border-box; font: inherit; padding: .55rem .8rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: .4rem; background: var(--md-default-bg-color); color: var(--md-default-fg-color); }
+.gl-suche:focus { outline: 2px solid var(--md-accent-fg-color); outline-offset: 1px; }
+.gl-filter { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 .2rem; }
+.gl-knopf { font: inherit; font-size: .8rem; padding: .25rem .8rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: 1rem; background: transparent; color: var(--md-default-fg-color); cursor: pointer; }
+.gl-knopf[aria-pressed="true"] { background: var(--md-primary-fg-color); border-color: var(--md-primary-fg-color); color: var(--md-primary-bg-color); }
+.gl-az { margin: .3rem 0 0; font-size: .8rem; line-height: 1.8; }
+.gl-az a { display: inline-block; min-width: 1.5em; text-align: center; padding: 0 .15rem; border-radius: .2rem; font-weight: 700; }
+.gl-az a.gl-leer { opacity: .3; pointer-events: none; }
+.gl-zaehler { margin: .2rem 0 0; font-size: .75rem; opacity: .75; }
+.gl-abschnitt { scroll-margin-top: 4.5rem; }
+.gl-h { margin: 1.4rem 0 .3rem; padding-bottom: .15rem; border-bottom: 2px solid var(--md-primary-fg-color); }
+.gl dl { margin: 0; }
+.gl-e { padding: .5rem 0; border-bottom: 1px solid var(--md-default-fg-color--lightest); scroll-margin-top: 4.5rem; }
+.gl-e dt { font-weight: 700; }
+.gl-e dd { margin: .1rem 0 0; }
+.gl-e:target { background: var(--md-accent-fg-color--transparent); }
+.gl-b { display: inline-block; margin-left: .4rem; padding: 0 .45rem; border-radius: .8rem; font-size: .62rem; font-weight: 700; vertical-align: .1em; letter-spacing: .02em; }
+.gl-b3 { background: #d7efe0; color: #14532d; }
+.gl-b9 { background: #e0e7ff; color: #1e3a8a; }
+[data-md-color-scheme="slate"] .gl-b3 { background: #14532d; color: #d7efe0; }
+[data-md-color-scheme="slate"] .gl-b9 { background: #1e3a8a; color: #e0e7ff; }
+.gl-auch { display: block; margin-top: .15rem; font-size: .78rem; opacity: .75; }
+.gl-links { display: block; margin-top: .25rem; font-size: .78rem; }
+.gl-links a { display: inline-block; margin-right: .7rem; }
+.gl-links a::before { content: "\2192\00a0"; }
+.gl .gl-weg { display: none; }
+.gl-nichts { margin: 1.5rem 0; font-style: italic; }
+@media print {
+  .gl-bedienung { display: none !important; }
+  .gl .gl-weg { display: block !important; }
+  .gl-nichts { display: none !important; }
+  .gl-e { break-inside: avoid; page-break-inside: avoid; }
+  .gl-b3, .gl-b9 { border: 1px solid #888; background: none !important; color: #000 !important; }
+}

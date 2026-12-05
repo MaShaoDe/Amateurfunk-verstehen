@@ -1,0 +1,142 @@
+# Glossar. Eigene Kurzerklärungen, nichts abgeschrieben.
+# Zeilenformat: Begriff | Stufe | Erklärung | Ziele | Auch bekannt als
+# Stufe: 3 = Stoff für HB3 und HB9, 9 = nur HB9
+# Ziele (mit ; getrennt): 3/19#Überschrift = HB3-Lektion 19 mit Abschnitt, 9/12 = HB9-Kapitel 12, t/seite = Seite unter Technisches
+ALC | 3 | Automatische Pegelregelung im Sender. Sie begrenzt die Aussteuerung, damit die Endstufe nicht übersteuert. | 3/19#Pufferstufe und ALC; 9/09 | Automatic Level Control
+Abstrahlwinkel | 3 | Winkel, unter dem eine Antenne zum Horizont hin strahlt. Flache Winkel bringen auf Kurzwelle grosse Entfernungen. | 3/23#Abstrahlwinkel; 9/08 |
+Amplitude | 3 | Höhe einer Schwingung, vom Nullpunkt bis zum Scheitel gemessen. | 3/07#Die drei Spannungswerte | Scheitelwert, Spitzenwert
+Amplitudenmodulation | 3 | Der Träger ändert seine Höhe im Takt der Niederfrequenz. Es entstehen zwei Seitenbänder, der Träger bleibt. | 3/17#AM: Amplitudenmodulation; 9/10 | AM
+Anode | 9 | Elektrode, an der der Pluspol liegt. Bei der Röhre zieht sie die Elektronen von der Kathode an. | t/tafel-schaltzeichen#Die Röhre (Triode) |
+Antennengewinn | 9 | Zeigt in dB, um wie viel eine Antenne in Hauptrichtung mehr strahlt als eine Bezugsantenne, meist der Halbwellendipol (dBd) oder der Kugelstrahler (dBi). | 9/04 | Gewinn
+Antennentuner | 3 | Passt die Antenne ans Funkgerät an, damit das SWR klein bleibt. An der Strahlung der Antenne ändert er nichts. | 3/22#Antennentuner und Balun; 9/06 | Tuner, Anpassgerät
+Aussendungsbezeichnung | 3 | Kurzcode aus Buchstaben und Ziffern für Modulationsart und Signalart, zum Beispiel J3E für SSB-Telefonie. | 3/17#Die Aussendungsbezeichnung; 9/10 |
+Balun | 3 | Wandler zwischen symmetrischer Antenne und unsymmetrischem Koaxialkabel. Er verhindert Mantelwellen. | 3/22#Antennentuner und Balun; 9/07 | Symmetrierglied
+Bandbreite | 3 | Breite des Frequenzbereichs, den ein Signal oder ein Filter belegt. SSB braucht etwa 2,7 kHz, AM etwa 6 kHz. | 3/17#Im Vergleich; 9/10 |
+Bandpass | 3 | Filter, das nur ein Frequenzband durchlässt und höhere und tiefere Frequenzen dämpft. | 3/14#Filter; t/tafel-schaltzeichen |
+Bandsperre | 3 | Filter, das ein Frequenzband sperrt und alle anderen durchlässt. | 3/14#Filter; t/tafel-schaltzeichen | Notchfilter
+Basis | 3 | Steueranschluss des Bipolartransistors. Ein kleiner Basisstrom steuert den grossen Kollektorstrom. | 3/12#Das Bauteil; 9/11 |
+Blindwiderstand | 3 | Wechselstromwiderstand von Spule und Kondensator. Er speichert Energie und setzt sie nicht in Wärme um. | 3/09#Verhalten bei Gleich- und Wechselstrom; 3/10#Verhalten bei Gleich- und Wechselstrom; 9/11 | Reaktanz
+Blitzschutz | 3 | Schutz gegen Blitzeinschlag und Überspannung: Erdung, Überspannungsableiter, bei Gewitter die Antenne abtrennen. | 3/26#Gewitter und Blitzschutz; 9/16 |
+Carson-Bandbreite | 9 | Faustformel für die FM-Bandbreite: das Doppelte von Frequenzhub plus höchster Modulationsfrequenz. | 9/10 | FM-Bandbreite
+CTCSS | 9 | Unhörbarer Ton, der einen Relaisempfänger öffnet. So reagiert das Relais nur auf berechtigte Signale. | 9/15 | Subton
+CW | 3 | Telegrafie. Der Sender wird im Morsetakt ein- und ausgetastet. Schmale Bandbreite, schon mit wenig Leistung weit hörbar. | 3/17#CW: Telegrafie; 9/10 | Morsen
+Dämpfung | 3 | Verlust von Leistung oder Spannung auf dem Weg, in dB angegeben. Ein Kabel mit 3 dB Dämpfung lässt noch die halbe Leistung durch. | 3/22#Kabeldämpfung; 9/07 |
+dBd, dBi | 9 | Antennengewinn gegenüber dem Halbwellendipol (dBd) oder dem Kugelstrahler (dBi). Der Wert in dBi ist um 2,15 dB höher. | 9/04 |
+Dezibel | 3 | Logarithmisches Verhältnismass. 3 dB heissen doppelte oder halbe Leistung, 10 dB das Zehnfache oder ein Zehntel. | 3/15#Das Dezibel (dB); t/tafeln-reihe-parallel-db; 9/12 | dB
+dBm | 3 | Leistungspegel bezogen auf 1 mW. 0 dBm sind 1 mW, 30 dBm sind 1 W. | 3/15#Pegel in dBm; t/tafeln-reihe-parallel-db; 9/12 |
+dBu | 9 | Spannungspegel bezogen auf 0,775 V. | 9/12; t/tafeln-reihe-parallel-db |
+Diode | 3 | Halbleiter, der den Strom nur in einer Richtung durchlässt, von der Anode zur Kathode. | 3/11#Die Diode; t/tafel-schaltzeichen |
+Dipol | 3 | Antenne aus zwei gleich langen Stäben, in der Mitte gespeist. Der Halbwellendipol ist insgesamt eine halbe Wellenlänge lang. | 3/21#Der Halbwellendipol; 9/05 | Halbwellendipol
+Drain | 3 | Anschluss des Feldeffekttransistors, an dem der Hauptstrom austritt. Das Gate steuert diesen Strom. | 3/12#Das Bauteil; t/tafel-schaltzeichen |
+Dummy Load | 3 | Widerstand mit hoher Belastbarkeit, der eine Antenne ersetzt. Damit testest du den Sender, ohne zu strahlen. | 3/24#Weitere Messgeräte; 9/12 | Kunstantenne, Abschlusswiderstand
+Duplex | 9 | Senden und Empfangen gleichzeitig auf zwei verschiedenen Frequenzen, wie bei der Relaisstation. | 9/15 |
+Effektivwert | 3 | Gleichspannung, die dieselbe Leistung erzeugt. Beim Sinus ist der Spitzenwert das 1,414-Fache. | 3/07#Die drei Spannungswerte; 9/01 | RMS
+Elektrolytkondensator | 3 | Kondensator mit grosser Kapazität. Er ist gepolt und kann bei falscher Polung zerstört werden. | 3/09#Bauformen; 9/11 | Elko
+Emitter | 3 | Gemeinsamer Anschluss von Basis- und Kollektorstrom des Transistors. Es gilt IE = IC + IB. | 3/12#Das Bauteil; 9/11 |
+Empfindlichkeit | 3 | Zeigt, wie schwache Signale ein Empfänger noch brauchbar wiedergibt. Je kleiner das nötige Eingangssignal, desto empfindlicher. | 3/18#Empfindlichkeit und Selektivität; 9/09 |
+Endstufe | 3 | Letzte Stufe des Senders. Sie verstärkt das Signal auf die Ausgangsleistung. | 3/19#Die Endstufe; 9/09 | PA, Leistungsverstärker
+ERP, EIRP | 9 | Strahlungsleistung bezogen auf den Halbwellendipol (ERP) oder den Kugelstrahler (EIRP). Es gilt EIRP = 1,64 · ERP. | 9/04; 9/17 |
+EMV | 3 | Elektromagnetische Verträglichkeit. Geräte sollen weder stören noch sich stören lassen. | 3/25#Was ist EMV?; 9/16 |
+Fading | 3 | Schwankende Empfangsstärke, oft weil Wellen auf mehreren Wegen eintreffen. | 3/23#Fading; 9/08 | Schwund
+Farbcode | 3 | Farbige Ringe auf dem Widerstand, die Wert und Toleranz angeben. | 3/08#Der Farbcode |
+FET | 3 | Feldeffekttransistor. Eine Spannung am Gate steuert den Strom von Source nach Drain, fast ohne Steuerstrom. | 3/12#Das Bauteil; t/tafel-schaltzeichen | Feldeffekttransistor
+Filter | 3 | Schaltung, die gewünschte Frequenzen durchlässt und andere dämpft. | 3/14#Filter; 9/11 |
+FIR- und IIR-Filter | 9 | Digitale Filter. FIR rechnet nur mit Eingangswerten und ist immer stabil. IIR führt Ausgangswerte zurück und braucht weniger Rechenaufwand. | 9/11 |
+FM | 3 | Frequenzmodulation. Die Frequenz des Trägers ändert sich im Takt der Niederfrequenz, die Höhe bleibt gleich. | 3/17#FM: Frequenzmodulation; 9/10 | Frequenzmodulation
+Frequenz | 3 | Anzahl der Schwingungen pro Sekunde, in Hertz (Hz) gemessen. | 3/01#Frequenz: wie schnell schwingt es?; 9/02 |
+Frequenzhub | 9 | Grösste Abweichung der Trägerfrequenz bei FM durch die Modulation. | 9/10 | Hub
+Funkenlöscher | 3 | RC-Glied parallel zum Schaltkontakt. Es nimmt die Spannungsspitze beim Abschalten auf und verhindert Funken und Störungen. | 3/25#Funkenlöscher; 9/16 |
+Gate | 3 | Steueranschluss von FET und Thyristor. | 3/12#Das Bauteil; t/tafel-schaltzeichen |
+Gegenkopplung | 9 | Ein Teil des Ausgangssignals wird gegenphasig auf den Eingang zurückgeführt. Sie legt die Verstärkung fest und senkt Verzerrungen. | 9/11 |
+Gitter | 9 | Steuerelektrode der Röhre zwischen Kathode und Anode. Eine kleine negative Spannung steuert den grossen Anodenstrom. | t/tafel-schaltzeichen#Die Röhre (Triode) |
+Gleichrichtung | 3 | Umwandlung von Wechselspannung in pulsierende Gleichspannung mit Dioden. | 3/11#Gleichrichtung; 9/11 |
+Gleichstrom | 3 | Strom, der immer in dieselbe Richtung fliesst. | 3/07#Gleichstrom; 9/01 |
+Grenzfrequenz | 3 | Frequenz, bei der ein Filter um 3 dB dämpft. Bei RC-Gliedern gilt fg = 1 / (2π · R · C). | 3/14#Filter; 9/11 |
+Güte | 9 | Qualität eines Schwingkreises. Hohe Güte heisst geringe Verluste und schmale Bandbreite, es gilt Q = f0 / B. | 9/11; 3/14#Resonanz | Q
+Haltestrom | 9 | Kleinster Strom, bei dem ein gezündeter Thyristor noch leitet. Fällt der Strom darunter, sperrt er wieder. | t/tafel-schaltzeichen |
+Hochpass | 3 | Filter, das hohe Frequenzen durchlässt und tiefe dämpft. | 3/14#Filter; t/tafel-schaltzeichen |
+Hüllkurve | 3 | Linie, die die Spitzen eines modulierten Signals verbindet. Bei AM steckt die Information in ihr. | 3/17#AM: Amplitudenmodulation; 9/10 |
+Impedanz | 9 | Gesamter Wechselstromwiderstand aus Wirk- und Blindanteil, in Ohm. | 9/06 | Scheinwiderstand
+Induktivität | 3 | Fähigkeit einer Spule, ein Magnetfeld aufzubauen. Einheit Henry (H). | 3/10#Aufbau und Aufgabe; 9/11 |
+Ionosphäre | 3 | Hohe Luftschicht mit geladenen Teilchen. Sie reflektiert Kurzwellen zur Erde zurück. | 3/23#Die Ionosphäre; 9/08 |
+Isotropstrahler | 9 | Gedachte Antenne, die in alle Richtungen gleich stark strahlt. Bezug für den Gewinn in dBi. | 9/04 | Kugelstrahler
+Kapazität | 3 | Fähigkeit eines Kondensators, Ladung zu speichern. Einheit Farad (F). | 3/09#Aufbau und Aufgabe; 9/11 |
+Kathode | 3 | Elektrode, an der der Minuspol liegt. Bei der Diode ist es der Strich im Zeichen, bei der Röhre sendet die geheizte Kathode Elektronen aus. | 3/11#Die Diode; t/tafel-schaltzeichen |
+Kirchhoffsche Regeln | 3 | Knotenregel: Die Summe der Ströme in einem Knoten ist null. Maschenregel: Die Summe der Spannungen in einer Masche ist null. | 3/06#Knoten und Masche: warum das so ist; 9/01 | Knoten, Masche
+Klirrfaktor | 3 | Mass für Verzerrung: Anteil der Oberwellen im Verhältnis zur Grundwelle. Oberwellen 40 dB unter der Grundwelle ergeben 1 Prozent. | 3/15#Verzerrung und Klirrfaktor; 9/11 |
+Koaxialkabel | 3 | Kabel mit Innenleiter, Isolierung und Abschirmung. Üblich im Amateurfunk sind 50 Ω Wellenwiderstand. | 3/22#Das Koaxialkabel; 9/07 | Koax
+Kollektor | 3 | Anschluss des Transistors, an dem der Hauptstrom eintritt. Er wird vom Basisstrom gesteuert. | 3/12#Das Bauteil; 9/11 |
+Kondensator | 3 | Bauteil aus zwei Platten mit Isolierung dazwischen. Er speichert Ladung, sperrt Gleichstrom und lässt Wechselstrom durch. | 3/09#Aufbau und Aufgabe; 9/11 |
+Kurzwelle | 3 | Frequenzbereich von 3 bis 30 MHz. Die Wellen können über die Ionosphäre weltweit reichen. | 3/02#Eine Strasse für jeden Zweck; 9/02 | KW, HF
+Leistung | 3 | Arbeit pro Zeit. Es gilt P = U · I, Einheit Watt (W). | 3/05#Die Leistung; 9/01 |
+LED | 3 | Leuchtdiode. Sie leuchtet in Durchlassrichtung und braucht einen Vorwiderstand. | 3/11#Die Diode; t/tafel-schaltzeichen | Leuchtdiode
+LUF | 3 | Niedrigste brauchbare Frequenz einer Funkstrecke. Darunter ist die Dämpfung zu gross. | 3/23#MUF und LUF; 9/08 |
+Mantelwellensperre | 9 | Drossel im Koaxialkabel, die Ströme auf dem Kabelmantel unterdrückt. | 9/07; 9/16 | Mantelwellen
+Mischer | 3 | Schaltung, die zwei Frequenzen verrechnet und Summe und Differenz erzeugt. Im Empfänger entsteht so die Zwischenfrequenz. | 3/18#Mischer und Zwischenfrequenz; 9/09 |
+Modulation | 3 | Aufprägen einer Information auf einen Träger, indem Höhe, Frequenz oder Phase verändert werden. | 3/17#Träger und Modulation; 9/10 |
+Modulationsgrad | 3 | Verhältnis von Modulationsamplitude zu Trägeramplitude. 100 Prozent entsprechen m = 1. | 3/17#AM: Amplitudenmodulation; 9/10 | m
+MUF | 3 | Höchste brauchbare Frequenz einer Funkstrecke. Höhere Frequenzen gehen durch die Ionosphäre hindurch. | 3/23#MUF und LUF; 9/08 |
+NIS | 3 | Nichtionisierende Strahlung. Für Personen in der Nähe von Antennen gelten Grenzwerte. | 3/26#Was bedeutet NIS?; 9/16 |
+Normreihe | 3 | Standardisierte Wertestufen für Bauteile, zum Beispiel E12 und E24 bei Widerständen. | 3/08#Normreihen |
+Oberwellen | 3 | Ganzzahlige Vielfache der Sendefrequenz. Sie entstehen durch Verzerrung und stören andere Dienste. | 3/19#Oberwellen und Übersteuerung; 9/09 | Harmonische
+Ohmsches Gesetz | 3 | Spannung gleich Widerstand mal Strom: U = R · I. | 3/05#Das Ohmsche Gesetz; 9/01 |
+Operationsverstärker | 9 | Verstärker mit zwei Eingängen (invertierend und nicht invertierend) und einem Ausgang. Mit zwei Widerständen legt man die Verstärkung fest. | 9/11; t/tafel-schaltzeichen | Opamp, OPV
+Oszillator | 3 | Schaltung, die ein Wechselsignal selbst erzeugt. | 3/16#Der Oszillator; 9/09 |
+Parallelschaltung | 3 | Bauteile liegen an derselben Spannung. Die Ströme addieren sich, der Gesamtwiderstand ist kleiner als der kleinste Einzelwiderstand. | 3/06#Die Parallelschaltung; 9/01 |
+Pegel | 3 | Verhältnis einer Leistung oder Spannung zu einem Bezugswert, in dB angegeben. | 3/15#Das Dezibel (dB); 9/12 |
+PEP | 3 | Spitzenleistung der Hüllkurve (peak envelope power). Bei AM gilt PEP = Trägerleistung · (1 + m)². | 3/19#PEP bei AM rechnen; 9/12; 9/10 | Spitzenleistung
+Periodendauer | 3 | Zeit für eine vollständige Schwingung. Es gilt T = 1 / f. | 3/03#Die Periodendauer; 9/02 |
+Phasenmodulation | 9 | Die Phase des Trägers ändert sich im Takt der Modulation. Sie ist eng mit FM verwandt. | 3/17#Phasenmodulation und digitale Verfahren; 9/10 | PM
+Pi-Filter | 3 | Tiefpass aus Kondensator, Spule, Kondensator in Form eines Pi. Er dämpft Oberwellen am Senderausgang. | 3/19#Das Pi-Filter am Senderausgang; 9/09 |
+PLL | 3 | Regelschleife, die einen Oszillator auf eine Referenz festhält. So lassen sich genaue Frequenzen einstellen. | 3/16#Die PLL; 9/11 | Phase Locked Loop
+Polarisation | 3 | Richtung des elektrischen Feldes einer Welle, horizontal oder vertikal. Sender und Empfänger sollen gleich polarisiert sein. | 3/21#Polarisation; 9/03 |
+ppm | 3 | Millionstel. 1 ppm sind 0,0001 Prozent. 8 ppm bei 28,1 MHz entsprechen etwa 225 Hz. | 3/16; 9/12 | Parts per million
+Pufferstufe | 3 | Stufe, die den Oszillator von den folgenden Stufen trennt. So beeinflusst die Last die Frequenz nicht. | 3/19#Pufferstufe und ALC; 9/09 |
+PWM | 9 | Pulsweitenmodulation. Ein Schalter taktet schnell, das Tastverhältnis bestimmt den Mittelwert. | t/tafel-schaltzeichen | Tastverhältnis
+Q-Code | 3 | Dreibuchstabige Abkürzung, die mit Q beginnt, zum Beispiel QTH für den Standort. | 3/27#Q-Codes; t/uebungsblatt-q-codes-pruefung |
+QRM | 3 | Q-Code für Störungen durch andere Stationen oder menschengemachte Störquellen. | 3/25#Störungen im eigenen Empfang (QRM); 3/27#Q-Codes |
+Rauschen | 3 | Zufällige, unvermeidbare Störsignale. Es begrenzt, wie schwache Signale noch lesbar sind. | 3/18#Rauschen und Signal-Rausch-Verhältnis; 9/09 |
+Rauschsperre | 3 | Schaltet den Lautsprecher stumm, solange kein Signal empfangen wird. | 3/18#Bedienelemente und Hilfen; 9/09 | Squelch
+Rauschzahl | 9 | Zeigt in dB, wie stark ein Empfänger das Signal-Rausch-Verhältnis verschlechtert. | 9/09 | Noise Figure
+Reflexionsfaktor | 9 | Verhältnis von rücklaufender zu hinlaufender Spannung. Aus dem SWR s folgt r = (s − 1) / (s + 1). | 9/06; 3/22#Das SWR |
+Reihenschaltung | 3 | Bauteile liegen hintereinander. Der Strom ist überall gleich, die Widerstände addieren sich. | 3/06#Die Reihenschaltung; 9/01 |
+Relaisstation | 3 | Automatische Station an gutem Standort. Sie empfängt auf einer Frequenz und sendet auf einer anderen verstärkt wieder aus. | 9/15; 3/17 | Repeater, Relais
+Resonanz | 3 | Bei der Resonanzfrequenz sind induktiver und kapazitiver Blindwiderstand gleich. Es gilt f0 = 1 / (2π · √(L · C)). | 3/14#Resonanz; 9/11 |
+Rufzeichen | 3 | Eindeutige Kennung einer Funkstation, in der Schweiz mit HB beginnend. | 3/27#Das Rufzeichen; 9/17 |
+Schaltnetzteil | 3 | Netzteil mit schnell getaktetem Schalter. Es ist klein und effizient, kann aber Störungen erzeugen. | 3/13#Das Netzteil; 9/11 |
+Schaltzeichen | 3 | Genormte Symbole für Bauteile im Schaltplan. | t/tafel-schaltzeichen | Symbole
+Schwingkreis | 3 | Spule und Kondensator, zwischen denen Energie hin und her pendelt. Er bestimmt die Resonanzfrequenz. | 3/14#Der Schwingkreis; 9/11 |
+SDR | 3 | Software Defined Radio. Das Signal wird früh digitalisiert und per Software verarbeitet. | 3/20#Was ist SDR?; 9/09 | Software Defined Radio
+Seitenband | 3 | Frequenzbereich neben dem Träger, der bei der Modulation entsteht. Es trägt die Information. | 3/17#SSB: Einseitenband; 9/10 |
+Selektivität | 3 | Fähigkeit eines Empfängers, nahe beieinander liegende Signale zu trennen. | 3/18#Empfindlichkeit und Selektivität; 9/09 | Trennschärfe
+Shunt | 9 | Niederohmiger Widerstand parallel zum Messwerk. Er erweitert den Strommessbereich. | 9/12 | Nebenwiderstand
+Skin-Effekt | 3 | Hochfrequenter Strom fliesst nur in einer dünnen Randschicht des Leiters. Der HF-Widerstand steigt mit der Frequenz. | 3/22#Der Skin-Effekt; 9/07 | Hauteffekt
+Spannung | 3 | Antrieb des Stromes zwischen zwei Punkten. Einheit Volt (V). | 3/04#Die drei Grössen genauer; 9/01 |
+Spiegelfrequenz | 3 | Unerwünschte Empfangsfrequenz im Abstand der doppelten Zwischenfrequenz von der Empfangsfrequenz. | 3/18#Die Spiegelfrequenz rechnen; 9/09 |
+Spule | 3 | Gewickelter Draht, der ein Magnetfeld aufbaut. Sie lässt Gleichstrom durch und bremst Wechselstrom. | 3/10#Aufbau und Aufgabe; 9/11 | Drossel
+SSB | 3 | Einseitenbandmodulation. Nur ein Seitenband wird gesendet, der Träger fehlt. Das spart Bandbreite und Leistung. | 3/17#SSB: Einseitenband; 9/10 | Einseitenband
+Strom | 3 | Fluss der elektrischen Ladung. Einheit Ampere (A). | 3/04#Die drei Grössen genauer; 9/01 |
+Superhet | 3 | Empfänger, der das Signal mit einem Mischer auf eine feste Zwischenfrequenz umsetzt und dort verstärkt und filtert. | 3/18#Geradeausempfänger und Superhet; 9/09 | Überlagerungsempfänger
+SWR | 3 | Stehwellenverhältnis. Mass für die Anpassung einer Antenne an das Kabel. Der Idealwert ist 1. | 3/22#Das SWR; 9/06 | Stehwellenverhältnis
+Temperaturkoeffizient | 3 | Gibt an, wie stark sich ein Wert, zum Beispiel ein Widerstand, pro Grad Temperaturänderung verändert. | 3/08#Der Temperaturkoeffizient; 9/11 |
+Thyristor | 3 | Diode mit Zündanschluss. Ein Impuls am Gate zündet ihn, er leitet dann weiter, bis der Strom unter den Haltestrom sinkt. | t/tafel-schaltzeichen |
+Tiefpass | 3 | Filter, das tiefe Frequenzen durchlässt und hohe dämpft. | 3/14#Filter; t/tafel-schaltzeichen |
+Träger | 3 | Hochfrequente Schwingung, auf die die Information aufmoduliert wird. | 3/17#Träger und Modulation; 9/10 |
+Transformator | 3 | Zwei Spulen auf einem Kern. Er wandelt Wechselspannung auf einen höheren oder tieferen Wert um. | 3/13#Der Transformator; 9/11 | Trafo
+Transistor | 3 | Halbleiter mit drei Anschlüssen. Er arbeitet als Schalter oder Verstärker. | 3/12#Das Bauteil; 9/11 |
+Triode | 9 | Röhre mit Anode, Gitter und Kathode. Das Gitter steuert den Anodenstrom. | t/tafel-schaltzeichen#Die Röhre (Triode) | Röhre
+Übersetzungsverhältnis | 3 | Verhältnis der Windungszahlen eines Transformators. Es bestimmt, wie Spannung und Strom umgewandelt werden. | 3/13#Übersetzungsverhältnis; 9/11 |
+Übersteuerung | 3 | Ein Verstärker wird stärker ausgesteuert, als er verarbeiten kann. Das Signal wird verzerrt und es entstehen Oberwellen. | 3/15#Übersteuerung; 9/11 |
+Verkürzungsfaktor | 3 | Verhältnis der Ausbreitungsgeschwindigkeit im Kabel zur Lichtgeschwindigkeit. Er beträgt etwa 1 / √εr. | 3/22#Verkürzungsfaktor; 9/07 | kv
+Verstärkung | 3 | Verhältnis von Ausgangs- zu Eingangsgrösse, oft in dB. | 3/15#Der Verstärker; 9/11 | Gewinn
+VFO | 3 | Abstimmbarer Oszillator, mit dem die Frequenz frei eingestellt wird. | 3/16#LC-Oszillator (VFO); 9/09 | Variabler Oszillator
+Vorsilben | 3 | Zehnerpotenzen vor der Einheit, zum Beispiel Kilo, Mega, Milli, Mikro. | t/groessen-einheiten-vorsilben | Vorsätze
+Vorwiderstand | 3 | Widerstand in Reihe, der den Strom begrenzt, zum Beispiel bei einer LED. | 3/08#Wozu ein Widerstand?; 9/12 |
+Wechselstrom | 3 | Strom, der seine Richtung im Takt der Frequenz ständig wechselt. | 3/07#Wechselstrom; 9/01 |
+Wellenlänge | 3 | Länge einer Welle. Es gilt λ = c / f mit der Lichtgeschwindigkeit c. | 3/01#Wellenlänge: wie lang ist eine Welle?; 9/02 |
+Wellenwiderstand | 3 | Widerstand, den eine Leitung einer Welle entgegensetzt. Bei Koaxkabeln im Amateurfunk meist 50 Ω. | 3/22#Das Koaxialkabel; 9/07 |
+Widerstand | 3 | Bauteil und Grösse, die den Strom begrenzt. Einheit Ohm (Ω). | 3/08#Wozu ein Widerstand?; 9/01 |
+Wirbelströme | 3 | Kreisströme im Eisenkern durch ein Wechselfeld. Sie erwärmen den Kern, darum besteht er aus isolierten Blechen. | 3/13#Warum der Kern aus Blechen besteht; 9/11 |
+Wirkungsgrad | 3 | Verhältnis von abgegebener zu zugeführter Leistung. Der Rest geht als Wärme verloren. | 3/19#Die Endstufe; 9/09 | Effizienz
+Zenerdiode | 3 | Diode, die in Sperrrichtung betrieben wird und dabei eine Spannung stabilisiert. | t/tafel-schaltzeichen | Z-Diode
+Zwischenfrequenz | 3 | Feste Frequenz, auf die der Mischer im Superhet das Empfangssignal umsetzt. | 3/18#Mischer und Zwischenfrequenz; 9/09 | ZF
