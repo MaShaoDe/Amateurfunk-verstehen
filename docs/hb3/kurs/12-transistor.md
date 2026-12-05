@@ -66,6 +66,9 @@ Ein schwaches Signal an der Basis erscheint so verstärkt am Kollektor. Damit ar
     | 4 | Er sperrt (Schalter aus) |
     | 5 | durch eine Spannung am Gate |
 
+!!! info "Alle Schaltzeichen auf einer Seite"
+    Thyristor, Röhre, Logiktore, Operationsverstärker und Filter stehen in der [Tafel: Schaltzeichen](../../technik/tafel-schaltzeichen.md).
+
 ## Das Wichtigste in 3 Sätzen
 
 - Der Transistor hat 3 Anschlüsse: Basis, Kollektor, Emitter (FET: Gate, Drain, Source).

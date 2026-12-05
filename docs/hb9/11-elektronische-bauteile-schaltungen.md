@@ -27,6 +27,9 @@ Nach diesem Kapitel solltest du:
 > **Hinweis zu HB3 und HB9:**
 > Das BAKOM verlangt Kenntnisse über elektronische Bauteile und Schaltungen für beide Ausbildungsstufen. Für HB3 sind die technischen und rechnerischen Fragestellungen weniger komplex. Abschnitte mit **HB9-Vertiefung** dienen deshalb als Lernhilfe.
 
+!!! info "Schaltzeichen"
+    Alle Schaltzeichen mit Merkhilfen (Thyristor, Röhre, Logiktore, Operationsverstärker, Filter) stehen in der [Tafel: Schaltzeichen](../technik/tafel-schaltzeichen.md).
+
 ## Formelzeichen und Symbole
 
 <table>

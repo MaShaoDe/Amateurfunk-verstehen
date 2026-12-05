@@ -21,6 +21,7 @@ Hier findest du Tabellen, Übungsblätter und Hilfsmittel. Sie gelten für HB3 u
 - [Griechische Buchstaben](griechische-buchstaben.md): Name und Bedeutung von λ, Ω, η, Δ und Co.
 - [Grössen, Einheiten und Vorsilben](groessen-einheiten-vorsilben.md): Formelbuchstabe, Einheit, Vorsilben von piko bis Tera und die Stellenwerttafel zum Umrechnen
 - [Tafeln: Reihe, Parallel und Dezibel](tafeln-reihe-parallel-db.md): R, C und L zusammenfassen, dB-Leiter, Pegel in dBm und dBu, ppm und Rechentricks
+- [Tafel: Schaltzeichen](tafel-schaltzeichen.md): alle Schaltzeichen mit Merkhilfen, dazu Thyristor, Röhre, Logiktore, Operationsverstärker und Filter
 - [Frequenztabelle HB3 und HB9](uebungsblatt-frequenztabelle.md), mit PDF zum Ausdrucken
 - [Buchstabieralphabet](uebungsblatt-buchstabieralphabet.md)
 - [Q-Codes für die Prüfung](uebungsblatt-q-codes-pruefung.md), die 14 wichtigsten für HB3 und HB9
