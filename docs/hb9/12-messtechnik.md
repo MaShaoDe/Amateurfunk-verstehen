@@ -552,6 +552,28 @@ Typische Anwendungen sind:
 
 Die Genauigkeit hängt wesentlich von der internen Zeitbasis des Gerätes ab.
 
+## ppm: Frequenzgenauigkeit
+
+Die Genauigkeit eines Zählers, Quarzes oder Signalgenerators wird oft in **ppm** angegeben (parts per million, Millionstel). 1 ppm bedeutet 10⁻⁶.
+
+$$\Delta f = f \cdot \frac{\text{ppm}}{10^6} \qquad\text{oder mit } f \text{ in MHz:}\qquad \Delta f\,[\text{Hz}] = f\,[\text{MHz}] \cdot \text{ppm}$$
+
+| Angabe | Als Prozent |
+| --- | --- |
+| 1 ppm | 0,0001 % |
+| 10 ppm | 0,001 % |
+| 100 ppm | 0,01 % |
+| 1 000 ppm | 0,1 % |
+
+!!! example "Beispiel 1"
+    Ein Eichmarkengeber mit 100-kHz-Quarz hat eine Genauigkeit von ±8 ppm. Auf 28,1 MHz ist die Abweichung 28,1 · 8 = **±225 Hz**.
+
+!!! example "Beispiel 2"
+    Ein Frequenzzähler hat ±2,5 ppm. Bei 144 MHz sind das 144 · 2,5 = **±360 Hz**.
+
+!!! example "Beispiel 3: ppm aus der Abweichung"
+    Ein Sender auf 14 MHz ist 70 Hz daneben. ppm = 70 Hz / 14 MHz = **5 ppm**.
+
 ## Signalgenerator
 
 Ein Signalgenerator erzeugt ein definiertes elektrisches Signal.
@@ -637,6 +659,38 @@ Damit kann ein Sender geprüft werden, ohne:
 Die Kunstantenne muss für Frequenz, Leistung und Einschaltdauer geeignet sein.
 
 Ein einfacher 50-Ω-Widerstand ist nicht automatisch eine gute HF-Kunstantenne.
+
+## Pegel: dBm und dBu
+
+Ein Pegel gibt ein Verhältnis in dB an, bezogen auf einen Bezugswert. Die BAKOM-Formelsammlung unterscheidet:
+
+$$p = 10 \cdot \lg\frac{P}{P_0} \qquad\qquad u = 20 \cdot \lg\frac{U}{U_0}$$
+
+- **Relativer Pegel:** Bezug auf einen beliebigen Wert, zum Beispiel 1 µV, 1 V, 1 W oder 1 pW.
+- **Absoluter Pegel:** feste Bezugswerte. **0 dBm = 1 mW.** **0 dBu = 775 mV** (das ist 1 mW an 600 Ω).
+- Der absolute **Leistungspegel in dBm** gilt bei jeder Impedanz gleich. Ein Spannungspegel in dBu hängt dagegen an der Bezugsspannung 775 mV.
+
+| Pegel in dB | Leistung (dBm) | Spannung (dBu) |
+| --- | --- | --- |
+| -10 | 0,1 mW | 245 mV |
+| 0 | 1 mW | 775 mV |
+| 10 | 10 mW | 2,45 V |
+| 20 | 100 mW | 7,75 V |
+| 30 | 1 W | 24,5 V |
+
+Die Spannungsspalte gilt für dBu. Zu einem Pegel in dBm gehört je nach Impedanz eine andere Spannung (an 50 Ω ergeben 0 dBm etwa 224 mV).
+
+!!! example "Beispiel 1: Spannung an 50 Ω in dBm"
+    An 50 Ω liegt 1 V. P = U² / R = 1 / 50 = 20 mW. Pegel: 10 · lg(20) = **13 dBm** (10 dB + 3 dB).
+
+!!! example "Beispiel 2: Empfängereingang"
+    An 50 Ω werden 15 µV gemessen. P = (15 µV)² / 50 Ω = 4,5 pW. Das sind 4,5 · 10⁻⁹ mW, also etwa **-83,5 dBm**.
+
+!!! example "Beispiel 3: dBu in Spannung"
+    20 dBu bedeuten Faktor 10 bei der Spannung: 775 mV · 10 = **7,75 V**.
+
+!!! example "Beispiel 4: Leistungskette"
+    Ein Sender gibt 47 dBm ab (50 W). Das Kabel dämpft 3 dB. Am Ende bleiben 44 dBm, also **25 W**.
 
 ## Spektrumanalysator
 

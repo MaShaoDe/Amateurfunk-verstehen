@@ -222,6 +222,29 @@
     if (t === 4) return T("Zwei Spulen mit " + LA + " und " + LB + " liegen in Reihe, ohne gemeinsames Magnetfeld. Wie gross ist die Gesamtinduktivität?", "In Reihe wird addiert: L = L1 + L2 = " + LA + " + " + LB + " = <b>" + eng((a + b) * sl, "H") + "</b>");
     return T("Zwei Spulen mit " + LA + " und " + LB + " liegen parallel, ohne gemeinsames Magnetfeld. Wie gross ist die Gesamtinduktivität?", "L = (L1 · L2) / (L1 + L2) = (" + a + " · " + b + ") / (" + a + " + " + b + ")" + NB + ul + " = " + plain(a * b) + " / " + plain(a + b) + NB + ul + " = <b>" + eng(a * b / (a + b) * sl, "H") + "</b>");
   }
+  /* Pegel (dBm, dBu) und ppm */
+  var PEGEL = [[1, 0], [2, 3], [4, 6], [10, 10], [20, 13], [100, 20], [200, 23], [500, 27], [1000, 30], [2000, 33], [5000, 37], [10000, 40], [50000, 47], [100000, 50], [0.1, -10], [0.5, -3]];
+  function pegel(l) {
+    var t = rnd(l === "hb9" ? 6 : 4);
+    var e = pick(PEGEL), mw = e[0], d = e[1];
+    var P = eng(mw / 1000, "W");
+    if (t === 0) return T("Wie viel dBm sind " + P + "?", "0" + NB + "dBm = 1" + NB + "mW. " + P + " = <b>" + d + NB + "dBm</b>");
+    if (t === 1) return T("Welcher Leistung entsprechen " + d + NB + "dBm?", "0" + NB + "dBm = 1" + NB + "mW. " + d + NB + "dBm = <b>" + P + "</b>");
+    if (t === 2) { var v = pick([3, 6, 10, 13, 20]), p0 = pick([-10, 0, 10, 20, 30]); return T("Ein Sender liefert " + p0 + NB + "dBm. Ein Verstärker bringt " + v + NB + "dB. Welchen Pegel hat der Ausgang?", "Verstärkung wird zum Pegel addiert: " + p0 + " + " + v + " = <b>" + (p0 + v) + NB + "dBm</b>"); }
+    if (t === 3) { var a = pick([3, 6, 10, 13]), p1 = pick([20, 30, 37, 40, 47]); var pw = Math.pow(10, (p1 - a) / 10) / 1000; return T("Ein Pegel von " + p1 + NB + "dBm geht durch ein Kabel mit " + a + NB + "dB Dämpfung. Welchen Pegel hat er danach?", "Dämpfung wird abgezogen: " + p1 + " − " + a + " = <b>" + (p1 - a) + NB + "dBm</b> (etwa " + eng(sig(pw, 2), "W") + ")"); }
+    if (t === 4) { var u = pick([0, 6, 10, 20, -10, 14]); return T("Welcher Spannung entsprechen " + u + NB + "dBu? (0" + NB + "dBu = 775" + NB + "mV)", "U = 0,775 V · 10^(" + u + " / 20) = <b>" + eng(sig(0.775 * Math.pow(10, u / 20), 3), "V") + "</b>"); }
+    var U = pick([0.5, 1, 2, 5, 10]), pp = U * U / 50;
+    return T("An " + eng(50, "Ω") + " liegen " + eng(U, "V") + ". Wie viele dBm sind das?", "P = U² / R = (" + eng(U, "V") + ")² / 50" + NB + "Ω = " + eng(pp, "W") + "<br>dBm = 10 · lg(P / 1" + NB + "mW) = <b>" + g3(10 * Math.log10(pp * 1000)) + NB + "dBm</b>");
+  }
+  function ppm(l) {
+    var t = rnd(l === "hb9" ? 4 : 3);
+    var f = pick([3.5, 7.1, 10, 14, 14.2, 28.1, 50.2, 144, 432]), q = pick([1, 2, 2.5, 5, 8, 10, 20]);
+    var F = eng(f * 1e6, "Hz"), dev = f * q;
+    if (t === 0) return T("Ein Quarz hat ±" + comma(String(q)) + NB + "ppm. Wie gross ist die Abweichung bei " + F + "?", "Abweichung in Hz = f in MHz · ppm = " + comma(String(f)) + " · " + comma(String(q)) + " = <b>±" + g3(dev) + NB + "Hz</b>");
+    if (t === 1) return T("Ein Sender auf " + F + " liegt " + g3(dev) + NB + "Hz daneben. Wie viele ppm sind das?", "ppm = Abweichung in Hz / f in MHz = " + g3(dev) + " / " + comma(String(f)) + " = <b>" + comma(String(q)) + NB + "ppm</b>");
+    if (t === 2) { var z = pick([1, 10, 100, 1000]); return T("Wie viel Prozent sind " + group(String(z)) + NB + "ppm?", "1" + NB + "ppm = 0,0001" + NB + "%. " + group(String(z)) + NB + "ppm = <b>" + comma(String(z * 0.0001)) + NB + "%</b>"); }
+    return T("Ein Zähler hat ±" + comma(String(q)) + NB + "ppm. Welche Anzeige ist bei " + F + " höchstens zu erwarten (Abweichung in Hz)?", "f in MHz · ppm = " + comma(String(f)) + " · " + comma(String(q)) + " = <b>±" + g3(dev) + NB + "Hz</b>");
+  }
   function blind() {
     var t = rnd(2), f = pick([0.5, 1.8, 3.6, 7.1, 14.2, 28.5, 145.5]);
     var PI2 = 2 * Math.PI;
@@ -302,6 +325,8 @@
     { id: "freq", g: "Technik", n: "Frequenz, Wellenlänge und Antennenlänge", f: freq, s: ["hb3", "hb9"] },
     { id: "trafo", g: "Technik", n: "Transformator", f: trafo, s: ["hb3", "hb9"] },
     { id: "db", g: "Technik", n: "Dezibel", f: db, s: ["hb3", "hb9"] },
+    { id: "pegel", g: "Technik", n: "Pegel in dBm und dBu", f: pegel, s: ["hb3", "hb9"] },
+    { id: "ppm", g: "Technik", n: "Frequenzgenauigkeit in ppm", f: ppm, s: ["hb3", "hb9"] },
     { id: "kuerzel", g: "Mathematik", n: "Kürzel, Einheiten und Formelzeichen", f: kuerzel, s: ["hb3", "hb9"] },
     { id: "blind", g: "Technik", n: "Blindwiderstand (Spule, Kondensator)", f: blind, s: ["hb9"] },
     { id: "schwing", g: "Technik", n: "Schwingkreis", f: schwing, s: ["hb9"] }

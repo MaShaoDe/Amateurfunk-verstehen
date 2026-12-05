@@ -139,3 +139,13 @@ Verstärker | Ein Signal wird von 1 W auf 1 000 W verstärkt. Wie viele dB sind 
 Verstärker | Ein Kabel dämpft um 3 dB, danach verstärkt ein Verstärker um 6 dB. Wie gross ist die Gesamtwirkung? | +3 dB, also doppelte Leistung | +9 dB | -3 dB | +18 dB | Die dB werden addiert: -3 + 6 = +3 dB. Das ist doppelte Leistung.
 Verstärker | Was bedeutet ein negativer dB-Wert bei einer Stufe? | Das Signal wird gedämpft | Das Signal wird verstärkt | Das Signal bleibt gleich | Die Stufe ist defekt | Minus steht für Dämpfung: Am Ausgang ist weniger Leistung als am Eingang.
 Verstärker | Wie viel mehr Spannung entsprechen 6 dB? | Doppelte Spannung | Vierfache Spannung | Sechsfache Spannung | Zehnfache Spannung | Bei der Spannung zählt der Faktor im Quadrat. 6 dB sind vierfache Leistung, aber doppelte Spannung.
+Verstärker | Auf welche Leistung bezieht sich ein Pegel in dBm? | Auf 1 mW | Auf 1 W | Auf 1 µW | Auf 50 W | 0 dBm entsprechen 1 mW.
+Verstärker | Wie viel Leistung entsprechen 30 dBm? | 1 W | 30 mW | 3 W | 100 W | 0 dBm sind 1 mW, 30 dB mehr sind Faktor 1 000, also 1 W.
+Verstärker | Wie viele dBm sind 100 mW? | 20 dBm | 10 dBm | 100 dBm | 30 dBm | 1 mW sind 0 dBm, 100 mW sind Faktor 100, also 20 dB mehr.
+Verstärker | Wie viele dBm entsprechen 10 W? | 40 dBm | 10 dBm | 20 dBm | 100 dBm | 10 W sind 10 000 mW, das ist Faktor 10 000 und damit 40 dB über 0 dBm.
+Verstärker | Ein Sender liefert 10 dBm, ein Verstärker bringt 20 dB. Welchen Pegel hat der Ausgang? | 30 dBm | 200 dBm | 10 dB | 2 dBm | Verstärkung in dB wird zum Pegel addiert: 10 + 20 = 30 dBm.
+Verstärker | Von 40 dBm gehen 3 dB im Kabel verloren. Was bleibt etwa an Leistung? | 5 W | 10 W | 40 W | 3 W | 40 dBm sind 10 W. 3 dB Dämpfung halbiert die Leistung auf etwa 5 W.
+Oszillator | Was bedeutet die Angabe 1 ppm? | Ein Millionstel | Ein Tausendstel | Ein Hundertstel | Ein Milliardstel | ppm heisst parts per million, also Millionstel.
+Oszillator | Ein Quarz hat ±5 ppm. Wie gross ist die Abweichung bei 14 MHz? | 70 Hz | 5 Hz | 700 Hz | 14 Hz | Frequenz in MHz mal ppm ergibt Hz: 14 · 5 = 70 Hz.
+Oszillator | Ein Quarz hat ±8 ppm. Wie gross ist die Abweichung etwa bei 28,1 MHz? | 225 Hz | 8 Hz | 28 Hz | 2 250 Hz | 28,1 · 8 = 224,8 Hz, also etwa 225 Hz.
+Oszillator | Bei gleicher Genauigkeit in ppm: Wie ändert sich die Abweichung in Hz, wenn die Frequenz höher wird? | Sie wird grösser | Sie wird kleiner | Sie bleibt gleich | Sie wird null | Die Abweichung in Hz ist Frequenz mal ppm und steigt mit der Frequenz.

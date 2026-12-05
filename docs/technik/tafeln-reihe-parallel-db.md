@@ -1,17 +1,19 @@
 ---
 title: "Tafeln: Reihe, Parallel und Dezibel"
-description: "Merktafeln für R, C und L in Reihe und parallel, dazu die Dezibel-Leiter mit Leistungs- und Spannungsfaktoren und Rechentricks, für HB3 und HB9."
+description: "Merktafeln für R, C und L in Reihe und parallel, dazu die Dezibel-Leiter, Pegel in dBm und dBu, ppm und Rechentricks, für HB3 und HB9."
 ---
 
 # Tafeln: Reihe, Parallel und Dezibel
 
-Zwei Dinge musst du in der Prüfung blitzschnell können: Bauteile zusammenfassen und Dezibel umrechnen. Diese Seite gibt dir beides als Tafel zum Nachschlagen. Sie gilt für HB3 und HB9.
+Drei Dinge musst du in der Prüfung blitzschnell können: Bauteile zusammenfassen, Dezibel und Pegel umrechnen und mit ppm rechnen. Diese Seite gibt dir beides als Tafel zum Nachschlagen. Sie gilt für HB3 und HB9.
 
 !!! abstract "Das lernst du hier"
     - Wie **R, C und L** in Reihe und parallel zusammengefasst werden
     - Wo sich **C** anders verhält als R und L
     - Die **dB-Leiter** mit den Faktoren für Leistung und Spannung
     - Wie du mit **3 dB und 10 dB** fast jeden Wert im Kopf findest
+    - Was **dBm** und **dBu** bedeuten und wie du Pegel rechnest
+    - Wie du mit **ppm** die Frequenzabweichung berechnest
 
 ## 1. R, C und L zusammenfassen
 
@@ -98,6 +100,46 @@ Du brauchst nur zwei Bausteine: **3 dB = × 2** und **10 dB = × 10**. Alles and
 !!! tip "Prüfungstipp"
     Zerlege jede dB-Zahl in 10er und 3er (auch mit Minus). Dann brauchst du keinen Taschenrechner. Kontrolle: Bei Verstärkung muss der Faktor grösser als 1 sein, bei Dämpfung kleiner als 1.
 
+## 4. Pegel in dBm und dBu
+
+Ein Pegel ist ein dB-Wert mit festem Bezug. Bei **dBm** ist der Bezug **1 mW**, bei **dBu** ist er **775 mV** (das ist 1 mW an 600 Ω).
+
+| dBm | Leistung |
+|---:|---|
+| -30 dBm | 1 µW |
+| -10 dBm | 0,1 mW |
+| 0 dBm | 1 mW |
+| 10 dBm | 10 mW |
+| 20 dBm | 100 mW |
+| 27 dBm | etwa 500 mW |
+| 30 dBm | 1 W |
+| 37 dBm | etwa 5 W |
+| 40 dBm | 10 W |
+| 47 dBm | etwa 50 W |
+| 50 dBm | 100 W |
+
+- Pegel in dBm plus Verstärkung in dB ergibt wieder einen Pegel in dBm.
+- Zwei Pegel in dBm voneinander abgezogen ergeben dB.
+- Bei dBu gilt die Spannungsformel: 20 dBu sind Faktor 10, also 7,75 V.
+- An 50 Ω: Leistung aus P = U² / R, danach in dBm umrechnen. 1 V an 50 Ω sind 20 mW, also 13 dBm.
+
+!!! example "Beispiel"
+    100 W sind 50 dBm. Ein Kabel mit 3 dB Dämpfung lässt 47 dBm durch. Das sind etwa **50 W**.
+
+## 5. ppm: Frequenzabweichung
+
+1 ppm ist ein Millionstel. Mit der Frequenz in **MHz** gilt: **Abweichung in Hz = Frequenz in MHz mal ppm**.
+
+| Frequenz | Genauigkeit | Abweichung |
+|---:|---:|---:|
+| 14 MHz | 5 ppm | 70 Hz |
+| 28,1 MHz | 8 ppm | etwa 225 Hz |
+| 144 MHz | 2,5 ppm | 360 Hz |
+| 432 MHz | 1 ppm | 432 Hz |
+
+!!! note "Merke"
+    Gleiche ppm geben bei höherer Frequenz mehr Hertz. 1 ppm entspricht 0,0001 Prozent.
+
 ## Mini-Übung
 
 1. Zwei Spulen mit 4 µH und 12 µH liegen in Reihe. Wie gross ist L?
@@ -106,6 +148,9 @@ Du brauchst nur zwei Bausteine: **3 dB = × 2** und **10 dB = × 10**. Alles and
 4. Welcher Leistungsfaktor gehört zu 16 dB?
 5. 50 W gehen durch ein Kabel mit 10 dB Dämpfung. Wie viel Leistung kommt an?
 6. Welchem Spannungsfaktor entsprechen 20 dB?
+7. Wie viele dBm sind 5 W?
+8. Eine Stufe liefert 20 dBm, ein Kabel dämpft 10 dB. Wie viele dBm bleiben, und welche Leistung ist das?
+9. Ein Quarz hat ±5 ppm. Wie gross ist die Abweichung bei 14 MHz?
 
 ??? success "Lösungen"
     1. 16 µH (addieren)
@@ -114,6 +159,9 @@ Du brauchst nur zwei Bausteine: **3 dB = × 2** und **10 dB = × 10**. Alles and
     4. 16 dB = 10 + 3 + 3, also 10 · 2 · 2 = Faktor 40
     5. 10 dB Dämpfung heisst ein Zehntel, also 5 W
     6. Faktor 10
+    7. 37 dBm (30 dBm für 1 W, dazu 7 dB für Faktor 5)
+    8. 10 dBm, das sind 10 mW
+    9. 14 · 5 = 70 Hz
 
 !!! tip "Noch mehr üben?"
     Die Übungswerkstatt erzeugt dir beliebig viele Aufgaben mit Lösungen:

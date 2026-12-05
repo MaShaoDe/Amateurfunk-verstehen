@@ -93,3 +93,15 @@ Elektrotechnik | Die Spannung steigt auf das 100-Fache. Wie viele dB sind das? |
 Elektrotechnik | Ein Signal wird von 1 W auf 400 W verstärkt. Wie viele dB sind das? | 26 dB | 40 dB | 400 dB | 20 dB | Faktor 400 = 4 · 100 = 6 dB + 20 dB = 26 dB.
 Elektrotechnik | 100 W gehen durch eine Leitung mit 13 dB Dämpfung. Wie viel Leistung kommt etwa an? | 5 W | 13 W | 87 W | 50 W | 13 dB = 10 + 3 dB, also Faktor 20. 100 W / 20 = 5 W.
 Elektrotechnik | Zwei Stufen haben +12 dB und -5 dB. Wie gross ist die Gesamtwirkung? | +7 dB | +17 dB | -7 dB | +60 dB | Die dB-Werte werden addiert: 12 - 5 = +7 dB.
+Messtechnik | Auf welchen Wert bezieht sich 0 dBm? | Auf 1 mW | Auf 1 W | Auf 775 mV | Auf 1 µW | 0 dBm entsprechen 1 mW. Der Leistungspegel gilt bei jeder Impedanz gleich.
+Messtechnik | Auf welche Spannung bezieht sich 0 dBu? | Auf 775 mV | Auf 1 V | Auf 1 mV | Auf 50 mV | 0 dBu sind 775 mV, das ist 1 mW an 600 Ω.
+Messtechnik | Wie viel Spannung entsprechen 20 dBu? | 7,75 V | 775 mV | 77,5 V | 2 V | 20 dB bei der Spannung sind Faktor 10: 775 mV · 10 = 7,75 V.
+Messtechnik | Wie viele dBm sind 1 V an 50 Ω? | 13 dBm | 0 dBm | 20 dBm | 1 dBm | P = U² / R = 20 mW. 20 mW sind 10 dB + 3 dB über 1 mW, also 13 dBm.
+Messtechnik | Wie viele dBm sind 50 W? | 47 dBm | 17 dBm | 50 dBm | 40 dBm | 100 W sind 50 dBm. Halbe Leistung ist 3 dB weniger, also 47 dBm.
+Messtechnik | Ein Sender gibt 47 dBm ab, das Kabel dämpft 3 dB. Was kommt etwa an? | 44 dBm, also etwa 25 W | 50 dBm | 44 W | 47 dBm | Dämpfung wird vom Pegel abgezogen: 47 - 3 = 44 dBm. 44 dBm sind etwa 25 W.
+Messtechnik | An 50 Ω werden 15 µV gemessen. Welche Leistung entspricht das? | 4,5 pW | 0,3 µW | 15 µW | 750 µW | P = U² / R = (15 µV)² / 50 Ω = 4,5 pW.
+Messtechnik | Was ist der Unterschied zwischen relativem und absolutem Pegel? | Absolut hat einen festen Bezug wie 1 mW, relativ einen beliebigen | Absolut gilt nur für Spannungen | Relativ gilt nur für Leistungen | Es gibt keinen Unterschied | dBm und dBu sind absolute Pegel mit festem Bezugswert.
+Messtechnik | Ein Eichmarkengeber hat eine Genauigkeit von ±8 ppm. Wie genau lässt sich damit 28,1 MHz einstellen? | Etwa ±225 Hz | ±8 Hz | ±28 Hz | ±2,25 kHz | 28,1 MHz · 8 · 10⁻⁶ = 224,8 Hz.
+Messtechnik | Ein Zähler hat ±2,5 ppm. Wie gross ist der Fehler bei 144 MHz? | ±360 Hz | ±2,5 Hz | ±144 Hz | ±36 Hz | 144 MHz · 2,5 ppm = 360 Hz.
+Messtechnik | Ein Sender auf 14 MHz liegt 70 Hz daneben. Wie viele ppm sind das? | 5 ppm | 70 ppm | 0,5 ppm | 14 ppm | 70 Hz / 14 MHz = 5 · 10⁻⁶ = 5 ppm.
+Messtechnik | Wie viel Prozent sind 100 ppm? | 0,01 % | 0,1 % | 1 % | 0,0001 % | 1 ppm sind 0,0001 %, 100 ppm also 0,01 %.

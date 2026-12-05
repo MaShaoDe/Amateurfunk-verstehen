@@ -47,6 +47,33 @@ Bei Dämpfung gelten dieselben Werte mit Minus: -3 dB halbiert die Leistung, -10
 !!! example "Beispiel 3"
     Zwei Verstärkerstufen mit 10 dB und 6 dB: zusammen **16 dB**.
 
+## Pegel in dBm
+
+Ein dB-Wert ist immer ein **Verhältnis**. Will man eine **tatsächliche Leistung** in dB angeben, braucht man einen Bezug. Bei **dBm** ist das **1 mW**. 0 dBm sind also 1 mW. Man nennt das einen **absoluten Pegel**.
+
+| Pegel | Leistung |
+| --- | --- |
+| -30 dBm | 1 µW |
+| -10 dBm | 0,1 mW |
+| 0 dBm | 1 mW |
+| 10 dBm | 10 mW |
+| 20 dBm | 100 mW |
+| 30 dBm | 1 W |
+| 40 dBm | 10 W |
+| 50 dBm | 100 W |
+
+- Eine Verstärkung oder Dämpfung in dB wird zum Pegel in dBm **addiert** oder abgezogen. Das Ergebnis bleibt in dBm.
+- Zwei Pegel in dBm voneinander abgezogen ergeben einen Unterschied in **dB**.
+- 3 dB mehr heisst doppelte Leistung, 10 dB mehr heisst zehnfache Leistung, genau wie vorher.
+
+!!! example "Beispiel: 5 W in dBm"
+    5 W sind 1 W mal 5. 1 W sind 30 dBm, ein Faktor 5 sind 7 dB (10 dB minus 3 dB). Also **37 dBm**.
+
+!!! example "Beispiel: Sender, Kabel, Verstärker"
+    Ein Sender liefert 10 dBm. Ein Verstärker bringt 20 dB. Danach dämpft ein Kabel um 3 dB.
+
+    10 dBm + 20 dB - 3 dB = **27 dBm**. Das sind etwa 500 mW.
+
 ## Übersteuerung
 
 Jeder Verstärker hat eine Grenze. Wird das Eingangssignal zu gross, kann der Ausgang nicht mehr mitfolgen. Das Signal wird abgeschnitten, es entstehen **Verzerrungen** und **Oberwellen**.
@@ -71,7 +98,8 @@ Gegenmittel: Eingangspegel oder Mikrofonverstärkung zurücknehmen und die Leist
 2. Wie viel Leistung bleibt von 100 W nach 3 dB Dämpfung?
 3. Wie viele dB entsprechen einer Spannungsverdopplung?
 4. Zwei Stufen verstärken um 12 dB und 8 dB. Wie viele dB sind es zusammen?
-5. Was passiert bei Übersteuerung eines Senders?
+5. Wie viele dBm sind 100 mW?
+6. Was passiert bei Übersteuerung eines Senders?
 
 ??? success "Resultate anzeigen"
 
@@ -81,7 +109,8 @@ Gegenmittel: Eingangspegel oder Mikrofonverstärkung zurücknehmen und die Leist
     | 2 | 50 W |
     | 3 | 6 dB |
     | 4 | 20 dB |
-    | 5 | Das Signal wird verzerrt, es entstehen Oberwellen, das Signal wird breiter und kann stören |
+    | 5 | 20 dBm (0 dBm sind 1 mW, 10 dB mehr gibt 10 mW, 20 dB mehr gibt 100 mW) |
+    | 6 | Das Signal wird verzerrt, es entstehen Oberwellen, das Signal wird breiter und kann stören |
 
 ## Das Wichtigste in 3 Sätzen
 

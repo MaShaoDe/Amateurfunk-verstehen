@@ -35,6 +35,19 @@ Ein **Quarz** ist ein dünnes Plättchen aus Quarzkristall. Legt man eine Spannu
 - Die Frequenz ist **fest**, sie lässt sich nur wenig verändern
 - Die Frequenz steht auf dem Gehäuse, zum Beispiel 10,000 MHz
 
+### Genauigkeit in ppm
+
+Die Genauigkeit einer Frequenz gibt man oft in **ppm** an. ppm heisst «parts per million», also Millionstel. 1 ppm ist ein Millionstel der Frequenz.
+
+Mit der Frequenz in **MHz** bekommst du die Abweichung direkt in **Hz**:
+
+$$\Delta f\,[\text{Hz}] = f\,[\text{MHz}] \cdot \text{ppm}$$
+
+!!! example "Beispiel"
+    Ein Quarz hat eine Genauigkeit von ±8 ppm. Bei 28,1 MHz ist die Abweichung 28,1 · 8 = **225 Hz** (genau 224,8 Hz).
+
+    Gleiche ppm bei höherer Frequenz geben mehr Hertz. Bei 144 MHz wären es 144 · 8 = 1 152 Hz.
+
 ## Die PLL
 
 Wir wollen beides: stabile Frequenz **und** frei einstellbar. Dafür gibt es die **PLL** (phase locked loop, Phasenregelschleife).
@@ -65,6 +78,7 @@ Stellst du am Funkgerät eine neue Frequenz ein, ändert die PLL die Zahl N. Fas
 3. Was ist der Vorteil eines Quarzes?
 4. Wofür steht die Abkürzung VCO?
 5. Was erreicht eine PLL?
+6. Ein Quarz hat ±5 ppm. Wie gross ist die Abweichung bei 14 MHz?
 
 ??? success "Resultate anzeigen"
 
@@ -75,6 +89,7 @@ Stellst du am Funkgerät eine neue Frequenz ein, ändert die PLL die Zahl N. Fas
     | 3 | sehr stabile, genaue Frequenz |
     | 4 | spannungsgesteuerter Oszillator (voltage controlled oscillator) |
     | 5 | Sie hält einen abstimmbaren Oszillator genau auf einer Frequenz, die zum Quarz passt |
+    | 6 | 14 · 5 = ±70 Hz |
 
 ## Das Wichtigste in 3 Sätzen
 
