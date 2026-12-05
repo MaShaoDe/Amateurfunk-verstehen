@@ -60,6 +60,9 @@ Jeder Empfänger rauscht. Das **thermische Rauschen** entsteht in den Bauteilen 
 
 Das **Signal-Rausch-Verhältnis (SNR)** vergleicht das Nutzsignal mit dem Rauschen und wird in dB angegeben. Je grösser, desto besser verständlich.
 
+!!! example "SNR rechnen"
+    Ist das Signal 10-mal stärker als das Rauschen (Leistung), beträgt das SNR 10 dB, bei 100-mal 20 dB. Halbierst du die Bandbreite nicht, sondern machst sie 10-mal kleiner, sinkt die Rauschleistung um 10 dB.
+
 ## Geradeausempfänger und Superhet
 
 - **Geradeausempfänger:** Das Signal wird auf der Empfangsfrequenz verstärkt und direkt demoduliert. Einfach, aber wenig selektiv.

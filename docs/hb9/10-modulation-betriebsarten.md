@@ -147,7 +147,7 @@ Typische Sprachfrequenzen eines Amateurfunkgerätes liegen ungefähr zwischen:
 und:
 
 \[
-3,000\ \mathrm{Hz}
+3\,000\ \mathrm{Hz}
 \]
 
 Diese Niederfrequenz wird verwendet, um den Hochfrequenzträger zu modulieren.
@@ -379,17 +379,17 @@ Sprachbereich:
 bis:
 
 \[
-3,000\ \mathrm{Hz}
+3\,000\ \mathrm{Hz}
 \]
 
 Dann:
 
 \[
-B_\mathrm{SSB} = 3,000 - 300
+B_\mathrm{SSB} = 3\,000 - 300
 \]
 
 \[
-B_\mathrm{SSB} = 2,700\ \mathrm{Hz}
+B_\mathrm{SSB} = 2\,700\ \mathrm{Hz}
 \]
 
 also:
@@ -703,20 +703,35 @@ Dabei gilt:
 Werden pro Symbol zwei Bits übertragen und beträgt die Symbolrate:
 
 \[
-1,200\ \mathrm{Baud}
+1\,200\ \mathrm{Baud}
 \]
 
 dann:
 
 \[
-R_D = 1,200 \cdot 2
+R_D = 1\,200 \cdot 2
 \]
 
 \[
-R_D = 2,400\ \mathrm{bit/s}
+R_D = 2\,400\ \mathrm{bit/s}
 \]
 
 **Baud und bit/s sind also nicht grundsätzlich dasselbe.**
+
+## Bits pro Symbol
+
+Mit \(M\) möglichen Symbolzuständen gilt \(M = 2^n\).
+
+| Verfahren | Zustände \(M\) | Bits pro Symbol \(n\) |
+| --- | --- | --- |
+| BPSK | 2 | 1 |
+| QPSK | 4 | 2 |
+| 8-PSK | 8 | 3 |
+| 16-QAM | 16 | 4 |
+
+**Beispiel 1:** 2 400 Baud mit 16-QAM ergeben \(2\,400\cdot 4 = 9\,600\ \mathrm{bit/s}\).
+
+**Beispiel 2:** PSK31 mit 31,25 Baud und 1 Bit pro Symbol ergibt 31,25 bit/s.
 
 ## HB9 Vertiefung: Abtasttheorem
 
@@ -725,7 +740,7 @@ Wird ein analoges Signal digitalisiert, muss es häufig abgetastet werden.
 Die BAKOM Formelsammlung gibt das Nyquist Abtasttheorem an:
 
 \[
-f_\mathrm{abtast} = > = 2 \cdot f_\mathrm{max}
+f_\mathrm{abtast} > 2 \cdot f_\mathrm{max}
 \]
 
 Die Abtastrate muss also grösser als das Doppelte der höchsten im Signal enthaltenen Frequenz sein.
@@ -978,7 +993,7 @@ R_D = R_S \cdot n
 Abtasttheorem:
 
 \[
-f_\mathrm{abtast} = > = 2 \cdot f_\mathrm{max}
+f_\mathrm{abtast} > 2 \cdot f_\mathrm{max}
 \]
 
 ## Merksätze
@@ -1031,7 +1046,7 @@ Versuche die Fragen zuerst ohne Nachschlagen zu beantworten.
 3. Unteres Seitenband, Träger und oberes Seitenband.
 4. Weil nur ein Seitenband übertragen und der Träger unterdrückt wird.
 5. \(B_\mathrm{AM} = 2 \cdot 3\ \mathrm{kHz} = 6\ \mathrm{kHz}\)
-6. \(B_\mathrm{SSB} = 3,000 - 300 = 2,700\ \mathrm{Hz}\), also **2,7 kHz**.
+6. \(B_\mathrm{SSB} = 3\,000 - 300 = 2\,700\ \mathrm{Hz}\), also **2,7 kHz**.
 7. Die maximale Frequenzabweichung des FM Trägers von seiner Mittenfrequenz.
 8. SSB Telefonie mit unterdrücktem Träger.
 9. FM Telefonie.

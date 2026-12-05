@@ -455,7 +455,7 @@ Beispiel:
 oder:
 
 \[
-4,700,000 = 4{,}7\times10^6
+4\,700\,000 = 4{,}7\times10^6
 \]
 
 Besonders bei:

@@ -222,7 +222,7 @@ E = \frac{100}{0{,}02}
 \]
 
 \[
-E = 5,000\ \mathrm{V/m}
+E = 5\,000\ \mathrm{V/m}
 \]
 
 Das Beispiel beschreibt ein vereinfachtes homogenes Feld.
@@ -555,7 +555,7 @@ Elektromagnetische Wellen breiten sich im Vakuum mit Lichtgeschwindigkeit aus.
 Es gilt exakt:
 
 \[
-c = 299,792,458\ \mathrm{m/s}
+c = 299\,792\,458\ \mathrm{m/s}
 \]
 
 Für praktische Funkberechnungen verwenden wir:
@@ -563,7 +563,7 @@ Für praktische Funkberechnungen verwenden wir:
 \[
 c
 \approx
-300,000,000\ \mathrm{m/s}
+300\,000\,000\ \mathrm{m/s}
 \]
 
 oder:

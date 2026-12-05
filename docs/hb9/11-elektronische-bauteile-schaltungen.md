@@ -313,13 +313,13 @@ f = 1\ \mathrm{kHz}
 Dann:
 
 \[
-X_C = \frac{1}{2 \cdot \pi \cdot 1,000 \cdot 100 \times 10^{-9}}
+X_C = \frac{1}{2 \cdot \pi \cdot 1\,000 \cdot 100 \times 10^{-9}}
 \]
 
 \[
 X_C
 \approx
-1,590\ \Omega
+1\,590\ \Omega
 \]
 
 Bei 10 kHz wäre der Blindwiderstand nur noch ungefähr:
@@ -498,6 +498,22 @@ Spulen werden unter anderem verwendet als:
 - Antennenverlängerungsspulen
 
 Eine Drossel soll bestimmte Wechselstromanteile behindern, während Gleichstrom beziehungsweise tiefere Frequenzen passieren können.
+
+## Bifilare Wicklung
+
+Bei einer **bifilaren Wicklung** werden zwei Drähte gemeinsam nebeneinander gewickelt. Der Strom läuft im einen Draht hin und im anderen zurück. Die beiden Ströme sind gleich gross und **entgegengesetzt gerichtet**. Ihre Magnetfelder haben deshalb entgegengesetzte Richtung und **heben sich nach aussen auf**.
+
+<div class="grafik" markdown="0"><svg role="img" aria-label="Bifilare Wicklung: zwei Drähte nebeneinander, der Strom fliesst im oberen Draht hin und im unteren zurück" style="width:380px;max-width:100%;height:auto;display:block;margin:1rem auto;" viewbox="0 0 380 150" xmlns="http://www.w3.org/2000/svg"><path d="M40 50 H320 Q350 50 350 70 Q350 90 320 90 H40" fill="none" stroke="currentColor" stroke-width="2.5"></path><polygon fill="currentColor" points="200,50 191,45 191,55"></polygon><polygon fill="currentColor" points="200,90 209,85 209,95"></polygon><text fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="middle" x="200" y="38">Strom hin</text><text fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="middle" x="200" y="112">Strom zurück</text><text fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="end" x="30" y="56">A</text><text fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="end" x="30" y="96">E</text><text fill="currentColor" font-family="sans-serif" font-size="12" text-anchor="middle" x="190" y="140">Die Magnetfelder der beiden Drähte heben sich nach aussen auf</text></svg></div>
+
+Daraus folgt idealisiert:
+
+- Die Wicklung erzeugt **kein Magnetfeld nach aussen**, auch bei Stromänderungen.
+- Die **Induktivität** ist nahezu null, weil das resultierende Feld fehlt.
+
+Zum Vergleich: Die magnetische Feldstärke um einen **einzelnen Leiter** ist **proportional zum Strom**.
+
+!!! example "Anwendung"
+    Ein Drahtwiderstand mit vielen Windungen würde ohne besondere Wicklung wie eine Spule wirken. Bifilar gewickelt bleibt seine Induktivität klein. Er verhält sich auch bei hohen Frequenzen annähernd wie ein reiner Widerstand.
 
 ## Reihen- und Parallelschaltung von Spulen
 
@@ -1421,6 +1437,31 @@ Es besitzt damit eine mathematische Rückkopplung.
 
 Für die Prüfung genügt gemäss BAKOM eine rudimentäre Kenntnis dieser beiden Filterprinzipien.
 
+## Beispiel FIR und IIR
+
+**FIR als gleitender Mittelwert.** Ein einfaches FIR-Filter mittelt die letzten drei Eingangswerte:
+
+\[
+y_n = \frac{x_n + x_{n-1} + x_{n-2}}{3}
+\]
+
+Das Eingangssignal wechselt schnell zwischen 0 und 6: 0, 6, 0, 6, 0, 6. Der Ausgang liefert abwechselnd 2 und 4. Der schnelle Wechsel wird stark gedämpft, das Filter wirkt als **Tiefpass**.
+
+**IIR mit Rückführung.** Ein einfaches IIR-Filter verwendet den vorherigen Ausgangswert mit:
+
+\[
+y_n = 0{,}5 \cdot y_{n-1} + 0{,}5 \cdot x_n
+\]
+
+Springt der Eingang von 0 auf 8, ergibt sich der Ausgang 4, 6, 7, 7,5 und so weiter. Er nähert sich 8, erreicht den Wert aber rechnerisch nie ganz. Die Antwort dauert theoretisch unendlich lange, daher der Name.
+
+| Eigenschaft | FIR | IIR |
+| --- | --- | --- |
+| Rückführung von Ausgangswerten | nein | ja |
+| Stabilität | immer stabil | kann instabil werden |
+| Rechenaufwand für eine steile Flanke | höher | niedriger |
+| Gleiche Laufzeit für alle Frequenzen | möglich | schwierig |
+
 ## Einfache Digitalschaltungen
 
 Digitale Schaltungen arbeiten mit diskreten logischen Zuständen.
@@ -1464,6 +1505,49 @@ Ein OR-Gatter liefert 1, wenn **mindestens ein** Eingang 1 ist.
 | 0 | 1 | 1 |
 | 1 | 0 | 1 |
 | 1 | 1 | 1 |
+
+## NAND
+
+Ein NAND-Gatter ist ein AND-Gatter mit nachgeschaltetem NOT. Der **Kreis am Ausgang** kehrt das Ergebnis um. Der Ausgang ist nur dann 0, wenn **alle** Eingänge 1 sind.
+
+| A | B | Ausgang |
+| ---: | ---: | ---: |
+| 0 | 0 | 1 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
+
+## NOR
+
+Ein NOR-Gatter ist ein OR-Gatter mit nachgeschaltetem NOT. Der Ausgang ist nur dann 1, wenn **alle** Eingänge 0 sind.
+
+| A | B | Ausgang |
+| ---: | ---: | ---: |
+| 0 | 0 | 1 |
+| 0 | 1 | 0 |
+| 1 | 0 | 0 |
+| 1 | 1 | 0 |
+
+!!! info "NAND genügt für alles"
+    Verbindest du beide Eingänge eines NAND-Gatters, entsteht ein NOT. Aus NAND-Gattern allein lässt sich jede Digitalschaltung aufbauen.
+
+## Gatter kombinieren
+
+Mehrere Gatter lassen sich hintereinander schalten. Beispiel: \(Y = (A \text{ AND } B) \text{ OR } C\). Das AND-Gatter liefert zuerst \(A \text{ AND } B\), das OR-Gatter verknüpft das Ergebnis mit \(C\).
+
+| A | B | C | Y |
+| ---: | ---: | ---: | ---: |
+| 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 1 |
+| 0 | 1 | 0 | 0 |
+| 0 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 0 |
+| 1 | 0 | 1 | 1 |
+| 1 | 1 | 0 | 1 |
+| 1 | 1 | 1 | 1 |
+
+!!! example "Beispiel Senderfreigabe"
+    Ein Sender soll senden, wenn PTT gedrückt ist und die Sperre nicht aktiv ist. Die Funktion lautet: Freigabe = PTT AND NOT Sperre. Nur bei PTT = 1 und Sperre = 0 ist die Freigabe 1.
 
 Diese Grundfunktionen bilden die Basis komplexer digitaler Schaltungen.
 

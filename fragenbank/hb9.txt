@@ -152,3 +152,22 @@ Messtechnik | Ein Messwerk hat 100 Ω und Vollausschlag bei 1 mA. Es soll bis 10
 Messtechnik | Wie gross ist die Empfindlichkeit eines Drehspulinstruments mit 50 µA Vollausschlag? | 20 kΩ/V | 50 kΩ/V | 2 kΩ/V | 200 kΩ/V | E = 1 / I = 1 / 50 µA = 20 kΩ/V.
 Messtechnik | Klasse 1,5, Endwert 10 V, abgelesen 5 V. Wie gross ist der relative maximale Fehler? | ±3 Prozent | ±1,5 Prozent | ±0,75 Prozent | ±15 Prozent | F = 1,5 / 100 · 10 / 5 = 0,03, also ±3 Prozent.
 Messtechnik | Wie soll ein Spannungsmesser möglichst beschaffen sein? | Hochohmig | Niederohmig | Mit Shunt | Ohne Messwerk | Ein grosser Innenwiderstand belastet die Schaltung wenig.
+Bauteile | Was beschreibt eine bifilare Wicklung? | Zwei nebeneinander gewickelte Drähte mit gegensinnigem Strom | Eine Wicklung mit Eisenkern | Eine Wicklung mit Anzapfung | Eine Wicklung aus Flachband | Die Felder heben sich auf, die Induktivität ist fast null.
+Bauteile | Welche Wirkung hat eine bifilare Wicklung auf die Induktivität? | Sie ist nahezu null | Sie verdoppelt sich | Sie vervierfacht sich | Sie bleibt unverändert | Gegensinnige Felder heben sich auf.
+Störungen | Auf 145,750 MHz liegt der Tonträger eines Sonderkanals. Wo liegt der Bildträger, wenn er 5,5 MHz tiefer liegt? | 140,250 MHz | 151,250 MHz | 145,745 MHz | 139,750 MHz | 145,750 − 5,5 = 140,250 MHz.
+Störungen | Woran erkennst du eine Störung durch ein Kabelnetz? | Dauernder Fernsehton ohne Rufzeichen | Sprechfunk mit Rufzeichen | Nur nachts hörbar | Nur bei Regen hörbar | Das Signal ist ortsfest und dauernd vorhanden.
+Antennen | Wie lang ist die Hülse einer Sperrtopfantenne? | λ/4 | λ/2 | λ | λ/8 | Die λ/4-Hülse sperrt Mantelwellen.
+Antennen | Wozu dient der Sperrtopf einer Sperrtopfantenne? | Er verhindert Mantelwellen auf dem Kabel | Er erhöht den Gewinn um 10 dB | Er verkürzt den Strahler | Er filtert Oberwellen | Der Topf wirkt als Sperre für Strom auf dem Kabelmantel.
+Antennen | Welche Antenne wird auf VHF und UHF nicht verwendet? | W3DZZ | Yagi | Groundplane | Gruppenantenne | Der W3DZZ ist ein Kurzwellendipol.
+Antennen | Wie arbeitet der W3DZZ auf zwei Bändern? | Die Traps sperren bei der höheren Frequenz den äusseren Teil | Zwei Dipole liegen übereinander | Ein Schalter wechselt die Länge | Ein Tuner im Strahler | Bei höherer Frequenz wird der Dipol elektrisch kürzer, bei tieferer verlängern die Traps ihn.
+Digitaltechnik | Was gibt ein NAND-Gatter bei A = 1 und B = 1 aus? | 0 | 1 | Hochohmig | Nicht definiert | NAND ist ein invertiertes AND.
+Digitaltechnik | Was gibt ein NOR-Gatter bei A = 0 und B = 0 aus? | 1 | 0 | Hochohmig | Nicht definiert | NOR ist ein invertiertes OR.
+Digitaltechnik | Welches Gatter eignet sich, um alle anderen Grundgatter nachzubauen? | NAND | AND | OR | Keines | Mit NAND-Gattern allein lassen sich alle Funktionen bilden.
+Digitaltechnik | Wie ändert sich die Funktion eines FIR-Filters gegenüber einem IIR-Filter? | FIR hat keine Rückkopplung | FIR hat immer eine Rückkopplung | FIR ist nur analog | FIR hat unendlich viele Eingänge | FIR rechnet nur aus Eingangswerten, IIR koppelt zurück.
+Digitaltechnik | Welches digitale Filter hat eine Rückkopplung? | IIR | FIR | Beide nicht | Nur der Tiefpass | IIR nutzt auch frühere Ausgangswerte.
+Modulation | Ein Verfahren überträgt 2 400 Baud mit 4 Bit pro Symbol. Wie gross ist die Datenrate? | 9 600 bit/s | 600 bit/s | 2 400 bit/s | 4 800 bit/s | R_D = R_S · n = 2 400 · 4.
+Modulation | Wie viele Bits trägt ein Symbol bei QPSK? | 2 | 1 | 4 | 8 | QPSK hat 4 Zustände, 2^2.
+Modulation | Ein Signal enthält Frequenzen bis 3 000 Hz. Welche Abtastfrequenz ist mindestens nötig? | Über 6 000 Hz | 3 000 Hz | 1 500 Hz | 9 000 Hz | Nyquist: mehr als das Doppelte von f_max.
+Empfänger | Das Signal hat 50 µV, das Rauschen 5 µV. Wie gross ist das SNR? | 20 dB | 10 dB | 40 dB | 100 dB | 20 · lg(10) = 20 dB.
+Empfänger | SNR am Eingang 30 dB, am Ausgang 24 dB. Wie gross ist die Rauschzahl? | 6 dB | 54 dB | 24 dB | 30 dB | n_F = SNR_ein − SNR_aus.
+Empfänger | Von welcher Grösse hängt die thermische Rauschleistung P = k · T · B ab? | Von Temperatur und Bandbreite | Nur von der Spannung | Nur von der Antenne | Vom Rufzeichen | P ist proportional zu T und B.

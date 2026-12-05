@@ -97,7 +97,7 @@ Q-Code | 3 | Dreibuchstabige Abkürzung, die mit Q beginnt, zum Beispiel QTH fü
 QRM | 3 | Q-Code für Störungen durch andere Stationen oder menschengemachte Störquellen. | 3/25#Störungen im eigenen Empfang (QRM); 3/27#Q-Codes |
 Rauschen | 3 | Zufällige, unvermeidbare Störsignale. Es begrenzt, wie schwache Signale noch lesbar sind. | 3/18#Rauschen und Signal-Rausch-Verhältnis; 9/09 |
 Rauschsperre | 3 | Schaltet den Lautsprecher stumm, solange kein Signal empfangen wird. | 3/18#Bedienelemente und Hilfen; 9/09 | Squelch
-Rauschzahl | 9 | Zeigt in dB, wie stark ein Empfänger das Signal-Rausch-Verhältnis verschlechtert. | 9/09 | Noise Figure
+Rauschzahl | 9 | Zeigt in dB, wie stark eine Stufe das SNR verschlechtert: Eingangs-SNR minus Ausgangs-SNR. | 9/09 | Noise Figure
 Reflexionsfaktor | 9 | Verhältnis von rücklaufender zu hinlaufender Spannung. Aus dem SWR s folgt r = (s − 1) / (s + 1). | 9/06; 3/22#Das SWR |
 Reihenschaltung | 3 | Bauteile liegen hintereinander. Der Strom ist überall gleich, die Widerstände addieren sich. | 3/06#Die Reihenschaltung; 9/01 |
 Relaisstation | 3 | Automatische Station an gutem Standort. Sie empfängt auf einer Frequenz und sendet auf einer anderen verstärkt wieder aus. | 9/15; 3/17 | Repeater, Relais
@@ -140,3 +140,16 @@ Wirbelströme | 3 | Kreisströme im Eisenkern durch ein Wechselfeld. Sie erwärm
 Wirkungsgrad | 3 | Verhältnis von abgegebener zu zugeführter Leistung. Der Rest geht als Wärme verloren. | 3/19#Die Endstufe; 9/09 | Effizienz
 Zenerdiode | 3 | Diode, die in Sperrrichtung betrieben wird und dabei eine Spannung stabilisiert. | t/tafel-schaltzeichen | Z-Diode
 Zwischenfrequenz | 3 | Feste Frequenz, auf die der Mischer im Superhet das Empfangssignal umsetzt. | 3/18#Mischer und Zwischenfrequenz; 9/09 | ZF
+Bifilare Wicklung | 3 | Zwei Drähte werden nebeneinander gewickelt und gegensinnig durchflossen. Die Magnetfelder heben sich auf, die Spule hat fast keine Induktivität. | 3/10#Die bifilare Wicklung; 9/11 | Gegenwicklung
+Kabelfernsehnetz als Störquelle | 3 | Ein undichtes Kabelnetz strahlt seine Sonderkanäle aus, die in Amateurfunkbändern hörbar sein können. Abhilfe schafft der Netzbetreiber. | 3/25#Störung durch das Kabelfernsehnetz; 9/16 | Sonderkanal
+W3DZZ | 3 | Kurzwellendipol mit Sperrkreisen (Traps) für zwei Bänder. Für VHF und UHF wird er nicht verwendet. | 3/21#Welche Antenne für welches Band?; 9/05 |
+Sperrtopfantenne | 9 | Vertikalstrahler mit einer λ/4-Hülse um das Kabel. Sie sperrt Mantelwellen. | 9/05 | Sleeve-Antenne
+Yagi-Antenne | 3 | Richtantenne mit Strahler, Reflektor und Direktoren. Mehr Direktoren bringen mehr Gewinn. | 3/21#Welche Antenne für welches Band?; 9/05 | Yagi-Uda
+Groundplane | 3 | Vertikaler λ/4-Stab mit Radials als Gegengewicht. Rundstrahler für VHF und UHF. | 3/21#Welche Antenne für welches Band?; 9/05 |
+Gruppenantenne | 3 | Mehrere gleiche Antennen zusammengeschaltet. Das erhöht den Gewinn. | 3/21#Welche Antenne für welches Band?; 9/05 | Stockung
+Logikgatter | 9 | Digitale Bausteine mit 1 oder 2 Eingängen. AND, OR, NOT, NAND und NOR verknüpfen Pegel 0 und 1. | 9/11 | AND; OR; NOT; NAND; NOR
+Symbolrate | 9 | Anzahl der Symbole pro Sekunde in Baud. Die Datenrate ist Symbolrate mal Bits pro Symbol. | 9/10 | Baud
+Datenübertragungsrate | 9 | Bits pro Sekunde. R_D = R_S · n. | 9/10 | Bitrate
+Abtasttheorem | 9 | Die Abtastfrequenz muss grösser als das Doppelte der höchsten Signalfrequenz sein. | 9/10 | Nyquist
+Signal-Rausch-Verhältnis | 3 | Verhältnis von Nutzsignal zu Rauschen in dB. Bei Leistungen 10 · lg, bei Spannungen 20 · lg. | 3/18#Rauschen und Signal-Rausch-Verhältnis; 9/09 | SNR
+Thermisches Rauschen | 9 | Rauschleistung P = k · T · B. Sie wächst mit der Bandbreite. | 9/09 |

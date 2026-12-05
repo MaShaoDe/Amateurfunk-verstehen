@@ -233,13 +233,13 @@ Der lokale Oszillator arbeitet dabei nahe an der Empfangsfrequenz.
 Ein CW-Signal liegt bei:
 
 \[
-7{,}155,000\ \mathrm{MHz}
+7{,}155\,000\ \mathrm{MHz}
 \]
 
 Der lokale Oszillator arbeitet bei:
 
 \[
-7{,}155,700\ \mathrm{MHz}
+7{,}155\,700\ \mathrm{MHz}
 \]
 
 Die Differenz beträgt:
@@ -944,7 +944,7 @@ Deshalb kann ein schmaleres Filter bei einem schmalbandigen Signal das Signal-Ra
 Vergleichen wir:
 
 \[
-B_1 = 3,000\ \mathrm{Hz}
+B_1 = 3\,000\ \mathrm{Hz}
 \]
 
 mit:
@@ -1028,7 +1028,13 @@ n_F = 10\cdot\lg(F)
 beziehungsweise:
 
 \[
-n_F = 10\cdot\lg\left(\frac{\mathrm{SNR}_\mathrm{Eingang}}{\mathrm{SNR}_\mathrm{Ausgang}}\right)
+n_F = \mathrm{SNR}_\mathrm{Eingang} - \mathrm{SNR}_\mathrm{Ausgang}
+\]
+
+Beide SNR-Werte stehen dabei in dB. Zurück zum Faktor:
+
+\[
+F = 10^{n_F/10}
 \]
 
 ---
@@ -1056,6 +1062,42 @@ n_F > 0\ \mathrm{dB}
 \]
 
 Je kleiner die Rauschzahl, desto besser bezüglich intern hinzugefügtem Rauschen.
+
+---
+
+# Beispiele Rauschen
+
+**Thermische Rauschleistung** bei 290 K und 3 000 Hz Bandbreite:
+
+\[
+P_N = k\cdot T\cdot B = 1{,}38\cdot10^{-23}\cdot 290\cdot 3\,000 \approx 1{,}2\cdot10^{-17}\ \mathrm{W}
+\]
+
+Das sind etwa −139 dBm.
+
+**Rauschspannung** an 50 Ω:
+
+\[
+U_N = 2\cdot\sqrt{P_N\cdot R} \approx 49\ \mathrm{nV}
+\]
+
+**SNR aus Leistungen:** Signal 10 nW, Rauschen 1 nW:
+
+\[
+10\cdot\lg\frac{10}{1} = 10\ \mathrm{dB}
+\]
+
+**SNR aus Spannungen:** Signal 50 µV, Rauschen 5 µV:
+
+\[
+20\cdot\lg\frac{50}{5} = 20\ \mathrm{dB}
+\]
+
+**Rauschzahl:** SNR am Eingang 30 dB, am Ausgang 24 dB:
+
+\[
+n_F = 30 - 24 = 6\ \mathrm{dB} \quad\Rightarrow\quad F \approx 4
+\]
 
 ---
 
@@ -2182,7 +2224,7 @@ Für zwei Bandbreiten gilt für die Änderung der Rauschleistung:
 Wird die Bandbreite beispielsweise von:
 
 \[
-2,400\ \mathrm{Hz}
+2\,400\ \mathrm{Hz}
 \]
 
 auf:

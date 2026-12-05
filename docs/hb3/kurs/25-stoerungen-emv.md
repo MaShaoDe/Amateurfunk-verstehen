@@ -50,6 +50,16 @@ Bei Empfangsstörungen empfiehlt das BAKOM, zuerst im eigenen Haushalt nach der 
 !!! tip "Prüfungstipp"
     Oberwellen bekämpfst du mit einem Tiefpass am Senderausgang. Übersteuerung bekämpfst du mit weniger Pegel am Mikrofon.
 
+## Störung durch das Kabelfernsehnetz
+
+Ein Kabelfernsehnetz überträgt Fernsehkanäle auch zwischen den normalen Kanälen, auf **Sonderkanälen**. Einige davon liegen in oder nahe bei Amateurfunkbändern. Ist das Netz **undicht**, zum Beispiel durch eine lose Steckerverbindung oder schlechte Abschirmung, strahlt es diese Signale aus. Dein Empfänger hört sie dann wie eine Funkstation.
+
+!!! example "Beispiel aus dem Prüfungsstoff"
+    Du suchst das 2-m-Band ab und hörst auf 145,750 MHz Sprache und Musik. Ursache ist der **Tonträger** eines Sonderkanals des Kabelnetzes. Der zugehörige Bildträger liegt 5,5 MHz tiefer, bei 140,250 MHz.
+
+- **Erkennen:** Das Signal ist dauernd da, hat keinen Funkverkehr und kein Rufzeichen. Sprache und Musik aus dem Fernsehton sind typisch.
+- **Was tun:** Der Fehler liegt im Kabelnetz, nicht bei dir. Informiere den **Netzbetreiber**, damit er das Leck sucht und abdichtet.
+
 ## Funkenlöscher
 
 Öffnest du einen Kontakt, durch den Strom in eine **Spule** fliesst (Relais, Motor, Klingel), entsteht durch **Selbstinduktion** eine **Spannungsspitze**. Sie lässt am Kontakt einen **Funken** überspringen. Der Funke ist ein kurzer Störimpuls auf vielen Frequenzen. Im Radio hörst du ihn als **Knacken**.

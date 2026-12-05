@@ -966,7 +966,7 @@ R_G = 100 = + = 220 = + = 680
 \]
 
 \[
-R_G = 1,000\ \Omega
+R_G = 1\,000\ \Omega
 \]
 
 also:
@@ -1554,13 +1554,13 @@ In der Energietechnik wird häufig die Wattstunde verwendet.
 Da:
 
 \[
-1\ \mathrm{h} = 3,600\ \mathrm{s}
+1\ \mathrm{h} = 3\,600\ \mathrm{s}
 \]
 
 gilt:
 
 \[
-1\ \mathrm{Wh} = 3,600\ \mathrm{J}
+1\ \mathrm{Wh} = 3\,600\ \mathrm{J}
 \]
 
 Eine Kilowattstunde entspricht:
@@ -1833,7 +1833,7 @@ Deshalb verwendet man Vorsätze.
 ## Beispiele
 
 \[
-1\ \mathrm{k\Omega} = 1,000\ \Omega
+1\ \mathrm{k\Omega} = 1\,000\ \Omega
 \]
 
 \[
@@ -1841,11 +1841,11 @@ Deshalb verwendet man Vorsätze.
 \]
 
 \[
-1\ \mathrm{\mu A} = 0{,}000,001\ \mathrm{A}
+1\ \mathrm{\mu A} = 0{,}000\,001\ \mathrm{A}
 \]
 
 \[
-1\ \mathrm{MHz} = 1,000,000\ \mathrm{Hz}
+1\ \mathrm{MHz} = 1\,000\,000\ \mathrm{Hz}
 \]
 
 ---
@@ -1899,7 +1899,7 @@ Sehr kleine oder grosse Zahlen lassen sich kompakt schreiben.
 Beispiel:
 
 \[
-4,700,000 = 4{,}7\times10^6
+4\,700\,000 = 4{,}7\times10^6
 \]
 
 und:
@@ -2181,7 +2181,7 @@ Versuche die Fragen zuerst ohne Nachschlagen zu beantworten.
 3. Er verdoppelt sich.
 4. Er halbiert sich.
 5. \(I = \frac{20}{10} = 2\ \mathrm{A}\)
-6. \(R_G = 100+220+680 = 1,000\ \Omega\)
+6. \(R_G = 100+220+680 = 1\,000\ \Omega\)
 
 also:
 

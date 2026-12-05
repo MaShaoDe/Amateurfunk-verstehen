@@ -267,7 +267,7 @@ body[data-area="hb9"] .md-typeset .md-button:not(.md-button--primary):hover { ba
 }
 
 /* Übungswerkstatt */
-#training fieldset { border: 1px solid var(--md-default-fg-color--lightest); border-radius: .3rem; margin: 0 0 1rem; padding: .4rem 1rem .8rem; }
+#training fieldset { min-width: 0; border: 1px solid var(--md-default-fg-color--lightest); border-radius: .3rem; margin: 0 0 1rem; padding: .4rem 1rem .8rem; }
 #training legend { font-weight: 700; padding: 0 .4rem; }
 #training ol > li { margin-bottom: .6rem; }
 #training .tr-hinweis { font-size: .75rem; opacity: .8; }
@@ -349,7 +349,7 @@ body[data-area="hb9"] .md-typeset .md-button:not(.md-button--primary):hover { ba
 #training .tr-pipe { margin: 0 .6rem; opacity: .5; }
 #training .tr-zeile { white-space: nowrap; }
 #training .tr-zeile label { margin-right: .4rem; }
-@media (max-width: 44.9375em) { #training .tr-grid { grid-template-columns: 1fr; } }
+@media (max-width: 44.9375em) { #training .tr-grid { grid-template-columns: minmax(0, 1fr); } }
 
 @media print { .tr-druckmodus .md-typeset .grid.cards, .tr-druckmodus .md-typeset > h1 { display: none !important; } }
 

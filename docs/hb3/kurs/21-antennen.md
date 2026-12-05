@@ -72,6 +72,22 @@ Weitere Richtantennen, die du kennen solltest: **HB9CV** (zwei gekoppelte Elemen
 
 Der Gewinn wird in dB angegeben (Lektion 15). Bezug ist entweder der Dipol (dBd) oder ein gedachter Kugelstrahler (dBi). Es gilt: dBi = dBd + 2,15 dB.
 
+## Welche Antenne für welches Band?
+
+| Antenne | Typisch für | Merkmal |
+| --- | --- | --- |
+| Dipol, W3DZZ | Kurzwelle | Der W3DZZ ist ein Dipol mit Sperrkreisen (Traps) für mehrere Bänder. Auf VHF und UHF wird er **nicht** verwendet. |
+| Groundplane | VHF, UHF | λ/4-Stab mit Radials, Rundstrahler |
+| Sperrtopfantenne | VHF, UHF | Stab mit einer λ/4-Hülse (Sperrtopf) um das Kabel gegen Mantelwellen |
+| Yagi, lange Yagi | VHF, UHF | Gewinn durch viele Direktoren, schmale Hauptkeule |
+| Gruppenantenne (gestockt) | VHF, UHF | Mehrere gleiche Antennen zusammengeschaltet, mehr Gewinn |
+| HB9CV, Quad | VHF, UHF | Kompakte Richtantennen |
+| Helix | UHF, Satelliten | Zirkulare Polarisation |
+| Parabolspiegel, Hornstrahler | UHF, Mikrowellen | Sehr hoher Gewinn, Hornstrahler oft als Erreger |
+
+!!! tip "Prüfungstipp"
+    Auf die Frage, welche Antennenform auf VHF und UHF **nicht** verwendet wird, lautet die Antwort W3DZZ. Er ist eine Kurzwellenantenne.
+
 ## Polarisation
 
 Die **Polarisation** ist die Richtung des elektrischen Feldes der Welle. Sie entspricht der Lage der Antenne: waagrecht ist **horizontal**, senkrecht ist **vertikal**.

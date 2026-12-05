@@ -440,6 +440,21 @@ Typische Störquellen im Empfang können ausserdem sein:
 - Powerline-Systeme
 - schlecht entstörte Motorsteuerungen
 
+## Störung durch Kabelfernsehnetze
+
+Kabelfernsehnetze übertragen Kanäle auch auf **Sonderkanälen** zwischen den normalen Fernsehkanälen. Einige Sonderkanäle liegen in oder nahe bei Amateurfunkbändern. Ist die Abschirmung des Netzes beschädigt oder ein Stecker lose, strahlt das Netz an dieser Stelle aus. Ein Amateurfunkempfänger nimmt die Signale auf.
+
+!!! example "Beispiel"
+    Beim Abhören des 2-m-Bandes erscheinen auf 145,750 MHz Sprache und Musik. Es ist der Tonträger eines Sonderkanals. Der Bildträger liegt bei \(145{,}750 - 5{,}5 = 140{,}250\ \mathrm{MHz}\).
+
+Merkmale der Störung:
+
+- Das Signal ist **dauernd** vorhanden.
+- Es trägt **Fernsehton**, also Sprache und Musik, ohne Rufzeichen.
+- Es ist **ortsfest** und in der Nähe der Leckstelle am stärksten.
+
+Abhilfe: Melde die Störung dem **Netzbetreiber**. Er prüft das Kabelnetz und dichtet die Leckstelle ab.
+
 ## Funkenlöscher
 
 Wird ein Stromkreis mit **Induktivität** (Relais, Motor, Schütz, Klingel) geöffnet, erzeugt die Spule eine Spannungsspitze:
@@ -964,7 +979,7 @@ Dabei gilt:
 Die Formelsammlung nennt für dieses vereinfachte Freiraummodell die Bedingung:
 
 \[
-d = > = \frac{\lambda}{2\pi}
+d > \frac{\lambda}{2\pi}
 \]
 
 Diese Beziehung ist ein **Prüfungs- und Berechnungsmodell**.
@@ -1413,7 +1428,7 @@ E = \frac{ = \sqrt{ = 30\ \Omega \cdot P_\mathrm{EIRP} = } = }{d}
 Bedingung der BAKOM-Formelsammlung für das verwendete Freiraummodell:
 
 \[
-d = > = \frac{\lambda}{2\pi}
+d > \frac{\lambda}{2\pi}
 \]
 
 Elektrische Leistung:

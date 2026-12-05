@@ -262,6 +262,34 @@
     var G = pick([1, 1.5, 2.5]), WE = pick([10, 30, 100]), WM = WE / pick([2, 4, 5]), F = G / 100 * WE / WM * 100;
     return T("Ein Instrument der Klasse " + comma(String(G)) + " hat den Endwert " + WE + NB + "V. Abgelesen werden " + comma(String(WM)) + NB + "V. Wie gross ist der relative maximale Fehler?", "F = ± G / 100 · W_E / W_M = ± " + comma(String(G)) + " / 100 · " + WE + " / " + comma(String(WM)) + " = <b>±" + g3(F) + NB + "%</b>");
   }
+  function logik(l) {
+    var G = [["AND", function (a, b) { return a && b; }], ["OR", function (a, b) { return a || b; }], ["NAND", function (a, b) { return !(a && b); }], ["NOR", function (a, b) { return !(a || b); }]];
+    var g = pick(G), a = rnd(2), b = rnd(2), o = function (x) { return x ? 1 : 0; };
+    if (l === "hb9" && rnd(2) === 0) {
+      var h = pick([G[0], G[1]]), c = rnd(2);
+      return T("Ein " + g[0] + "-Gatter verknüpft A = " + a + " und B = " + b + ". Sein Ausgang geht auf ein " + h[0] + "-Gatter zusammen mit C = " + c + ". Welchen Pegel hat der Ausgang?", g[0] + "(" + a + ", " + b + ") = " + o(g[1](a, b)) + "<br>" + h[0] + "(" + o(g[1](a, b)) + ", " + c + ") = <b>" + o(h[1](o(g[1](a, b)), c)) + "</b>");
+    }
+    if (rnd(3) === 0) return T("Ein NOT-Gatter hat am Eingang " + a + ". Welchen Pegel hat der Ausgang?", "NOT kehrt um: <b>" + (1 - a) + "</b>");
+    return T("Ein " + g[0] + "-Gatter hat die Eingänge A = " + a + " und B = " + b + ". Welchen Pegel hat der Ausgang?", g[0] + "(" + a + ", " + b + ") = <b>" + o(g[1](a, b)) + "</b>");
+  }
+  function datenrate() {
+    var n = pick([1, 2, 3, 4, 6]), Rs = pick([31.25, 300, 1200, 2400, 4800, 9600]), t = rnd(4);
+    var M = Math.pow(2, n), ver = { 1: "BPSK", 2: "QPSK", 3: "8-PSK", 4: "16-QAM", 6: "64-QAM" }[n];
+    if (t === 0) return T("Ein Verfahren (" + ver + ") überträgt " + n + NB + (n === 1 ? "Bit" : "Bits") + " pro Symbol bei " + g3(Rs) + NB + "Baud. Wie gross ist die Datenübertragungsrate?", "R_D = R_S · n = " + g3(Rs) + " · " + n + " = <b>" + g3(Rs * n) + NB + "bit/s</b>");
+    if (t === 1) return T("Eine Datenrate von " + g3(Rs * n) + NB + "bit/s wird mit " + n + NB + (n === 1 ? "Bit" : "Bits") + " pro Symbol übertragen. Wie gross ist die Symbolrate?", "R_S = R_D / n = " + g3(Rs * n) + " / " + n + " = <b>" + g3(Rs) + NB + "Baud</b>");
+    if (t === 2) return T("Ein Verfahren hat " + M + " Symbolzustände. Wie viele Bits trägt ein Symbol?", "M = 2<sup>n</sup>, also n = log₂(" + M + ") = <b>" + n + "</b>");
+    var f = pick([1500, 3000, 6000, 12000]);
+    return T("Ein Signal enthält Frequenzen bis " + g3(f) + NB + "Hz. Wie hoch muss die Abtastfrequenz mindestens sein?", "Nyquist: f<sub>abtast</sub> &gt; 2 · f<sub>max</sub> = 2 · " + g3(f) + " = <b>über " + g3(2 * f) + NB + "Hz</b>");
+  }
+  function snr(l) {
+    var t = rnd(l === "hb9" ? 5 : 3), k = pick([2, 4, 10, 20, 100, 1000]), dB = 10 * Math.log(k) / Math.LN10;
+    if (t === 0) return T("Das Nutzsignal hat " + g3(k) + "-mal mehr Leistung als das Rauschen. Wie gross ist das SNR?", "SNR = 10 · lg(" + g3(k) + ") = <b>" + g3(dB) + NB + "dB</b>");
+    if (t === 1) { var b = pick([2, 4, 10, 100]); return T("Die Empfängerbandbreite wird " + b + "-mal kleiner. Wie ändert sich die thermische Rauschleistung?", "Δp = 10 · lg(B1 / B2) = 10 · lg(" + b + ") = <b>" + g3(10 * Math.log(b) / Math.LN10) + NB + "dB weniger</b>"); }
+    if (t === 2) return T("Das SNR beträgt " + g3(dB) + NB + "dB. Wievielmal stärker ist das Signal (Leistung) als das Rauschen?", "Faktor = 10<sup>dB/10</sup> = 10<sup>" + g3(dB / 10) + "</sup> = <b>" + g3(k) + "</b>");
+    if (t === 3) { var u = pick([2, 5, 10, 100, 1000]); return T("Die Signalspannung ist " + g3(u) + "-mal grösser als die Rauschspannung. Wie gross ist das SNR?", "SNR = 20 · lg(" + g3(u) + ") = <b>" + g3(20 * Math.log(u) / Math.LN10) + NB + "dB</b>"); }
+    var e = pick([20, 25, 30, 40]), d = pick([2, 3, 6, 10]);
+    return T("Das SNR am Eingang einer Stufe beträgt " + e + NB + "dB, am Ausgang " + (e - d) + NB + "dB. Wie gross ist die Rauschzahl?", "n<sub>F</sub> = SNR<sub>ein</sub> − SNR<sub>aus</sub> = " + e + " − " + (e - d) + " = <b>" + d + NB + "dB</b>");
+  }
   function blind() {
     var t = rnd(2), f = pick([0.5, 1.8, 3.6, 7.1, 14.2, 28.5, 145.5]);
     var PI2 = 2 * Math.PI;
@@ -347,6 +375,9 @@
     { id: "pep", g: "Technik", n: "PEP und mittlere Leistung bei AM", f: pep, s: ["hb3", "hb9"] },
     { id: "kuerzel", g: "Mathematik", n: "Kürzel, Einheiten und Formelzeichen", f: kuerzel, s: ["hb3", "hb9"] },
     { id: "shunt", g: "Technik", n: "Messbereich erweitern (Shunt, Vorwiderstand)", f: shunt, s: ["hb9"] },
+    { id: "logik", g: "Technik", n: "Logiktore (AND, OR, NAND, NOR, NOT)", f: logik, s: ["hb3", "hb9"] },
+    { id: "datenrate", g: "Technik", n: "Datenrate, Symbolrate, Abtasttheorem", f: datenrate, s: ["hb9"] },
+    { id: "snr", g: "Technik", n: "Signal-Rausch-Verhältnis und Rauschzahl", f: snr, s: ["hb3", "hb9"] },
     { id: "blind", g: "Technik", n: "Blindwiderstand (Spule, Kondensator)", f: blind, s: ["hb9"] },
     { id: "schwing", g: "Technik", n: "Schwingkreis", f: schwing, s: ["hb9"] }
   ];

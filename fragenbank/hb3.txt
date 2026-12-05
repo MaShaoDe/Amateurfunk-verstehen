@@ -181,3 +181,11 @@ Sender | Welche Formel gilt für die PEP eines AM-Senders mit Träger? | PEP = T
 Sender | Wie gross ist die PEP eines AM-Senders mit 25 W Träger bei 100 Prozent Modulation? | 100 W | 50 W | 75 W | 25 W | 25 W · 4 = 100 W.
 Sender | Das Leistungslimit beträgt 100 W PEP. Wie gross darf der AM-Träger bei 100 Prozent Modulation höchstens sein? | 25 W | 50 W | 100 W | 400 W | Bei voller Modulation ist die PEP das 4-Fache des Trägers.
 Sender | Um welchen Faktor ist die PEP bei 100 Prozent AM grösser als die Trägerleistung? | 4 | 2 | 1,5 | 3 | (1 + 1)² = 4.
+Bauteile | Was bewirkt eine bifilare Wicklung? | Die Magnetfelder der beiden Drähte heben sich auf | Die Induktivität wird vervierfacht | Die Spule wird zum Kondensator | Die Spannung wird verdoppelt | Bei gegensinnigem Strom heben sich die Felder auf, die Induktivität ist fast null.
+Bauteile | Was ist die Folge, wenn zwei Drähte bifilar gewickelt sind? | Die Spule hat kaum Induktivität | Die Spule hat doppelte Induktivität | Die Spule wird heiss | Die Spule wird zum Transformator | Gegenläufige Ströme löschen das Magnetfeld praktisch aus.
+Störungen | Auf 145,750 MHz hörst du dauernd Fernsehton. Was ist die wahrscheinlichste Ursache? | Ein undichtes Kabelfernsehnetz | Ein Funkamateur auf dem Band | Ein Flugzeug | Das Sonnenlicht | Sonderkanäle des Kabelnetzes strahlen bei Lecks aus.
+Störungen | Wen informierst du bei einer Störung durch ein undichtes Kabelfernsehnetz? | Den Netzbetreiber | Den Nachbarn | Den Wetterdienst | Den Radiohändler | Der Netzbetreiber sucht und dichtet das Leck ab.
+Antennen | Welche Antenne wird auf VHF und UHF nicht verwendet? | W3DZZ | Groundplane | Yagi | Sperrtopfantenne | Der W3DZZ ist ein Kurzwellendipol mit Traps.
+Antennen | Wofür wird eine Groundplane typischerweise verwendet? | Rundstrahlung auf VHF und UHF | Richtfunk auf Kurzwelle | Empfang von Satelliten mit Parabol | Messung von Feldstärke | Der λ/4-Stab mit Radials strahlt rundum.
+Empfänger | Das Nutzsignal ist 100-mal stärker als das Rauschen (Leistung). Wie gross ist das SNR? | 20 dB | 10 dB | 40 dB | 100 dB | 10 · lg(100) = 20 dB.
+Empfänger | Die Bandbreite eines Empfängers wird 10-mal kleiner. Was passiert mit der Rauschleistung? | Sie sinkt um 10 dB | Sie steigt um 10 dB | Sie sinkt um 20 dB | Sie bleibt gleich | Rauschleistung ist proportional zur Bandbreite.

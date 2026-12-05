@@ -430,7 +430,7 @@ besitzen, obwohl sein ohmscher Widerstand nur einen kleinen Bruchteil davon betr
 Im freien Raum breiten sich elektromagnetische Wellen mit ungefähr:
 
 \[
-c_0 = 300,000,000\ \mathrm{m/s}
+c_0 = 300\,000\,000\ \mathrm{m/s}
 \]
 
 aus.

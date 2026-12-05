@@ -47,6 +47,19 @@ Je höher die Frequenz f oder die Induktivität L, desto grösser ist X<sub>L</s
 !!! example "Beispiel"
     Eine Spule mit 10 µH bei 10 MHz: X<sub>L</sub> = 2π · 10 · 10<sup>6</sup> · 10 · 10<sup>-6</sup> = **etwa 628 Ω**. Bei 1 MHz sind es nur etwa 63 Ω.
 
+## Die bifilare Wicklung
+
+Wickelst du zwei Drähte **gemeinsam nebeneinander** auf, spricht man von einer **bifilaren Wicklung**. Der Strom fliesst im einen Draht hin und im anderen zurück. Beide Ströme sind gleich gross, haben aber **entgegengesetzte Richtung**. Ihre Magnetfelder wirken gegeneinander und **heben sich nach aussen auf**.
+
+<div class="grafik" markdown="0"><svg role="img" aria-label="Bifilare Wicklung: zwei Drähte nebeneinander, der Strom fliesst im oberen Draht hin und im unteren zurück" style="width:380px;max-width:100%;height:auto;display:block;margin:1rem auto;" viewbox="0 0 380 150" xmlns="http://www.w3.org/2000/svg"><path d="M40 50 H320 Q350 50 350 70 Q350 90 320 90 H40" fill="none" stroke="currentColor" stroke-width="2.5"></path><polygon fill="currentColor" points="200,50 191,45 191,55"></polygon><polygon fill="currentColor" points="200,90 209,85 209,95"></polygon><text fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="middle" x="200" y="38">Strom hin</text><text fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="middle" x="200" y="112">Strom zurück</text><text fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="end" x="30" y="56">A</text><text fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="end" x="30" y="96">E</text><text fill="currentColor" font-family="sans-serif" font-size="12" text-anchor="middle" x="190" y="140">Die Magnetfelder der beiden Drähte heben sich nach aussen auf</text></svg></div>
+
+- Eine bifilare Wicklung erzeugt **kein Magnetfeld nach aussen**.
+- Sie hat praktisch **keine Induktivität**. Auch bei einer Stromänderung bleibt das Feld aus.
+- Zum Vergleich: Um einen **einzelnen Draht** ist das Magnetfeld **proportional zum Strom**. Doppelter Strom heisst doppelte Feldstärke.
+
+!!! example "Wo du das brauchst"
+    Ein Drahtwiderstand soll auch bei hohen Frequenzen ein reiner Widerstand bleiben. Darum wickelt man ihn bifilar. Sonst würde er wie eine Spule wirken.
+
 ## Kondensator und Spule im Vergleich
 
 | | Kondensator | Spule |
@@ -81,6 +94,8 @@ Je höher die Frequenz f oder die Induktivität L, desto grösser ist X<sub>L</s
 5. In welchem Feld speichert die Spule Energie?
 6. Wie gross ist der Blindwiderstand einer Spule mit 1 mH bei 1 kHz?
 7. Was entsteht in einem Leiter, wenn sich das Magnetfeld ändert?
+8. Welches Magnetfeld erzeugt eine bifilare Wicklung nach aussen?
+9. Der Strom in einem einzelnen Draht verdoppelt sich. Was geschieht mit der magnetischen Feldstärke um den Draht?
 
 ??? success "Resultate anzeigen"
 
@@ -93,6 +108,8 @@ Je höher die Frequenz f oder die Induktivität L, desto grösser ist X<sub>L</s
     | 5 | im magnetischen Feld |
     | 6 | X<sub>L</sub> = 2π · 1 000 · 0,001 = etwa 6,3 Ω |
     | 7 | eine Spannung (Induktion) |
+    | 8 | keines, die Felder der beiden Drähte heben sich auf |
+    | 9 | Sie verdoppelt sich (proportional zum Strom) |
 
 ## Das Wichtigste in 3 Sätzen
 

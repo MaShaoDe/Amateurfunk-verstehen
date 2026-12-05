@@ -1362,6 +1362,56 @@ Die mathematische Auslegung komplexer Arrays gehört jedoch nicht zum grundlegen
 
 ---
 
+# Sperrtopfantenne
+
+Die **Sperrtopfantenne** ist ein vertikaler Strahler, der direkt mit einem Koaxialkabel gespeist wird. Um das Kabel liegt eine Metallhülse der Länge:
+
+\[
+\frac{\lambda}{4}
+\]
+
+Diese Hülse (der «Topf») ist am unteren Ende mit dem Kabelmantel verbunden.
+
+Am offenen Ende wirkt sie für die Welle wie ein sehr hochohmiger Sperrkreis. Auf dem Kabelmantel kann deshalb kein Strom zurück zur Antenne laufen. Es entstehen keine **Mantelwellen**.
+
+Vorteile:
+
+- Das Kabel strahlt nicht mit.
+- Das Strahlungsdiagramm bleibt sauber rund.
+- Die Antenne ist einfach und robust.
+
+Sie wird auf VHF und UHF häufig als vertikale Rundstrahlantenne eingesetzt.
+
+---
+
+# W3DZZ-Antenne
+
+Der **W3DZZ** ist ein Kurzwellendipol mit eingebauten **Sperrkreisen** (Traps).
+
+- Bei der **höheren** Frequenz sperren die Traps den äusseren Teil ab. Der Dipol wirkt kürzer.
+- Bei der **tieferen** Frequenz wirken die Traps wie Spulen und verlängern den Dipol.
+
+So lässt sich ein Dipol auf zwei Bändern betreiben, klassisch auf 80 m und 40 m.
+
+Auf **VHF und UHF** wird der W3DZZ **nicht** verwendet. Dort ist ein Dipol so kurz, dass sich der Aufwand nicht lohnt.
+
+---
+
+# Antennen für VHF und UHF im Überblick
+
+| Antenne | Typisch für | Merkmal |
+| --- | --- | --- |
+| Dipol, W3DZZ | Kurzwelle | Der W3DZZ ist ein Dipol mit Sperrkreisen (Traps) für mehrere Bänder. Auf VHF und UHF wird er **nicht** verwendet. |
+| Groundplane | VHF, UHF | λ/4-Stab mit Radials, Rundstrahler |
+| Sperrtopfantenne | VHF, UHF | Stab mit einer λ/4-Hülse (Sperrtopf) um das Kabel gegen Mantelwellen |
+| Yagi, lange Yagi | VHF, UHF | Gewinn durch viele Direktoren, schmale Hauptkeule |
+| Gruppenantenne (gestockt) | VHF, UHF | Mehrere gleiche Antennen zusammengeschaltet, mehr Gewinn |
+| HB9CV, Quad | VHF, UHF | Kompakte Richtantennen |
+| Helix | UHF, Satelliten | Zirkulare Polarisation |
+| Parabolspiegel, Hornstrahler | UHF, Mikrowellen | Sehr hoher Gewinn, Hornstrahler oft als Erreger |
+
+---
+
 # Welche Antenne für welche Aufgabe?
 
 Es gibt keine universell beste Antenne.

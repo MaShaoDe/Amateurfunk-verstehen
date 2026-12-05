@@ -310,7 +310,7 @@ f=1\ \mathrm{kHz}
 Zuerst:
 
 \[
-1\ \mathrm{kHz} = 1,000\ \mathrm{Hz}
+1\ \mathrm{kHz} = 1\,000\ \mathrm{Hz}
 \]
 
 Dann:
@@ -342,7 +342,7 @@ f=1\ \mathrm{MHz}
 Das entspricht:
 
 \[
-1,000,000\ \mathrm{Hz}
+1\,000\,000\ \mathrm{Hz}
 \]
 
 Dann:
@@ -352,7 +352,7 @@ T = \frac{1}{1,000,000}
 \]
 
 \[
-T = 0{,}000,001\ \mathrm{s}
+T = 0{,}000\,001\ \mathrm{s}
 \]
 
 also:
@@ -385,15 +385,15 @@ Deshalb verwendet man SI-Vorsätze.
 </tr>
 <tr>
 <td><span class="arithmatex">\(1\ \mathrm{kHz}\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(1,000\ \mathrm{Hz}\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(1\,000\ \mathrm{Hz}\)</span></td>
 </tr>
 <tr>
 <td><span class="arithmatex">\(1\ \mathrm{MHz}\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(1,000,000\ \mathrm{Hz}\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(1\,000\,000\ \mathrm{Hz}\)</span></td>
 </tr>
 <tr>
 <td><span class="arithmatex">\(1\ \mathrm{GHz}\)</span></td>
-<td style="text-align: right;"><span class="arithmatex">\(1,000,000,000\ \mathrm{Hz}\)</span></td>
+<td style="text-align: right;"><span class="arithmatex">\(1\,000\,000\,000\ \mathrm{Hz}\)</span></td>
 </tr>
 </tbody>
 </table>
@@ -407,19 +407,19 @@ Deshalb verwendet man SI-Vorsätze.
 entspricht:
 
 \[
-3,600\ \mathrm{kHz}
+3\,600\ \mathrm{kHz}
 \]
 
 und:
 
 \[
-3,600,000\ \mathrm{Hz}
+3\,600\,000\ \mathrm{Hz}
 \]
 
 Also:
 
 \[
-3,600,000\ \mathrm{Hz} = 3,600\ \mathrm{kHz} = 3{,}6\ \mathrm{MHz}
+3\,600\,000\ \mathrm{Hz} = 3\,600\ \mathrm{kHz} = 3{,}6\ \mathrm{MHz}
 \]
 
 ---
@@ -532,7 +532,7 @@ Elektromagnetische Wellen breiten sich im Vakuum mit der Lichtgeschwindigkeit au
 Diese beträgt exakt:
 
 \[
-c_0 = 299,792,458\ \mathrm{m/s}
+c_0 = 299\,792\,458\ \mathrm{m/s}
 \]
 
 Für praktische Amateurfunkrechnungen wird meist gerundet:
@@ -540,7 +540,7 @@ Für praktische Amateurfunkrechnungen wird meist gerundet:
 \[
 c_0
 \approx
-300,000,000\ \mathrm{m/s}
+300\,000\,000\ \mathrm{m/s}
 \]
 
 oder:
@@ -602,7 +602,7 @@ Das ist einer der wichtigsten Zusammenhänge der gesamten Funktechnik.
 Für Funkfrequenzen ist es umständlich, immer mit:
 
 \[
-300,000,000
+300\,000\,000
 \]
 
 zu rechnen.
@@ -1339,7 +1339,7 @@ also:
 \]
 
 1. \(T = \frac{1}{1,000,000} = 1\ \mathrm{\mu s}\)
-2. \(3{,}6\ \mathrm{MHz} = 3,600,000\ \mathrm{Hz}\)
+2. \(3{,}6\ \mathrm{MHz} = 3\,600\,000\ \mathrm{Hz}\)
 3. \(\lambda \approx \frac{300}{30} = 10\ \mathrm{m}\)
 4. \(\lambda \approx \frac{300}{150} = 2\ \mathrm{m}\)
 5. \(f \approx \frac{300}{2} = 150\ \mathrm{MHz}\)
