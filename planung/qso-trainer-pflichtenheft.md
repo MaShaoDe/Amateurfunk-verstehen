@@ -125,6 +125,7 @@ Seitenzahlen beziehen sich auf das Handbuch. Alles in eigenen Worten, das Handbu
 | E10 | Vorarbeiten vor dem Senden: Heizer, Aufwärmzeit 60 Sekunden, Ruhestrom 60 mA, ALC-Abgleich | Kann |
 | E11 | Ablauf der Abstimmung wie im Handbuch (Vorabstimmung mit MOX, Feinabstimmung mit PO, Loading-Richtwerte je Band) | Muss |
 | E12 | MOX-Zeitgrenze (10 Sekunden am Stück) und Überlast als Fehler mit Erklärung | Muss |
+| E13 | Echte Skalen nach Fotos: Zifferblatt (S 1 bis 9 und dB 20, 40, 60, IC 0 bis 0,5 A, ALC-Zone grün ab etwa 0,2), Plate und Preselect mit Bandmarken (Plate: 80, 40, 160, 20, 15, 10, Preselect: 160, 80, 40, 20, 15, 10) und Zahlenskala. PO-Skala **offen** (Handbuch S. 7) | Muss |
 
 ### F. Betriebsarten
 
@@ -146,6 +147,7 @@ Seitenzahlen beziehen sich auf das Handbuch. Alles in eigenen Worten, das Handbu
 | G4 | Hinweis «Beta» und «reine Simulation» auf der Seite | Muss |
 | G5 | Phrasenkatalog als Daten mit mehreren richtigen Varianten je Schritt und variierenden Gegenstationen, siehe `planung/qso-phrasenkatalog.md` | Vorschlag |
 | G6 | Beispiele und Szenarien nur mit Bändern, die für die gewählte Klasse erlaubt sind (HB3 nicht auf 40 m laut Frequenztabelle) | Muss |
+| G7 | 50 Übungsdialoge als Daten mit Markierungen (Band, Betriebsart, Klasse, Typ). Der Trainer zeigt nur Dialoge, die zu den Fähigkeiten des gewählten Geräts passen (FT-101E: 160 bis 10 m SSB, etwa 29 von 50). Namen, Orte und Rufzeichen vorher durch erfundene ersetzen | Vorschlag |
 
 ### H. Technik, Integration, Qualität
 
