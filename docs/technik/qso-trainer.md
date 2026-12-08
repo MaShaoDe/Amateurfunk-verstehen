@@ -20,6 +20,8 @@ Wähle das **Szenario**: «Auf CQ antworten» (Standard) oder «CQ rufen». Bei 
 
 Je weniger Hilfe du einschaltest, desto näher kommst du der Prüfung und dem echten Funkbetrieb. Der Ton (Rauschen und Sprachausgabe deines Browsers) ist optional.
 
+[Vollbild öffnen](qso-vollbild.md){ .md-button .md-button--primary }
+
 <div id="qsotrainer"></div>
 
 ## Sender abstimmen (Übung)
