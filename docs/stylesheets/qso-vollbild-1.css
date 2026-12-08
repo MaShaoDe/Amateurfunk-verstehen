@@ -1,0 +1,82 @@
+/* SPDX-FileCopyrightText: FerienBSD aka Marcel Sauder
+   SPDX-License-Identifier: GPL-3.0-only */
+/* Vollbild-Ansicht des QSO-Trainers. Gilt nur, wenn die Seite das Element .qv-seite enthält. */
+html:has(.qv-seite) { overflow: hidden; }
+html:has(.qv-seite) .md-header,
+html:has(.qv-seite) .md-tabs,
+html:has(.qv-seite) .md-sidebar,
+html:has(.qv-seite) .md-footer,
+html:has(.qv-seite) .autor-fuss,
+html:has(.qv-seite) .md-top,
+html:has(.qv-seite) .md-content__button,
+html:has(.qv-seite) .md-content__inner > h1 { display: none !important; }
+
+.qv-seite {
+  position: fixed; inset: 0; z-index: 10;
+  display: flex; flex-direction: column;
+  background: var(--md-default-bg-color); color: var(--md-default-fg-color);
+}
+.qv-kopf {
+  flex: none; display: flex; align-items: center; gap: .6rem 1.2rem; flex-wrap: wrap;
+  padding: .35rem .8rem; border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  font-size: .8rem;
+}
+.qv-titel small { font-weight: 400; opacity: .75; margin-left: .5rem; }
+.qv-reiter { display: flex; gap: .2rem; margin-left: auto; }
+.qv-reiter-btn {
+  font: inherit; padding: .3rem .9rem; cursor: pointer; background: transparent; color: inherit;
+  border: 1px solid var(--md-default-fg-color--lighter); border-radius: .3rem;
+}
+.qv-reiter-btn[aria-selected="true"] { background: rgba(233, 208, 122, .3); border-color: #E9D07A; font-weight: 700; }
+.qv-reiter-btn:hover { border-color: #E9D07A; }
+.qv-zurueck { white-space: nowrap; }
+
+.qv-feld { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.qv-feld[hidden] { display: none; }
+.qv-feld > div { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#qv-p-abst { overflow: auto; padding: .6rem 1rem; }
+#qv-p-abst > div { flex: none; }
+
+/* Funkverkehr: Gerät fest oben, Konversation scrollt darunter */
+.qso.qv { flex: 1; min-height: 0; display: flex; flex-direction: column; margin: 0; }
+.qv-leiste {
+  position: relative; z-index: 20; flex: none; display: flex; align-items: center; flex-wrap: wrap;
+  gap: .4rem 1.1rem; padding: .35rem .8rem; font-size: .8rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+.qv-leiste label { display: inline-flex; align-items: center; gap: .4rem; }
+.qv-leiste select, .qv-menue-box input[type="text"] {
+  font: inherit; padding: .25rem .5rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: .3rem;
+  background: var(--md-default-bg-color); color: var(--md-default-fg-color);
+}
+.qv-menue { position: relative; }
+.qv-menue-btn {
+  font: inherit; cursor: pointer; padding: .3rem .9rem; color: inherit; background: transparent;
+  border: 1px solid var(--md-default-fg-color--lighter); border-radius: .3rem;
+}
+.qv-menue-btn::after { content: " \25BE"; }
+.qv-menue-btn:hover, .qv-menue-btn[aria-expanded="true"] { border-color: #E9D07A; background: rgba(233, 208, 122, .2); }
+.qv-menue-box[hidden] { display: none; }
+.qv-menue-box {
+  position: absolute; top: calc(100% + .3rem); left: 0; z-index: 30; min-width: 19rem;
+  display: flex; flex-direction: column; gap: .5rem; padding: .8rem .9rem;
+  background: var(--md-default-bg-color); border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: .4rem; box-shadow: 0 6px 20px rgba(0, 0, 0, .3);
+}
+.qv-menue-box label { display: flex; justify-content: space-between; align-items: center; gap: .8rem; }
+.qv-menue-box input[type="text"] { width: 9rem; }
+.qv-trenner { border: 0; border-top: 1px solid var(--md-default-fg-color--lightest); margin: .1rem 0; }
+
+.qv-geraet { flex: none; background: #1b1a16; }
+.qv-geraet .qso-panel { border-radius: 0; box-shadow: none; padding: .2rem 0; }
+.qv-geraet .qso-svg {
+  width: auto; aspect-ratio: 2576 / 1180; margin: 0 auto;
+  height: min(40vh, 44vw);
+}
+.qv-geraet .qso-bedien {
+  margin: 0; padding: .35rem .8rem; background: var(--md-default-bg-color); color: var(--md-default-fg-color);
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+.qv-unten { flex: 1; min-height: 0; overflow-y: auto; padding: .7rem 1rem 1.5rem; }
+.qv-unten .qso-aufgabe { margin-bottom: .6rem; }
+.qv-unten .qso-rx { margin-bottom: .7rem; }

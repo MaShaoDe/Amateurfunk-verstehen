@@ -46,6 +46,7 @@ markdown_extensions:
 extra_css:
   - stylesheets/extra-25.css
   - stylesheets/qso-1.css
+  - stylesheets/qso-vollbild-1.css
 extra_javascript:
   - javascripts/mathjax.js
   - javascripts/print-5.js
@@ -56,6 +57,7 @@ extra_javascript:
   - javascripts/pruefung-8.js
   - javascripts/qso-1.js
   - javascripts/qso-abstimm-1.js
+  - javascripts/qso-vollbild-1.js
   - assets/mathjax/tex-mml-chtml.js
 nav:
   - Start: index.md
@@ -173,5 +175,5 @@ hooks:
   - hooks/umleitungen.py
 
 extra:
-  version: "1.76"
+  version: "1.77"
   generator: false
