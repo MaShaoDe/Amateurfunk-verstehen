@@ -58,7 +58,7 @@ extra_javascript:
   - javascripts/qso-1.js?v=1.84
   - javascripts/qso-abstimm-1.js?v=1.80
   - javascripts/qso-vollbild-1.js?v=1.81
-  - javascripts/qso-dialoge-1.js
+  - javascripts/qso-dialoge-1.js?v=1.85
   - assets/mathjax/tex-mml-chtml.js
 nav:
   - Start: index.md
@@ -176,5 +176,5 @@ hooks:
   - hooks/umleitungen.py
 
 extra:
-  version: "1.84"
+  version: "1.85"
   generator: false
