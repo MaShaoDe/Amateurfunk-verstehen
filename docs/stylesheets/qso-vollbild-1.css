@@ -67,11 +67,17 @@ html:has(.qv-seite) .md-content__inner > h1 { display: none !important; }
 .qv-menue-box input[type="text"] { width: 9rem; }
 .qv-trenner { border: 0; border-top: 1px solid var(--md-default-fg-color--lightest); margin: .1rem 0; }
 
-.qv-geraet { flex: none; background: #1b1a16; }
-.qv-geraet .qso-panel { border-radius: 0; box-shadow: none; padding: .2rem 0; }
+/* Gerät: freigestellt auf dunkler Bühne, saubere Kante, weicher Schatten */
+.qv-geraet {
+  flex: none; padding: 0;
+  background: radial-gradient(ellipse 70% 120% at 50% 0%, #3d3a31 0%, #24221d 55%, #151410 100%);
+}
+.qv-geraet .qso-panel { background: transparent; box-shadow: none; padding: .6rem 0 1rem; border-radius: 0; filter: drop-shadow(0 .5rem .9rem rgba(0, 0, 0, .6)); }
 .qv-geraet .qso-svg {
   width: auto; aspect-ratio: 2576 / 1180; margin: 0 auto;
-  height: min(40vh, 44vw);
+  height: min(39vh, 43vw);
+  /* Zuschnitt: Hintergrundstreifen oben und Anschnitte am Rand weg, Ecken abgerundet */
+  clip-path: inset(1.4% .3% .7% .3% round .9rem);
 }
 .qv-geraet .qso-bedien {
   margin: 0; padding: .35rem .8rem; background: var(--md-default-bg-color); color: var(--md-default-fg-color);
