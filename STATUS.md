@@ -2,6 +2,10 @@
 
 Stand: 4. Dezember 2026, Version 1.61 (auf `main`). Diese Datei ist für Marcel und für neue Chats. Sie wird nicht auf der Website veröffentlicht.
 
+## QSO-Trainer (in Arbeit)
+
+Pflichtenheft: `planung/qso-trainer-pflichtenheft.md` (Entwurf 0.2). Code: PR #4, Branch `qso-trainer` (Beta, offen). Nächster Schritt: PR #4 korrigieren (Hauptskala im rechten Fenster, 160 m), dann Abstimmübung nach Handbuch S. 10. Start-Prompt: `planung/start-prompt-qso-trainer.md`. Merges darf Claude bei Bedarf selbst (Anweisung von Marcel, 8. Dezember 2026).
+
 ## Was das ist
 
 Offenes Lehrwerk von Marcel Sauder aka FerienBSD, CC BY 4.0. Live unter https://www.sauder.ch/HAM-Radio/educ/lizkurs/. Technik: MkDocs 1.6 mit Material, `--strict`, `use_directory_urls: false`, `navigation.instant`.
