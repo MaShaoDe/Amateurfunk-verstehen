@@ -35,7 +35,7 @@ Das Basismodul fragt das Gerätemodul nach Fähigkeiten, nicht nach dem Modell. 
 | I7 | Code unter GPL-3.0-only, Foto und Doku unter CC BY 4.0 | Vorschlag, in PR #4 |
 | I8 | Hauptskala im rechten Fenster als beweglicher Streifen mit Haarlinie, gekoppelt an den Abstimmring (schwarz oben, rot unten = schwarz plus 500, 100 kHz = 82 Bildpunkte). Die Foto-Skala ist überdeckt. Bogenform und Keilmaske des Fensters sind vereinfacht | vorhanden, Beta |
 | I9 | Band 160 m: Skalenanfang 1500 kHz, 1800 bis 2000 kHz liegen bei Position 300 bis 500, rote Zahlen 800 bis 1000. Am Handbuch S. 9 geprüft: rote Zahl plus 1 MHz (160 m) oder plus 3 MHz (80 m) | vorhanden, geprüft |
-| I10 | Der Skalenring dreht 100 kHz pro Umdrehung. Das Handbuch nennt auf Seite 6 aber 16 kHz pro Umdrehung (Widerspruch, am Gerät prüfen) | offen |
+| I10 | Skalenring dreht 100 kHz pro Umdrehung (100 Marken zu 1 kHz, passt zu S. 9: Mantel in 1-kHz-Schritten, 100 Marken). Das Handbuch nennt auf S. 6 aber 16 kHz pro Umdrehung. Widerspruch im Handbuch, Annahme 100 kHz bleibt (Vorschlag), am Gerät prüfen | offen |
 
 ## 3a. Erkenntnisse aus dem Handbuch (zusammengefasst, nicht kopiert)
 
