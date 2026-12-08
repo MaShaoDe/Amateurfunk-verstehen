@@ -7,26 +7,24 @@
 (function () {
   "use strict";
   var NS = "http://www.w3.org/2000/svg";
-  /* Knopfwinkel nach Foto (Grad, 0 = oben, im Uhrzeigersinn). Plate und Preselect: Bandmarken, Loading: Skalenzahlen.
-     Werte aus dem Foto geschätzt (Anhang A des Pflichtenhefts). */
-  var PRE = { amin: -125, amax: 115 }, PLATE = { amin: -55, amax: 85 };
-  var LOAD_V = [0, 2, 4, 6, 8, 10], LOAD_A = [-91, -75, -51, -26, 9, 47];
+  /* Knopfwinkel aus den Nahaufnahmen vom 8. Dezember 2026 gemessen (Grad, 0 = oben, im Uhrzeigersinn, Genauigkeit etwa 3 Grad).
+     Alle Skalen laufen linear über die aufgedruckten Zahlen 0 bis 10:
+     Preselect 0 bei 164 Grad (= -196) bis 10 bei 135 Grad, Plate -85 bis 83, Loading -90 bis 90, Carrier -150 bis 150. */
+  var PRE = { amin: -196, amax: 135 }, PLATE = { amin: -85, amax: 83 }, LOAD = { amin: -90, amax: 90 }, CAR = { amin: -150, amax: 150 };
   function linA(k, v) { return k.amin + v * (k.amax - k.amin) / 10; }
   function linV(k, a) { return (a - k.amin) * 10 / (k.amax - k.amin); }
-  function pwA(v) { v = Math.max(0, Math.min(10, v)); var i = Math.min(4, Math.floor(v / 2)); return LOAD_A[i] + (v - LOAD_V[i]) / 2 * (LOAD_A[i + 1] - LOAD_A[i]); }
-  function pwV(a) { a = Math.max(LOAD_A[0], Math.min(LOAD_A[5], a)); var i = 0; while (i < 4 && a > LOAD_A[i + 1]) i++; return LOAD_V[i] + (a - LOAD_A[i]) / (LOAD_A[i + 1] - LOAD_A[i]) * 2; }
-  /* Optimalstellung je Band: Winkel von Preselect (Pa) und Plate (Da) an der Bandmarke, Loading (Richtwert Handbuch S. 10) als Skalenzahl.
+  /* Optimalstellung je Band: Winkel von Preselect (Pa) und Plate (Da) in der Mitte des Bandbogens, Loading (Richtwert Handbuch S. 10) als Skalenzahl.
      10A bis 10D liegen innerhalb der Marke 10 (Annahme, vereinfacht). */
   var BAENDER = [
-    { n: "160 m", Pa: -123, Da: -6, L: 5 },
-    { n: "80 m", Pa: -45, Da: -50, L: 5 },
-    { n: "40 m", Pa: -1, Da: -23.5, L: 5.5 },
-    { n: "20 m", Pa: 30, Da: 28, L: 3.5 },
-    { n: "15 m", Pa: 69, Da: 54, L: 3 },
-    { n: "10 m (10A)", Pa: 101, Da: 73, L: 4 },
-    { n: "10 m (10B)", Pa: 105, Da: 77, L: 4 },
-    { n: "10 m (10C)", Pa: 110, Da: 81, L: 4 },
-    { n: "10 m (10D)", Pa: 115, Da: 85, L: 4 }
+    { n: "160 m", Pa: -158, Da: 22, L: 5 },
+    { n: "80 m", Pa: -78, Da: -43, L: 5 },
+    { n: "40 m", Pa: 5, Da: -1, L: 5.5 },
+    { n: "20 m", Pa: 54, Da: 47, L: 3.5 },
+    { n: "15 m", Pa: 93, Da: 61, L: 3 },
+    { n: "10 m (10A)", Pa: 105, Da: 70, L: 4 },
+    { n: "10 m (10B)", Pa: 114, Da: 73, L: 4 },
+    { n: "10 m (10C)", Pa: 122, Da: 76, L: 4 },
+    { n: "10 m (10D)", Pa: 131, Da: 79, L: 4 }
   ];
   BAENDER.forEach(function (b) { b.P = linV(PRE, b.Pa); b.D = linV(PLATE, b.Da); });
   var RUHE = 60, IC_MAX = 330, MOX_MAX = 10, UEBERLAST_S = 1.5;
@@ -48,7 +46,7 @@
     var S = { band: 2, pre: 5, plate: 5, load: 5, carrier: 0, mox: false, meter: "IC", moxT: 0, ueberT: 0, fehler: [], ok: {}, offP: 0, offD: 0, zeiger: 0 };
 
     function neu() {
-      S.offP = (Math.random() - 0.5) * 0.68; S.offD = (Math.random() - 0.5) * 1.16;
+      S.offP = (Math.random() - 0.5) * 0.48; S.offD = (Math.random() - 0.5) * 0.96;
       S.mox = false; S.moxT = 0; S.ueberT = 0; S.fehler = []; S.ok = {};
     }
     neu();
@@ -57,7 +55,7 @@
     /* Modell: Ansteuerung durch Preselect, Plate-Dip, Loading-Maximum */
     function modell() {
       var o = opt(), c = S.carrier / 10;
-      var drive = g(S.pre - o.P, 1.46), dip = g(S.plate - o.D, 1.74), lf = g(S.load - o.L, 1.6);
+      var drive = g(S.pre - o.P, 1.06), dip = g(S.plate - o.D, 1.43), lf = g(S.load - o.L, 1.6);
       var po = S.mox ? 100 * c * drive * (0.15 + 0.85 * dip) * (0.3 + 0.7 * lf) : 0;
       var ic = S.mox ? RUHE + c * drive * 320 * (1 - 0.6 * dip * (0.5 + 0.5 * lf)) : 0;
       var s = 1 + 6 * drive;
@@ -136,11 +134,10 @@
 
     /* Drehknöpfe. Zustand 0 bis 10, Winkel je nach Knopf (Foto). Carrier: 0 bis 10 bei -135 bis +135 Grad.
        Plate und Preselect tragen Bandmarken, Loading die Skalenzahlen. */
-    var CAR = { amin: -135, amax: 135 };
     function knopf(cx, cy, r, text, key, sp) {
       var gk = el("g", { tabindex: 0, role: "slider", "aria-label": text, "aria-valuemin": 0, "aria-valuemax": 10, "class": "qa-knopf" }, svg);
-      var angOf = sp.pw ? pwA : function (v) { return linA(sp, v); };
-      var valOf = sp.pw ? pwV : function (a) { return linV(sp, a); };
+      var angOf = function (v) { return linA(sp, v); };
+      var valOf = function (a) { return linV(sp, a); };
       var amin = angOf(0), amax = angOf(10);
       var FKL = "#d8d2b4";
       function pt(rr, a) { var w = a * Math.PI / 180; return [cx + Math.sin(w) * rr, cy - Math.cos(w) * rr]; }
@@ -148,12 +145,13 @@
       function strich(r1, r2, a, br) { var p1 = pt(r1, a), p2 = pt(r2, a); el("line", { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], stroke: FKL, "stroke-width": br || 2 }, gk); }
       function arc(rr, a1, a2, br) { var p1 = pt(rr, a1), p2 = pt(rr, a2); el("path", { d: "M" + p1[0] + "," + p1[1] + " A" + rr + "," + rr + " 0 " + ((a2 - a1) > 180 ? 1 : 0) + " 1 " + p2[0] + "," + p2[1], fill: "none", stroke: FKL, "stroke-width": br }, gk); }
       if (sp.marks) {
-        arc(r + 9, amin, amax, 1.5);
-        sp.marks.forEach(function (m) { strich(r + 6, r + 14, m.a, 3); t(r + 25 + (m.dr || 0), m.a, m.t, 11); });
-      } else if (sp.pw) {
-        for (var i = 0; i <= 10; i++) { var a = angOf(i); strich(r + 6, r + (i % 2 ? 11 : 14), a, i % 2 ? 1.5 : 2); if (i % 2 === 0) t(r + 25, a, i, 11); }
+        /* Bandbögen und Zahlen 0 bis 10 nach Foto, Bandbeschriftung aussen */
+        (sp.bogen || []).forEach(function (bg) { arc(r + 7, bg[0], bg[1], bg[2] || 3); });
+        (sp.bloecke || []).forEach(function (a3) { arc(r + 7, a3 - 2, a3 + 2, 5); });
+        for (var z = 0; z <= 10; z++) { var az = angOf(z); t(r + 17, az, z, 8); }
+        sp.marks.forEach(function (m) { t(r + 30, m.a, m.t, 11); });
       } else {
-        for (var j = 0; j <= 10; j++) { var a2 = angOf(j); strich(r + 6, r + 14, a2, 2); t(r + 25, a2, j, 11); }
+        for (var j = 0; j <= 10; j++) { var a2 = angOf(j); strich(r + 6, r + (j % 2 ? 10 : 14), a2, j % 2 ? 1.5 : 2); if (j % 2 === 0) t(r + 25, a2, j, 11); }
       }
       el("circle", { cx: cx, cy: cy, r: r, fill: "#101010", stroke: "#555", "stroke-width": 3 }, gk);
       el("circle", { cx: cx, cy: cy, r: r - 12, fill: "#b8b8b4", stroke: "#777", "stroke-width": 2 }, gk);
@@ -166,8 +164,10 @@
         var rc = svg.getBoundingClientRect(), sx = W / rc.width;
         var dx = (e.clientX - rc.left) * sx - cx, dy = (e.clientY - rc.top) * sx - cy;
         var a = Math.atan2(dx, -dy) * 180 / Math.PI;
-        if (a > amax) a = (a - amax) < (amin + 360 - a) ? amax : amin;
-        if (a < amin) a = (amin - a) < (a + 360 - amax) ? amin : amax;
+        var luecke = 360 - (amax - amin);
+        if (a > amax + luecke / 2) a -= 360;
+        if (a < amin - luecke / 2) a += 360;
+        a = Math.max(amin, Math.min(amax, a));
         setze(valOf(a));
       }
       gk.addEventListener("pointerdown", function (e) { drag = true; gk.setPointerCapture(e.pointerId); gk.focus(); ausEreignis(e); e.preventDefault(); });
@@ -182,11 +182,13 @@
       });
       return function () { ind.setAttribute("transform", "rotate(" + angOf(S[key]) + " " + cx + " " + cy + ")"); gk.setAttribute("aria-valuenow", zahl(S[key], 1)); };
     }
-    var PMARKEN = [{ t: "160", a: -123 }, { t: "80", a: -45 }, { t: "40", a: -1 }, { t: "20", a: 30 }, { t: "15", a: 69 }, { t: "10", a: 110 }];
-    var DMARKEN = [{ t: "80", a: -50 }, { t: "40", a: -23.5, dr: 11 }, { t: "160", a: -6 }, { t: "20", a: 28 }, { t: "15", a: 54 }, { t: "10", a: 79 }];
-    var uPre = knopf(365, 85, 30, "PRESELECT", "pre", { amin: PRE.amin, amax: PRE.amax, marks: PMARKEN });
-    var uPlate = knopf(505, 85, 30, "PLATE", "plate", { amin: PLATE.amin, amax: PLATE.amax, marks: DMARKEN });
-    var uLoad = knopf(620, 195, 30, "LOADING", "load", { pw: true });
+    var PMARKEN = [{ t: "160", a: -158 }, { t: "80", a: -78 }, { t: "40", a: 5 }, { t: "20", a: 54 }, { t: "15", a: 93 }, { t: "10", a: 118 }];
+    var PBOGEN = [[-192, -125], [-125, -30], [-28, 37], [39, 70], [87, 99], [101, 135]];
+    var DMARKEN = [{ t: "80", a: -43 }, { t: "40", a: -1 }, { t: "160", a: 22 }, { t: "20", a: 47 }, { t: "15", a: 61 }, { t: "10", a: 76 }];
+    var DBOGEN = [[-66, -20], [-15, 13], [17, 36]];
+    var uPre = knopf(365, 90, 30, "PRESELECT", "pre", { amin: PRE.amin, amax: PRE.amax, marks: PMARKEN, bogen: PBOGEN });
+    var uPlate = knopf(505, 90, 30, "PLATE", "plate", { amin: PLATE.amin, amax: PLATE.amax, marks: DMARKEN, bogen: DBOGEN, bloecke: [47, 61, 74] });
+    var uLoad = knopf(620, 195, 30, "LOADING", "load", LOAD);
     var uCar = knopf(455, 240, 30, "CARRIER", "carrier", CAR);
 
     /* Schalter METER und MOX */
@@ -211,8 +213,8 @@
     function schritte() {
       var o = opt(), m = modell(), b = BAENDER[S.band];
       /* Merken, wann ein Schritt erreicht wurde */
-      if (!S.mox && Math.abs(S.pre - o.P) <= 0.55) S.ok.rx = true;
-      if (S.mox && m.ic > RUHE + 2 && m.ic <= 100 && Math.abs(S.plate - o.D) <= 0.95 && Math.abs(S.pre - o.P) <= 0.65) S.ok.vor = true;
+      if (!S.mox && Math.abs(S.pre - o.P) <= 0.41) S.ok.rx = true;
+      if (S.mox && m.ic > RUHE + 2 && m.ic <= 100 && Math.abs(S.plate - o.D) <= 0.8 && Math.abs(S.pre - o.P) <= 0.48) S.ok.vor = true;
       if (S.mox && S.meter === "PO" && S.carrier >= 9.5 && m.po >= 95) S.ok.fein = true;
       var zu = S.ok.fein && S.carrier <= 0.3 && !S.mox && S.meter === "IC";
       var t = [

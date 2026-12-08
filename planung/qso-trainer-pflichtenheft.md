@@ -233,3 +233,15 @@ Koordinaten gelten für das zugeschnittene Foto (2576 mal 1180 Punkte, Zuschnitt
 
 Retusche (Foto vom 8. Dezember 2026, Original 2576 mal 1450): S-Meter-Zeiger, Zeigerlappen von Band und Betriebsart sind im Repo-Bild entfernt. Entfernt, aber noch nicht im Repo-Bild: Keile von Plate und Preselect, Lasche von Loading, Zeiger im rechten Fenster. Beim rechten Fenster bleiben nach dem Entfernen Artefakte (Ziffer 0 beschädigt), besser Fenster neu zeichnen.
 
+### Nachmessung an Nahaufnahmen (8. Dezember 2026, Version 1.80)
+
+Gemessen an den Nahaufnahmen (Genauigkeit etwa 3 Grad). Sie ersetzen die Schätzwerte der Tabelle oben für Preselect, Plate, Loading und Carrier in der Abstimmübung. Alle Skalen laufen linear über die aufgedruckten Zahlen 0 bis 10.
+
+| Knopf | Zahl 0 | Zahl 10 | Bandmitten (Winkel) |
+|---|---|---|---|
+| Preselect | 164 (= -196) | 135 | 160: -158, 80: -78, 40: 5, 20: 54, 15: 93, 10: 118 (Bogen 101 bis 135) |
+| Plate | -85 | 83 | 80: -43, 40: -1, 160: 22, 20: 47, 15: 61, 10: 74 |
+| Loading | -90 | 90 | Richtwerte aus dem Handbuch als Skalenzahl |
+| Carrier (Mic Gain) | -150 | 150 | - |
+
+Abweichung gegenüber der ersten Schätzung: Die Preselect-Skala läuft über etwa 330 Grad (nicht 240), Loading und Carrier sind gleichmässig geteilt. Die Lage von 10A bis 10D innerhalb der Marke 10 bleibt eine Annahme.
