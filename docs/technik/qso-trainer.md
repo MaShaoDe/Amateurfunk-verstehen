@@ -20,6 +20,12 @@ Je weniger Hilfe du einschaltest, desto näher kommst du der Prüfung und dem ec
 
 <div id="qsotrainer"></div>
 
+## Sender abstimmen (Übung)
+
+Ein Röhrensender wie der FT-101E muss nach jedem Bandwechsel abgestimmt werden: **Preselect**, **Plate** und **Loading**. Die Übung folgt dem Ablauf aus dem Handbuch (eigene Worte, vereinfachtes Modell). Die Optimalstellungen der Bänder sind Beispielwerte. Aufpassen: MOX höchstens 10 Sekunden am Stück und IC nicht über 330 mA.
+
+<div id="qsoabstimm"></div>
+
 !!! info "Hinweise zur Simulation"
     - Die Sendebereiche für HB3 und HB9 stammen aus der [Frequenztabelle](uebungsblatt-frequenztabelle.md). Die Lage der Stationen im Band ist eine Annahme und folgt nicht dem offiziellen Bandplan.
     - Rapport: Die erste Ziffer ist die Lesbarkeit, die zweite der S-Wert, den dein S-Meter anzeigt.
