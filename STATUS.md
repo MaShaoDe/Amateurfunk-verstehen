@@ -1,12 +1,12 @@
 # Status: Amateurfunk verstehen. Lernen für HB3 und HB9 (Schweiz)
 
-Stand: 8. Dezember 2026, Version 1.76 (auf `main`). Diese Datei ist für Marcel und für neue Chats. Sie wird nicht auf der Website veröffentlicht.
+Stand: 8. Dezember 2026, Version 1.81 (auf `main`). Diese Datei ist für Marcel und für neue Chats. Sie wird nicht auf der Website veröffentlicht.
 
 ## QSO-Trainer (Beta, live seit 8. Dezember 2026)
 
-Live: `technik/qso-trainer.html`. Enthalten: FT-101E mit Hauptskala, Szenarien «Auf CQ antworten» und «CQ rufen», Abstimmübung (Handbuch S. 10), HB3 nur auf zugelassenen Bändern. Pflichtenheft: `planung/qso-trainer-pflichtenheft.md`. Phrasen: `planung/qso-phrasenkatalog.md` (Entwurf). Doku-PRs #6 (Digital Display) und #9 (Phrasenkatalog) sind offen.
+Live: `technik/qso-trainer.html` und Vollbild `technik/qso-vollbild.html` (Reiter Funkverkehr, Abstimmübung, Übungsdialoge). Enthalten: FT-101E mit Hauptskala, Szenarien «Auf CQ antworten» und «CQ rufen», Abstimmübung (Handbuch S. 10) mit echten Skalen (an Nahaufnahmen nachgemessen), 50 Übungsdialoge mit Filter nach Gerät, Klasse, Typ und Band (FT-101E: 29 von 50, Daten `docs/assets/data/qso-dialoge.json`), HB3 nur auf zugelassenen Bändern. Pflichtenheft: `planung/qso-trainer-pflichtenheft.md`. Phrasen: `planung/qso-phrasenkatalog.md` (Entwurf). Doku-PRs #6 (Digital Display) und #9 (Phrasenkatalog) sind offen.
 
-Nächste Schritte (Vorschlag, je ein PR, erst nach Okay von Marcel): 1) Vollbild-Ansicht: erledigt, PR #13 gemergt (Version 1.77, Deploy läuft). 2) Echte Skalen: Zifferblatt (S, dB, IC 0 bis 0,5 A, ALC grün), Plate und Preselect mit Bandmarken (Fotos im Projekt), PO-Skala offen (Handbuch S. 7). 3) 50 Übungsdialoge (Datei im Projekt) bereinigen und mit Fähigkeitsfilter nutzen (FT-101E etwa 29 von 50). 4) Sprachausgabe verbessern. Zuerst Rechner, Handy zurückgestellt. Start-Prompt: `planung/start-prompt-qso-trainer.md`. Merges: nur Marcel, ausser er erlaubt es ausdrücklich im jeweiligen Chat (so am 8. Dezember 2026 im QSO-Trainer-Chat).
+Erledigt am 8. Dezember 2026: Vollbild (PR #13), echte Skalen (#15), Nachmessung der Winkel (#17), Übungsdialoge (#18). Nächster Schritt (Vorschlag, ein PR, erst nach Okay von Marcel): Sprachausgabe verbessern. Weitere Ideen (offen): PO-Skala (Handbuch S. 7), vollständig freigestelltes Gerätebild (braucht neues Foto mit ganzem Gehäuse, alle Koordinaten müssten neu vermessen werden), Gerätedatei herauslösen (Pflichtenheft B4). Zuerst Rechner, Handy zurückgestellt. Start-Prompt: `planung/start-prompt-qso-trainer.md`. Merges: nur Marcel, ausser er erlaubt es ausdrücklich im jeweiligen Chat (so am 8. Dezember 2026 im QSO-Trainer-Chat).
 
 ## Was das ist
 
