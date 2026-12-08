@@ -144,6 +144,8 @@ Seitenzahlen beziehen sich auf das Handbuch. Alles in eigenen Worten, das Handbu
 | G2 | Lage der Stationen im Band nach offiziellem Bandplan. Quelle **offen** | offen |
 | G3 | Abläufe und Formulierungen auf das Lehrwerk abstimmen (Buchstabieralphabet, Rapport, Schluss) | Muss |
 | G4 | Hinweis «Beta» und «reine Simulation» auf der Seite | Muss |
+| G5 | Phrasenkatalog als Daten mit mehreren richtigen Varianten je Schritt und variierenden Gegenstationen, siehe `planung/qso-phrasenkatalog.md` | Vorschlag |
+| G6 | Beispiele und Szenarien nur mit Bändern, die für die gewählte Klasse erlaubt sind (HB3 nicht auf 40 m laut Frequenztabelle) | Muss |
 
 ### H. Technik, Integration, Qualität
 
