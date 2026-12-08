@@ -57,7 +57,7 @@ Seitenzahlen beziehen sich auf das Handbuch. Alles in eigenen Worten, das Handbu
 
 | Nr. | Anforderung | Prio |
 |---|---|---|
-| A1 | Szenario «CQ rufen»: freie Frequenz suchen, Frage «Ist die Frequenz frei?», CQ-Ruf, Antwort der Gegenstation, QSO | Muss |
+| A1 | Szenario «CQ rufen»: freie Frequenz suchen, Frage «Ist die Frequenz frei?», CQ-Ruf, Antwort der Gegenstation, QSO | Muss, vorhanden (Beta, PR 8) |
 | A2 | Szenario «Sender abstimmen» (siehe E) | Muss |
 | A3 | Weitere Szenarien als Daten: SOTA und POTA, Contest, DX mit Split, Relais und Simplex | Kann |
 | A4 | Auswertung mit Punkten, Fehlerliste und Erklärung zu jedem Fehler | Soll |

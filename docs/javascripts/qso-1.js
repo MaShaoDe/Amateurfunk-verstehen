@@ -107,7 +107,8 @@
   function rsAusS(s) { return "5" + Math.max(1, Math.min(9, Math.round(s))); }
 
   /* ---------- Aufgaben ---------- */
-  function neueAufgabe(klasse, hinweis) {
+  function neueAufgabe(klasse, hinweis, typ) {
+    if (typ === "cq") return neueCqAufgabe(klasse, hinweis);
     var erlaubt = BAENDER.filter(function (b) {
       if (!b.lo) return false;
       return klasse === "HB3" ? sendeBereichOk("HB3", b.lo) : true;
@@ -131,7 +132,27 @@
       schritt: "suche", fehler: 0, versuche: 0, verlauf: [], start: new Date() };
   }
 
+  /* Szenario «CQ rufen»: ein paar Gespräche belegen das Band, eine Station antwortet erst, wenn du auf freier Frequenz CQ rufst */
+  function neueCqAufgabe(klasse, hinweis) {
+    var erlaubt = BAENDER.filter(function (b) { return b.lo && (klasse === "HB3" ? sendeBereichOk("HB3", b.lo) : true); });
+    var band = pick(erlaubt), alle = mischen(STATIONEN.slice()), st = alle[0], decoys = [];
+    for (var i = 0; i < 3; i++) {
+      var df, versuche = 0;
+      do { df = Math.round((band.lo + Math.random() * (band.hi - band.lo)) * 10) / 10; versuche++; }
+      while (decoys.some(function (d) { return Math.abs(d.f - df) < 12; }) && versuche < 60);
+      decoys.push({ f: df, s: 3 + rnd(6), a: alle[1 + (2 * i) % 8].call, b: alle[2 + (2 * i) % 8].call });
+    }
+    return { typ: "cq", klasse: klasse, band: band, station: { call: st.call, name: st.name, qth: st.qth, f: null, s: 3 + rnd(7), rstMein: "5" + (5 + rnd(5)) },
+      decoys: decoys, fenster: [band.lo, band.hi], hinweis: hinweis, aktiv: false, freiF: null,
+      schritt: "frei", fehler: 0, versuche: 0, verlauf: [], start: new Date(), rxText: "" };
+  }
+
   function aufgabenText(t) {
+    if (t.typ === "cq") {
+      var z = "Du willst auf dem " + t.band.name + "-Band CQ rufen (SSB). Suche eine freie Frequenz, frage nach, ob sie frei ist, rufe CQ und führe das QSO mit der Station, die antwortet.";
+      if (t.hinweis) z += " Im Band " + t.fenster[0] + " bis " + t.fenster[1] + " kHz sind schon Gespräche im Gang.";
+      return z;
+    }
     var s = "Auf dem " + t.band.name + "-Band ruft eine Station CQ (SSB). Stelle Bandschalter, Betriebsart und Abstimmung ein, finde sie und führe das QSO.";
     if (t.hinweis) s += " Suchbereich: " + t.fenster[0] + " bis " + t.fenster[1] + " kHz.";
     return s;
@@ -147,18 +168,20 @@
 
     /* Zustand */
     var S = {
+      szen: "antworten",
       band: 0, modus: 0,            /* Index: A (80 m), LSB, wie im Foto */
       dial: 120.0,                  /* kHz ab Bandanfang, 0 bis 500 */
       lautstaerke: 0.5, ton: false, hilfe: true, hinweis: true,
-      klasse: "HB9", call: "HB9XYZ", name: "Peter", qth: "Zürich",
+      klasse: "HB9", klasseWahl: "HB9", call: "HB9XYZ", name: "Peter", qth: "Zürich",
       zeiger: 0, zeigerZiel: 0, task: null
     };
 
     root.innerHTML =
       '<div class="qso">' +
       '<div class="qso-opts">' +
-      '<label>Klasse <select id="qso-klasse"><option value="HB9">HB9</option><option value="HB3">HB3</option></select></label>' +
+      '<label>Klasse <select id="qso-klasse"><option value="HB9">HB9</option><option value="HB3">HB3</option></select> <span id="qso-klasse-hinweis" class="qso-klasse-hinweis"></span></label>' +
       '<label>Dein Rufzeichen <input id="qso-call" type="text" value="HB9XYZ" maxlength="8" autocomplete="off" spellcheck="false"></label>' +
+      '<label>Szenario <select id="qso-szen"><option value="antworten">Auf CQ antworten</option><option value="cq">CQ rufen</option></select></label>' +
       '<label>Name <input id="qso-name" type="text" value="Peter" maxlength="20" autocomplete="off"></label>' +
       '<label>QTH <input id="qso-qth" type="text" value="Zürich" maxlength="24" autocomplete="off"></label>' +
       '</div>' +
@@ -319,10 +342,21 @@
     function stimme(d) { S.dial = Math.max(0, Math.min(500, Math.round((S.dial + d) * 10) / 10)); zeichne(); }
     function wechsel() { zeichne(); }
 
+    /* HB3 ist nur wählbar, wenn das eingestellte Band für HB3 zugelassen ist (Sendebereiche aus der Frequenztabelle), sonst gilt HB9 */
+    function bandHb3(b) { return b.base !== null && TX.HB3.some(function (r) { return r[1] >= b.base && r[0] <= b.base + 500; }); }
+    function klasseAnpassen() {
+      var b = BAENDER[S.band], ok = bandHb3(b), sel = $("qso-klasse"), hn = $("qso-klasse-hinweis");
+      sel.querySelector('option[value="HB3"]').disabled = !ok;
+      S.klasse = (S.klasseWahl === "HB3" && ok) ? "HB3" : "HB9";
+      sel.value = S.klasse;
+      hn.textContent = (S.klasseWahl === "HB3" && !ok) ? (b.base === null ? "Diese Stellung ist kein Band" : b.name + " ist für HB3 nicht zugelassen") + ", es gilt HB9." : (!ok ? "HB3 ist auf " + (b.base === null ? "dieser Stellung" : b.name) + " nicht zugelassen." : "");
+    }
+
     function frequenz() { var b = BAENDER[S.band]; return b.base === null ? null : b.base + S.dial; }
 
     function zeichne() {
       var b = BAENDER[S.band];
+      klasseAnpassen();
       hBand.style.transform = "rotate(" + b.ang + "deg)";
       hModus.style.transform = "rotate(" + MODEN[S.modus].ang + "deg)";
       ringDreh.setAttribute("transform", "rotate(" + (-(S.dial % 100) * 3.6) + ")");
@@ -349,7 +383,7 @@
     function empfang(now) {
       var f = frequenz(), t = S.task, res = { s: 0.6 + 0.35 * Math.random(), quelle: null, d: 99 };
       if (f === null || !t) return res;
-      var quellen = [{ f: t.station.f, s: t.station.s, typ: "ziel" }];
+      var quellen = (t.typ === "cq" && !t.aktiv) ? [] : [{ f: t.station.f, s: t.station.s, typ: "ziel" }];
       t.decoys.forEach(function (d) { quellen.push({ f: d.f, s: d.s, typ: "decoy", ref: d }); });
       quellen.forEach(function (q) {
         var d = Math.abs(f - q.f);
@@ -435,9 +469,9 @@
     function verlauf(wer, text) { S.task.verlauf.push({ wer: wer, text: text }); if (wer === "gegen") S.task.rxText = text; }
 
     function startAufgabe() {
-      S.task = neueAufgabe(S.klasse, S.hinweis);
+      S.task = neueAufgabe(S.klasse, S.hinweis, S.szen);
       var t = S.task, st = t.station;
-      t.rxText = "CQ CQ CQ, hier ist " + wort(st.call) + ", " + wort(st.call) + ", ruft CQ und hört. Kommen.";
+      if (t.typ !== "cq") t.rxText = "CQ CQ CQ, hier ist " + wort(st.call) + ", " + wort(st.call) + ", ruft CQ und hört. Kommen.";
       $("qso-aufgabe").textContent = aufgabenText(t);
       dialogZeichnen();
       logZeichnen();
@@ -449,7 +483,7 @@
       if (!sendeBereichOk(S.klasse, f)) return { ok: false, text: "Mit der Klasse " + S.klasse + " darfst du auf " + kHz(f) + " kHz nicht senden. Wähle ein Band, das deine Klasse benutzen darf (siehe Frequenztabelle).", zaehlt: true };
       var m = MODEN[S.modus].id;
       if (m !== seitenband(f)) return { ok: false, text: "Betriebsart " + m + ": Die Gegenstation versteht dich nicht. Unterhalb von 10 MHz wird LSB benutzt, darüber USB.", zaehlt: false };
-      if (Math.abs(f - t.station.f) > 0.5) return { ok: false, text: "Du sendest auf " + kHz(f) + " kHz, die Gegenstation hört dich nicht. Stimme auf die Frequenz der Station ab (höchstens 0,5 kHz daneben).", zaehlt: false };
+      if (t.station.f !== null && Math.abs(f - t.station.f) > 0.5) return { ok: false, text: "Du sendest auf " + kHz(f) + " kHz, die Gegenstation hört dich nicht. Stimme auf die Frequenz der Station ab (höchstens 0,5 kHz daneben).", zaehlt: false };
       return { ok: true };
     }
 
@@ -464,16 +498,85 @@
       h += '</div><div id="qso-meld" class="qso-meld"></div><div id="qso-schritt" class="qso-schritt"></div>';
       d.innerHTML = h;
       var box = d.querySelector("#qso-schritt");
-      if (t.schritt === "suche" || t.schritt === "ruf1") schrittRuf(box);
+      if (t.schritt === "frei") schrittWahl(box, "Du hast eine Frequenz eingestellt und eine Weile zugehört. Was sendest du als Erstes?", optionenFrei(), freiGefragt);
+      else if (t.schritt === "cqruf") schrittWahl(box, "Auf der Frequenz kam keine Antwort. Wie rufst du CQ?", optionenCq(), cqGerufen);
+      else if (t.schritt === "rufz") schrittRufz(box);
+      else if (t.schritt === "suche" || t.schritt === "ruf1") schrittRuf(box);
       else if (t.schritt === "antwort1") schrittWahl(box, "Was sendest du als Antwort auf den CQ-Ruf?", optionenAntwort1(), function () { t.schritt = "log"; verlauf("gegen", gegenAntwort1()); dialogZeichnen(); });
       else if (t.schritt === "log") schrittLog(box);
-      else if (t.schritt === "antwort2") schrittWahl(box, "Was sendest du jetzt? Lies den S-Wert am Messinstrument für deinen Rapport.", optionenAntwort2(), function () { t.schritt = "schluss"; verlauf("gegen", gegenAntwort2()); dialogZeichnen(); });
+      else if (t.schritt === "antwort2") schrittWahl(box, "Was sendest du jetzt? Lies den S-Wert am Messinstrument für deinen Rapport.", optionenAntwort2(), function () { if (t.typ === "cq") { t.schritt = "log"; verlauf("gegen", gegenAntwortCq()); } else { t.schritt = "schluss"; verlauf("gegen", gegenAntwort2()); } dialogZeichnen(); });
       else if (t.schritt === "schluss") schrittWahl(box, "Die Gegenstation will beenden. Was sendest du zum Schluss?", optionenSchluss(), function () { t.schritt = "fertig"; t.ende = new Date(); dialogZeichnen(); logZeichnen(); });
       else if (t.schritt === "fertig") {
         var ok = t.fehler === 0;
         box.innerHTML = '<div class="qso-fertig"><strong>QSO beendet.</strong> ' + (ok ? "Fehlerfrei, gut gemacht." : t.fehler + " Fehler. Versuche es mit einer neuen Aufgabe nochmals.") +
           (t.versuche ? " Sendeversuche ohne Verbindung: " + t.versuche + "." : "") + '</div>';
       }
+    }
+
+    /* ----- Szenario «CQ rufen» ----- */
+    function optionenFrei() {
+      var m = meine();
+      return mischen([
+        { ok: true, text: "QRL? Ist die Frequenz frei? Hier ist " + m + "." },
+        { ok: false, text: "CQ CQ CQ, hier ist " + m + ", ruft CQ. Kommen.", warum: "Zuerst fragst du, ob die Frequenz frei ist. Sonst störst du vielleicht ein laufendes QSO, das du nicht hörst." },
+        { ok: false, text: "QRZ? Hier ist " + m + ". Kommen.", warum: "QRZ? fragt, wer dich gerufen hat. Du willst aber wissen, ob die Frequenz frei ist (QRL?)." },
+        { ok: false, text: "QRL? Ist die Frequenz frei? Kommen.", warum: "Dein Rufzeichen fehlt. Auch die Frage nach der Frequenz sendest du mit deinem Rufzeichen." }
+      ]);
+    }
+    function freiGefragt() {
+      var t = S.task, f = frequenz(), belegt = null;
+      t.decoys.forEach(function (d) { if (Math.abs(f - d.f) <= 3) belegt = d; });
+      if (belegt) {
+        verlauf("gegen", "Besetzt. Hier ist " + wort(belegt.a) + ", die Frequenz ist in Gebrauch.");
+      } else {
+        t.freiF = f;
+        verlauf("info", "Keine Antwort auf " + kHz(f) + " kHz. Die Frequenz scheint frei zu sein.");
+        t.schritt = "cqruf";
+      }
+      dialogZeichnen();
+      if (belegt) meldung("Die Frequenz ist besetzt. Suche eine andere Stelle im Band, höre zu und frage erneut.", "qso-bad");
+    }
+    function optionenCq() {
+      var m = meine();
+      return mischen([
+        { ok: true, text: "CQ CQ CQ, hier ist " + m + ", " + m + ", ruft CQ und hört. Kommen." },
+        { ok: false, text: "CQ CQ CQ, ruft CQ und hört. Kommen.", warum: "Dein Rufzeichen fehlt. Ein CQ-Ruf ohne Rufzeichen ist unzulässig und nutzlos." },
+        { ok: false, text: "QRZ? Hier ist " + m + ". Kommen.", warum: "QRZ? ist keine Einladung zum Gespräch. Mit CQ lädst du alle Stationen zum Antworten ein." },
+        { ok: false, text: "CQ CQ CQ, hier ist " + m + ". Ende.", warum: "«Ende» heisst, du hörst nicht mehr zu. Beim CQ-Ruf schliesst du mit «Kommen» oder «und hört»." }
+      ]);
+    }
+    function cqGerufen() {
+      var t = S.task, f = frequenz(), m = meine(), st = t.station;
+      if (t.freiF === null || Math.abs(f - t.freiF) > 0.5) {
+        t.fehler++; t.verlauf.pop(); t.schritt = "frei"; t.freiF = null;
+        dialogZeichnen();
+        meldung("Du hast die Frequenz gewechselt, nachdem du gefragt hast. Auf der neuen Frequenz musst du wieder fragen, ob sie frei ist.", "qso-bad");
+        return;
+      }
+      st.f = f; t.aktiv = true;
+      t.rxText = wort(m) + ", hier ist " + wort(st.call) + ", " + wort(st.call) + ". Kommen.";
+      verlauf("gegen", t.rxText);
+      t.schritt = "rufz";
+      dialogZeichnen();
+    }
+    function schrittRufz(box) {
+      var t = S.task;
+      box.innerHTML = '<p><strong>Schritt: Wer antwortet?</strong> Eine Station hat auf deinen CQ-Ruf geantwortet. Schreibe ihr Rufzeichen auf. Der S-Wert auf deinem Instrument gibt dir später den Rapport.</p>' +
+        '<label class="qso-eing">Rufzeichen der Station <input id="qso-rz" type="text" maxlength="8" autocomplete="off" spellcheck="false"></label> ' +
+        '<button type="button" class="md-button" id="qso-rz-ok">Prüfen</button>';
+      var inp = box.querySelector("#qso-rz");
+      function pruef() {
+        if (sauber(inp.value) === sauber(t.station.call)) { verlauf("info", "Gehört: Antwort von " + t.station.call + "."); t.schritt = "antwort2"; dialogZeichnen(); }
+        else { t.fehler++; meldung("Das stimmt nicht. Übersetze die Wörter mit dem Buchstabieralphabet in Buchstaben und Ziffern.", "qso-bad"); }
+      }
+      box.querySelector("#qso-rz-ok").addEventListener("click", pruef);
+      inp.addEventListener("keydown", function (e) { if (e.key === "Enter") pruef(); });
+    }
+    function gegenAntwortCq() {
+      var t = S.task, st = t.station, m = meine();
+      t.rsMir = st.rstMein;
+      return wort(m) + ", hier ist " + wort(st.call) + ". Danke für deinen Rapport. Dein Rapport ist " + rsWort(t.rsMir) + ". Mein Name ist " + st.name + ", mein QTH ist " + st.qth + ". " +
+        wort(m) + ", hier ist " + wort(st.call) + ", kommen.";
     }
 
     function schrittRuf(box) {
@@ -537,7 +640,9 @@
         if (nm !== sauber(t.station.name)) fehl.push("Name");
         if (qt !== sauber(t.station.qth)) fehl.push("QTH");
         if (fehl.length) { t.fehler++; meldung("Noch nicht richtig: " + fehl.join(", ") + ". Lies die Meldung der Gegenstation oben nochmals genau.", "qso-bad"); }
-        else { verlauf("info", "Logbuch ausgefüllt: Rapport " + rsText(t.rsMir) + ", " + t.station.name + ", " + t.station.qth + "."); t.schritt = "antwort2"; dialogZeichnen(); }
+        else { verlauf("info", "Logbuch ausgefüllt: Rapport " + rsText(t.rsMir) + ", " + t.station.name + ", " + t.station.qth + ".");
+          if (t.typ === "cq") { verlauf("gegen", gegenAntwort2()); t.schritt = "schluss"; } else t.schritt = "antwort2";
+          dialogZeichnen(); }
       });
     }
 
@@ -577,7 +682,8 @@
     }
 
     /* ----- Bedienelemente ausserhalb des Fotos ----- */
-    $("qso-klasse").addEventListener("change", function (e) { S.klasse = e.target.value; });
+    $("qso-klasse").addEventListener("change", function (e) { S.klasseWahl = e.target.value; klasseAnpassen(); });
+    $("qso-szen").addEventListener("change", function (e) { S.szen = e.target.value; });
     $("qso-call").addEventListener("input", function (e) { S.call = e.target.value.toUpperCase(); });
     $("qso-name").addEventListener("input", function (e) { S.name = e.target.value; });
     $("qso-qth").addEventListener("input", function (e) { S.qth = e.target.value; });
