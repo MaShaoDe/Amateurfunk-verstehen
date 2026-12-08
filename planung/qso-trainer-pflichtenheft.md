@@ -153,7 +153,7 @@ Seitenzahlen beziehen sich auf das Handbuch. Alles in eigenen Worten, das Handbu
 |---|---|---|
 | H1 | Einbindung in die Website `sauder.ch/HAM-Radio/educ/lizkurs/` (MkDocs). Art der Einbindung **offen** (Seite im Lehrwerk oder eigenständiges Fenster wie der Prüfungssimulator) | offen |
 | H2 | Alles läuft im Browser. Nichts wird gesendet oder gespeichert, ausser der Skin-Wahl und den Einstellungen lokal | Muss |
-| H3 | Handy und iPad: Touch, grosse Bedienflächen, Querformat | Soll |
+| H3 | Rechner zuerst. iPad zweitrangig (Touch, grosse Bedienflächen, Querformat), Handy zurückgestellt (Wunsch Marcel, 8. Dezember 2026) | Kann |
 | H4 | Tastaturbedienung und Beschriftungen für Hilfsmittel | Soll |
 | H5 | Offline lauffähig (PWA), passt zu «iPad-Version» in STATUS.md | Kann |
 | H6 | Lizenzen: Code GPL-3.0-only, Texte, Fotos, Daten CC BY 4.0, mit SPDX-Hinweisen | Vorschlag |

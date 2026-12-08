@@ -1,10 +1,12 @@
 # Status: Amateurfunk verstehen. Lernen für HB3 und HB9 (Schweiz)
 
-Stand: 4. Dezember 2026, Version 1.61 (auf `main`). Diese Datei ist für Marcel und für neue Chats. Sie wird nicht auf der Website veröffentlicht.
+Stand: 8. Dezember 2026, Version 1.76 (auf `main`). Diese Datei ist für Marcel und für neue Chats. Sie wird nicht auf der Website veröffentlicht.
 
-## QSO-Trainer (in Arbeit)
+## QSO-Trainer (Beta, live seit 8. Dezember 2026)
 
-Pflichtenheft: `planung/qso-trainer-pflichtenheft.md` (Entwurf 0.2). Code: PR #4, Branch `qso-trainer` (Beta, offen). Nächster Schritt: PR #4 korrigieren (Hauptskala im rechten Fenster, 160 m), dann Abstimmübung nach Handbuch S. 10. Start-Prompt: `planung/start-prompt-qso-trainer.md`. Merges darf Claude bei Bedarf selbst (Anweisung von Marcel, 8. Dezember 2026).
+Live: `technik/qso-trainer.html`. Enthalten: FT-101E mit Hauptskala, Szenarien «Auf CQ antworten» und «CQ rufen», Abstimmübung (Handbuch S. 10), HB3 nur auf zugelassenen Bändern. Pflichtenheft: `planung/qso-trainer-pflichtenheft.md`. Phrasen: `planung/qso-phrasenkatalog.md` (Entwurf). Doku-PRs #6 (Digital Display) und #9 (Phrasenkatalog) sind offen.
+
+Nächster Schritt (Vorschlag, Marcel: ja): Vollbild-Ansicht ohne Menü, Funkgerät oben fest, Konversation darunter, Einstellungen als Menü, Abstimmübung als eigener Reiter. Zuerst Rechner, Handy zurückgestellt, iPad zweitrangig. Danach (offen): Phrasenkatalog umsetzen, Sprachausgabe verbessern, Digital Display. Start-Prompt: `planung/start-prompt-qso-trainer.md`. Merges darf Claude bei Bedarf selbst (Anweisung von Marcel, 8. Dezember 2026).
 
 ## Was das ist
 

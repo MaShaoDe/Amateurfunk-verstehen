@@ -8,7 +8,7 @@ SPDX-License-Identifier: CC-BY-4.0
 Wir arbeiten am QSO-Trainer im Repo MaShaoDe/Amateurfunk-verstehen. Antworten kurz, Rückfragen nummeriert.
 
 1. Lies STATUS.md (höchstens 30 Zeilen) und planung/qso-trainer-pflichtenheft.md.
-2. Stand: PR #4 (Branch qso-trainer) mit dem FT-101E-Skin ist offen. Laut Handbuch ist das rechte Fenster die Hauptskala, und 160 m rechnet falsch. Das Handbuch FT-101E.pdf lade ich hoch, falls du die Seiten 14 bis 43 brauchst.
-3. Nächster Schritt: PR #4 korrigieren (Hauptskala als beweglicher Streifen, 160 m, Skalenring prüfen). Danach Abstimmübung nach Handbuch S. 10, dann Szenario CQ rufen, CW zuletzt.
-4. Regeln: Branch von origin/main, 1 Thema pro PR, Merges darfst du bei Bedarf selbst machen. Lizenzen und Version wie im Pflichtenheft.
+2. Stand: Der Trainer ist live (Version 1.76) mit FT-101E, CQ antworten und CQ rufen, Abstimmübung. Das Handbuch FT-101E.pdf liegt im Projekt (Seiten 6, 9, 10 gelesen).
+3. Nächster Schritt: Vollbild-Ansicht ohne Menü und Seitenleiste, Funkgerät oben fest (Splitscreen), Konversation darunter, Einstellungen als Menü, Abstimmübung als eigener Reiter. Zuerst Rechner, Handy zurückgestellt, iPad zweitrangig. Nur Browser-Layout, keine neuen Funktionen.
+4. Regeln: Branch von origin/main, 1 Thema pro PR, Merges nur nach meinem Auftrag. Lizenzen und Version wie im Pflichtenheft.
 ```
