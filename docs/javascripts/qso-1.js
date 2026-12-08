@@ -98,6 +98,11 @@
     var s = text.split(" ").map(function (w) { return umdrehen ? w.split("").reverse().join("") : w; }).join(" ");
     return s.split("").map(function (c) { return /[A-Za-zÄÖÜäöüß0-9]/.test(c) && r() < p ? "▒" : c; }).join("");
   }
+  function luecken(text, p, seed) {
+    var r = seedRnd(seed);
+    var w = text.split(" ").filter(function (x) { return r() >= p; });
+    return w.length ? w.join(" ") : text.split(" ")[0];
+  }
   function sendeBereichOk(klasse, f) {
     var t = TX[klasse] || TX.HB9;
     for (var i = 0; i < t.length; i++) { if (f >= t[i][0] && f <= t[i][1]) return true; }
@@ -119,12 +124,12 @@
     var f = Math.round((band.lo + Math.random() * (band.hi - band.lo)) * 10) / 10;
     var station = { call: st.call, name: st.name, qth: st.qth, f: f, s: 3 + rnd(7), rstMein: "5" + (5 + rnd(5)) };
     var decoys = [];
-    for (var i = 0; i < 2; i++) {
+    for (var i = 0; i < 5; i++) {
       var df;
       var versuche = 0;
       do { df = Math.round((band.lo + Math.random() * (band.hi - band.lo)) * 10) / 10; versuche++; }
-      while ((Math.abs(df - f) < 12 || decoys.some(function (d) { return Math.abs(d.f - df) < 12; })) && versuche < 40);
-      decoys.push({ f: df, s: 2 + rnd(7), a: rest[2 * i].call, b: rest[2 * i + 1].call });
+      while ((Math.abs(df - f) < 9 || decoys.some(function (d) { return Math.abs(d.f - df) < 9; })) && versuche < 200);
+      decoys.push({ f: df, s: 2 + rnd(7), a: rest[(2 * i) % rest.length].call, b: rest[(2 * i + 1) % rest.length].call });
     }
     var unten = Math.floor((f - (10 + rnd(40))) / 10) * 10;
     var fenster = [unten, unten + 60];
@@ -136,10 +141,10 @@
   function neueCqAufgabe(klasse, hinweis) {
     var erlaubt = BAENDER.filter(function (b) { return b.lo && (klasse === "HB3" ? sendeBereichOk("HB3", b.lo) : true); });
     var band = pick(erlaubt), alle = mischen(STATIONEN.slice()), st = alle[0], decoys = [];
-    for (var i = 0; i < 3; i++) {
+    for (var i = 0; i < 6; i++) {
       var df, versuche = 0;
       do { df = Math.round((band.lo + Math.random() * (band.hi - band.lo)) * 10) / 10; versuche++; }
-      while (decoys.some(function (d) { return Math.abs(d.f - df) < 12; }) && versuche < 60);
+      while (decoys.some(function (d) { return Math.abs(d.f - df) < 9; }) && versuche < 200);
       decoys.push({ f: df, s: 3 + rnd(6), a: alle[1 + (2 * i) % 8].call, b: alle[2 + (2 * i) % 8].call });
     }
     return { typ: "cq", klasse: klasse, band: band, station: { call: st.call, name: st.name, qth: st.qth, f: null, s: 3 + rnd(7), rstMein: "5" + (5 + rnd(5)) },
@@ -191,6 +196,7 @@
       '<label><input id="qso-ton" type="checkbox"> Ton (Rauschen und Sprache)</label>' +
       '<label>Stimme <select id="qso-stimme"><option value="auto">Automatisch</option></select></label>' +
       '<button type="button" id="qso-stimme-test" class="md-button">Stimme testen</button>' +
+      '<button type="button" id="qso-verz-test" class="md-button">Verzerrung testen</button>' +
       '<button type="button" id="qso-neu" class="md-button md-button--primary">Neue Aufgabe</button>' +
       '</div>' +
       '<div id="qso-aufgabe" class="qso-aufgabe"></div>' +
@@ -395,7 +401,7 @@
       return res;
     }
 
-    var rxLetzt = "", rxSpeech = "";
+    var rxLetzt = "", rxSpeech = "", rxWunsch = "", rxSeit = 0;
     function rxAnzeige(res, now) {
       var t = S.task, f = frequenz(), kopf = "Empfang", text = "";
       var modus = MODEN[S.modus].id, b = BAENDER[S.band];
@@ -415,12 +421,28 @@
         else if (res.d <= 2.5) { kopf = "Empfang: stark verstimmt"; text = verzerren(msg, 0.35, false, seed); }
         else { kopf = "Empfang: sehr schwach"; text = verzerren(msg, 0.7, false, seed); }
       }
+      var hoer = null;
+      if (res.quelle && res.d <= 3 && t && f !== null) {
+        var qq = res.quelle, sg = f > qq.f ? 1 : -1, sd = Math.round(qq.f * 10);
+        var mm = qq.typ === "ziel" ? t.rxText : "…ja, vielen Dank für den Rapport. Hier ist es bewölkt, etwa 12 Grad. Wie sieht es bei dir aus? " + wort(qq.ref.a) + ", hier ist " + wort(qq.ref.b) + ", kommen.";
+        if (modus === "AM" || modus === "CW" || modus === "TUNE") hoer = null;
+        else if (modus !== seitenband(f)) hoer = { kat: "falsch", text: mm, seed: sd, pitch: 1.9, rate: 1.3, vol: 1 };
+        else if (res.d <= 0.5) hoer = { kat: "klar", text: mm, seed: sd };
+        else if (res.d <= 1.3) hoer = { kat: "leicht" + sg, text: mm, seed: sd, pitch: 1 + sg * (0.15 + 0.25 * (res.d - 0.5) / 0.8), rate: 1, vol: 1 };
+        else if (res.d <= 2.5) hoer = { kat: "stark" + sg, text: luecken(mm, 0.35, sd), seed: sd, pitch: 1 + sg * 0.6, rate: 1.1, vol: 0.7 };
+        else hoer = { kat: "schwach" + sg, text: luecken(mm, 0.7, sd), seed: sd, pitch: 1 + sg * 0.8, rate: 1.1, vol: 0.4 };
+      }
       var key = kopf + "|" + text;
       if (key !== rxLetzt) { rxLetzt = key; $("qso-rx-kopf").textContent = kopf; $("qso-rx-text").textContent = text; }
       /* Sprachausgabe nur bei klarem Empfang einer neuen Meldung */
       if (S.ton && "speechSynthesis" in window) {
-        if (res.klar && text !== rxSpeech) { rxSpeech = text; sprechen(text, Math.round(res.quelle.f * 10)); }
-        if (!res.klar && rxSpeech) { rxSpeech = ""; sprechStopp(); }
+        var kat = hoer && hoer.text ? hoer.kat + "|" + hoer.text : "";
+        if (kat !== rxWunsch) { rxWunsch = kat; rxSeit = now; }
+        /* erst sprechen, wenn die Einstellung 300 ms stabil ist (kein Stottern beim Drehen) */
+        if (kat !== rxSpeech && now - rxSeit > 300) {
+          rxSpeech = kat;
+          if (hoer && hoer.text) sprechen(hoer.text, hoer.seed, hoer); else sprechStopp();
+        }
       }
     }
 
@@ -452,10 +474,12 @@
       sel.value = alt; if (sel.value !== alt) sel.value = "auto";
       S.stimme = sel.value;
     }
-    function waehleStimme() {
+    function waehleStimme(lokal) {
       if (S.stimme && S.stimme !== "auto") {
         for (var i = 0; i < stimmen.length; i++) { if (stimmen[i].voiceURI === S.stimme) return stimmen[i]; }
       }
+      /* Online-Stimmen ignorieren oft die Tonhöhe, für Verzerrung deshalb eine lokale Stimme bevorzugen */
+      if (lokal) { for (var j = 0; j < stimmen.length; j++) { if (stimmen[j].localService) return stimmen[j]; } }
       return stimmen[0] || null;
     }
     function sprechtext(t) {
@@ -481,18 +505,19 @@
       return out;
     }
     function sprechStopp() { sprechId++; try { window.speechSynthesis.cancel(); } catch (e) { /* egal */ } }
-    function sprechen(text, seed) {
+    function sprechen(text, seed, opt) {
+      opt = opt || {};
       try {
         var syn = window.speechSynthesis, id = ++sprechId;
         syn.cancel();
         /* kurze Pause nach cancel(): sonst verschluckt Chrome manchmal den neuen Text */
         setTimeout(function () {
           if (id !== sprechId) return;
-          var v = waehleStimme(), pitch = 0.85 + ((seed || 0) % 7) * 0.05;
+          var v = waehleStimme(opt.pitch != null), pitch = opt.pitch != null ? opt.pitch : 0.95 + ((seed || 0) % 5) * 0.025;
           satzteile(sprechtext(text)).forEach(function (teil) {
             var u = new SpeechSynthesisUtterance(teil);
             u.lang = v ? v.lang : "de-DE"; if (v) u.voice = v;
-            u.rate = 0.92; u.pitch = pitch; u.volume = S.lautstaerke;
+            u.rate = opt.rate || 0.92; u.pitch = Math.max(0.1, Math.min(2, pitch)); u.volume = S.lautstaerke * (opt.vol != null ? opt.vol : 1);
             syn.speak(u);
           });
         }, 60);
@@ -770,7 +795,21 @@
         stimmenLaden();
         sprechen("CQ CQ CQ, hier ist " + wort("HB9TRN") + ", ruft CQ und hört. Kommen. Dein Rapport ist " + rsWort("59") + ". Vielen Dank für das QSO, 73.", 3);
       });
+      var vzTest = 0, vzListe = [
+        { n: "falsches Seitenband", o: { pitch: 1.9, rate: 1.3, vol: 1 } },
+        { n: "leicht verstimmt, zu hoch", o: { pitch: 1.3, rate: 1, vol: 1 } },
+        { n: "leicht verstimmt, zu tief", o: { pitch: 0.7, rate: 1, vol: 1 } },
+        { n: "stark verstimmt, schwach", o: { pitch: 1.6, rate: 1.1, vol: 0.5, luecke: 0.35 } }
+      ];
+      $("qso-verz-test").addEventListener("click", function () {
+        stimmenLaden();
+        var e = vzListe[vzTest % vzListe.length]; vzTest++;
+        var t = "CQ CQ CQ, hier ist " + wort("HB9TRN") + ", ruft CQ und hört. Kommen.";
+        sprechen(e.o.luecke ? luecken(t, e.o.luecke, 7) : t, 3, e.o);
+        $("qso-verz-test").textContent = "Verzerrung testen (" + e.n + ")";
+      });
     } else {
+      $("qso-verz-test").disabled = true;
       $("qso-stimme").disabled = true; $("qso-stimme-test").disabled = true;
       $("qso-stimme-test").title = "Dein Browser hat keine Sprachausgabe.";
     }
