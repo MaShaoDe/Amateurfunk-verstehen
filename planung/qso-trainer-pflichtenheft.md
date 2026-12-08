@@ -33,8 +33,8 @@ Das Basismodul fragt das Gerätemodul nach Fähigkeiten, nicht nach dem Modell. 
 | I5 | Sendeberechtigung HB3 und HB9 aus der Frequenztabelle | vorhanden |
 | I6 | Ablesehilfe, Suchbereich, Ton (Rauschen, Sprachausgabe des Browsers) | vorhanden |
 | I7 | Code unter GPL-3.0-only, Foto und Doku unter CC BY 4.0 | Vorschlag, in PR #4 |
-| I8 | **Korrektur nötig:** Das rechte Fenster im Foto ist die Hauptskala, nicht ein Messinstrument (siehe 3a). PR #4 zeigt es noch starr | offen |
-| I9 | **Korrektur nötig:** Band 160 m rechnet mit Skalenanfang 1800 kHz, laut Handbuch gilt die rote Skala (Anfang 1500 kHz, Bereich 1800 bis 2000 kHz bei Skalenwert 300 bis 500) | offen |
+| I8 | Hauptskala im rechten Fenster als beweglicher Streifen mit Haarlinie, gekoppelt an den Abstimmring (schwarz oben, rot unten = schwarz plus 500, 100 kHz = 82 Bildpunkte). Die Foto-Skala ist überdeckt. Bogenform und Keilmaske des Fensters sind vereinfacht | vorhanden, Beta |
+| I9 | Band 160 m rechnet mit Skalenanfang 1500 kHz, 1800 bis 2000 kHz liegen bei Position 300 bis 500. Anzeige rot 800 bis 1000, das Handbuch nennt 300 bis 500 (Widerspruch zur roten Zahlenreihe, S. 9 prüfen) | vorhanden, offen |
 | I10 | Der Skalenring dreht 100 kHz pro Umdrehung. Das Handbuch nennt auf Seite 6 aber 16 kHz pro Umdrehung (Widerspruch, am Gerät prüfen) | offen |
 
 ## 3a. Erkenntnisse aus dem Handbuch (zusammengefasst, nicht kopiert)

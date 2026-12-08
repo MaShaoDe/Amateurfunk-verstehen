@@ -8,20 +8,24 @@
 
   var NS = "http://www.w3.org/2000/svg";
   var VW = 2576, VH = 1180;
+  var HK = 0.82;                      /* Hauptskala: Bildpunkte je kHz (100 kHz = 82 Punkte, aus dem Foto gemessen) */
+  var FENSTER = { x: 1157, y: 195, w: 455, h: 195, hair: 1385 };
 
   /* ---------- Gerätedaten (Koordinaten im zugeschnittenen Foto) ---------- */
+  /* base: Frequenz in kHz bei Skalenposition 0 (Haarlinie auf schwarz 0). rot: Das Band wird an den roten Zahlen
+     abgelesen, rot = Position plus 500. 160 m: Skalenanfang 1500 kHz, Bereich 1800 bis 2000 kHz bei Position 300 bis 500 (Handbuch S. 9, am Gerät prüfen) */
   var BAENDER = [
-    { id: "A",   name: "80 m",  base: 3500,  lo: 3610,  hi: 3790,  hot: [1748, 1061], ang: 237 },
+    { id: "A",   name: "80 m",  base: 3500, rot: true,  lo: 3610,  hi: 3790,  hot: [1748, 1061], ang: 237 },
     { id: "B",   name: "40 m",  base: 7000,  lo: 7070,  hi: 7190,  hot: [1748, 1000], ang: 262 },
     { id: "C",   name: "20 m",  base: 14000, lo: 14130, hi: 14340, hot: [1748, 942],  ang: 287 },
     { id: "D",   name: "15 m",  base: 21000, lo: 21160, hi: 21440, hot: [1752, 884],  ang: 312 },
     { id: "E",   name: "10 m (10A)", base: 28000, lo: 28310, hi: 28490, hot: [1741, 826],  ang: 337 },
-    { id: "F",   name: "10 m (10B)", base: 28500, lo: 28510, hi: 28990, hot: [1904, 811],  ang: 2 },
+    { id: "F",   name: "10 m (10B)", base: 28500, rot: true, lo: 28510, hi: 28990, hot: [1904, 811],  ang: 2 },
     { id: "G",   name: "10 m (10C)", base: 29000, lo: 0, hi: 0, hot: [2061, 826],  ang: 27 },
-    { id: "H",   name: "10 m (10D)", base: 29500, lo: 0, hi: 0, hot: [2061, 884],  ang: 52 },
+    { id: "H",   name: "10 m (10D)", base: 29500, rot: true, lo: 0, hi: 0, hot: [2061, 884],  ang: 52 },
     { id: "AUX", name: "AUX",   base: null,  lo: 0, hi: 0, hot: [2066, 942],  ang: 77 },
     { id: "WWV", name: "JJY/WWV", base: null, lo: 0, hi: 0, hot: [2074, 990],  ang: 102 },
-    { id: "160", name: "160 m", base: 1800,  lo: 1840,  hi: 1990,  hot: [2050, 1057], ang: 127 }
+    { id: "160", name: "160 m", base: 1500, rot: true,  lo: 1840,  hi: 1990,  hot: [2050, 1057], ang: 127 }
   ];
   var MODEN = [
     { id: "LSB",  hot: [383, 901], ang: 306 },
@@ -195,6 +199,11 @@
     el("stop", { offset: "0.5", "stop-color": "#000", "stop-opacity": "0.10" }, lg);
     el("stop", { offset: "1", "stop-color": "#000", "stop-opacity": "0.45" }, lg);
 
+    var fg = el("linearGradient", { id: "qso-fenstershade", x1: "0", y1: "0", x2: "0", y2: "1" }, defs);
+    el("stop", { offset: "0", "stop-color": "#000", "stop-opacity": "0.28" }, fg);
+    el("stop", { offset: "0.25", "stop-color": "#000", "stop-opacity": "0" }, fg);
+    el("stop", { offset: "1", "stop-color": "#000", "stop-opacity": "0.12" }, fg);
+
     el("image", { href: bildUrl, x: 0, y: 0, width: VW, height: VH, preserveAspectRatio: "none" }, svg);
 
     /* Zeigerhebel von Band- und Modusschalter (unter der Kappe) */
@@ -234,6 +243,26 @@
       "fill-rule": "evenodd", fill: "url(#qso-ringshade)", "pointer-events": "none" }, ringAussen);
     var gd = el("g", { "clip-path": "url(#qso-clip-dial)", "pointer-events": "none" }, svg);
     el("image", { href: bildUrl, x: 0, y: 0, width: VW, height: VH, preserveAspectRatio: "none" }, gd);
+
+    /* Hauptskala im rechten Fenster: beweglicher Streifen, feste Haarlinie (Handbuch S. 9). Ersetzt das starre Foto */
+    var cw = el("clipPath", { id: "qso-clip-fenster" }, defs); el("rect", { x: FENSTER.x, y: FENSTER.y, width: FENSTER.w, height: FENSTER.h }, cw);
+    var gw = el("g", { "clip-path": "url(#qso-clip-fenster)", "pointer-events": "none" }, svg);
+    el("rect", { x: FENSTER.x, y: FENSTER.y, width: FENSTER.w, height: FENSTER.h, fill: "#e4dfc3" }, gw);
+    var streifen = el("g", {}, gw);
+    var zS = el("g", {}, streifen), zR = el("g", {}, streifen), SY = 300, HX = FENSTER.hair;
+    el("line", { x1: HX, y1: SY, x2: HX + 500 * HK, y2: SY, stroke: "#161616", "stroke-width": 3 }, streifen);
+    for (var q = 0; q <= 500; q += 25) {
+      var xq = HX + q * HK, gross = q % 100 === 0, halb = q % 50 === 0;
+      el("line", { x1: xq, y1: SY, x2: xq, y2: SY - (gross ? 40 : (halb ? 28 : 18)), stroke: "#161616", "stroke-width": gross ? 3.4 : 2.4 }, streifen);
+      if (gross) {
+        var ts = el("text", { x: xq, y: SY - 52, "text-anchor": "middle", "font-size": 36, "font-weight": 700, "font-family": "Arial, Helvetica, sans-serif", fill: "#161616" }, zS);
+        ts.textContent = String(q);
+        var tr = el("text", { x: xq, y: SY + 44, "text-anchor": "middle", "font-size": 36, "font-weight": 700, "font-family": "Arial, Helvetica, sans-serif", fill: "#a23a2c" }, zR);
+        tr.textContent = String(q + 500);
+      }
+    }
+    el("rect", { x: FENSTER.x, y: FENSTER.y, width: FENSTER.w, height: FENSTER.h, fill: "url(#qso-fenstershade)" }, gw);
+    el("line", { x1: HX, y1: FENSTER.y, x2: HX, y2: FENSTER.y + FENSTER.h, stroke: "#111", "stroke-width": 3 }, gw);
 
     /* S-Meter-Zeiger */
     var gs = el("g", { "clip-path": "url(#qso-clip-s)", "pointer-events": "none" }, svg);
@@ -298,6 +327,9 @@
       hModus.style.transform = "rotate(" + MODEN[S.modus].ang + "deg)";
       ringDreh.setAttribute("transform", "rotate(" + (-(S.dial % 100) * 3.6) + ")");
       ring.setAttribute("aria-valuenow", Math.round(S.dial));
+      streifen.setAttribute("transform", "translate(" + (-S.dial * HK) + " 0)");
+      zS.style.opacity = S.hilfe && b.base !== null && b.rot ? 0.35 : 1;
+      zR.style.opacity = S.hilfe && b.base !== null && !b.rot ? 0.35 : 1;
       heiss.forEach(function (h) {
         var aktiv = h.ziel.t === "band" ? h.ziel.i === S.band : h.ziel.i === S.modus;
         h.c.setAttribute("class", "qso-hot" + (aktiv ? " qso-aktiv" : ""));
@@ -306,11 +338,11 @@
       if (S.hilfe) {
         if (b.base === null) ht.textContent = "Stellung " + b.name + ": kein Amateurfunkband.";
         else {
-          var hu = Math.floor(S.dial / 100), r = S.dial - hu * 100;
-          ht.innerHTML = "<strong>Ablesehilfe:</strong> Bandanfang " + b.base + " kHz, Skala " + String(Math.round(r * 10) / 10).replace(".", ",") +
-            " plus " + hu + " volle Umdrehung" + (hu === 1 ? "" : "en") + " zu 100 kHz = <strong>" + kHz(b.base + S.dial) + " kHz</strong> (" + MODEN[S.modus].id + ")";
+          var hu = Math.floor(S.dial / 100), r = S.dial - hu * 100, wert = Math.round(S.dial) + (b.rot ? 500 : 0);
+          ht.innerHTML = "<strong>Ablesehilfe:</strong> Haarlinie auf " + (b.rot ? "rot " : "schwarz ") + wert + ", Skalenanfang " + b.base + " kHz plus Position " +
+            String(Math.round(S.dial * 10) / 10).replace(".", ",") + " kHz (Mantel " + String(Math.round(r * 10) / 10).replace(".", ",") + ") = <strong>" + kHz(b.base + S.dial) + " kHz</strong> (" + MODEN[S.modus].id + ")";
         }
-      } else ht.textContent = "Frequenz selbst ablesen: Bandanfang plus Umdrehungen mal 100 kHz plus Skalenwert. Hilfe lässt sich oben einschalten.";
+      } else ht.textContent = "Frequenz selbst ablesen: Skalenanfang des Bandes plus Position der Haarlinie (schwarze Zahlen, bei 160, 80, 10B und 10D rote Zahlen minus 500) plus Mantel. Hilfe lässt sich oben einschalten.";
     }
 
     /* ----- Empfänger ----- */

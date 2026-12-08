@@ -6,9 +6,9 @@ description: "Beta: QSO-Trainer mit dem Frontpanel eines FT-101E. Band, Betriebs
 # QSO-Trainer (Beta)
 
 !!! warning "Beta-Version, reine Simulation"
-    Das ist eine **Beta-Version**. Alle Rufzeichen, Namen und Orte sind **frei erfunden**. Die Simulation erklärt den Ablauf eines QSO, sie ersetzt keine Prüfung und keinen Funkbetrieb. Die Skala des Gerätes ist vereinfacht nachgebildet (100 kHz pro Umdrehung, 500 kHz pro Band), die Bedienung am echten FT-101E ist noch nicht mit dem Handbuch abgeglichen.
+    Das ist eine **Beta-Version**. Alle Rufzeichen, Namen und Orte sind **frei erfunden**. Die Simulation erklärt den Ablauf eines QSO, sie ersetzt keine Prüfung und keinen Funkbetrieb. Die Skala des Gerätes ist vereinfacht nachgebildet (Hauptskala als gerader Streifen, 100 kHz pro Umdrehung des Rings, 500 kHz pro Band), die Bedienung am echten FT-101E ist noch nicht mit dem Handbuch abgeglichen.
 
-Das Gerät ist ein **Yaesu FT-101E** (Foto: FerienBSD). Er hat keine Digitalanzeige: Die Frequenz ergibt sich aus Bandschalter und Skala. Genau das übst du hier.
+Das Gerät ist ein **Yaesu FT-101E** (Foto: FerienBSD). Er hat keine Digitalanzeige: Die Frequenz ergibt sich aus Bandschalter und Skala. Genau das übst du hier: Im rechten Fenster steht die Hauptskala (schwarze Zahlen, bei 160, 80, 10B und 10D die roten Zahlen).
 
 1. Drücke **Neue Aufgabe**. Eine Station ruft CQ.
 2. Stelle den **Bandschalter** ein (auf eine Beschriftung klicken oder auf die linke oder rechte Hälfte des Knopfes).
