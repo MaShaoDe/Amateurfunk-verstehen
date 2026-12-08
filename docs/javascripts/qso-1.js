@@ -120,8 +120,9 @@
   /* Störstation Nummer i: eigenes Rufzeichenpaar und eigener Text, nichts doppelt (bis 9 Stationen) */
   function decoyGespraech(pool, texte, i) {
     var a = pool[i % pool.length], b = pool[(i + 4) % pool.length];
-    return { a: a.call, b: b.call, text: DECOY_TEXTE[texte[i % texte.length]](a, b) };
+    return { a: a.call, b: b.call, bName: b.name, text: DECOY_TEXTE[texte[i % texte.length]](a, b) };
   }
+  function weiblichName(n) { return /^(Petra|Gerda|Claire)$/.test(n || ""); }
   function sendeBereichOk(klasse, f) {
     var t = TX[klasse] || TX.HB9;
     for (var i = 0; i < t.length; i++) { if (f >= t[i][0] && f <= t[i][1]) return true; }
@@ -148,7 +149,7 @@
       var versuche = 0;
       do { df = Math.round((band.lo + Math.random() * (band.hi - band.lo)) * 10) / 10; versuche++; }
       while ((Math.abs(df - f) < 9 || decoys.some(function (d) { return Math.abs(d.f - df) < 9; })) && versuche < 200);
-      var dg = decoyGespraech(rest, dTexte, i); decoys.push({ f: df, s: 2 + rnd(7), a: dg.a, b: dg.b, text: dg.text });
+      var dg = decoyGespraech(rest, dTexte, i); decoys.push({ f: df, s: 2 + rnd(7), a: dg.a, b: dg.b, bName: dg.bName, text: dg.text });
     }
     var unten = Math.floor((f - (10 + rnd(40))) / 10) * 10;
     var fenster = [unten, unten + 60];
@@ -164,7 +165,7 @@
       var df, versuche = 0;
       do { df = Math.round((band.lo + Math.random() * (band.hi - band.lo)) * 10) / 10; versuche++; }
       while (decoys.some(function (d) { return Math.abs(d.f - df) < 9; }) && versuche < 200);
-      var dg = decoyGespraech(cqPool, dTexte, i); decoys.push({ f: df, s: 3 + rnd(6), a: dg.a, b: dg.b, text: dg.text });
+      var dg = decoyGespraech(cqPool, dTexte, i); decoys.push({ f: df, s: 3 + rnd(6), a: dg.a, b: dg.b, bName: dg.bName, text: dg.text });
     }
     return { typ: "cq", klasse: klasse, band: band, station: { call: st.call, name: st.name, qth: st.qth, f: null, s: 3 + rnd(7), rstMein: "5" + (5 + rnd(5)) },
       decoys: decoys, fenster: [band.lo, band.hi], hinweis: hinweis, aktiv: false, freiF: null,
@@ -213,7 +214,8 @@
       '<label><input id="qso-hilfe" type="checkbox" checked> Frequenz anzeigen (Hilfe)</label>' +
       '<label><input id="qso-hinweis" type="checkbox" checked> Suchbereich nennen</label>' +
       '<label><input id="qso-ton" type="checkbox"> Ton (Rauschen und Sprache)</label>' +
-      '<label>Stimme <select id="qso-stimme"><option value="auto">Automatisch</option></select></label>' +
+      '<label>Frauenstimme <select id="qso-stimme-w"><option value="auto">Automatisch</option></select></label>' +
+      '<label>Männerstimme <select id="qso-stimme-m"><option value="auto">Automatisch</option></select></label>' +
       '<button type="button" id="qso-stimme-test" class="md-button">Stimme testen</button>' +
       '<button type="button" id="qso-verz-test" class="md-button">Verzerrung testen</button>' +
       '<button type="button" id="qso-neu" class="md-button md-button--primary">Neue Aufgabe</button>' +
@@ -443,13 +445,13 @@
       var hoer = null;
       if (res.quelle && res.d <= 3 && t && f !== null) {
         var qq = res.quelle, sg = f > qq.f ? 1 : -1, sd = Math.round(qq.f * 10);
-        var mm = qq.typ === "ziel" ? t.rxText : qq.ref.text;
+        var mm = qq.typ === "ziel" ? t.rxText : qq.ref.text, wb = weiblichName(qq.typ === "ziel" ? t.station.name : qq.ref.bName);
         if (modus === "AM" || modus === "CW" || modus === "TUNE") hoer = null;
-        else if (modus !== seitenband(f)) hoer = { kat: "falsch", text: mm, seed: sd, pitch: 1.9, rate: 1.3, vol: 1 };
-        else if (res.d <= 0.5) hoer = { kat: "klar", text: mm, seed: sd };
-        else if (res.d <= 1.3) hoer = { kat: "leicht" + sg, text: mm, seed: sd, pitch: 1 + sg * (0.15 + 0.25 * (res.d - 0.5) / 0.8), rate: 1, vol: 1 };
-        else if (res.d <= 2.5) hoer = { kat: "stark" + sg, text: luecken(mm, 0.35, sd), seed: sd, pitch: 1 + sg * 0.6, rate: 1.1, vol: 0.7 };
-        else hoer = { kat: "schwach" + sg, text: luecken(mm, 0.7, sd), seed: sd, pitch: 1 + sg * 0.8, rate: 1.1, vol: 0.4 };
+        else if (modus !== seitenband(f)) hoer = { kat: "falsch", text: mm, seed: sd, w: wb, pitch: 1.45, rate: 1.1, vol: 1 };
+        else if (res.d <= 0.5) hoer = { kat: "klar", text: mm, seed: sd, w: wb };
+        else if (res.d <= 1.3) hoer = { kat: "leicht" + sg, text: mm, seed: sd, w: wb, pitch: 1 + sg * (0.08 + 0.17 * (res.d - 0.5) / 0.8), rate: 0.9, vol: 1 };
+        else if (res.d <= 2.5) hoer = { kat: "stark" + sg, text: luecken(mm, 0.35, sd), seed: sd, w: wb, pitch: 1 + sg * 0.3, rate: 0.95, vol: 0.7 };
+        else hoer = { kat: "schwach" + sg, text: luecken(mm, 0.7, sd), seed: sd, w: wb, pitch: 1 + sg * 0.4, rate: 0.95, vol: 0.4 };
       }
       var key = kopf + "|" + text;
       if (key !== rxLetzt) { rxLetzt = key; $("qso-rx-kopf").textContent = kopf; $("qso-rx-text").textContent = text; }
@@ -465,41 +467,58 @@
       }
     }
 
-    /* Sprachausgabe: beste deutsche Stimme, eigene Tonhöhe je Station, aufbereiteter Text in Sätzen */
+    /* Sprachausgabe: eine Frauen- und eine Männerstimme (Auswahl wird im Browser gemerkt), Text aufbereitet und in Sätzen */
     var stimmen = [], sprechId = 0;
+    var FRAUEN = /anna|petra|marlene|vicki|katja|hedda|marie|helena|steffi|sabine|amala|seraphina|monika|elke|female|weiblich|grandma|flo\b|sandy|shelley/i;
+    var MAENNER = /markus|yannick|viktor|stefan|conrad|jonas|martin|klaus|killian|florian|bernd|(^|\W)male(\W|$)|männlich|grandpa|eddy|reed|rocko/i;
+    function geschlecht(v) { var n = v.name || ""; return FRAUEN.test(n) ? "w" : (MAENNER.test(n) ? "m" : "u"); }
+    function qualiTag(v) { var u = (v.name || "") + " " + (v.voiceURI || ""); return /premium/i.test(u) ? "Premium" : (/enhanced|erweitert/i.test(u) ? "Erweitert" : (/compact|kompakt/i.test(u) ? "Kompakt" : "")); }
     function stimmenPunkte(v) {
-      var p = 0, n = v.name || "", l = (v.lang || "").replace("_", "-").toLowerCase();
+      var p = 0, n = (v.name || "") + " " + (v.voiceURI || ""), l = (v.lang || "").replace("_", "-").toLowerCase();
       if (l === "de-ch") p += 30; else if (l === "de-de") p += 20; else if (l === "de-at") p += 10;
       if (/natural|neural|premium|enhanced|erweitert|online|siri/i.test(n)) p += 100;
       if (v.localService) p += 15;
-      if (/compact|espeak/i.test(n)) p -= 50;
+      if (/compact|kompakt|espeak/i.test(n)) p -= 50;
+      if (/grandma|grandpa|eddy|flo\b|reed|rocko|sandy|shelley/i.test(v.name || "")) p -= 40;
       if (v.default) p += 1;
       return p;
     }
+    function merken(k, w) { try { if (w == null) return window.localStorage.getItem(k); window.localStorage.setItem(k, w); } catch (e) { /* egal */ } return null; }
+    S.sw = merken("qso-stimme-w") || "auto"; S.sm = merken("qso-stimme-m") || "auto";
     function stimmenLaden() {
-      var l = [], sel = $("qso-stimme");
+      var l = [];
       try { l = window.speechSynthesis.getVoices() || []; } catch (e) { l = []; }
+      var gesehen = {};
       stimmen = l.filter(function (v) { return /^de([-_]|$)/i.test(v.lang || ""); });
       stimmen.sort(function (a, b) { return stimmenPunkte(b) - stimmenPunkte(a); });
-      if (!sel) return;
-      var alt = sel.value;
-      sel.innerHTML = "";
-      var o = document.createElement("option"); o.value = "auto";
-      o.textContent = stimmen.length ? "Automatisch (" + stimmen[0].name + ")" : "Automatisch (keine deutsche Stimme gefunden)";
-      sel.appendChild(o);
-      stimmen.forEach(function (v) {
-        var op = document.createElement("option"); op.value = v.voiceURI; op.textContent = v.name + " (" + v.lang + ")"; sel.appendChild(op);
+      /* doppelte Einträge (gleicher Name, gleiche Sprache, gleiche Qualität) nur einmal zeigen */
+      stimmen = stimmen.filter(function (v) { var k = v.name + "|" + v.lang + "|" + qualiTag(v); if (gesehen[k]) return false; gesehen[k] = 1; return true; });
+      [["w", $("qso-stimme-w"), "sw"], ["m", $("qso-stimme-m"), "sm"]].forEach(function (x) {
+        var g = x[0], sel = x[1], schluessel = x[2];
+        if (!sel) return;
+        var best = waehleStimme(g === "w", false, "auto");
+        sel.innerHTML = "";
+        var o = document.createElement("option"); o.value = "auto";
+        o.textContent = best ? "Automatisch (" + best.name + ")" : "Automatisch (keine deutsche Stimme gefunden)";
+        sel.appendChild(o);
+        stimmen.forEach(function (v) {
+          if (geschlecht(v) !== g && geschlecht(v) !== "u") return;
+          var op = document.createElement("option"), q = qualiTag(v);
+          op.value = v.voiceURI; op.textContent = v.name + " (" + v.lang + ")" + (q ? " " + q : ""); sel.appendChild(op);
+        });
+        sel.value = S[schluessel]; if (sel.value !== S[schluessel]) sel.value = "auto";
       });
-      sel.value = alt; if (sel.value !== alt) sel.value = "auto";
-      S.stimme = sel.value;
     }
-    function waehleStimme(lokal) {
-      if (S.stimme && S.stimme !== "auto") {
-        for (var i = 0; i < stimmen.length; i++) { if (stimmen[i].voiceURI === S.stimme) return stimmen[i]; }
-      }
-      /* Online-Stimmen ignorieren oft die Tonhöhe, für Verzerrung deshalb eine lokale Stimme bevorzugen */
-      if (lokal) { for (var j = 0; j < stimmen.length; j++) { if (stimmen[j].localService) return stimmen[j]; } }
-      return stimmen[0] || null;
+    /* Stimme für Frau (w = true) oder Mann: Auswahl, sonst beste passende. lokal = lokale Stimme bevorzugen (für Verzerrung) */
+    function waehleStimme(w, lokal, wahl) {
+      var gew = wahl != null ? wahl : (w ? S.sw : S.sm), i;
+      if (gew && gew !== "auto") { for (i = 0; i < stimmen.length; i++) { if (stimmen[i].voiceURI === gew) return stimmen[i]; } }
+      var g = w ? "w" : "m";
+      var liste = stimmen.filter(function (v) { return geschlecht(v) === g; });
+      if (!liste.length) liste = stimmen.filter(function (v) { return geschlecht(v) === "u"; });
+      if (!liste.length) liste = stimmen;
+      if (lokal) { for (i = 0; i < liste.length; i++) { if (liste[i].localService) return liste[i]; } }
+      return liste[0] || null;
     }
     function sprechtext(t) {
       return t.replace(/…/g, " ")
@@ -532,11 +551,11 @@
         /* kurze Pause nach cancel(): sonst verschluckt Chrome manchmal den neuen Text */
         setTimeout(function () {
           if (id !== sprechId) return;
-          var v = waehleStimme(opt.pitch != null), pitch = opt.pitch != null ? opt.pitch : 0.93 + ((seed || 0) % 5) * 0.025;
+          var v = waehleStimme(opt.w !== false, opt.pitch != null), pitch = opt.pitch != null ? opt.pitch : 1;
           satzteile(sprechtext(text)).forEach(function (teil) {
             var u = new SpeechSynthesisUtterance(teil);
             u.lang = v ? v.lang : "de-DE"; if (v) u.voice = v;
-            u.rate = (opt.rate || 0.88) * (v && /google/i.test(v.name || "") ? 0.85 : 1); u.pitch = Math.max(0.1, Math.min(2, pitch)); u.volume = S.lautstaerke * (opt.vol != null ? opt.vol : 1);
+            u.rate = (opt.rate || 0.9) * (v && /google/i.test(v.name || "") ? 0.85 : 1); u.pitch = Math.max(0.1, Math.min(2, pitch)); u.volume = S.lautstaerke * (opt.vol != null ? opt.vol : 1);
             syn.speak(u);
           });
         }, 60);
@@ -809,27 +828,30 @@
       stimmenLaden();
       if (window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener("voiceschanged", stimmenLaden);
       else window.speechSynthesis.onvoiceschanged = stimmenLaden;
-      $("qso-stimme").addEventListener("change", function (e) { S.stimme = e.target.value; });
+      $("qso-stimme-w").addEventListener("change", function (e) { S.sw = e.target.value; merken("qso-stimme-w", S.sw); });
+      $("qso-stimme-m").addEventListener("change", function (e) { S.sm = e.target.value; merken("qso-stimme-m", S.sm); });
+      var tTest = 0, vzTest = 0, vzListe = [
+        { n: "falsches Seitenband", o: { pitch: 1.45, rate: 1.1, vol: 1 } },
+        { n: "leicht verstimmt, zu hoch", o: { pitch: 1.15, rate: 0.9, vol: 1 } },
+        { n: "leicht verstimmt, zu tief", o: { pitch: 0.85, rate: 0.9, vol: 1 } },
+        { n: "stark verstimmt, schwach", o: { pitch: 1.3, rate: 0.95, vol: 0.5, luecke: 0.35 } }
+      ];
       $("qso-stimme-test").addEventListener("click", function () {
         stimmenLaden();
-        sprechen("CQ CQ CQ, hier ist " + wort("HB9TRN") + ", ruft CQ und hört. Kommen. Dein Rapport ist " + rsWort("59") + ". Vielen Dank für das QSO, 73.", 3);
+        var w = tTest % 2 === 0; tTest++;
+        sprechen("CQ CQ CQ, hier ist " + wort(w ? "HB9TRN" : "HB9TRM") + ", ruft CQ und hört. Kommen. Dein Rapport ist " + rsWort("59") + ". Vielen Dank für das QSO, 73.", 3, { w: w });
+        $("qso-stimme-test").textContent = "Stimme testen (" + (w ? "Frau" : "Mann") + ")";
       });
-      var vzTest = 0, vzListe = [
-        { n: "falsches Seitenband", o: { pitch: 1.9, rate: 1.3, vol: 1 } },
-        { n: "leicht verstimmt, zu hoch", o: { pitch: 1.3, rate: 1, vol: 1 } },
-        { n: "leicht verstimmt, zu tief", o: { pitch: 0.7, rate: 1, vol: 1 } },
-        { n: "stark verstimmt, schwach", o: { pitch: 1.6, rate: 1.1, vol: 0.5, luecke: 0.35 } }
-      ];
       $("qso-verz-test").addEventListener("click", function () {
         stimmenLaden();
-        var e = vzListe[vzTest % vzListe.length]; vzTest++;
+        var e = vzListe[vzTest % vzListe.length], w = vzTest % 2 === 0; vzTest++;
         var t = "CQ CQ CQ, hier ist " + wort("HB9TRN") + ", ruft CQ und hört. Kommen.";
-        sprechen(e.o.luecke ? luecken(t, e.o.luecke, 7) : t, 3, e.o);
+        sprechen(e.o.luecke ? luecken(t, e.o.luecke, 7) : t, 3, { pitch: e.o.pitch, rate: e.o.rate, vol: e.o.vol, w: w });
         $("qso-verz-test").textContent = "Verzerrung testen (" + e.n + ")";
       });
     } else {
       $("qso-verz-test").disabled = true;
-      $("qso-stimme").disabled = true; $("qso-stimme-test").disabled = true;
+      $("qso-stimme-w").disabled = true; $("qso-stimme-m").disabled = true; $("qso-stimme-test").disabled = true;
       $("qso-stimme-test").title = "Dein Browser hat keine Sprachausgabe.";
     }
     $("qso-neu").addEventListener("click", function () {
