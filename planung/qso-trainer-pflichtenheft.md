@@ -125,7 +125,7 @@ Seitenzahlen beziehen sich auf das Handbuch. Alles in eigenen Worten, das Handbu
 | E10 | Vorarbeiten vor dem Senden: Heizer, Aufwärmzeit 60 Sekunden, Ruhestrom 60 mA, ALC-Abgleich | Kann |
 | E11 | Ablauf der Abstimmung wie im Handbuch (Vorabstimmung mit MOX, Feinabstimmung mit PO, Loading-Richtwerte je Band) | Muss |
 | E12 | MOX-Zeitgrenze (10 Sekunden am Stück) und Überlast als Fehler mit Erklärung | Muss |
-| E13 | Echte Skalen nach Fotos: Zifferblatt (S 1 bis 9 und dB 20, 40, 60, IC 0 bis 0,5 A, ALC-Zone grün ab etwa 0,2), Plate und Preselect mit Bandmarken (Plate: 80, 40, 160, 20, 15, 10, Preselect: 160, 80, 40, 20, 15, 10) und Zahlenskala. PO-Skala **offen** (Handbuch S. 7) | Muss |
+| E13 | Echte Skalen nach Fotos: Zifferblatt (S 1 bis 9 und dB 20, 40, 60, IC 0 bis 0,5 A, ALC-Zone grün ab etwa 0,2), Plate und Preselect mit Bandmarken (Plate: 80, 40, 160, 20, 15, 10, Preselect: 160, 80, 40, 20, 15, 10) und Zahlenskala. PO-Skala **offen** (Handbuch S. 7) | Muss, in der Abstimmübung vorhanden (PR Skalen, Version 1.78): Zifferblatt mit S, dB, I.C und ALC grün, Bandmarken Plate und Preselect, Loading-Zahlen, Winkel nach Anhang A. Im Hauptfenster (Funkverkehr) bleibt das Foto. Lage der 10A bis 10D innerhalb der Marke 10 ist eine Annahme |
 
 ### F. Betriebsarten
 

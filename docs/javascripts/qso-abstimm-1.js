@@ -7,18 +7,28 @@
 (function () {
   "use strict";
   var NS = "http://www.w3.org/2000/svg";
-  /* Optimalstellung je Band: Preselect, Plate (Dip), Loading (Richtwert Handbuch S. 10), Skalenzahl 0 bis 10 */
+  /* Knopfwinkel nach Foto (Grad, 0 = oben, im Uhrzeigersinn). Plate und Preselect: Bandmarken, Loading: Skalenzahlen.
+     Werte aus dem Foto geschätzt (Anhang A des Pflichtenhefts). */
+  var PRE = { amin: -125, amax: 115 }, PLATE = { amin: -55, amax: 85 };
+  var LOAD_V = [0, 2, 4, 6, 8, 10], LOAD_A = [-91, -75, -51, -26, 9, 47];
+  function linA(k, v) { return k.amin + v * (k.amax - k.amin) / 10; }
+  function linV(k, a) { return (a - k.amin) * 10 / (k.amax - k.amin); }
+  function pwA(v) { v = Math.max(0, Math.min(10, v)); var i = Math.min(4, Math.floor(v / 2)); return LOAD_A[i] + (v - LOAD_V[i]) / 2 * (LOAD_A[i + 1] - LOAD_A[i]); }
+  function pwV(a) { a = Math.max(LOAD_A[0], Math.min(LOAD_A[5], a)); var i = 0; while (i < 4 && a > LOAD_A[i + 1]) i++; return LOAD_V[i] + (a - LOAD_A[i]) / (LOAD_A[i + 1] - LOAD_A[i]) * 2; }
+  /* Optimalstellung je Band: Winkel von Preselect (Pa) und Plate (Da) an der Bandmarke, Loading (Richtwert Handbuch S. 10) als Skalenzahl.
+     10A bis 10D liegen innerhalb der Marke 10 (Annahme, vereinfacht). */
   var BAENDER = [
-    { n: "160 m", P: 1.0, D: 0.8, L: 5 },
-    { n: "80 m", P: 2.2, D: 2.0, L: 5 },
-    { n: "40 m", P: 3.4, D: 3.3, L: 5.5 },
-    { n: "20 m", P: 4.8, D: 4.8, L: 3.5 },
-    { n: "15 m", P: 6.2, D: 6.2, L: 3 },
-    { n: "10 m (10A)", P: 7.4, D: 7.4, L: 4 },
-    { n: "10 m (10B)", P: 7.8, D: 7.8, L: 4 },
-    { n: "10 m (10C)", P: 8.2, D: 8.2, L: 4 },
-    { n: "10 m (10D)", P: 8.6, D: 8.6, L: 4 }
+    { n: "160 m", Pa: -123, Da: -6, L: 5 },
+    { n: "80 m", Pa: -45, Da: -50, L: 5 },
+    { n: "40 m", Pa: -1, Da: -23.5, L: 5.5 },
+    { n: "20 m", Pa: 30, Da: 28, L: 3.5 },
+    { n: "15 m", Pa: 69, Da: 54, L: 3 },
+    { n: "10 m (10A)", Pa: 101, Da: 73, L: 4 },
+    { n: "10 m (10B)", Pa: 105, Da: 77, L: 4 },
+    { n: "10 m (10C)", Pa: 110, Da: 81, L: 4 },
+    { n: "10 m (10D)", Pa: 115, Da: 85, L: 4 }
   ];
+  BAENDER.forEach(function (b) { b.P = linV(PRE, b.Pa); b.D = linV(PLATE, b.Da); });
   var RUHE = 60, IC_MAX = 330, MOX_MAX = 10, UEBERLAST_S = 1.5;
 
   function el(tag, attrs, parent) {
@@ -38,16 +48,16 @@
     var S = { band: 2, pre: 5, plate: 5, load: 5, carrier: 0, mox: false, meter: "IC", moxT: 0, ueberT: 0, fehler: [], ok: {}, offP: 0, offD: 0, zeiger: 0 };
 
     function neu() {
-      S.offP = (Math.random() - 0.5) * 0.6; S.offD = (Math.random() - 0.5) * 0.6;
+      S.offP = (Math.random() - 0.5) * 0.68; S.offD = (Math.random() - 0.5) * 1.16;
       S.mox = false; S.moxT = 0; S.ueberT = 0; S.fehler = []; S.ok = {};
     }
     neu();
-    function opt() { var b = BAENDER[S.band]; return { P: b.P + S.offP, D: b.D + S.offD, L: b.L }; }
+    function opt() { var b = BAENDER[S.band]; return { P: Math.max(0, Math.min(10, b.P + S.offP)), D: Math.max(0, Math.min(10, b.D + S.offD)), L: b.L }; }
 
     /* Modell: Ansteuerung durch Preselect, Plate-Dip, Loading-Maximum */
     function modell() {
       var o = opt(), c = S.carrier / 10;
-      var drive = g(S.pre - o.P, 1.3), dip = g(S.plate - o.D, 0.9), lf = g(S.load - o.L, 1.6);
+      var drive = g(S.pre - o.P, 1.46), dip = g(S.plate - o.D, 1.74), lf = g(S.load - o.L, 1.6);
       var po = S.mox ? 100 * c * drive * (0.15 + 0.85 * dip) * (0.3 + 0.7 * lf) : 0;
       var ic = S.mox ? RUHE + c * drive * 320 * (1 - 0.6 * dip * (0.5 + 0.5 * lf)) : 0;
       var s = 1 + 6 * drive;
@@ -73,35 +83,77 @@
     root.querySelector("#qa-panel").appendChild(svg);
     el("rect", { x: 0, y: 0, width: W, height: H, rx: 12, fill: "#2b2a26" }, svg);
 
-    /* Instrument */
-    var mx = 170, my = 150, mr = 110;
-    el("path", { d: "M" + (mx - mr) + "," + my + " A" + mr + "," + mr + " 0 0 1 " + (mx + mr) + "," + my + " L" + (mx + mr) + "," + (my + 40) + " L" + (mx - mr) + "," + (my + 40) + " Z", fill: "#e4dfc3", stroke: "#111", "stroke-width": 3 }, svg);
-    var skala = el("g", {}, svg);
-    var einheit = el("text", { x: mx, y: my + 28, "text-anchor": "middle", "font-size": 18, "font-weight": 700, fill: "#161616", "font-family": "Arial, sans-serif" }, svg);
-    var zg = el("g", { transform: "translate(" + mx + " " + (my + 10) + ")" }, svg);
-    var zl = el("line", { x1: 0, y1: 0, x2: 0, y2: -(mr - 8), stroke: "#1b1b1b", "stroke-width": 3.5, "stroke-linecap": "round" }, zg);
-    el("circle", { cx: 0, cy: 0, r: 7, fill: "#1b1b1b" }, zg);
-    var ablese = el("text", { x: mx, y: my + 64, "text-anchor": "middle", "font-size": 18, fill: "#f0ead0", "font-family": "Arial, sans-serif" }, svg);
-
-    function skalaZeichnen(max, schritt, fmt) {
-      while (skala.firstChild) skala.removeChild(skala.firstChild);
-      for (var v = 0; v <= max + 0.001; v += schritt) {
-        var a = (-60 + 120 * v / max) * Math.PI / 180;
-        var x1 = mx + Math.sin(a) * (mr - 4), y1 = my + 10 - Math.cos(a) * (mr - 4), x2 = mx + Math.sin(a) * (mr - 20), y2 = my + 10 - Math.cos(a) * (mr - 20);
-        el("line", { x1: x1, y1: y1 + 0, x2: x2, y2: y2, stroke: "#161616", "stroke-width": 2.4 }, skala);
-        var t = el("text", { x: mx + Math.sin(a) * (mr - 36), y: my + 10 - Math.cos(a) * (mr - 36) + 5, "text-anchor": "middle", "font-size": 14, fill: "#161616", "font-family": "Arial, sans-serif" }, skala);
-        t.textContent = fmt(v);
-      }
+    /* Instrument: Zifferblatt nach Foto. Obere Skala S 1 bis 9 und rot 20, 40, 60 dB, darunter I.C 0 bis 0,5 A,
+       darunter die ALC-Zone in grün (ab etwa 0,2). Die Lage der Marken ist aus dem Foto geschätzt. PO-Skala: laut Handbuch S. 7 noch offen. */
+    var px = 170, py = 245, SW = 38;                       /* Drehpunkt, halber Zeigerausschlag in Grad */
+    var FARBE = "#1a1a1a", ROT = "#c0272d", GRUEN = "#2e9a5a";
+    function wk(f) { return -SW + 2 * SW * f; }             /* Skalenanteil 0 bis 1 in Winkel */
+    function pol(r, f) { var a = wk(f) * Math.PI / 180; return [px + Math.sin(a) * r, py - Math.cos(a) * r]; }
+    function bogen(r, f1, f2, farbe, breite, parent) {
+      var p1 = pol(r, f1), p2 = pol(r, f2);
+      return el("path", { d: "M" + p1[0] + "," + p1[1] + " A" + r + "," + r + " 0 0 1 " + p2[0] + "," + p2[1], fill: "none", stroke: farbe, "stroke-width": breite }, parent);
     }
+    function marke(r1, r2, f, farbe, breite, parent) {
+      var p1 = pol(r1, f), p2 = pol(r2, f);
+      el("line", { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], stroke: farbe, "stroke-width": breite }, parent);
+    }
+    function beschr(r, f, text, farbe, gr, parent) {
+      var p = pol(r, f);
+      var t = el("text", { x: p[0], y: p[1] + 4, "text-anchor": "middle", "font-size": gr, "font-weight": 700, fill: farbe, "font-family": "Arial, sans-serif" }, parent);
+      t.textContent = text; return t;
+    }
+    var SF = [[1, 0.10], [3, 0.24], [5, 0.36], [7, 0.48], [9, 0.60]], DBF = [[20, 0.74], [40, 0.88], [60, 1.0]];
+    function sAnteil(sw) {                                   /* S-Wert 0 bis 9 in Skalenanteil */
+      if (sw <= 1) return Math.max(0, sw) * 0.10;
+      for (var i = 0; i < SF.length - 1; i++) if (sw <= SF[i + 1][0]) return SF[i][1] + (sw - SF[i][0]) / (SF[i + 1][0] - SF[i][0]) * (SF[i + 1][1] - SF[i][1]);
+      return 0.60;
+    }
+    var defsEl = el("defs", {}, svg);
+    var klip = el("clipPath", { id: "qa-clip-meter" }, defsEl);
+    el("rect", { x: 48, y: 28, width: 244, height: 172, rx: 10 }, klip);
+    el("rect", { x: 44, y: 24, width: 252, height: 180, rx: 12, fill: "#1a1914", stroke: "#555", "stroke-width": 2 }, svg);
+    el("rect", { x: 48, y: 28, width: 244, height: 172, rx: 10, fill: "#efe6c8" }, svg);
+    var zif = el("g", { "clip-path": "url(#qa-clip-meter)" }, svg);
+    /* S-Skala und dB-Skala (oben) */
+    bogen(150, 0.0, 0.60, FARBE, 1.6, zif); bogen(150, 0.60, 1.0, ROT, 4.5, zif);
+    for (var i = 0; i <= 10; i++) marke(150, i % 2 ? 155 : 158, i * 0.06, FARBE, 1.4, zif);
+    SF.forEach(function (x) { marke(150, 160, x[1], FARBE, 1.8, zif); beschr(171, x[1], x[0], FARBE, 13, zif); });
+    DBF.forEach(function (x) { marke(150, 160, x[1], ROT, 1.8, zif); beschr(171, x[1], x[0], ROT, 13, zif); });
+    beschr(150, -0.14, "S", FARBE, 18, zif); beschr(150, 1.06, "DB", ROT, 18, zif);
+    /* I.C-Skala 0 bis 0,5 A (Mitte) */
+    bogen(128, 0, 1, FARBE, 1.6, zif);
+    for (var k = 0; k <= 10; k++) marke(128, k % 2 ? 132 : 136, k / 10, FARBE, 1.3, zif);
+    [[0, "0"], [0.2, ".1"], [0.4, ".2"], [0.6, ".3"], [0.8, ".4"], [1.0, ".5"]].forEach(function (x) { beschr(117, x[0], x[1], FARBE, 11, zif); });
+    /* ALC-Zone grün (unten) */
+    bogen(100, 0.4, 1.0, GRUEN, 6, zif);
+    beschr(100, 0.4, ".2", GRUEN, 10, zif).setAttribute("dy", "-9");
+    var zb = el("text", { x: px, y: 190, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: FARBE, "font-family": "Arial, sans-serif" }, svg); zb.textContent = "I.C  A    ALC";
+    zb.setAttribute("clip-path", "url(#qa-clip-meter)");
+    var zw = el("g", { "clip-path": "url(#qa-clip-meter)" }, svg);
+    var zg = el("g", { transform: "translate(" + px + " " + py + ")" }, zw);
+    el("line", { x1: 0, y1: 8, x2: 0, y2: -168, stroke: "#1b1b1b", "stroke-width": 2.2, "stroke-linecap": "round" }, zg);
+    var ablese = el("text", { x: 170, y: 224, "text-anchor": "middle", "font-size": 16, fill: "#f0ead0", "font-family": "Arial, sans-serif" }, svg);
 
-    /* Drehknöpfe: Absolutstellung aus dem Winkel, Skala 0 bis 10 bei -135 bis +135 Grad */
-    function knopf(cx, cy, r, text, key) {
+    /* Drehknöpfe. Zustand 0 bis 10, Winkel je nach Knopf (Foto). Carrier: 0 bis 10 bei -135 bis +135 Grad.
+       Plate und Preselect tragen Bandmarken, Loading die Skalenzahlen. */
+    var CAR = { amin: -135, amax: 135 };
+    function knopf(cx, cy, r, text, key, sp) {
       var gk = el("g", { tabindex: 0, role: "slider", "aria-label": text, "aria-valuemin": 0, "aria-valuemax": 10, "class": "qa-knopf" }, svg);
-      for (var i = 0; i <= 10; i++) {
-        var a = (-135 + i * 27) * Math.PI / 180;
-        el("line", { x1: cx + Math.sin(a) * (r + 6), y1: cy - Math.cos(a) * (r + 6), x2: cx + Math.sin(a) * (r + 14), y2: cy - Math.cos(a) * (r + 14), stroke: "#d8d2b4", "stroke-width": 2 }, gk);
-        var t = el("text", { x: cx + Math.sin(a) * (r + 25), y: cy - Math.cos(a) * (r + 25) + 4, "text-anchor": "middle", "font-size": 11, fill: "#d8d2b4", "font-family": "Arial, sans-serif" }, gk);
-        t.textContent = i;
+      var angOf = sp.pw ? pwA : function (v) { return linA(sp, v); };
+      var valOf = sp.pw ? pwV : function (a) { return linV(sp, a); };
+      var amin = angOf(0), amax = angOf(10);
+      var FKL = "#d8d2b4";
+      function pt(rr, a) { var w = a * Math.PI / 180; return [cx + Math.sin(w) * rr, cy - Math.cos(w) * rr]; }
+      function t(rr, a, txt, gr, farbe) { var q = pt(rr, a); var e = el("text", { x: q[0], y: q[1] + 4, "text-anchor": "middle", "font-size": gr, "font-weight": 700, fill: farbe || FKL, "font-family": "Arial, sans-serif" }, gk); e.textContent = txt; }
+      function strich(r1, r2, a, br) { var p1 = pt(r1, a), p2 = pt(r2, a); el("line", { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], stroke: FKL, "stroke-width": br || 2 }, gk); }
+      function arc(rr, a1, a2, br) { var p1 = pt(rr, a1), p2 = pt(rr, a2); el("path", { d: "M" + p1[0] + "," + p1[1] + " A" + rr + "," + rr + " 0 " + ((a2 - a1) > 180 ? 1 : 0) + " 1 " + p2[0] + "," + p2[1], fill: "none", stroke: FKL, "stroke-width": br }, gk); }
+      if (sp.marks) {
+        arc(r + 9, amin, amax, 1.5);
+        sp.marks.forEach(function (m) { strich(r + 6, r + 14, m.a, 3); t(r + 25 + (m.dr || 0), m.a, m.t, 11); });
+      } else if (sp.pw) {
+        for (var i = 0; i <= 10; i++) { var a = angOf(i); strich(r + 6, r + (i % 2 ? 11 : 14), a, i % 2 ? 1.5 : 2); if (i % 2 === 0) t(r + 25, a, i, 11); }
+      } else {
+        for (var j = 0; j <= 10; j++) { var a2 = angOf(j); strich(r + 6, r + 14, a2, 2); t(r + 25, a2, j, 11); }
       }
       el("circle", { cx: cx, cy: cy, r: r, fill: "#101010", stroke: "#555", "stroke-width": 3 }, gk);
       el("circle", { cx: cx, cy: cy, r: r - 12, fill: "#b8b8b4", stroke: "#777", "stroke-width": 2 }, gk);
@@ -114,8 +166,9 @@
         var rc = svg.getBoundingClientRect(), sx = W / rc.width;
         var dx = (e.clientX - rc.left) * sx - cx, dy = (e.clientY - rc.top) * sx - cy;
         var a = Math.atan2(dx, -dy) * 180 / Math.PI;
-        if (a > 150) a = 135; if (a < -150) a = -135;
-        setze((Math.max(-135, Math.min(135, a)) + 135) / 27);
+        if (a > amax) a = (a - amax) < (amin + 360 - a) ? amax : amin;
+        if (a < amin) a = (amin - a) < (a + 360 - amax) ? amin : amax;
+        setze(valOf(a));
       }
       gk.addEventListener("pointerdown", function (e) { drag = true; gk.setPointerCapture(e.pointerId); gk.focus(); ausEreignis(e); e.preventDefault(); });
       gk.addEventListener("pointermove", function (e) { if (drag) ausEreignis(e); });
@@ -123,16 +176,18 @@
       gk.addEventListener("pointercancel", function () { drag = false; });
       gk.addEventListener("wheel", function (e) { e.preventDefault(); setze(S[key] + (e.deltaY < 0 ? 0.1 : -0.1) * (e.shiftKey ? 5 : 1)); }, { passive: false });
       gk.addEventListener("keydown", function (e) {
-        var s = e.shiftKey ? 1 : 0.1;
-        if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); setze(S[key] + s); }
-        if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); setze(S[key] - s); }
+        var st = e.shiftKey ? 1 : 0.1;
+        if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); setze(S[key] + st); }
+        if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); setze(S[key] - st); }
       });
-      return function () { ind.setAttribute("transform", "rotate(" + (-135 + S[key] * 27) + " " + cx + " " + cy + ")"); gk.setAttribute("aria-valuenow", zahl(S[key], 1)); };
+      return function () { ind.setAttribute("transform", "rotate(" + angOf(S[key]) + " " + cx + " " + cy + ")"); gk.setAttribute("aria-valuenow", zahl(S[key], 1)); };
     }
-    var uPre = knopf(365, 75, 30, "PRESELECT", "pre");
-    var uPlate = knopf(505, 75, 30, "PLATE", "plate");
-    var uLoad = knopf(620, 195, 30, "LOADING", "load");
-    var uCar = knopf(455, 240, 30, "CARRIER", "carrier");
+    var PMARKEN = [{ t: "160", a: -123 }, { t: "80", a: -45 }, { t: "40", a: -1 }, { t: "20", a: 30 }, { t: "15", a: 69 }, { t: "10", a: 110 }];
+    var DMARKEN = [{ t: "80", a: -50 }, { t: "40", a: -23.5, dr: 11 }, { t: "160", a: -6 }, { t: "20", a: 28 }, { t: "15", a: 54 }, { t: "10", a: 79 }];
+    var uPre = knopf(365, 85, 30, "PRESELECT", "pre", { amin: PRE.amin, amax: PRE.amax, marks: PMARKEN });
+    var uPlate = knopf(505, 85, 30, "PLATE", "plate", { amin: PLATE.amin, amax: PLATE.amax, marks: DMARKEN });
+    var uLoad = knopf(620, 195, 30, "LOADING", "load", { pw: true });
+    var uCar = knopf(455, 240, 30, "CARRIER", "carrier", CAR);
 
     /* Schalter METER und MOX */
     var tasten = {};
@@ -156,8 +211,8 @@
     function schritte() {
       var o = opt(), m = modell(), b = BAENDER[S.band];
       /* Merken, wann ein Schritt erreicht wurde */
-      if (!S.mox && Math.abs(S.pre - o.P) <= 0.5) S.ok.rx = true;
-      if (S.mox && m.ic > RUHE + 2 && m.ic <= 100 && Math.abs(S.plate - o.D) <= 0.5 && Math.abs(S.pre - o.P) <= 0.6) S.ok.vor = true;
+      if (!S.mox && Math.abs(S.pre - o.P) <= 0.55) S.ok.rx = true;
+      if (S.mox && m.ic > RUHE + 2 && m.ic <= 100 && Math.abs(S.plate - o.D) <= 0.95 && Math.abs(S.pre - o.P) <= 0.65) S.ok.vor = true;
       if (S.mox && S.meter === "PO" && S.carrier >= 9.5 && m.po >= 95) S.ok.fein = true;
       var zu = S.ok.fein && S.carrier <= 0.3 && !S.mox && S.meter === "IC";
       var t = [
@@ -178,16 +233,14 @@
     function zeichne() {
       var m = modell();
       uPre(); uPlate(); uLoad(); uCar();
-      var wert, max, schritt, fmt, txt, f;
-      if (!S.mox) { max = 10; schritt = 2; fmt = function (v) { return "S" + v; }; wert = m.s; txt = "Empfang: S " + zahl(m.s, 1); einheit.textContent = "S"; }
-      else if (S.meter === "IC") { max = 400; schritt = 100; fmt = function (v) { return v; }; wert = m.ic; txt = "IC " + zahl(m.ic) + " mA"; einheit.textContent = "IC (mA)"; }
-      else if (S.meter === "PO") { max = 100; schritt = 25; fmt = function (v) { return v; }; wert = m.po; txt = "PO " + zahl(m.po) + " %"; einheit.textContent = "PO (relativ)"; }
-      else { max = 10; schritt = 5; fmt = function (v) { return v; }; wert = 0; txt = "ALC 0 (nur bei Sprache)"; einheit.textContent = "ALC"; }
-      skalaZeichnen(max, schritt, fmt);
-      f = Math.max(0, Math.min(1, wert / max));
+      var wert, txt, f;
+      if (!S.mox) { wert = m.s; f = sAnteil(m.s); txt = "Empfang: S " + zahl(m.s, 1); }
+      else if (S.meter === "IC") { wert = m.ic; f = m.ic / 500; txt = "IC " + zahl(m.ic) + " mA"; }
+      else if (S.meter === "PO") { wert = m.po; f = m.po / 100; txt = "PO " + zahl(m.po) + " % (Skala offen)"; }
+      else { wert = 0; f = 0; txt = "ALC 0 (nur bei Sprache)"; }
+      f = Math.max(0, Math.min(1.04, f));
       S.zielFraktion = f;
       ablese.textContent = txt;
-      zl.setAttribute("stroke", "#1b1b1b");
       ["IC", "PO", "ALC"].forEach(function (k) { tasten["m" + k].setAttribute("fill", S.meter === k ? "#6f6a40" : "#3a3933"); });
       tasten.mox.setAttribute("fill", S.mox ? "#9a2f25" : "#3a3933");
       schritte();
@@ -204,7 +257,7 @@
         else if (S.ueberT > UEBERLAST_S) { S.fehler.push("Überstrom: IC lag über 330 mA. Plate war nicht im Dip oder Carrier zu hoch. Die Endröhren sind gefährdet."); S.mox = false; S.ueberT = 0; zeichne(); }
       }
       var f = S.zielFraktion || 0; S.zeiger += (f - S.zeiger) * 0.35;
-      zg.setAttribute("transform", "translate(" + mx + " " + (my + 10) + ") rotate(" + (-60 + 120 * S.zeiger) + ")");
+      zg.setAttribute("transform", "translate(" + px + " " + py + ") rotate(" + wk(S.zeiger) + ")");
     }, 100);
 
     window.__qa = { S: S, zeichne: zeichne, opt: opt };
