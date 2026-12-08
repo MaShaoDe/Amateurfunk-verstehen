@@ -1,0 +1,50 @@
+/* SPDX-FileCopyrightText: FerienBSD aka Marcel Sauder
+   SPDX-License-Identifier: GPL-3.0-only */
+.qso { margin: 1rem 0 2rem; }
+.qso-opts { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; align-items: center; margin-bottom: .6rem; font-size: .8rem; }
+.qso-opts label { display: inline-flex; align-items: center; gap: .4rem; }
+.qso-opts input[type="text"], .qso-opts select, .qso-eing input, .qso-felder input {
+  font: inherit; padding: .3rem .5rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: .3rem;
+  background: var(--md-default-bg-color); color: var(--md-default-fg-color); }
+.qso-opts input[type="text"] { width: 8.5rem; }
+.qso-opts2 { margin-bottom: .9rem; }
+.qso-aufgabe { padding: .7rem 1rem; border-left: 4px solid #E9D07A; background: var(--md-code-bg-color); border-radius: .3rem; margin-bottom: .9rem; font-size: .85rem; }
+.qso-panel { background: #1b1a16; border-radius: .6rem; padding: .35rem; box-shadow: 0 2px 10px rgba(0,0,0,.3); }
+.qso-svg { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
+.qso-hebel { transition: transform .28s cubic-bezier(.3,.7,.3,1); }
+.qso-hot { fill: transparent; stroke: transparent; stroke-width: 4; cursor: pointer; outline: none; }
+.qso-hot:hover, .qso-hot:focus-visible { stroke: rgba(233,208,122,.85); }
+.qso-hot.qso-aktiv { stroke: #E9D07A; fill: rgba(233,208,122,.16); }
+.qso-knopf { fill: transparent; cursor: pointer; outline: none; }
+.qso-knopf:focus-visible { stroke: rgba(233,208,122,.85); stroke-width: 4; }
+.qso-ring { fill: transparent; cursor: grab; touch-action: none; outline: none; }
+.qso-ring:active { cursor: grabbing; }
+.qso-ring:focus-visible { stroke: rgba(233,208,122,.85); stroke-width: 4; }
+.qso-bedien { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; align-items: center; margin: .7rem 0 .4rem; font-size: .8rem; }
+.qso-btn { font: inherit; min-width: 3.2rem; padding: .25rem .5rem; margin-left: .2rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: .3rem; background: var(--md-default-bg-color); color: var(--md-default-fg-color); cursor: pointer; }
+.qso-btn:hover { border-color: #E9D07A; }
+.qso-vol { display: inline-flex; align-items: center; gap: .5rem; }
+.qso-hilfetext { font-size: .8rem; min-height: 1.6rem; margin-bottom: .6rem; }
+.qso-rx { border: 1px solid var(--md-default-fg-color--lighter); border-radius: .4rem; margin-bottom: .9rem; }
+.qso-rx-kopf { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: .35rem .8rem; background: var(--md-code-bg-color); border-radius: .4rem .4rem 0 0; }
+.qso-rx-text { padding: .7rem .9rem; font-family: var(--md-code-font); font-size: .8rem; min-height: 3.4rem; line-height: 1.5; }
+.qso-verlauf { display: flex; flex-direction: column; gap: .4rem; margin-bottom: .7rem; }
+.qso-zeile { padding: .45rem .8rem; border-radius: .4rem; font-size: .8rem; line-height: 1.45; }
+.qso-gegen { background: var(--md-code-bg-color); }
+.qso-du { background: rgba(233,208,122,.25); }
+.qso-info { font-style: italic; opacity: .85; }
+.qso-wer { font-weight: 700; margin-right: .3rem; }
+.qso-meld { min-height: 1.2rem; margin-bottom: .5rem; font-size: .8rem; }
+.qso-meld.qso-bad { color: #b3261e; }
+.qso-opts-liste { display: flex; flex-direction: column; gap: .5rem; }
+.qso-opt { text-align: left; font: inherit; font-size: .8rem; padding: .6rem .9rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: .4rem; background: var(--md-default-bg-color); color: var(--md-default-fg-color); cursor: pointer; line-height: 1.4; }
+.qso-opt:hover:not(:disabled) { border-color: #E9D07A; background: rgba(233,208,122,.14); }
+.qso-opt.qso-falsch { opacity: .5; text-decoration: line-through; cursor: default; }
+.qso-felder { display: flex; flex-wrap: wrap; gap: .6rem 1rem; margin-bottom: .6rem; font-size: .8rem; }
+.qso-felder label, .qso-eing { display: inline-flex; flex-direction: column; gap: .2rem; }
+.qso-eing { flex-direction: row; align-items: center; gap: .5rem; font-size: .8rem; }
+.qso-fertig { padding: .7rem 1rem; border-left: 4px solid #6aa84f; background: var(--md-code-bg-color); border-radius: .3rem; font-size: .85rem; }
+.qso-leer { font-size: .8rem; opacity: .8; }
+.qso-log h4 { margin: 1.2rem 0 .4rem; }
+.qso-tab { font-size: .72rem; border-collapse: collapse; display: block; overflow-x: auto; }
+.qso-tab th, .qso-tab td { border: 1px solid var(--md-default-fg-color--lightest); padding: .3rem .5rem; white-space: nowrap; }
