@@ -172,14 +172,14 @@
       band: 0, modus: 0,            /* Index: A (80 m), LSB, wie im Foto */
       dial: 120.0,                  /* kHz ab Bandanfang, 0 bis 500 */
       lautstaerke: 0.5, ton: false, hilfe: true, hinweis: true,
-      klasse: "HB9", call: "HB9XYZ", name: "Peter", qth: "Zürich",
+      klasse: "HB9", klasseWahl: "HB9", call: "HB9XYZ", name: "Peter", qth: "Zürich",
       zeiger: 0, zeigerZiel: 0, task: null
     };
 
     root.innerHTML =
       '<div class="qso">' +
       '<div class="qso-opts">' +
-      '<label>Klasse <select id="qso-klasse"><option value="HB9">HB9</option><option value="HB3">HB3</option></select></label>' +
+      '<label>Klasse <select id="qso-klasse"><option value="HB9">HB9</option><option value="HB3">HB3</option></select> <span id="qso-klasse-hinweis" class="qso-klasse-hinweis"></span></label>' +
       '<label>Dein Rufzeichen <input id="qso-call" type="text" value="HB9XYZ" maxlength="8" autocomplete="off" spellcheck="false"></label>' +
       '<label>Szenario <select id="qso-szen"><option value="antworten">Auf CQ antworten</option><option value="cq">CQ rufen</option></select></label>' +
       '<label>Name <input id="qso-name" type="text" value="Peter" maxlength="20" autocomplete="off"></label>' +
@@ -342,10 +342,21 @@
     function stimme(d) { S.dial = Math.max(0, Math.min(500, Math.round((S.dial + d) * 10) / 10)); zeichne(); }
     function wechsel() { zeichne(); }
 
+    /* HB3 ist nur wählbar, wenn das eingestellte Band für HB3 zugelassen ist (Sendebereiche aus der Frequenztabelle), sonst gilt HB9 */
+    function bandHb3(b) { return b.base !== null && TX.HB3.some(function (r) { return r[1] >= b.base && r[0] <= b.base + 500; }); }
+    function klasseAnpassen() {
+      var b = BAENDER[S.band], ok = bandHb3(b), sel = $("qso-klasse"), hn = $("qso-klasse-hinweis");
+      sel.querySelector('option[value="HB3"]').disabled = !ok;
+      S.klasse = (S.klasseWahl === "HB3" && ok) ? "HB3" : "HB9";
+      sel.value = S.klasse;
+      hn.textContent = (S.klasseWahl === "HB3" && !ok) ? (b.base === null ? "Diese Stellung ist kein Band" : b.name + " ist für HB3 nicht zugelassen") + ", es gilt HB9." : (!ok ? "HB3 ist auf " + (b.base === null ? "dieser Stellung" : b.name) + " nicht zugelassen." : "");
+    }
+
     function frequenz() { var b = BAENDER[S.band]; return b.base === null ? null : b.base + S.dial; }
 
     function zeichne() {
       var b = BAENDER[S.band];
+      klasseAnpassen();
       hBand.style.transform = "rotate(" + b.ang + "deg)";
       hModus.style.transform = "rotate(" + MODEN[S.modus].ang + "deg)";
       ringDreh.setAttribute("transform", "rotate(" + (-(S.dial % 100) * 3.6) + ")");
@@ -671,7 +682,7 @@
     }
 
     /* ----- Bedienelemente ausserhalb des Fotos ----- */
-    $("qso-klasse").addEventListener("change", function (e) { S.klasse = e.target.value; });
+    $("qso-klasse").addEventListener("change", function (e) { S.klasseWahl = e.target.value; klasseAnpassen(); });
     $("qso-szen").addEventListener("change", function (e) { S.szen = e.target.value; });
     $("qso-call").addEventListener("input", function (e) { S.call = e.target.value.toUpperCase(); });
     $("qso-name").addEventListener("input", function (e) { S.name = e.target.value; });
