@@ -6,7 +6,7 @@ Stand: 8. Dezember 2026, Version 1.76 (auf `main`). Diese Datei ist für Marcel 
 
 Live: `technik/qso-trainer.html`. Enthalten: FT-101E mit Hauptskala, Szenarien «Auf CQ antworten» und «CQ rufen», Abstimmübung (Handbuch S. 10), HB3 nur auf zugelassenen Bändern. Pflichtenheft: `planung/qso-trainer-pflichtenheft.md`. Phrasen: `planung/qso-phrasenkatalog.md` (Entwurf). Doku-PRs #6 (Digital Display) und #9 (Phrasenkatalog) sind offen.
 
-Nächste Schritte (Vorschlag, je ein PR, erst nach Okay von Marcel): 1) Vollbild-Ansicht: PR #13 offen, wartet auf Merge durch Marcel. 2) Echte Skalen: Zifferblatt (S, dB, IC 0 bis 0,5 A, ALC grün), Plate und Preselect mit Bandmarken (Fotos im Projekt), PO-Skala offen (Handbuch S. 7). 3) 50 Übungsdialoge (Datei im Projekt) bereinigen und mit Fähigkeitsfilter nutzen (FT-101E etwa 29 von 50). 4) Sprachausgabe verbessern. Zuerst Rechner, Handy zurückgestellt. Start-Prompt: `planung/start-prompt-qso-trainer.md`. PRs merged nur Marcel.
+Nächste Schritte (Vorschlag, je ein PR, erst nach Okay von Marcel): 1) Vollbild-Ansicht: erledigt, PR #13 gemergt (Version 1.77, Deploy läuft). 2) Echte Skalen: Zifferblatt (S, dB, IC 0 bis 0,5 A, ALC grün), Plate und Preselect mit Bandmarken (Fotos im Projekt), PO-Skala offen (Handbuch S. 7). 3) 50 Übungsdialoge (Datei im Projekt) bereinigen und mit Fähigkeitsfilter nutzen (FT-101E etwa 29 von 50). 4) Sprachausgabe verbessern. Zuerst Rechner, Handy zurückgestellt. Start-Prompt: `planung/start-prompt-qso-trainer.md`. Merges: nur Marcel, ausser er erlaubt es ausdrücklich im jeweiligen Chat (so am 8. Dezember 2026 im QSO-Trainer-Chat).
 
 ## Was das ist
 

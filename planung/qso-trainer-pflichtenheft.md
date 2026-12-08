@@ -190,7 +190,7 @@ Eine fremde Anwendung diente als Anregung. Übernommen werden nur Themen, nicht 
 ## 6. Arbeitsweise
 
 - Kleine Schritte, ein Thema pro Pull Request, Branch von `origin/main`, vor dem Push `origin/main` einmischen.
-- PRs merged nur Marcel, nie Claude. Ein Merge auf `main` startet die Veröffentlichung der Website (etwa 7 Minuten). Kein Push auf `main`, kein Force Push, kein Rebase. Commits und PRs ohne Claude-Zeilen, Autor Marcel Sauder (noreply-Adresse).
+- PRs merged nur Marcel, ausser er erlaubt es ausdrücklich im jeweiligen Chat. Ein Merge auf `main` startet die Veröffentlichung der Website (etwa 7 Minuten). Kein Push auf `main`, kein Force Push, kein Rebase. Commits und PRs ohne Claude-Zeilen, Autor Marcel Sauder (noreply-Adresse).
 - Kosten: Sonnet als Standard. Mehrkosten (Opus, viele grosse Dateien, Websuchen, lange Läufe) nur nach Rückfrage.
 
 ## 7. Reihenfolge (Vorschlag)
