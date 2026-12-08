@@ -71,6 +71,7 @@
       });
     });
     if (location.hash === "#abstimmung") wahl(tabs[1]);
+    if (location.hash === "#dialoge") wahl(tabs[2]);
   }
 
   function start() {
