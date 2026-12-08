@@ -4,7 +4,7 @@ SPDX-License-Identifier: CC-BY-4.0
 -->
 # Pflichtenheft QSO-Trainer
 
-Stand: 8. Dezember 2026. Version: Entwurf 0.2. Autor: Marcel Sauder aka FerienBSD (mit Claude). Quelle für Gerätedaten: Instruction Manual FT-101E/EE/EX (Yaesu Musen), 43 Seiten, bisher gelesen: Seiten 1 bis 13. Dieses Dokument wird nicht auf der Website veröffentlicht (Ordner `planung/`).
+Stand: 8. Dezember 2026. Version: Entwurf 0.3. Autor: Marcel Sauder aka FerienBSD (mit Claude). Quelle für Gerätedaten: Instruction Manual FT-101E/EE/EX (Yaesu Musen), 43 Seiten, bisher gelesen: Seiten 1 bis 13. Dieses Dokument wird nicht auf der Website veröffentlicht (Ordner `planung/`).
 
 Kennzeichnung: **vorhanden** (gebaut, in PR #4), **Vorschlag** (noch nicht entschieden), **offen** (Frage oder Klärung nötig). Prioritäten sind Vorschläge.
 
@@ -158,6 +158,20 @@ Seitenzahlen beziehen sich auf das Handbuch. Alles in eigenen Worten, das Handbu
 | H7 | Tests: Bau mit `mkdocs build --strict`, Durchspielen im Browser, Prüfung der Gerätedateien | Soll |
 | H8 | Kein Kopieren von Gestaltung oder Inhalten fremder Anwendungen. Handbuchtexte nur in eigenen Worten, Handbuch selbst nicht ins Repo | Muss |
 
+### J. Digitale Frequenzanzeige und Mini-Shack (Option, später)
+
+Idee von Marcel (8. Dezember 2026): Neben dem Antennentuner ein zuschaltbares Digital Display, das die Frequenz anzeigt. Zusammen mit Transceiver und Tuner entsteht ein kleines Shack auf dem Bildschirm. Kein Bestandteil der ersten Ausbaustufen.
+
+| Nr | Anforderung | Prio |
+|---|---|---|
+| J1 | Zubehörmodul «Digital Display» als Skin aus eigenem Foto (Yaesu YC-601B: 6-stellige Anzeige, HOLD, COUNTER 1S und 0.1S, INPUT, BAND-Schalter 160 bis 10D, AUX, JJY/WWV, CALIB, POWER) | Vorschlag |
+| J2 | Zuschaltbar wie der Tuner. Zeigt die Frequenz des Transceivers (Fähigkeit «digitale Frequenzanzeige» ersetzt das Ablesen, siehe B6) | Vorschlag |
+| J3 | Der BAND-Schalter des Zählers folgt dem Bandschalter des Transceivers, Fehlstellung ergibt falsche oder keine Anzeige (Lerneffekt) | Vorschlag |
+| J4 | Mini-Shack: Transceiver, Antennentuner und Digital Display gleichzeitig auf dem Bildschirm, einzeln ein- und ausblendbar, Handy im Querformat mit Umschalten | Vorschlag |
+| J5 | Anleitung «Frequenzzähler benutzen» (Einschalten, Band, Torzeit 1 s und 0.1 s, HOLD, Kalibrierung, Ablesen). Inhalt aus dem Handbuch des YC-601B, **offen** (Handbuch noch nicht gelesen) | Vorschlag |
+| J6 | Anleitung «Antennentuner benutzen» (Tune, Load, SWR-Abgleich, Ablauf mit kleiner Leistung), passt zu C und D | Vorschlag |
+| J7 | Beide Anleitungen aufrufbar wie D1, mit Bild und markiertem Bedienelement | Vorschlag |
+
 ## 5. Themen aus der Muster-Darstellung (nur Inspiration)
 
 Eine fremde Anwendung diente als Anregung. Übernommen werden nur Themen, nicht Aussehen oder Texte:
@@ -186,6 +200,7 @@ Eine fremde Anwendung diente als Anregung. Übernommen werden nur Themen, nicht 
 7. Modernes Allband-Gerät (B2).
 8. Logbuch-Ausbau, Nachschlagen, Bandplan (A5, A6, G2).
 9. CW (F2).
+10. Option: Digital Display und Mini-Shack mit Anleitungen (J), nach dem Tuner (6).
 
 ## 8. Offene Fragen
 
@@ -198,6 +213,7 @@ Eine fremde Anwendung diente als Anregung. Übernommen werden nur Themen, nicht 
 7. Soll die Oberfläche früh zweisprachig sein (Deutsch und Englisch)?
 8. Wie viele kHz bewegt eine Umdrehung des Abstimmknopfes an deinem Gerät (Handbuch S. 6: 16 kHz, S. 9 und Mantelskala: Mantel 0 bis 99)?
 9. Wo bildet das Haarlinienfenster die 100-kHz-Marken ab (Abstand der Zahlen im Fenster), damit die Hauptskala masstäblich gezeichnet werden kann?
+10. Digital Display: Handbuch des YC-601B vorhanden, und genügt das eigene Foto als Skin?
 
 ## Anhang A. Messwerte Skin FT-101E
 
