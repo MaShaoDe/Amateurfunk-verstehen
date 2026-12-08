@@ -55,6 +55,7 @@ extra_javascript:
   - javascripts/glossar-1.js
   - javascripts/pruefung-8.js
   - javascripts/qso-1.js
+  - javascripts/qso-abstimm-1.js
   - assets/mathjax/tex-mml-chtml.js
 nav:
   - Start: index.md
@@ -172,5 +173,5 @@ hooks:
   - hooks/umleitungen.py
 
 extra:
-  version: "1.73"
+  version: "1.76"
   generator: false
