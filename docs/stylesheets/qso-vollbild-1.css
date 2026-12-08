@@ -86,3 +86,26 @@ html:has(.qv-seite) .md-content__inner > h1 { display: none !important; }
 .qv-unten { flex: 1; min-height: 0; overflow-y: auto; padding: .7rem 1rem 1.5rem; }
 .qv-unten .qso-aufgabe { margin-bottom: .6rem; }
 .qv-unten .qso-rx { margin-bottom: .7rem; }
+
+/* Reiter Übungsdialoge */
+#qv-p-dial { overflow: auto; padding: .6rem 1rem; }
+#qv-p-dial > div { flex: none; }
+.qd-opts { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; font-size: .8rem; margin-bottom: .4rem; }
+.qd-opts label { display: inline-flex; align-items: center; gap: .4rem; }
+.qd-opts select { font: inherit; padding: .25rem .5rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: .3rem; background: var(--md-default-bg-color); color: var(--md-default-fg-color); }
+.qd-zahl { font-size: .8rem; margin: .2rem 0 .6rem; }
+.qd-spalten { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1rem; align-items: start; }
+@media (max-width: 800px) { .qd-spalten { grid-template-columns: 1fr; } }
+.md-typeset ul.qd-liste, .qd-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .3rem; max-height: 60vh; overflow-y: auto; }
+.qd-eintrag { width: 100%; text-align: left; font: inherit; font-size: .78rem; padding: .4rem .6rem; cursor: pointer; color: inherit; background: var(--md-code-bg-color); border: 1px solid transparent; border-radius: .3rem; }
+.qd-eintrag:hover, .qd-eintrag.qd-aktiv { border-color: #E9D07A; }
+.qd-eintrag.qd-aktiv { background: rgba(233, 208, 122, .25); }
+.qd-nr { opacity: .6; font-variant-numeric: tabular-nums; }
+.qd-tag { float: right; font-size: .68rem; opacity: .75; text-transform: uppercase; }
+.qd-text { font-size: .85rem; line-height: 1.5; }
+.qd-text h4 { margin: 0 0 .5rem; }
+.qd-zeile { margin: 0 0 .5rem; padding: .35rem .7rem; background: var(--md-code-bg-color); border-radius: .3rem; }
+.qd-info { margin: 0 0 .5rem; font-style: italic; opacity: .8; }
+.qd-leer { font-size: .8rem; opacity: .8; }
+.qd-hinweis { font-size: .72rem; opacity: .75; margin-top: .8rem; }
+.md-typeset .qd-liste li { list-style: none; margin: 0; padding: 0; }

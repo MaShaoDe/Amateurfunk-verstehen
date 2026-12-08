@@ -1,0 +1,1828 @@
+{
+ "_meta": {
+  "titel": "50 Übungsdialoge für den QSO-Trainer",
+  "hinweis": "Frei verfasste Beispiele. Rufzeichen, Namen und Orte sind frei erfunden, Übereinstimmungen mit echten Stationen sind zufällig. Kursive Hinweise werden nicht gesprochen.",
+  "copyright": "FerienBSD aka Marcel Sauder",
+  "lizenz": "CC-BY-4.0",
+  "markierungen": {
+   "band": "Band des Dialogs",
+   "modus": "LSB, USB oder FM",
+   "typ": "frei, contest oder relais",
+   "klasse": "kleinste Klasse, die auf diesem Band senden darf (HB3 oder HB9)"
+  }
+ },
+ "dialoge": [
+  {
+   "nr": 1,
+   "band": "80 m",
+   "modus": "LSB",
+   "typ": "frei",
+   "klasse": "HB3",
+   "titel": "Morgenrunde",
+   "zeilen": [
+    {
+     "wer": "HB3LPZ",
+     "text": "Ist die Frequenz frei? Hier ist Hotel Bravo Drei Lima Papa Zulu."
+    },
+    {
+     "hinweis": "Hörpause."
+    },
+    {
+     "wer": "HB3LPZ",
+     "text": "CQ 80, CQ 80, hier ist HB3LPZ aus Eichbach. Ich höre."
+    },
+    {
+     "wer": "HB9KJG",
+     "text": "HB3LPZ von Hotel Bravo Neun Kilo Juliett Golf."
+    },
+    {
+     "wer": "HB3LPZ",
+     "text": "Grüezi, besten Dank für den Anruf. Du bist fünf neun. Mein Name ist Beat."
+    },
+    {
+     "wer": "HB9KJG",
+     "text": "Hier ist Hans aus Birkenau. Bei mir fünf acht. Hast du heute auch so wenig Bandrauschen?"
+    },
+    {
+     "wer": "HB3LPZ",
+     "text": "Ja, ungefähr S2. Gestern Abend war es deutlich stärker. Danke für die Verbindung, Hans. 73."
+    },
+    {
+     "wer": "HB9KJG",
+     "text": "Ebenfalls 73, Beat. HB9KJG."
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "band": "2 m",
+   "modus": "FM",
+   "typ": "relais",
+   "klasse": "HB3",
+   "titel": "Erster Aufruf über ein Relais",
+   "zeilen": [
+    {
+     "wer": "HB3VMC",
+     "text": "Hier ist Hotel Bravo Drei Victor Mike Charlie über das Relais. Ist jemand auf Empfang?"
+    },
+    {
+     "wer": "HB9HXW",
+     "text": "HB3VMC von HB9HXW, guten Abend. Du kommst sauber über das Relais."
+    },
+    {
+     "wer": "HB3VMC",
+     "text": "Danke, hier ist Reto. Ich habe das Gerät erst heute programmiert. Gibt es Unterbrüche?"
+    },
+    {
+     "wer": "HB9HXW",
+     "text": "Nein, dein Signal öffnet das Relais zuverlässig. Die Sprache ist gut verständlich."
+    },
+    {
+     "wer": "HB3VMC",
+     "text": "Wunderbar, dann danke ich dir für den Test. 73, HB3VMC."
+    },
+    {
+     "wer": "HB9HXW",
+     "text": "73, HB9HXW."
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "band": "15 m",
+   "modus": "USB",
+   "typ": "contest",
+   "klasse": "HB3",
+   "titel": "Contest 1: Laufende Nummer",
+   "zeilen": [
+    {
+     "wer": "HB3IBF",
+     "text": "CQ Contest, Hotel Bravo Drei India Bravo Foxtrot."
+    },
+    {
+     "wer": "DL4DRV",
+     "text": "Delta Lima Vier Delta Romeo Victor."
+    },
+    {
+     "wer": "HB3IBF",
+     "text": "DL4DRV, fünf neun, null eins sieben."
+    },
+    {
+     "wer": "DL4DRV",
+     "text": "Danke, fünf neun, null vier zwei."
+    },
+    {
+     "wer": "HB3IBF",
+     "text": "Danke, QRZ Contest, HB3IBF."
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "band": "40 m",
+   "modus": "LSB",
+   "typ": "frei",
+   "klasse": "HB9",
+   "titel": "Antennenvergleich",
+   "zeilen": [
+    {
+     "wer": "HB9MKW",
+     "text": "CQ 40, hier ist Hotel Bravo Neun Mike Kilo Whiskey."
+    },
+    {
+     "wer": "OE3GFM",
+     "text": "OE3GFM, grüezi in die Schweiz."
+    },
+    {
+     "wer": "HB9MKW",
+     "text": "Guten Tag, du bist fünf acht. Hier ist Mario aus Seeberg."
+    },
+    {
+     "wer": "OE3GFM",
+     "text": "Hier ist Anton. Du bist fünf neun. Kannst du einmal auf deine zweite Antenne umschalten?"
+    },
+    {
+     "wer": "HB9MKW",
+     "text": "Das war der Dipol. Jetzt sende ich über die Vertikalantenne. Wie sieht es aus?"
+    },
+    {
+     "wer": "OE3GFM",
+     "text": "Jetzt fünf sieben. Der Dipol ist bei mir zwei S-Stufen stärker."
+    },
+    {
+     "wer": "HB9MKW",
+     "text": "Besten Dank, genau das wollte ich wissen. 73 nach Österreich."
+    },
+    {
+     "wer": "OE3GFM",
+     "text": "Gerne, 73. OE3GFM."
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "band": "70 cm",
+   "modus": "FM",
+   "typ": "frei",
+   "klasse": "HB3",
+   "titel": "Verbindung vom Spaziergang",
+   "zeilen": [
+    {
+     "wer": "HB3XYE",
+     "text": "HB3XYE portabel, allgemeiner Anruf auf 70 Zentimetern."
+    },
+    {
+     "wer": "HB9VLZ",
+     "text": "HB3XYE von HB9VLZ. Wo bist du unterwegs?"
+    },
+    {
+     "wer": "HB3XYE",
+     "text": "Oberhalb von Rebhalden, mit dem Handfunkgerät. Du bist bei mir fünf neun."
+    },
+    {
+     "wer": "HB9VLZ",
+     "text": "Bei mir fünf fünf, etwas Rauschen. Bleib einmal an dieser Stelle stehen."
+    },
+    {
+     "wer": "HB3XYE",
+     "text": "Jetzt stehe ich still. Ist es besser?"
+    },
+    {
+     "wer": "HB9VLZ",
+     "text": "Ja, deutlich ruhiger."
+    },
+    {
+     "wer": "HB3XYE",
+     "text": "Danke für den Rapport. Ich gehe weiter. 73, HB3XYE portabel."
+    },
+    {
+     "wer": "HB9VLZ",
+     "text": "Viel Vergnügen, 73, HB9VLZ."
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "band": "160 m",
+   "modus": "LSB",
+   "typ": "frei",
+   "klasse": "HB3",
+   "titel": "Empfang in der Nacht",
+   "zeilen": [
+    {
+     "wer": "HB9LRS",
+     "text": "CQ 160 Meter, hier HB9LRS aus dem Berner Oberland."
+    },
+    {
+     "wer": "HB3YVU",
+     "text": "HB9LRS von HB3YVU."
+    },
+    {
+     "wer": "HB9LRS",
+     "text": "Guten Abend, du kommst mit fünf sieben herein."
+    },
+    {
+     "wer": "HB3YVU",
+     "text": "Danke, hier ist Jürg. Ich empfange dich mit fünf acht. Auf 160 Meter habe ich heute meine erste Verbindung."
+    },
+    {
+     "wer": "HB9LRS",
+     "text": "Sehr schön. Was benutzt du für eine Antenne?"
+    },
+    {
+     "wer": "HB3YVU",
+     "text": "Einen verkürzten Draht mit Anpassnetzwerk. Die Platzverhältnisse sind leider begrenzt."
+    },
+    {
+     "wer": "HB9LRS",
+     "text": "Dafür funktioniert es ordentlich. Viel Freude auf dem Topband. 73."
+    },
+    {
+     "wer": "HB3YVU",
+     "text": "Besten Dank, 73. HB3YVU."
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "band": "20 m",
+   "modus": "USB",
+   "typ": "contest",
+   "klasse": "HB9",
+   "titel": "Contest 2: Rufzeichenkorrektur",
+   "zeilen": [
+    {
+     "wer": "HB9UII",
+     "text": "CQ Contest, HB9UII."
+    },
+    {
+     "wer": "DL7UON",
+     "text": "Delta Lima Sieben Uniform Oscar November."
+    },
+    {
+     "wer": "HB9UII",
+     "text": "DL7UON, fünf neun, eins zwei acht."
+    },
+    {
+     "wer": "DL7UON",
+     "text": "Fünf neun, null sechs drei. Richtig, DL7UON."
+    },
+    {
+     "wer": "HB9UII",
+     "text": "Bestätigt, DL7UON. Danke, QRZ, HB9UII."
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "band": "10 m",
+   "modus": "USB",
+   "typ": "frei",
+   "klasse": "HB3",
+   "titel": "Sporadic-E-Öffnung",
+   "zeilen": [
+    {
+     "wer": "HB3LPG",
+     "text": "CQ zehn Meter, HB3LPG, Schweiz, hört."
+    },
+    {
+     "wer": "DL2RKW",
+     "text": "HB3LPG von DL2RKW."
+    },
+    {
+     "wer": "HB3LPG",
+     "text": "Guten Nachmittag, du bist fünf neun plus zehn. Wo liegt dein QTH?"
+    },
+    {
+     "wer": "DL2RKW",
+     "text": "Bei Hohenwedel. Vor zehn Minuten war das Band noch völlig ruhig."
+    },
+    {
+     "wer": "HB3LPG",
+     "text": "Hier ebenfalls. Das sieht nach einer Sporadic-E-Öffnung aus. Ich arbeite mit 40 Watt."
+    },
+    {
+     "wer": "DL2RKW",
+     "text": "Bei mir fünf neun. Danke für das schöne QSO."
+    },
+    {
+     "wer": "HB3LPG",
+     "text": "73 nach Hohenwedel, HB3LPG."
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "band": "17 m",
+   "modus": "USB",
+   "typ": "frei",
+   "klasse": "HB9",
+   "titel": "Kleine Sendeleistung",
+   "zeilen": [
+    {
+     "wer": "HB9RTR",
+     "text": "CQ 17 Meter, hier HB9RTR."
+    },
+    {
+     "wer": "DL1EVR",
+     "text": "DL1EVR, portabel."
+    },
+    {
+     "wer": "HB9RTR",
+     "text": "Hallo, ich höre dich mit fünf sechs. Wie viel Leistung hast du?"
+    },
+    {
+     "wer": "DL1EVR",
+     "text": "Fünf Watt aus dem Akkugerät. Ich sitze im Garten."
+    },
+    {
+     "wer": "HB9RTR",
+     "text": "Das ist ein guter Rapport für QRP. Hier sind es 80 Watt und ein Dipol."
+    },
+    {
+     "wer": "DL1EVR",
+     "text": "Du bist fünf neun. Danke fürs Hören, 73."
+    },
+    {
+     "wer": "HB9RTR",
+     "text": "Gerne, 73, HB9RTR."
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "band": "2 m",
+   "modus": "USB",
+   "typ": "contest",
+   "klasse": "HB3",
+   "titel": "Contest 3: Locator-Austausch",
+   "zeilen": [
+    {
+     "wer": "HB9RNK",
+     "text": "CQ Contest auf zwei Meter, HB9RNK."
+    },
+    {
+     "wer": "HB3CND",
+     "text": "Hotel Bravo Drei Charlie November Delta."
+    },
+    {
+     "wer": "HB9RNK",
+     "text": "HB3CND, fünf neun, null zwei fünf, JN47FJ."
+    },
+    {
+     "wer": "HB3CND",
+     "text": "Fünf sieben, null null acht, JN47KL."
+    },
+    {
+     "wer": "HB9RNK",
+     "text": "JN47KL, bestätigt. Danke, HB9RNK Contest."
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "band": "80 m",
+   "modus": "LSB",
+   "typ": "frei",
+   "klasse": "HB3",
+   "titel": "Brumm auf der Modulation",
+   "zeilen": [
+    {
+     "wer": "HB3VMF",
+     "text": "HB3VMF sucht eine Station für einen kurzen Modulationstest."
+    },
+    {
+     "wer": "HB9EVU",
+     "text": "HB3VMF von HB9EVU. Ich höre dich fünf neun, aber mit einem leichten Brumm."
+    },
+    {
+     "wer": "HB3VMF",
+     "text": "Ich wechsle einmal vom Netzteil auf den Akku. Einen Moment."
+    },
+    {
+     "hinweis": "Sendepause."
+    },
+    {
+     "wer": "HB3VMF",
+     "text": "Hier wieder HB3VMF. Ist der Brumm noch da?"
+    },
+    {
+     "wer": "HB9EVU",
+     "text": "Nein, jetzt ist er weg. Das Netzteil oder dessen Verkabelung wäre einen Blick wert."
+    },
+    {
+     "wer": "HB3VMF",
+     "text": "Besten Dank, das hilft mir weiter. 73."
+    },
+    {
+     "wer": "HB9EVU",
+     "text": "Viel Erfolg, 73. HB9EVU."
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "band": "12 m",
+   "modus": "USB",
+   "typ": "frei",
+   "klasse": "HB9",
+   "titel": "Kurzes Auslands-QSO",
+   "zeilen": [
+    {
+     "wer": "HB9BPK",
+     "text": "CQ zwölf Meter, HB9BPK aus der Schweiz."
+    },
+    {
+     "wer": "EA3GRR",
+     "text": "HB9BPK von EA3GRR. Guten Tag."
+    },
+    {
+     "wer": "HB9BPK",
+     "text": "Grüezi, du sprichst Deutsch? Rapport fünf sieben."
+    },
+    {
+     "wer": "EA3GRR",
+     "text": "Ja, ich habe früher in Rheinfurt gewohnt. Hier ist Heinz, in Katalonien. Du bist fünf acht."
+    },
+    {
+     "wer": "HB9BPK",
+     "text": "Das freut mich. Besten Dank und 73 nach Spanien."
+    },
+    {
+     "wer": "EA3GRR",
+     "text": "73 in die Schweiz, EA3GRR."
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "band": "70 cm",
+   "modus": "FM",
+   "typ": "frei",
+   "klasse": "HB3",
+   "titel": "Direkter Kontakt zweier Stationen",
+   "zeilen": [
+    {
+     "wer": "HB3VUM",
+     "text": "CQ auf 70 Zentimetern, HB3VUM hört."
+    },
+    {
+     "wer": "HB3JYA",
+     "text": "HB3JYA, guten Morgen. Ich empfange dich rauschfrei."
+    },
+    {
+     "wer": "HB3VUM",
+     "text": "Guten Morgen, hier ist Sonja aus Lindenhof. Du bist ebenfalls fünf neun."
+    },
+    {
+     "wer": "HB3JYA",
+     "text": "Hier ist Max. Schön, dass es auch direkt ohne Relais funktioniert."
+    },
+    {
+     "wer": "HB3VUM",
+     "text": "Ja, genau. Danke für den kurzen Kontakt. 73."
+    },
+    {
+     "wer": "HB3JYA",
+     "text": "73, HB3JYA."
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "band": "40 m",
+   "modus": "LSB",
+   "typ": "contest",
+   "klasse": "HB9",
+   "titel": "Contest 4: Nummer wiederholen",
+   "zeilen": [
+    {
+     "wer": "HB9RFJ",
+     "text": "CQ Contest, HB9RFJ, Hotel Bravo Neun Romeo Foxtrot Juliett."
+    },
+    {
+     "wer": "OE5WNW",
+     "text": "OE5WNW."
+    },
+    {
+     "wer": "HB9RFJ",
+     "text": "OE5WNW, fünf neun, null sieben vier."
+    },
+    {
+     "wer": "OE5WNW",
+     "text": "Fünf neun, bitte deine Nummer nochmals."
+    },
+    {
+     "wer": "HB9RFJ",
+     "text": "Null sieben vier, null sieben vier."
+    },
+    {
+     "wer": "OE5WNW",
+     "text": "Danke, meine Nummer null drei eins."
+    },
+    {
+     "wer": "HB9RFJ",
+     "text": "Bestätigt, 73. HB9RFJ Contest."
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "band": "60 m",
+   "modus": "USB",
+   "typ": "frei",
+   "klasse": "HB9",
+   "titel": "Vergleich mit 80 Metern",
+   "zeilen": [
+    {
+     "wer": "HB9DOG",
+     "text": "CQ 60 Meter, hier HB9DOG."
+    },
+    {
+     "wer": "HB9ZRD",
+     "text": "HB9DOG von HB9ZRD. Du bist fünf sechs."
+    },
+    {
+     "wer": "HB9DOG",
+     "text": "Danke, bei mir fünf sieben. Auf 80 Metern konnte ich dich vorhin kaum lesen."
+    },
+    {
+     "wer": "HB9ZRD",
+     "text": "Hier ist es deutlich ruhiger. Ich betreibe die Station innerhalb der zulässigen 15 Watt EIRP."
+    },
+    {
+     "wer": "HB9DOG",
+     "text": "Ebenso. Schön, dass die kurze Strecke funktioniert. 73."
+    },
+    {
+     "wer": "HB9ZRD",
+     "text": "Besten Dank, 73, HB9ZRD."
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "band": "15 m",
+   "modus": "USB",
+   "typ": "frei",
+   "klasse": "HB3",
+   "titel": "Feriengrüsse",
+   "zeilen": [
+    {
+     "wer": "HB3PIG",
+     "text": "CQ 15 Meter, Hotel Bravo Drei Papa India Golf."
+    },
+    {
+     "wer": "DL6XDY",
+     "text": "DL6XDY, guten Tag in die Schweiz."
+    },
+    {
+     "wer": "HB3PIG",
+     "text": "Du bist fünf neun, hier ist Nina aus Alpenrain."
+    },
+    {
+     "wer": "DL6XDY",
+     "text": "Hier ist Peter aus Tannenfels im Schwarzwald. Ich war letzte Woche noch in Graubünden unterwegs. Dein Signal fünf sieben."
+    },
+    {
+     "wer": "HB3PIG",
+     "text": "Dann kennst du unsere Gegend ja. Besten Dank für den Anruf und einen schönen Nachmittag."
+    },
+    {
+     "wer": "DL6XDY",
+     "text": "Danke gleichfalls, 73, DL6XDY."
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "band": "6 m",
+   "modus": "USB",
+   "typ": "frei",
+   "klasse": "HB9",
+   "titel": "Schwaches Signal",
+   "zeilen": [
+    {
+     "wer": "HB9TWG",
+     "text": "CQ sechs Meter, HB9TWG."
+    },
+    {
+     "wer": "HB9UAL",
+     "text": "HB9TWG von HB9UAL."
+    },
+    {
+     "wer": "HB9TWG",
+     "text": "Ich habe dich gerade über dem Rauschen, vier zwei. Bitte den Standort wiederholen."
+    },
+    {
+     "wer": "HB9UAL",
+     "text": "Standort Steinhalden, Sierra Tango Echo. Bei mir bist du fünf drei."
+    },
+    {
+     "wer": "HB9TWG",
+     "text": "Jetzt vollständig aufgenommen. Hier ist Seestadt. Vielen Dank, 73."
+    },
+    {
+     "wer": "HB9UAL",
+     "text": "73 nach Seestadt, HB9UAL."
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "band": "10 m",
+   "modus": "USB",
+   "typ": "contest",
+   "klasse": "HB3",
+   "titel": "Contest 5: Suchbetrieb",
+   "zeilen": [
+    {
+     "wer": "DL5HZG",
+     "text": "CQ Contest, Delta Lima Fünf Hotel Zulu Golf."
+    },
+    {
+     "wer": "HB3BOT",
+     "text": "Hotel Bravo Drei Bravo Oscar Tango."
+    },
+    {
+     "wer": "DL5HZG",
+     "text": "HB3BOT, fünf neun, null acht sechs."
+    },
+    {
+     "wer": "HB3BOT",
+     "text": "Danke, fünf neun, null eins zwei."
+    },
+    {
+     "wer": "DL5HZG",
+     "text": "Danke, 73. DL5HZG Contest."
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "band": "2 m",
+   "modus": "FM",
+   "typ": "frei",
+   "klasse": "HB3",
+   "titel": "Handfunkgerät am Fenster",
+   "zeilen": [
+    {
+     "wer": "HB3VNW",
+     "text": "HB3VNW, ist jemand auf der Frequenz?"
+    },
+    {
+     "wer": "HB9FVP",
+     "text": "Ja, HB9FVP. Du bist verständlich, aber verrauscht."
+    },
+    {
+     "wer": "HB3VNW",
+     "text": "Ich stehe im Keller. Ich gehe einmal ans Fenster im Erdgeschoss."
+    },
+    {
+     "hinweis": "Kurze Pause."
+    },
+    {
+     "wer": "HB3VNW",
+     "text": "Hier wieder HB3VNW. Wie ist es jetzt?"
+    },
+    {
+     "wer": "HB9FVP",
+     "text": "Jetzt praktisch rauschfrei. Das ist ein deutlicher Unterschied."
+    },
+    {
+     "wer": "HB3VNW",
+     "text": "Danke für deine Geduld. 73."
+    },
+    {
+     "wer": "HB9FVP",
+     "text": "Gerne, HB9FVP, 73."
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "band": "80 m",
+   "modus": "LSB",
+   "typ": "frei",
+   "klasse": "HB3",
+   "titel": "Einstieg in eine Funkrunde",
+   "zeilen": [
+    {
+     "wer": "HB9HDB",
+     "text": "Dann gebe ich das Mikrofon weiter. Gibt es noch eine weitere Station?"
+    },
+    {
+     "wer": "HB3NIR",
+     "text": "HB3NIR, darf ich kurz dazukommen?"
+    },
+    {
+     "wer": "HB9HDB",
+     "text": "Natürlich. Bitte komm, HB3NIR."
+    },
+    {
+     "wer": "HB3NIR",
+     "text": "Guten Abend miteinander. Hier ist Margrit aus Auenfeld. Ich wollte euch nur kurz grüssen. Alle Stationen sind bei mir gut verständlich."
+    },
+    {
+     "wer": "HB9CCA",
+     "text": "Guten Abend Margrit, du bist hier fünf neun. Schön, dass du dabei bist."
+    },
+    {
+     "wer": "HB3NIR",
+     "text": "Besten Dank. Ich bleibe noch auf Empfang. Zurück an HB9HDB."
+    },
+    {
+     "wer": "HB9HDB",
+     "text": "Danke Margrit. Dann weiter an HB9CCA."
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "band": "20 m",
+   "modus": "USB",
+   "typ": "frei",
+   "klasse": "HB9",
+   "titel": "Abgleich des Mikrofons",
+   "zeilen": [
+    {
+     "wer": "HB9UJG",
+     "text": "CQ 20, hier HB9UJG, bitte um einen Modulationsrapport."
+    },
+    {
+     "wer": "OE2ZDL",
+     "text": "OE2ZDL, ich höre dich fünf neun. Deine Sprache klingt etwas scharf."
+    },
+    {
+     "wer": "HB9UJG",
+     "text": "Ich habe den Sprachprozessor eingeschaltet. Jetzt schalte ich ihn aus."
+    },
+    {
+     "wer": "OE2ZDL",
+     "text": "So klingt es natürlicher. Der Signalpegel ist ähnlich."
+    },
+    {
+     "wer": "HB9UJG",
+     "text": "Gut, dann lasse ich ihn vorerst ausgeschaltet. Besten Dank nach Kaltenau, 73."
+    },
+    {
+     "wer": "OE2ZDL",
+     "text": "Gerne, 73, OE2ZDL."
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "band": "70 cm",
+   "modus": "USB",
+   "typ": "contest",
+   "klasse": "HB3",
+   "titel": "Contest 6: Schwacher Rapport",
+   "zeilen": [
+    {
+     "wer": "HB9XNX",
+     "text": "CQ Contest 70 Zentimeter, HB9XNX."
+    },
+    {
+     "wer": "HB3XXY",
+     "text": "HB3XXY."
+    },
+    {
+     "wer": "HB9XNX",
+     "text": "HB3XXY, fünf drei, null eins neun, JN47CF."
+    },
+    {
+     "wer": "HB3XXY",
+     "text": "Vier vier, null null sechs, JN36XX."
+    },
+    {
+     "wer": "HB9XNX",
+     "text": "Bitte Locator wiederholen."
+    },
+    {
+     "wer": "HB3XXY",
+     "text": "Juliett November Drei Sechs X-Ray X-Ray."
+    },
+    {
+     "wer": "HB9XNX",
+     "text": "Alles aufgenommen, danke. HB9XNX Contest."
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "band": "160 m",
+   "modus": "LSB",
+   "typ": "frei",
+   "klasse": "HB3",
+   "titel": "Gewitterstörungen",
+   "zeilen": [
+    {
+     "wer": "HB3BGY",
+     "text": "CQ Topband, hier HB3BGY."
+    },
+    {
+     "wer": "DL8EGN",
+     "text": "DL8EGN, guten Abend."
+    },
+    {
+     "wer": "HB3BGY",
+     "text": "Du bist fünf sechs, allerdings mit starken atmosphärischen Störungen. Hier ist Otto aus dem Rheintal."
+    },
+    {
+     "wer": "DL8EGN",
+     "text": "Bei mir ähnlich. Die Gewitter sind auf dem Band deutlich hörbar. Du bist vier sieben."
+    },
+    {
+     "wer": "HB3BGY",
+     "text": "Danke für den Rapport. Ich mache heute Schluss und trenne die Antennenanlage, bevor das Gewitter näher kommt. 73."
+    },
+    {
+     "wer": "DL8EGN",
+     "text": "Gute Entscheidung. 73, DL8EGN."
+    }
+   ]
+  },
+  {
+   "nr": 24,
+   "band": "40 m",
+   "modus": "LSB",
+   "typ": "frei",
+   "klasse": "HB9",
+   "titel": "Rufzeichen nicht vollständig gehört",
+   "zeilen": [
+    {
+     "wer": "HB9WJY",
+     "text": "CQ 40, HB9WJY."
+    },
+    {
+     "wer": "OE6HBL",
+     "text": "OE6HBL."
+    },
+    {
+     "wer": "HB9WJY",
+     "text": "Die Oscar-Echo-Station, bitte noch einmal langsam. Ich hatte nur Oscar Echo Sechs."
+    },
+    {
+     "wer": "OE6HBL",
+     "text": "Oscar Echo Sechs Hotel Bravo Lima."
+    },
+    {
+     "wer": "HB9WJY",
+     "text": "Jetzt habe ich dich vollständig, OE6HBL. Rapport vier fünf, starkes QSB."
+    },
+    {
+     "wer": "OE6HBL",
+     "text": "Danke, du bist fünf sieben. Hier ist Anja aus der Steiermark."
+    },
+    {
+     "wer": "HB9WJY",
+     "text": "Besten Dank, Anja. Wir machen es kurz, bevor das Signal verschwindet. 73."
+    },
+    {
+     "wer": "OE6HBL",
+     "text": "73, OE6HBL."
+    }
+   ]
+  },
+  {
+   "nr": 25,
+   "band": "15 m",
+   "modus": "USB",
+   "typ": "frei",
+   "klasse": "HB3",
+   "titel": "Test einer Richtantenne",
+   "zeilen": [
+    {
+     "wer": "HB9BYX",
+     "text": "HB9BYX, suche eine Station aus nördlicher Richtung für einen kurzen Antennentest."
+    },
+    {
+     "wer": "DL9AEZ",
+     "text": "DL9AEZ aus Schleswig-Holstein. Du bist fünf neun."
+    },
+    {
+     "wer": "HB9BYX",
+     "text": "Danke. Ich drehe die Antenne jetzt um 90 Grad. Hier ist HB9BYX."
+    },
+    {
+     "wer": "DL9AEZ",
+     "text": "Jetzt bist du fünf fünf. Deutlich schwächer."
+    },
+    {
+     "wer": "HB9BYX",
+     "text": "Prima, damit ist die Richtwirkung zumindest für diese Verbindung gut erkennbar. Danke und 73."
+    },
+    {
+     "wer": "DL9AEZ",
+     "text": "73, DL9AEZ."
+    }
+   ]
+  },
+  {
+   "nr": 26,
+   "band": "80 m",
+   "modus": "LSB",
+   "typ": "contest",
+   "klasse": "HB3",
+   "titel": "Contest 7: Doppelte Verbindung",
+   "zeilen": [
+    {
+     "wer": "HB9VIH",
+     "text": "CQ Contest, HB9VIH."
+    },
+    {
+     "wer": "HB3TND",
+     "text": "HB3TND."
+    },
+    {
+     "wer": "HB9VIH",
+     "text": "HB3TND, ich habe dich auf diesem Band bereits im Log."
+    },
+    {
+     "wer": "HB3TND",
+     "text": "Verstanden, dann bis zum nächsten Band. 73."
+    },
+    {
+     "wer": "HB9VIH",
+     "text": "Danke, QRZ Contest, HB9VIH."
+    },
+    {
+     "hinweis": "Hinweis: Dies ist eine abgebrochene Doppelverbindung, kein neues wertbares QSO. Anschliessend folgt die gültige Verbindung desselben Contest-Beispiels."
+    },
+    {
+     "wer": "DL3DLZ",
+     "text": "DL3DLZ."
+    },
+    {
+     "wer": "HB9VIH",
+     "text": "DL3DLZ, fünf neun, null neun fünf."
+    },
+    {
+     "wer": "DL3DLZ",
+     "text": "Fünf neun, eins null vier."
+    },
+    {
+     "wer": "HB9VIH",
+     "text": "Danke, HB9VIH Contest."
+    }
+   ]
+  },
+  {
+   "nr": 27,
+   "band": "10 m",
+   "modus": "FM",
+   "typ": "frei",
+   "klasse": "HB3",
+   "titel": "Direktverbindung im Nahbereich",
+   "zeilen": [
+    {
+     "wer": "HB3ULD",
+     "text": "Allgemeiner Anruf auf zehn Meter FM, HB3ULD hört."
+    },
+    {
+     "wer": "HB9IJX",
+     "text": "HB3ULD von HB9IJX. Guten Abend."
+    },
+    {
+     "wer": "HB3ULD",
+     "text": "Guten Abend, Gian. Hier ist Ernst aus der Nachbargemeinde. Ich empfange dich rauschfrei."
+    },
+    {
+     "wer": "HB9IJX",
+     "text": "Ebenfalls rauschfrei. Schön, dass wir uns einmal auf zehn Meter treffen."
+    },
+    {
+     "wer": "HB3ULD",
+     "text": "Ja, sonst bin ich fast immer auf zwei Meter. 73, HB3ULD."
+    },
+    {
+     "wer": "HB9IJX",
+     "text": "73, HB9IJX."
+    }
+   ]
+  },
+  {
+   "nr": 28,
+   "band": "17 m",
+   "modus": "USB",
+   "typ": "frei",
+   "klasse": "HB9",
+   "titel": "Geräuschquelle in der Wohnung",
+   "zeilen": [
+    {
+     "wer": "HB9VBK",
+     "text": "CQ 17 Meter, hier HB9VBK."
+    },
+    {
+     "wer": "DL4VVR",
+     "text": "DL4VVR. Ich höre dich mit fünf acht."
+    },
+    {
+     "wer": "HB9VBK",
+     "text": "Danke. Hier ist das Grundrauschen plötzlich von S3 auf S7 gestiegen."
+    },
+    {
+     "wer": "DL4VVR",
+     "text": "Hast du in der Nähe ein neues Ladegerät oder eine LED-Leuchte eingeschaltet?"
+    },
+    {
+     "wer": "HB9VBK",
+     "text": "Tatsächlich, die Schreibtischleuchte. Ich teste das nach dem QSO. Danke für den Hinweis."
+    },
+    {
+     "wer": "DL4VVR",
+     "text": "Viel Erfolg bei der Störungssuche, 73."
+    },
+    {
+     "wer": "HB9VBK",
+     "text": "73, HB9VBK."
+    }
+   ]
+  },
+  {
+   "nr": 29,
+   "band": "2 m",
+   "modus": "FM",
+   "typ": "relais",
+   "klasse": "HB3",
+   "titel": "Mobilstation",
+   "zeilen": [
+    {
+     "wer": "HB3IVJ",
+     "text": "HB3IVJ mobil, allgemeiner Anruf über das Relais."
+    },
+    {
+     "wer": "HB9KNW",
+     "text": "HB3IVJ von HB9KNW, ich höre dich gut."
+    },
+    {
+     "wer": "HB3IVJ",
+     "text": "Danke, ich bin Beifahrer und unterwegs Richtung Ostenfeld. Gibt es Aussetzer?"
+    },
+    {
+     "wer": "HB9KNW",
+     "text": "Eben war ein kurzer Einbruch, jetzt ist wieder alles verständlich."
+    },
+    {
+     "wer": "HB3IVJ",
+     "text": "Dann melde ich mich später vom Zielort. Danke für den Rapport, 73."
+    },
+    {
+     "wer": "HB9KNW",
+     "text": "Gute Fahrt, 73, HB9KNW."
+    }
+   ]
+  },
+  {
+   "nr": 30,
+   "band": "160 m",
+   "modus": "LSB",
+   "typ": "contest",
+   "klasse": "HB3",
+   "titel": "Contest 8: CQ-Zone",
+   "zeilen": [
+    {
+     "wer": "HB9FXN",
+     "text": "CQ Contest, HB9FXN."
+    },
+    {
+     "wer": "OE1ENV",
+     "text": "Oscar Echo Eins Echo November Victor."
+    },
+    {
+     "wer": "HB9FXN",
+     "text": "OE1ENV, fünf neun, Zone vierzehn."
+    },
+    {
+     "wer": "OE1ENV",
+     "text": "Danke, fünf neun, Zone fünfzehn."
+    },
+    {
+     "wer": "HB9FXN",
+     "text": "Fünfzehn, bestätigt. QRZ, HB9FXN."
+    }
+   ]
+  },
+  {
+   "nr": 31,
+   "band": "12 m",
+   "modus": "USB",
+   "typ": "frei",
+   "klasse": "HB9",
+   "titel": "Portabel mit Drahtantenne",
+   "zeilen": [
+    {
+     "wer": "HB9OZM",
+     "text": "CQ zwölf Meter, HB9OZM portabel."
+    },
+    {
+     "wer": "DL2WDE",
+     "text": "DL2WDE, guten Tag. Du bist fünf fünf."
+    },
+    {
+     "wer": "HB9OZM",
+     "text": "Besten Dank, hier ist Dominik. Ich sitze auf einer Wiese und betreibe eine leichte Drahtantenne an einem Glasfibermast."
+    },
+    {
+     "wer": "DL2WDE",
+     "text": "Das klappt gut. Du bist inzwischen fünf sieben."
+    },
+    {
+     "wer": "HB9OZM",
+     "text": "Schön. Ich packe gleich zusammen, das Wetter wird schlechter. 73."
+    },
+    {
+     "wer": "DL2WDE",
+     "text": "Guten Heimweg, 73, DL2WDE."
+    }
+   ]
+  },
+  {
+   "nr": 32,
+   "band": "70 cm",
+   "modus": "FM",
+   "typ": "relais",
+   "klasse": "HB3",
+   "titel": "Relaisbetrieb mit kurzen Pausen",
+   "zeilen": [
+    {
+     "wer": "HB3YJX",
+     "text": "HB3YJX über Relais, wer hört mich?"
+    },
+    {
+     "wer": "HB9UIZ",
+     "text": "HB3YJX von HB9UIZ. Guten Abend, Mia."
+    },
+    {
+     "hinweis": "Kurze Umschaltpause."
+    },
+    {
+     "wer": "HB3YJX",
+     "text": "Grüezi, Sepp. Ich habe jetzt die Aussenantenne angeschlossen. Wie ist die Übertragung?"
+    },
+    {
+     "wer": "HB9UIZ",
+     "text": "Gut, kein hörbares Rauschen mehr auf deiner Aussendung."
+    },
+    {
+     "wer": "HB3YJX",
+     "text": "Danke. Dann gebe ich das Relais wieder frei. 73, HB3YJX."
+    },
+    {
+     "wer": "HB9UIZ",
+     "text": "73, HB9UIZ."
+    }
+   ]
+  },
+  {
+   "nr": 33,
+   "band": "40 m",
+   "modus": "LSB",
+   "typ": "frei",
+   "klasse": "HB9",
+   "titel": "Restauriertes Röhrengerät",
+   "zeilen": [
+    {
+     "wer": "HB9DEM",
+     "text": "CQ 40, HB9DEM aus Neuhofen."
+    },
+    {
+     "wer": "HB9ALY",
+     "text": "HB9ALY, guten Abend. Du klingst sehr angenehm."
+    },
+    {
+     "wer": "HB9DEM",
+     "text": "Danke, das ist ein restaurierter Röhrentransceiver. Wie sieht es mit der Frequenzstabilität aus?"
+    },
+    {
+     "wer": "HB9ALY",
+     "text": "Während deiner letzten Aussendung musste ich nicht nachstimmen. Rapport fünf neun."
+    },
+    {
+     "wer": "HB9DEM",
+     "text": "Gut. Das Gerät ist jetzt seit einer Stunde eingeschaltet. Ich freue mich, dass es wieder funktioniert."
+    },
+    {
+     "wer": "HB9ALY",
+     "text": "Viel Freude damit. 73, HB9ALY."
+    },
+    {
+     "wer": "HB9DEM",
+     "text": "Besten Dank, 73, HB9DEM."
+    }
+   ]
+  },
+  {
+   "nr": 34,
+   "band": "20 m",
+   "modus": "USB",
+   "typ": "contest",
+   "klasse": "HB9",
+   "titel": "Contest 9: Mehrere gleichzeitige Anrufer",
+   "zeilen": [
+    {
+     "wer": "HB9AZC",
+     "text": "CQ Contest, HB9AZC."
+    },
+    {
+     "hinweis": "Mehrere Stationen rufen gleichzeitig."
+    },
+    {
+     "wer": "HB9AZC",
+     "text": "Die Station mit Delta Lima Zwei, bitte alleine."
+    },
+    {
+     "wer": "DL2TCX",
+     "text": "Delta Lima Zwei Tango Charlie X-Ray."
+    },
+    {
+     "wer": "HB9AZC",
+     "text": "DL2TCX, fünf neun, zwei eins sechs."
+    },
+    {
+     "wer": "DL2TCX",
+     "text": "Fünf neun, null fünf acht."
+    },
+    {
+     "wer": "HB9AZC",
+     "text": "Danke. QRZ Contest, HB9AZC."
+    }
+   ]
+  },
+  {
+   "nr": 35,
+   "band": "80 m",
+   "modus": "LSB",
+   "typ": "frei",
+   "klasse": "HB3",
+   "titel": "Anpassung und SWR",
+   "zeilen": [
+    {
+     "wer": "HB3CSB",
+     "text": "CQ 80, HB3CSB, ich hätte gerne einen kurzen Rapport."
+    },
+    {
+     "wer": "HB9RIG",
+     "text": "HB3CSB von HB9RIG. Du bist fünf acht."
+    },
+    {
+     "wer": "HB3CSB",
+     "text": "Danke. Mein SWR liegt bei ungefähr 1,8. Ich möchte den Dipol noch etwas abstimmen."
+    },
+    {
+     "wer": "HB9RIG",
+     "text": "Miss am besten den Verlauf über den gewünschten Frequenzbereich. Ein gutes SWR allein sagt noch nichts über den Wirkungsgrad aus."
+    },
+    {
+     "wer": "HB3CSB",
+     "text": "Ja, das werde ich machen. Besten Dank für den Tipp. 73."
+    },
+    {
+     "wer": "HB9RIG",
+     "text": "Gerne, 73, HB9RIG."
+    }
+   ]
+  },
+  {
+   "nr": 36,
+   "band": "6 m",
+   "modus": "USB",
+   "typ": "frei",
+   "klasse": "HB9",
+   "titel": "Unerwartete Bandöffnung",
+   "zeilen": [
+    {
+     "wer": "HB9CMX",
+     "text": "CQ sechs Meter, HB9CMX."
+    },
+    {
+     "wer": "DL8KKJ",
+     "text": "DL8KKJ, guten Nachmittag. Du bist fünf neun."
+    },
+    {
+     "wer": "HB9CMX",
+     "text": "Das überrascht mich. Hier ist Noah aus Lacstein. Du bist fünf acht. Wo stehst du?"
+    },
+    {
+     "wer": "DL8KKJ",
+     "text": "In Mecklenburg. Ich hatte eben schon eine Station aus Frankreich."
+    },
+    {
+     "wer": "HB9CMX",
+     "text": "Dann werde ich noch etwas über das Band drehen. Danke für die Verbindung, 73."
+    },
+    {
+     "wer": "DL8KKJ",
+     "text": "73, DL8KKJ."
+    }
+   ]
+  },
+  {
+   "nr": 37,
+   "band": "10 m",
+   "modus": "USB",
+   "typ": "frei",
+   "klasse": "HB3",
+   "titel": "Frequenz besetzt",
+   "zeilen": [
+    {
+     "wer": "HB3IOK",
+     "text": "Ist die Frequenz frei? Hier HB3IOK."
+    },
+    {
+     "wer": "HB9LYO",
+     "text": "HB9LYO, ja, hier läuft noch ein QSO. Wir haben gerade eine längere Umschaltpause."
+    },
+    {
+     "wer": "HB3IOK",
+     "text": "Verstanden, danke. Ich suche mir eine andere Frequenz. 73, HB3IOK."
+    },
+    {
+     "wer": "HB9LYO",
+     "text": "Besten Dank, 73, HB9LYO."
+    },
+    {
+     "hinweis": "Auf einer anderen, zuvor überprüften freien Frequenz."
+    },
+    {
+     "wer": "HB3IOK",
+     "text": "CQ zehn Meter, HB3IOK aus Glattburg."
+    },
+    {
+     "wer": "HB9RJV",
+     "text": "HB3IOK von HB9RJV. Du bist fünf sieben."
+    },
+    {
+     "wer": "HB3IOK",
+     "text": "Besten Dank, du bist fünf acht. Schön, dass ich hier jemanden gefunden habe. 73, HB3IOK."
+    },
+    {
+     "wer": "HB9RJV",
+     "text": "73, HB9RJV."
+    }
+   ]
+  },
+  {
+   "nr": 38,
+   "band": "15 m",
+   "modus": "USB",
+   "typ": "contest",
+   "klasse": "HB3",
+   "titel": "Contest 10: Zahlendreher vermeiden",
+   "zeilen": [
+    {
+     "wer": "DL1GTV",
+     "text": "CQ Contest, DL1GTV."
+    },
+    {
+     "wer": "HB3RGD",
+     "text": "Hotel Bravo Drei Romeo Golf Delta."
+    },
+    {
+     "wer": "DL1GTV",
+     "text": "HB3RGD, fünf neun, eins null sechs."
+    },
+    {
+     "wer": "HB3RGD",
+     "text": "War das eins null sechs? Meine Nummer null sechs eins, fünf neun."
+    },
+    {
+     "wer": "DL1GTV",
+     "text": "Richtig, eins null sechs. Deine null sechs eins aufgenommen. Danke, DL1GTV Contest."
+    }
+   ]
+  },
+  {
+   "nr": 39,
+   "band": "2 m",
+   "modus": "FM",
+   "typ": "frei",
+   "klasse": "HB3",
+   "titel": "Verabredung auf Arbeitsfrequenz",
+   "zeilen": [
+    {
+     "wer": "HB3LEH",
+     "text": "HB3LEH, ist HB9RCG auf Empfang?"
+    },
+    {
+     "wer": "HB9RCG",
+     "text": "HB9RCG, ja, ich bin da. Wechseln wir auf eine freie Simplexfrequenz?"
+    },
+    {
+     "wer": "HB3LEH",
+     "text": "Einverstanden, versuchen wir 145,425 MHz."
+    },
+    {
+     "hinweis": "Frequenzwechsel und Prüfung auf Belegung."
+    },
+    {
+     "wer": "HB9RCG",
+     "text": "HB3LEH von HB9RCG, hörst du mich hier?"
+    },
+    {
+     "wer": "HB3LEH",
+     "text": "Ja, fünf neun. Ich wollte nur wissen, ob du morgen beim Antennenaufbau dabei bist."
+    },
+    {
+     "wer": "HB9RCG",
+     "text": "Ja, gerne. Wir hören uns morgen. 73."
+    },
+    {
+     "wer": "HB3LEH",
+     "text": "Danke, bis morgen. 73, HB3LEH."
+    }
+   ]
+  },
+  {
+   "nr": 40,
+   "band": "160 m",
+   "modus": "LSB",
+   "typ": "frei",
+   "klasse": "HB3",
+   "titel": "Stark verkürzte Antenne",
+   "zeilen": [
+    {
+     "wer": "HB9KLD",
+     "text": "CQ 160, hier HB9KLD."
+    },
+    {
+     "wer": "HB3DAK",
+     "text": "HB3DAK. Du bist fünf neun, hier ist Silvan."
+    },
+    {
+     "wer": "HB9KLD",
+     "text": "Guten Abend Silvan. Bei mir fünf vier. Was hast du für eine Antenne?"
+    },
+    {
+     "wer": "HB3DAK",
+     "text": "Einen verkürzten Draht, der auf dem Band ziemlich schmalbandig ist."
+    },
+    {
+     "wer": "HB9KLD",
+     "text": "Das ist bei elektrisch kurzen Antennen nicht ungewöhnlich. Jedenfalls bist du gut verständlich."
+    },
+    {
+     "wer": "HB3DAK",
+     "text": "Besten Dank, das freut mich. 73 und gute Nacht."
+    },
+    {
+     "wer": "HB9KLD",
+     "text": "Gute Nacht, 73, HB9KLD."
+    }
+   ]
+  },
+  {
+   "nr": 41,
+   "band": "20 m",
+   "modus": "USB",
+   "typ": "frei",
+   "klasse": "HB9",
+   "titel": "Deutschsprachige Station in Skandinavien",
+   "zeilen": [
+    {
+     "wer": "HB9HFE",
+     "text": "CQ 20 Meter, HB9HFE, hier ist Livia aus Rheinfurt."
+    },
+    {
+     "wer": "SM5VAG",
+     "text": "SM5VAG, guten Tag, Livia."
+    },
+    {
+     "wer": "HB9HFE",
+     "text": "Grüezi, du bist fünf sieben. Wo in Schweden bist du?"
+    },
+    {
+     "wer": "SM5VAG",
+     "text": "In der Nähe von Norrvik. Du bist fünf neun. Ich bin vor einigen Jahren hierhergezogen."
+    },
+    {
+     "wer": "HB9HFE",
+     "text": "Schön, eine deutschsprachige Station aus Schweden zu hören. Danke für das QSO."
+    },
+    {
+     "wer": "SM5VAG",
+     "text": "Ebenfalls danke. 73 nach Rheinfurt, SM5VAG."
+    }
+   ]
+  },
+  {
+   "nr": 42,
+   "band": "70 cm",
+   "modus": "FM",
+   "typ": "frei",
+   "klasse": "HB3",
+   "titel": "Akkulaufzeit unterwegs",
+   "zeilen": [
+    {
+     "wer": "HB3BDY",
+     "text": "HB3BDY portabel, hört jemand mit?"
+    },
+    {
+     "wer": "HB9FDA",
+     "text": "HB9FDA, ja, du bist gut verständlich."
+    },
+    {
+     "wer": "HB3BDY",
+     "text": "Danke. Ich bin seit drei Stunden unterwegs, der Akku ist fast leer. Ich wollte noch einen letzten Rapport."
+    },
+    {
+     "wer": "HB9FDA",
+     "text": "Dein Signal ist stabil. Ich wünsche dir einen schönen Rückweg."
+    },
+    {
+     "wer": "HB3BDY",
+     "text": "Besten Dank, 73. HB3BDY portabel schaltet ab."
+    },
+    {
+     "wer": "HB9FDA",
+     "text": "73, HB9FDA."
+    }
+   ]
+  },
+  {
+   "nr": 43,
+   "band": "40 m",
+   "modus": "LSB",
+   "typ": "frei",
+   "klasse": "HB9",
+   "titel": "Unterwegs mit einer Feldstation",
+   "zeilen": [
+    {
+     "wer": "HB9KNW",
+     "text": "CQ 40 Meter, hier HB9KNW portabel."
+    },
+    {
+     "wer": "DL7WBN",
+     "text": "DL7WBN. Du bist fünf sechs."
+    },
+    {
+     "wer": "HB9KNW",
+     "text": "Danke. Hier ist Joel. Ich teste meine Feldstation vor dem nächsten Wochenende. Betrieb mit Akku und Drahtdipol."
+    },
+    {
+     "wer": "DL7WBN",
+     "text": "Sehr ordentlich. Deine Modulation ist sauber. Bei mir wenig QRM."
+    },
+    {
+     "wer": "HB9KNW",
+     "text": "Wunderbar. Dann weiss ich, dass die Ausrüstung funktioniert. Besten Dank, 73."
+    },
+    {
+     "wer": "DL7WBN",
+     "text": "73 und viel Vergnügen, DL7WBN."
+    }
+   ]
+  },
+  {
+   "nr": 44,
+   "band": "60 m",
+   "modus": "USB",
+   "typ": "frei",
+   "klasse": "HB9",
+   "titel": "Kurzer Abendkontakt",
+   "zeilen": [
+    {
+     "wer": "HB9ZJP",
+     "text": "CQ 60 Meter, hier HB9ZJP."
+    },
+    {
+     "wer": "HB9AXA",
+     "text": "HB9ZJP von HB9AXA. Guten Abend, fünf fünf."
+    },
+    {
+     "wer": "HB9ZJP",
+     "text": "Guten Abend Rudi. Du bist fünf sechs. Es freut mich, dass die Verbindung bei der kleinen zulässigen Strahlungsleistung zustande kommt."
+    },
+    {
+     "wer": "HB9AXA",
+     "text": "Ja, die Bedingungen für die kurze Strecke passen gerade. Danke für den Rapport."
+    },
+    {
+     "wer": "HB9ZJP",
+     "text": "73 und einen angenehmen Abend. HB9ZJP."
+    },
+    {
+     "wer": "HB9AXA",
+     "text": "Danke gleichfalls, HB9AXA."
+    }
+   ]
+  },
+  {
+   "nr": 45,
+   "band": "15 m",
+   "modus": "USB",
+   "typ": "frei",
+   "klasse": "HB3",
+   "titel": "Bitte um QSL-Bestätigung",
+   "zeilen": [
+    {
+     "wer": "HB3LAB",
+     "text": "CQ 15, hier HB3LAB aus Vallon."
+    },
+    {
+     "wer": "DL5CCL",
+     "text": "DL5CCL, guten Tag. Rapport fünf neun."
+    },
+    {
+     "wer": "HB3LAB",
+     "text": "Besten Dank, hier ist Heidi. Bei mir fünf sieben. Ist eine Bestätigung über das QSL-Büro möglich?"
+    },
+    {
+     "wer": "DL5CCL",
+     "text": "Ja, gerne über das Büro. Mein Name ist Josef."
+    },
+    {
+     "wer": "HB3LAB",
+     "text": "Wunderbar, dann machen wir das so. 73 und danke für die Verbindung."
+    },
+    {
+     "wer": "DL5CCL",
+     "text": "73, DL5CCL."
+    }
+   ]
+  },
+  {
+   "nr": 46,
+   "band": "2 m",
+   "modus": "USB",
+   "typ": "frei",
+   "klasse": "HB3",
+   "titel": "Polarisation der Antennen",
+   "zeilen": [
+    {
+     "wer": "HB9FYL",
+     "text": "CQ zwei Meter SSB, HB9FYL."
+    },
+    {
+     "wer": "HB3ZGH",
+     "text": "HB3ZGH, ich höre dich mit fünf drei."
+    },
+    {
+     "wer": "HB9FYL",
+     "text": "Danke. Bei mir vier zwei. Ist deine Antenne horizontal polarisiert?"
+    },
+    {
+     "wer": "HB3ZGH",
+     "text": "Nein, ich verwende gerade eine vertikale Antenne. Ich kann auf die horizontale umschalten."
+    },
+    {
+     "wer": "HB9FYL",
+     "text": "Jetzt fünf sieben. Das ist deutlich besser."
+    },
+    {
+     "wer": "HB3ZGH",
+     "text": "Bei mir ebenfalls. Danke für den Vergleich, 73."
+    },
+    {
+     "wer": "HB9FYL",
+     "text": "73, HB9FYL."
+    }
+   ]
+  },
+  {
+   "nr": 47,
+   "band": "80 m",
+   "modus": "LSB",
+   "typ": "frei",
+   "klasse": "HB3",
+   "titel": "Erinnerungen an frühere Funkgeräte",
+   "zeilen": [
+    {
+     "wer": "HB9JLN",
+     "text": "CQ 80, HB9JLN aus Moosbrugg."
+    },
+    {
+     "wer": "HB3XSI",
+     "text": "HB3XSI, guten Abend. Du bist fünf neun."
+    },
+    {
+     "wer": "HB9JLN",
+     "text": "Guten Abend, hier ist Fritz. Du bist fünf sieben. Seit wann bist du auf dem Band aktiv?"
+    },
+    {
+     "wer": "HB3XSI",
+     "text": "Erst seit einigen Wochen. Früher habe ich mit einem Weltempfänger zugehört."
+    },
+    {
+     "wer": "HB9JLN",
+     "text": "So hat es bei mir auch angefangen. Damals musste man viel häufiger von Hand nachstimmen."
+    },
+    {
+     "wer": "HB3XSI",
+     "text": "Schön, jetzt selbst antworten zu können. Besten Dank für das QSO, 73."
+    },
+    {
+     "wer": "HB9JLN",
+     "text": "Viel Freude am Hobby, 73, HB9JLN."
+    }
+   ]
+  },
+  {
+   "nr": 48,
+   "band": "10 m",
+   "modus": "USB",
+   "typ": "frei",
+   "klasse": "HB3",
+   "titel": "Signal verschwindet durch QSB",
+   "zeilen": [
+    {
+     "wer": "HB3CIH",
+     "text": "CQ zehn Meter, HB3CIH."
+    },
+    {
+     "wer": "OE4UGJ",
+     "text": "OE4UGJ. Ich höre dich fünf sieben."
+    },
+    {
+     "wer": "HB3CIH",
+     "text": "Danke, dein Signal schwankt zwischen S3 und S8. Name ist Roland."
+    },
+    {
+     "wer": "OE4UGJ",
+     "text": "Hier ist Erwin, QTH Burgenland. Jetzt bist du wieder fünf neun."
+    },
+    {
+     "wer": "HB3CIH",
+     "text": "Gut aufgenommen, Erwin. Die Öffnung scheint schon schwächer zu werden. 73, HB3CIH."
+    },
+    {
+     "wer": "OE4UGJ",
+     "text": "73, OE4UGJ."
+    }
+   ]
+  },
+  {
+   "nr": 49,
+   "band": "70 cm",
+   "modus": "FM",
+   "typ": "frei",
+   "klasse": "HB3",
+   "titel": "Sprechabstand zum Mikrofon",
+   "zeilen": [
+    {
+     "wer": "HB3IXT",
+     "text": "HB3IXT, bitte um einen kurzen Sprachrapport."
+    },
+    {
+     "wer": "HB9CIG",
+     "text": "HB3IXT von HB9CIG. Dein Signal ist rauschfrei, aber du sprichst etwas laut ins Mikrofon."
+    },
+    {
+     "wer": "HB3IXT",
+     "text": "Ich halte es jetzt etwas weiter entfernt. Wie klingt das?"
+    },
+    {
+     "wer": "HB9CIG",
+     "text": "Besser, die Sprache ist klarer und weniger verzerrt."
+    },
+    {
+     "wer": "HB3IXT",
+     "text": "Besten Dank für die Rückmeldung. 73, HB3IXT."
+    },
+    {
+     "wer": "HB9CIG",
+     "text": "Gerne, 73, HB9CIG."
+    }
+   ]
+  },
+  {
+   "nr": 50,
+   "band": "40 m",
+   "modus": "LSB",
+   "typ": "frei",
+   "klasse": "HB9",
+   "titel": "Letzte Verbindung des Abends",
+   "zeilen": [
+    {
+     "wer": "HB9NBC",
+     "text": "CQ 40, letzter allgemeiner Anruf für heute, Hotel Bravo Neun November Bravo Charlie."
+    },
+    {
+     "wer": "DL6IXB",
+     "text": "DL6IXB, guten Abend. Ich höre dich fünf neun."
+    },
+    {
+     "wer": "HB9NBC",
+     "text": "Guten Abend, hier ist Markus aus dem Thurgau. Du bist fünf acht. Ich wollte das Band noch kurz ausprobieren, bevor ich abschalte."
+    },
+    {
+     "wer": "DL6IXB",
+     "text": "Hier ist Brigitte aus Bayern. Bei mir sind die Bedingungen noch ausgezeichnet."
+    },
+    {
+     "wer": "HB9NBC",
+     "text": "Dann hat sich der letzte Anruf gelohnt. Besten Dank, Brigitte. Ich wünsche dir eine gute Nacht und weiterhin schöne Verbindungen. 73."
+    },
+    {
+     "wer": "DL6IXB",
+     "text": "Danke, Markus, gute Nacht. 73, DL6IXB."
+    },
+    {
+     "wer": "HB9NBC",
+     "text": "HB9NBC beendet den Betrieb auf dieser Frequenz."
+    }
+   ]
+  }
+ ]
+}
