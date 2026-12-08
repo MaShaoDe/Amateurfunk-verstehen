@@ -4,7 +4,7 @@ SPDX-License-Identifier: CC-BY-4.0
 -->
 # Pflichtenheft QSO-Trainer
 
-Stand: 8. Dezember 2026. Version: Entwurf 0.1. Autor: Marcel Sauder aka FerienBSD (mit Claude). Dieses Dokument wird nicht auf der Website veröffentlicht (Ordner `planung/`).
+Stand: 8. Dezember 2026. Version: Entwurf 0.2. Autor: Marcel Sauder aka FerienBSD (mit Claude). Quelle für Gerätedaten: Instruction Manual FT-101E/EE/EX (Yaesu Musen), 43 Seiten, bisher gelesen: Seiten 1 bis 13. Dieses Dokument wird nicht auf der Website veröffentlicht (Ordner `planung/`).
 
 Kennzeichnung: **vorhanden** (gebaut, in PR #4), **Vorschlag** (noch nicht entschieden), **offen** (Frage oder Klärung nötig). Prioritäten sind Vorschläge.
 
@@ -33,6 +33,23 @@ Das Basismodul fragt das Gerätemodul nach Fähigkeiten, nicht nach dem Modell. 
 | I5 | Sendeberechtigung HB3 und HB9 aus der Frequenztabelle | vorhanden |
 | I6 | Ablesehilfe, Suchbereich, Ton (Rauschen, Sprachausgabe des Browsers) | vorhanden |
 | I7 | Code unter GPL-3.0-only, Foto und Doku unter CC BY 4.0 | Vorschlag, in PR #4 |
+| I8 | **Korrektur nötig:** Das rechte Fenster im Foto ist die Hauptskala, nicht ein Messinstrument (siehe 3a). PR #4 zeigt es noch starr | offen |
+| I9 | **Korrektur nötig:** Band 160 m rechnet mit Skalenanfang 1800 kHz, laut Handbuch gilt die rote Skala (Anfang 1500 kHz, Bereich 1800 bis 2000 kHz bei Skalenwert 300 bis 500) | offen |
+| I10 | Der Skalenring dreht 100 kHz pro Umdrehung. Das Handbuch nennt auf Seite 6 aber 16 kHz pro Umdrehung (Widerspruch, am Gerät prüfen) | offen |
+
+## 3a. Erkenntnisse aus dem Handbuch (zusammengefasst, nicht kopiert)
+
+Seitenzahlen beziehen sich auf das Handbuch. Alles in eigenen Worten, das Handbuch selbst gehört nicht ins Repo.
+
+- **Hauptskala (S. 9):** Das rechte Fenster ist die Hauptskala, ein beweglicher Streifen mit fester Haarlinie, Teilung 25 kHz je 100 kHz. Schwarze Zahlen (0 bis 500) gelten für 40, 20, 15, 10A, 10C, rote Zahlen für 160, 80, 10B, 10D. Der Mantel um den Abstimmknopf hat 1-kHz-Schritte. Beispiele: schwarz 148 auf 40 m ergibt 7,148 MHz, rot 648 auf 80 m ergibt 3,648 MHz, auf 10B 28,648 MHz.
+- **Linkes Instrument (S. 7):** Im Empfang S-Meter. Im Senden wählt der Schalter METER zwischen IC (Katodenstrom der Endröhren), PO (relative Leistung) und ALC.
+- **Empfängerkalibrierung (S. 9):** Mit dem Kalibrator 100 kHz auf einen 100-kHz-Punkt abstimmen, Preselect auf grösste S-Meter-Anzeige, auf Schwebungsnull mit dem Kalibratorsignal, dann den Mantel (Reibung) auf 0 drehen. Clarifier aus. Nach jedem Wechsel LSB, USB, AM, CW neu kalibrieren. Kalibrator 25 kHz zur Kontrolle, danach aus.
+- **Sender abstimmen (S. 10):** Nur an Dummy-Last oder angepasster Antenne. Vorbereitung: Heizung 60 Sekunden, Ruhestrom 60 mA (BIAS unter dem Deckel), ALC-Abgleich. Vorabstimmung: Preselect auf grösstes Rauschen im Empfang, dann MOX, Carrier bis der Strom knapp über dem Ruhestrom liegt (nicht über 100 mA), Preselect auf Maximum, Plate auf Minimum (Dip), zurück auf PTT. Feinabstimmung: Meter auf PO, Carrier voll auf, MOX nur kurz (höchstens 10 Sekunden am Stück), Preselect, Loading und Plate je auf Maximum, wiederholen bis kein Gewinn mehr. Danach Carrier auf 0, Meter auf IC, Betriebsart wählen. Zeitgrenzen einhalten, sonst droht Schaden an den Endröhren.
+- **Loading-Richtwerte (S. 10, Skalenzahl):** 160 m: 5, 80 m: 5, 40 m: 5½, 20 m: 3½, 15 m: 3, 10A bis 10D: 4. Im Scan steht bei 10A eine handschriftliche Notiz (offen).
+- **SSB (S. 11):** Meter auf ALC, PTT, Mic Gain so, dass der Zeiger beim Sprechen bis zur Mitte des grünen Bereichs geht. VOX mit VOX Gain, Antitrip und Delay. Process mit Level, Zeiger im grünen Bereich. Strom bei gedrückter Taste höchstens 330 mA (Bänder unter 15 m) und 280 mA (10 m).
+- **CW und AM (S. 11):** CW: Leistung über den Carrier-Hebel. AM: Carrier im IC-Bereich auf etwa 150 mA, Mic Gain so, dass sich der Zeiger kaum bewegt, 150 mA nicht überschreiten.
+- **Warnungen (S. 3, 11):** Nie ohne Antenne oder Dummy-Last senden. Auf 160 m zwischen 1820 und 1900 kHz Plattenstrom höchstens 140 mA.
+- **Technische Daten (S. 2):** 160 bis 10 m, Eingangsleistung 260 W PEP (SSB). Für HB3 gelten in der Schweiz 100 W, der Trainer muss die Leistungsgrenze beim Einstellen des Carriers erwähnen.
 
 ## 4. Anforderungen
 
@@ -65,6 +82,8 @@ Das Basismodul fragt das Gerätemodul nach Fähigkeiten, nicht nach dem Modell. 
 | B6 | Gerät mit digitaler Anzeige zeigt die Frequenz, Gerät ohne (FT-101E) verlangt Ablesen von Band und Skala | Muss |
 | B7 | Wiederholbarer Ablauf zur Skin-Herstellung (Foto zuschneiden, Zeiger entfernen, Hebel zeichnen), als Skript im Repo dokumentiert | Vorschlag |
 | B8 | Bild so klein wie möglich (aktuell etwa 240 KB), Ladezeit auf dem Handy beachten | Soll |
+| B9 | Hauptskala im rechten Fenster als beweglicher Streifen mit Haarlinie (schwarz und rot, 25-kHz-Teilung), gekoppelt an den Abstimmknopf | Muss |
+| B10 | Frequenz = Skalenanfang plus Skalenwert, getrennt nach schwarzen und roten Bändern (siehe 3a) | Muss |
 
 ### C. Antennentuner (Zubehörmodul)
 
@@ -87,20 +106,25 @@ Das Basismodul fragt das Gerätemodul nach Fähigkeiten, nicht nach dem Modell. 
 | D4 | Zwei Wege: mit MOX und mit Kalibrator 25 kHz und 100 kHz | Soll |
 | D5 | Moderner Transceiver: Schritte für Preselect, Plate und Loading entfallen, dafür andere Schritte (Leistung einstellen, Tuner, SWR prüfen) | Muss |
 | D6 | Anleitung wechselt mit dem Skin automatisch | Muss |
-| D7 | Inhalt aus dem **Handbuch des FT-101E**. Es ist **noch nicht geprüft**. Bis dahin sind Abläufe im Trainer als vereinfacht gekennzeichnet | offen |
+| D7 | Inhalt aus dem **Handbuch des FT-101E**. Handbuch liegt vor (Seiten 1 bis 13 gelesen, Zusammenfassung in 3a). Rest des Handbuchs und Abgleich am Gerät **offen** | offen |
+| D8 | Warnhinweise in der Anleitung: Dummy-Last, Zeitgrenzen bei MOX, Stromgrenzen, 160-m-Grenze, Leistungsgrenze HB3 | Muss |
 
 ### E. Abstimmübung (interaktiv)
 
 | Nr. | Anforderung | Prio |
 |---|---|---|
 | E1 | Bedienbare Knöpfe Preselect, Plate, Loading (drehen mit Ziehen, Rad, Tasten), Zeigerstellung wie im Foto | Muss |
-| E2 | Linkes Instrument zeigt im Senden den Plattenstrom (Skala IC), rechtes Instrument die Ausgangsleistung | Muss |
+| E2 | Linkes Instrument zeigt je nach METER-Schalter IC, PO oder ALC (nicht das rechte Fenster, das ist die Hauptskala) | Muss |
 | E3 | Modell: Plate hat ein Minimum (Dip), Loading ein Maximum der Leistung, Preselect ein Maximum der Ansteuerung | Muss |
 | E4 | Senden nur kurz (Zeitlimit, danach Hinweis «zu lange gesendet»), Sende-Taste im Programm | Soll |
 | E5 | Erfolgskontrolle mit Rückmeldung, was fehlt | Muss |
 | E6 | Übung folgt der Anleitung aus D, die beiden bleiben im Inhalt gleich | Muss |
 | E7 | Mic Gain, Carrier und Kalibrator als Teil der Übung | Soll |
-| E8 | Retusche der Bildstellen für Zeiger Plate, Loading, Preselect und rechtes Instrument fertigstellen | Vorschlag |
+| E8 | Retusche der Bildstellen für Zeiger Plate, Loading, Preselect und das rechte Fenster (Hauptskala) fertigstellen. Messwerte siehe Anhang A | Vorschlag |
+| E9 | Empfängerkalibrierung: Kalibrator-Schalter 25 und 100 kHz bedienbar, Mantel mit Anfangsfehler, Schwebungsnull hörbar, Mantel auf 0 stellen | Soll |
+| E10 | Vorarbeiten vor dem Senden: Heizer, Aufwärmzeit 60 Sekunden, Ruhestrom 60 mA, ALC-Abgleich | Kann |
+| E11 | Ablauf der Abstimmung wie im Handbuch (Vorabstimmung mit MOX, Feinabstimmung mit PO, Loading-Richtwerte je Band) | Muss |
+| E12 | MOX-Zeitgrenze (10 Sekunden am Stück) und Überlast als Fehler mit Erklärung | Muss |
 
 ### F. Betriebsarten
 
@@ -110,6 +134,7 @@ Das Basismodul fragt das Gerätemodul nach Fähigkeiten, nicht nach dem Modell. 
 | F2 | CW als **letzter** Ausbaupunkt (Tonausgabe, Tastenübung, Q-Gruppen) | Soll |
 | F3 | FM und Relais beim modernen Gerät | Kann |
 | F4 | AM | Kann |
+| F5 | CW und AM mit Carrier-Hebel und Stromgrenzen nach Handbuch S. 11 | Soll |
 
 ### G. Regeln und Inhalte
 
@@ -131,7 +156,7 @@ Das Basismodul fragt das Gerätemodul nach Fähigkeiten, nicht nach dem Modell. 
 | H5 | Offline lauffähig (PWA), passt zu «iPad-Version» in STATUS.md | Kann |
 | H6 | Lizenzen: Code GPL-3.0-only, Texte, Fotos, Daten CC BY 4.0, mit SPDX-Hinweisen | Vorschlag |
 | H7 | Tests: Bau mit `mkdocs build --strict`, Durchspielen im Browser, Prüfung der Gerätedateien | Soll |
-| H8 | Kein Kopieren von Gestaltung oder Inhalten fremder Anwendungen | Muss |
+| H8 | Kein Kopieren von Gestaltung oder Inhalten fremder Anwendungen. Handbuchtexte nur in eigenen Worten, Handbuch selbst nicht ins Repo | Muss |
 
 ## 5. Themen aus der Muster-Darstellung (nur Inspiration)
 
@@ -153,7 +178,7 @@ Eine fremde Anwendung diente als Anregung. Übernommen werden nur Themen, nicht 
 ## 7. Reihenfolge (Vorschlag)
 
 1. PR #4 prüfen und freigeben (FT-101E, Antworten auf CQ).
-2. D7 klären: Handbuch FT-101E beschaffen und Abläufe daraus übernehmen.
+2. PR #4 korrigieren: Hauptskala im rechten Fenster (B9, B10), 160 m (I9), Skalenring (I10, am Gerät prüfen). Handbuch liegt vor.
 3. Gerätedatei (B4) herauslösen, FT-101E als erstes Gerätemodul.
 4. Anleitung (D) und Abstimmübung (E).
 5. Szenario «CQ rufen» (A1).
@@ -164,10 +189,27 @@ Eine fremde Anwendung diente als Anregung. Übernommen werden nur Themen, nicht 
 
 ## 8. Offene Fragen
 
-1. Liegt das Handbuch des FT-101E vor (Abstimmablauf, Skalenablesung, Kalibrator, Meterfunktionen)?
+1. Handbuch liegt vor. Offen: Seiten 14 bis 43 (Abgleich, Schaltbilder) lesen, nur falls nötig. Welche Variante hat dein Gerät (E, EE oder EX)?
 2. Welches moderne Gerät als zweites Skin, und gibt es ein eigenes Foto oder eine Zeichnung?
 3. Bleibt es bei Fotos als Skin, oder sollen später gezeichnete Skins dazukommen?
 4. Wie wird das Modul in die Website eingebunden (Seite im Lehrwerk, eigenes Fenster, eigene Unterseite)?
 5. Welcher Bandplan gilt als Quelle für die Lage der Stationen?
 6. Soll es ein genauerer Antennentuner als der FC-902 sein, und welches Modell?
 7. Soll die Oberfläche früh zweisprachig sein (Deutsch und Englisch)?
+8. Wie viele kHz bewegt eine Umdrehung des Abstimmknopfes an deinem Gerät (Handbuch S. 6: 16 kHz, S. 9 und Mantelskala: Mantel 0 bis 99)?
+9. Wo bildet das Haarlinienfenster die 100-kHz-Marken ab (Abstand der Zahlen im Fenster), damit die Hauptskala masstäblich gezeichnet werden kann?
+
+## Anhang A. Messwerte Skin FT-101E
+
+Koordinaten gelten für das zugeschnittene Foto (2576 mal 1180 Punkte, Zuschnitt aus dem Original 2576 mal 1450 ab y = 150). Winkel in Grad, 0 = oben, im Uhrzeigersinn. Werte sind aus dem Foto geschätzt und im Code (`docs/javascripts/qso-1.js`) für Band, Betriebsart, Skalenring und S-Meter schon verwendet. Die Werte für Plate, Loading, Preselect und Hauptskala sind noch **nicht im Code**.
+
+| Element | Mitte der Kappe | Radius | Hebel oder Zeiger | Stellungen (Winkel) |
+|---|---|---|---|---|
+| Plate | 1978, 302 | 56 | Keil, Radius 118, jetzt bei -27 (40 m) | 80: -50, 40: -23,5, 160: -6, 20: 28, 15: 54, 10: 79 |
+| Loading | 2413, 305 | 55 | Lasche, Radius 122, jetzt bei -56 | Skalenzahl 0: -91, 2: -75, 4: -51, 6: -26, 8: 9, 10: 47 |
+| Preselect | 1969, 662 | 56 | Keil, Radius 129, jetzt bei -2 (40 m) | 160: -123, 80: -45, 40: -1, 20: 30, 15: 69, 10: 110 |
+| Skalenring | Mitte 1389, 829, Aussenradius 260 | | fester Foto-Ausschnitt um 1392, 860 mit Radius 202 darüber | 100 Teilungen, Zahlen alle 10 |
+| Hauptskala (rechtes Fenster) | Haarlinie x = 1385, Fenster x 1157 bis 1612, y 195 bis 390 | | Streifen schwarz 0 bis 500, rot 500 bis 1000 | Teilung 25 kHz |
+
+Retusche (Foto vom 8. Dezember 2026, Original 2576 mal 1450): S-Meter-Zeiger, Zeigerlappen von Band und Betriebsart sind im Repo-Bild entfernt. Entfernt, aber noch nicht im Repo-Bild: Keile von Plate und Preselect, Lasche von Loading, Zeiger im rechten Fenster. Beim rechten Fenster bleiben nach dem Entfernen Artefakte (Ziffer 0 beschädigt), besser Fenster neu zeichnen.
+
