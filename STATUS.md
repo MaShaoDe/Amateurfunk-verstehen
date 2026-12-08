@@ -6,7 +6,7 @@ Stand: 8. Dezember 2026, Version 1.76 (auf `main`). Diese Datei ist für Marcel 
 
 Live: `technik/qso-trainer.html`. Enthalten: FT-101E mit Hauptskala, Szenarien «Auf CQ antworten» und «CQ rufen», Abstimmübung (Handbuch S. 10), HB3 nur auf zugelassenen Bändern. Pflichtenheft: `planung/qso-trainer-pflichtenheft.md`. Phrasen: `planung/qso-phrasenkatalog.md` (Entwurf). Doku-PRs #6 (Digital Display) und #9 (Phrasenkatalog) sind offen.
 
-Nächster Schritt (Vorschlag, Marcel: ja): Vollbild-Ansicht ohne Menü, Funkgerät oben fest, Konversation darunter, Einstellungen als Menü, Abstimmübung als eigener Reiter. Zuerst Rechner, Handy zurückgestellt, iPad zweitrangig. Danach (offen): Phrasenkatalog umsetzen, Sprachausgabe verbessern, Digital Display. Start-Prompt: `planung/start-prompt-qso-trainer.md`. Merges darf Claude bei Bedarf selbst (Anweisung von Marcel, 8. Dezember 2026).
+Nächste Schritte (Vorschlag, Marcel: ja, Reihenfolge offen, je ein PR): 1) Vollbild-Ansicht ohne Menü, Funkgerät oben fest, Konversation darunter, Einstellungen als Menü, Abstimmübung als eigener Reiter. 2) Echte Skalen: Zifferblatt (S, dB, IC 0 bis 0,5 A, ALC grün), Plate und Preselect mit Bandmarken (Fotos im Projekt), PO-Skala offen (Handbuch S. 7). 3) 50 Übungsdialoge (Datei im Projekt) bereinigen und mit Fähigkeitsfilter nutzen (FT-101E etwa 29 von 50). 4) Sprachausgabe verbessern. Zuerst Rechner, Handy zurückgestellt. Start-Prompt: `planung/start-prompt-qso-trainer.md`. Merges darf Claude bei Bedarf selbst (Anweisung von Marcel, 8. Dezember 2026).
 
 ## Was das ist
 
