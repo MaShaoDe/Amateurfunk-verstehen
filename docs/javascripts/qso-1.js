@@ -13,7 +13,7 @@
 
   /* ---------- Gerätedaten (Koordinaten im zugeschnittenen Foto) ---------- */
   /* base: Frequenz in kHz bei Skalenposition 0 (Haarlinie auf schwarz 0). rot: Das Band wird an den roten Zahlen
-     abgelesen, rot = Position plus 500. 160 m: Skalenanfang 1500 kHz, Bereich 1800 bis 2000 kHz bei Position 300 bis 500 (Handbuch S. 9, am Gerät prüfen) */
+     abgelesen, rot = Position plus 500. 160 m: Skalenanfang 1500 kHz, Bereich 1800 bis 2000 kHz, rote Zahl 800 bis 1000 (Handbuch S. 9) */
   var BAENDER = [
     { id: "A",   name: "80 m",  base: 3500, rot: true,  lo: 3610,  hi: 3790,  hot: [1748, 1061], ang: 237 },
     { id: "B",   name: "40 m",  base: 7000,  lo: 7070,  hi: 7190,  hot: [1748, 1000], ang: 262 },
