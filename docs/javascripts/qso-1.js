@@ -189,6 +189,8 @@
       '<label><input id="qso-hilfe" type="checkbox" checked> Frequenz anzeigen (Hilfe)</label>' +
       '<label><input id="qso-hinweis" type="checkbox" checked> Suchbereich nennen</label>' +
       '<label><input id="qso-ton" type="checkbox"> Ton (Rauschen und Sprache)</label>' +
+      '<label>Stimme <select id="qso-stimme"><option value="auto">Automatisch</option></select></label>' +
+      '<button type="button" id="qso-stimme-test" class="md-button">Stimme testen</button>' +
       '<button type="button" id="qso-neu" class="md-button md-button--primary">Neue Aufgabe</button>' +
       '</div>' +
       '<div id="qso-aufgabe" class="qso-aufgabe"></div>' +
@@ -417,15 +419,83 @@
       if (key !== rxLetzt) { rxLetzt = key; $("qso-rx-kopf").textContent = kopf; $("qso-rx-text").textContent = text; }
       /* Sprachausgabe nur bei klarem Empfang einer neuen Meldung */
       if (S.ton && "speechSynthesis" in window) {
-        if (res.klar && text !== rxSpeech) { rxSpeech = text; sprechen(text); }
-        if (!res.klar && rxSpeech) { rxSpeech = ""; try { window.speechSynthesis.cancel(); } catch (e) { /* egal */ } }
+        if (res.klar && text !== rxSpeech) { rxSpeech = text; sprechen(text, Math.round(res.quelle.f * 10)); }
+        if (!res.klar && rxSpeech) { rxSpeech = ""; sprechStopp(); }
       }
     }
-    function sprechen(text) {
+
+    /* Sprachausgabe: beste deutsche Stimme, eigene Tonhöhe je Station, aufbereiteter Text in Sätzen */
+    var stimmen = [], sprechId = 0;
+    function stimmenPunkte(v) {
+      var p = 0, n = v.name || "", l = (v.lang || "").replace("_", "-").toLowerCase();
+      if (l === "de-ch") p += 30; else if (l === "de-de") p += 20; else if (l === "de-at") p += 10;
+      if (/natural|neural|premium|enhanced|erweitert|online|siri/i.test(n)) p += 100;
+      else if (/google/i.test(n)) p += 40;
+      if (/compact|espeak/i.test(n)) p -= 50;
+      if (v.default) p += 1;
+      return p;
+    }
+    function stimmenLaden() {
+      var l = [], sel = $("qso-stimme");
+      try { l = window.speechSynthesis.getVoices() || []; } catch (e) { l = []; }
+      stimmen = l.filter(function (v) { return /^de([-_]|$)/i.test(v.lang || ""); });
+      stimmen.sort(function (a, b) { return stimmenPunkte(b) - stimmenPunkte(a); });
+      if (!sel) return;
+      var alt = sel.value;
+      sel.innerHTML = "";
+      var o = document.createElement("option"); o.value = "auto";
+      o.textContent = stimmen.length ? "Automatisch (" + stimmen[0].name + ")" : "Automatisch (keine deutsche Stimme gefunden)";
+      sel.appendChild(o);
+      stimmen.forEach(function (v) {
+        var op = document.createElement("option"); op.value = v.voiceURI; op.textContent = v.name + " (" + v.lang + ")"; sel.appendChild(op);
+      });
+      sel.value = alt; if (sel.value !== alt) sel.value = "auto";
+      S.stimme = sel.value;
+    }
+    function waehleStimme() {
+      if (S.stimme && S.stimme !== "auto") {
+        for (var i = 0; i < stimmen.length; i++) { if (stimmen[i].voiceURI === S.stimme) return stimmen[i]; }
+      }
+      return stimmen[0] || null;
+    }
+    function sprechtext(t) {
+      return t.replace(/…/g, " ")
+        .replace(/\b73\b/g, "drei und siebzig").replace(/\b88\b/g, "acht und achtzig")
+        .replace(/\bQ([A-Z]{2})\b/g, function (m, r) { return "Q " + r.split("").join(" "); })
+        .replace(/\bCQ\b/g, "C Q").replace(/\bSSB\b/g, "S S B")
+        .replace(/\bkHz\b/g, "Kilohertz").replace(/\bMHz\b/g, "Megahertz")
+        .replace(/\s+/g, " ").trim();
+    }
+    function satzteile(t) {
+      var out = [];
+      (t.match(/[^.!?]+[.!?]*/g) || [t]).forEach(function (s) {
+        s = s.trim(); if (!s) return;
+        if (s.length <= 140) { out.push(s); return; }
+        var akku = "";
+        (s.match(/[^,]+,?/g) || [s]).forEach(function (k) {
+          k = k.trim();
+          if (akku && (akku + " " + k).length > 140) { out.push(akku); akku = k; } else { akku = akku ? akku + " " + k : k; }
+        });
+        if (akku) out.push(akku);
+      });
+      return out;
+    }
+    function sprechStopp() { sprechId++; try { window.speechSynthesis.cancel(); } catch (e) { /* egal */ } }
+    function sprechen(text, seed) {
       try {
-        window.speechSynthesis.cancel();
-        var u = new SpeechSynthesisUtterance(text); u.lang = "de-DE"; u.rate = 0.9; u.volume = S.lautstaerke;
-        window.speechSynthesis.speak(u);
+        var syn = window.speechSynthesis, id = ++sprechId;
+        syn.cancel();
+        /* kurze Pause nach cancel(): sonst verschluckt Chrome manchmal den neuen Text */
+        setTimeout(function () {
+          if (id !== sprechId) return;
+          var v = waehleStimme(), pitch = 0.85 + ((seed || 0) % 7) * 0.05;
+          satzteile(sprechtext(text)).forEach(function (teil) {
+            var u = new SpeechSynthesisUtterance(teil);
+            u.lang = v ? v.lang : "de-DE"; if (v) u.voice = v;
+            u.rate = 0.92; u.pitch = pitch; u.volume = S.lautstaerke;
+            syn.speak(u);
+          });
+        }, 60);
       } catch (e) { /* egal */ }
     }
 
@@ -442,7 +512,7 @@
       src.connect(bp); bp.connect(g); g.connect(ctx.destination); src.start();
       audio = { ctx: ctx, g: g };
     }
-    function tonAus() { if (audio) { audio.g.gain.value = 0; audio.ctx.suspend && audio.ctx.suspend(); } try { window.speechSynthesis.cancel(); } catch (e) { /* egal */ } rxSpeech = ""; }
+    function tonAus() { if (audio) { audio.g.gain.value = 0; audio.ctx.suspend && audio.ctx.suspend(); } sprechStopp(); rxSpeech = ""; }
 
     /* Schleife */
     var zuletzt = 0;
@@ -691,6 +761,19 @@
     $("qso-hinweis").addEventListener("change", function (e) { S.hinweis = e.target.checked; if (S.task && S.task.schritt === "suche") { S.task.hinweis = S.hinweis; $("qso-aufgabe").textContent = aufgabenText(S.task); } });
     $("qso-ton").addEventListener("change", function (e) { S.ton = e.target.checked; if (S.ton) tonEin(); else tonAus(); });
     $("qso-vol").addEventListener("input", function (e) { S.lautstaerke = e.target.value / 100; });
+    if ("speechSynthesis" in window) {
+      stimmenLaden();
+      if (window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener("voiceschanged", stimmenLaden);
+      else window.speechSynthesis.onvoiceschanged = stimmenLaden;
+      $("qso-stimme").addEventListener("change", function (e) { S.stimme = e.target.value; });
+      $("qso-stimme-test").addEventListener("click", function () {
+        stimmenLaden();
+        sprechen("CQ CQ CQ, hier ist " + wort("HB9TRN") + ", ruft CQ und hört. Kommen. Dein Rapport ist " + rsWort("59") + ". Vielen Dank für das QSO, 73.", 3);
+      });
+    } else {
+      $("qso-stimme").disabled = true; $("qso-stimme-test").disabled = true;
+      $("qso-stimme-test").title = "Dein Browser hat keine Sprachausgabe.";
+    }
     $("qso-neu").addEventListener("click", function () {
       if (!sauber(S.call)) { S.call = "HB9XYZ"; $("qso-call").value = S.call; }
       startAufgabe();

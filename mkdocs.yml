@@ -55,7 +55,7 @@ extra_javascript:
   - javascripts/training-21.js
   - javascripts/glossar-1.js
   - javascripts/pruefung-8.js
-  - javascripts/qso-1.js
+  - javascripts/qso-1.js?v=1.82
   - javascripts/qso-abstimm-1.js?v=1.80
   - javascripts/qso-vollbild-1.js?v=1.81
   - javascripts/qso-dialoge-1.js
@@ -176,5 +176,5 @@ hooks:
   - hooks/umleitungen.py
 
 extra:
-  version: "1.81"
+  version: "1.82"
   generator: false
