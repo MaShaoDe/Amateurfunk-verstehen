@@ -28,6 +28,8 @@
     ["qso-klasse", "qso-call", "qso-name", "qso-qth"].forEach(function (id) { box.appendChild(lab(id)); });
     box.appendChild(mk("hr", "qv-trenner"));
     ["qso-hilfe", "qso-hinweis", "qso-ton"].forEach(function (id) { box.appendChild(lab(id)); });
+    ["qso-stimme-w", "qso-stimme-m"].forEach(function (id) { box.appendChild(lab(id)); });
+    ["qso-stimme-test", "qso-verz-test"].forEach(function (id) { box.appendChild($(id)); });
     menue.appendChild(sum); menue.appendChild(box);
     leiste.appendChild(menue);
     function auf(an) { box.hidden = !an; sum.setAttribute("aria-expanded", an ? "true" : "false"); }
