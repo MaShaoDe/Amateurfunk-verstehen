@@ -6,7 +6,7 @@ Stand: 8. Dezember 2026, Version 1.76 (auf `main`). Diese Datei ist für Marcel 
 
 Live: `technik/qso-trainer.html`. Enthalten: FT-101E mit Hauptskala, Szenarien «Auf CQ antworten» und «CQ rufen», Abstimmübung (Handbuch S. 10), HB3 nur auf zugelassenen Bändern. Pflichtenheft: `planung/qso-trainer-pflichtenheft.md`. Phrasen: `planung/qso-phrasenkatalog.md` (Entwurf). Doku-PRs #6 (Digital Display) und #9 (Phrasenkatalog) sind offen.
 
-Nächste Schritte (Vorschlag, Marcel: ja, Reihenfolge offen, je ein PR): 1) Vollbild-Ansicht ohne Menü, Funkgerät oben fest, Konversation darunter, Einstellungen als Menü, Abstimmübung als eigener Reiter. 2) Echte Skalen: Zifferblatt (S, dB, IC 0 bis 0,5 A, ALC grün), Plate und Preselect mit Bandmarken (Fotos im Projekt), PO-Skala offen (Handbuch S. 7). 3) 50 Übungsdialoge (Datei im Projekt) bereinigen und mit Fähigkeitsfilter nutzen (FT-101E etwa 29 von 50). 4) Sprachausgabe verbessern. Zuerst Rechner, Handy zurückgestellt. Start-Prompt: `planung/start-prompt-qso-trainer.md`. Merges darf Claude bei Bedarf selbst (Anweisung von Marcel, 8. Dezember 2026).
+Nächste Schritte (Vorschlag, je ein PR, erst nach Okay von Marcel): 1) Vollbild-Ansicht: erledigt, PR #13 gemergt (Version 1.77, Deploy läuft). 2) Echte Skalen: Zifferblatt (S, dB, IC 0 bis 0,5 A, ALC grün), Plate und Preselect mit Bandmarken (Fotos im Projekt), PO-Skala offen (Handbuch S. 7). 3) 50 Übungsdialoge (Datei im Projekt) bereinigen und mit Fähigkeitsfilter nutzen (FT-101E etwa 29 von 50). 4) Sprachausgabe verbessern. Zuerst Rechner, Handy zurückgestellt. Start-Prompt: `planung/start-prompt-qso-trainer.md`. Merges: nur Marcel, ausser er erlaubt es ausdrücklich im jeweiligen Chat (so am 8. Dezember 2026 im QSO-Trainer-Chat).
 
 ## Was das ist
 
@@ -16,8 +16,8 @@ Offenes Lehrwerk von Marcel Sauder aka FerienBSD, CC BY 4.0. Live unter https://
 
 - Push auf `main` startet die GitHub Action `.github/workflows/deploy.yml`: Seite bauen, MathJax holen, PDFs erzeugen (Chromium, Schritt darf scheitern), per FTPS hochladen (nur der Ordner lizkurs).
 - Dauer etwa 7 Minuten. Ein neuer Push bricht einen laufenden Lauf ab. Darum Änderungen sammeln und einmal pushen.
-- Arbeitskopie: Clone in `/tmp/rev`, Branch `feinschliff`, Push mit `git push origin feinschliff:main`. Nie Force Push.
-- Commit-Nachrichten enden mit den zwei Attributionszeilen aus der Sitzung.
+- Arbeitskopie: Branch von `origin/main`, Push nur auf den eigenen Branch, dann Pull Request. Nie auf `main`, nie Force Push.
+- Commits und PRs: Autor und Committer Marcel Sauder (noreply-Adresse), keine Claude-Zeilen.
 - `extra.version` in `mkdocs.yml` bei jedem Push um 1 erhöhen.
 - Browser-Cache: Skripte und CSS bei Verhaltensänderung umbenennen (aktuell `extra-23.css`, `training-17.js`, `pruefung-8.js`, `print-5.js`) und `mkdocs.yml` anpassen.
 
