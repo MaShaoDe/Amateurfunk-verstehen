@@ -21,7 +21,7 @@ Offenes Lehrwerk von Marcel Sauder aka FerienBSD, CC BY 4.0. Live unter https://
 
 ## Aufbau
 
-- `docs/hb3/` (29 Lektionen unter `kurs/`), `docs/hb9/` (18 Kapitel), `docs/allgemein/`, `docs/technik/` (Übungsblätter, Griechische Buchstaben, Grössen, Einheiten und Vorsilben, Frequenztabelle, Übungswerkstatt, Prüfungssimulator).
+- `docs/hb3/` (29 Lektionen unter `kurs/`), `docs/hb9/` (18 Kapitel), `docs/allgemein/`, `docs/technik/` (Übungsblätter, Griechische Buchstaben, Grössen, Einheiten und Vorsilben, Frequenztabelle, Übungswerkstatt, Prüfungssimulator, QSO-Trainer).
 - `hooks/`: `stand.py` (Stand und Bauzeit), `fragen.py` (baut `pruefung-fragen.json` aus Übungsfragen und `fragenbank/`), `umleitungen.py` (38 alte Adressen).
 - `overrides/`: `main.html` (Fuss mit Version, Rückmeldung), `pruefung.html` (Prüfungsfenster).
 - `tools/pdf_erzeugen.py`: erzeugt zu jeder Seite ein PDF mit Kopf, Fuss und Seitenzahl nach `site/pdf/`.
@@ -49,6 +49,7 @@ Offenes Lehrwerk von Marcel Sauder aka FerienBSD, CC BY 4.0. Live unter https://
 ## Offen
 
 - iPad-Version (installierbare PWA) des Simulators.
+- QSO-Trainer (Beta, `qso-1.js`, `qso-1.css`, Foto `ft101e-front.jpg`): Skala des FT-101E (100 kHz pro Umdrehung, 500 kHz pro Band) ist eine Annahme und noch nicht mit dem Handbuch geprüft. Lage der Stationen im Band folgt nicht dem offiziellen Bandplan. Vorschläge für später: Preselect, Plate und Loading als Abstimmaufgabe, CW, eigener CQ-Ruf. Code unter GPL-3.0-only (Vorschlag, siehe `LICENSE.md`).
 - Nächste Fragenrunde: mehr feste Fragen (Vorschriften, Betrieb, Sicherheit), Ziel über 1 000 Fragen. HB3-Dauer, Fragenzahl und Bestehensgrenze klären (Annahme: 95 Minuten, 40 Fragen, 75 Prozent).
 - Weitere didaktische Tafeln: Reihen- und Parallelschaltung von R, C, L, Dämpfung in dB.
 - Dualzahlen nur, wenn sie zum Prüfungsstoff gehören (Marcel prüft).

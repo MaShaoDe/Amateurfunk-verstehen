@@ -45,6 +45,7 @@ markdown_extensions:
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
 extra_css:
   - stylesheets/extra-25.css
+  - stylesheets/qso-1.css
 extra_javascript:
   - javascripts/mathjax.js
   - javascripts/print-5.js
@@ -53,6 +54,8 @@ extra_javascript:
   - javascripts/training-21.js
   - javascripts/glossar-1.js
   - javascripts/pruefung-8.js
+  - javascripts/qso-1.js
+  - javascripts/qso-abstimm-1.js
   - assets/mathjax/tex-mml-chtml.js
 nav:
   - Start: index.md
@@ -151,6 +154,7 @@ nav:
       - Glossar: technik/glossar.md
       - Übungswerkstatt: technik/uebungswerkstatt.md
       - Prüfungssimulator (Beta): technik/pruefungssimulator.md
+      - QSO-Trainer (Beta): technik/qso-trainer.md
       - Griechische Buchstaben: technik/griechische-buchstaben.md
       - Grössen, Einheiten, Vorsilben: technik/groessen-einheiten-vorsilben.md
       - "Tafeln: Reihe, Parallel, dB": technik/tafeln-reihe-parallel-db.md
@@ -169,5 +173,5 @@ hooks:
   - hooks/umleitungen.py
 
 extra:
-  version: "1.72"
+  version: "1.76"
   generator: false
