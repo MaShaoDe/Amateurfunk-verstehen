@@ -1,7 +1,7 @@
 /* SPDX-FileCopyrightText: FerienBSD aka Marcel Sauder
    SPDX-License-Identifier: GPL-3.0-only */
-/* Übungsdialoge für den QSO-Trainer. Zeigt die 50 Dialoge aus assets/data/qso-dialoge.json und filtert sie
-   nach Gerät (Fähigkeiten), Klasse, Typ und Band. Alle Rufzeichen, Namen und Orte sind frei erfunden.
+/* Übungsdialoge für den QSO-Trainer. Zeigt die Dialoge (Deutsch und Englisch) aus assets/data/qso-dialoge.json und filtert sie
+   nach Sprache, Gerät (Fähigkeiten), Klasse, Typ und Band. Alle Rufzeichen, Namen und Orte sind frei erfunden.
    Es wird nichts gespeichert oder gesendet. */
 (function () {
   "use strict";
@@ -21,14 +21,14 @@
     if (!root || root.getAttribute("data-init")) return;
     root.setAttribute("data-init", "1");
     var sc = document.querySelector('script[src*="qso-dialoge-1.js"]');
-    var url = sc ? sc.src.replace(/javascripts\/qso-dialoge-1\.js.*$/, "assets/data/qso-dialoge.json") : "qso-dialoge.json";
+    var url = sc ? sc.src.replace(/javascripts\/qso-dialoge-1\.js.*$/, "assets/data/qso-dialoge.json?v=1.85") : "qso-dialoge.json";
     root.innerHTML = '<p class="qd-leer">Dialoge werden geladen …</p>';
     fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (daten) { bauen(root, daten); })
       .catch(function () { root.innerHTML = '<p class="qd-leer">Die Dialoge konnten nicht geladen werden.</p>'; });
   }
 
   function bauen(root, daten) {
-    var alle = daten.dialoge, S = { geraet: "ft101e", klasse: "HB9", typ: "", band: "", nr: null };
+    var alle = daten.dialoge, S = { geraet: "ft101e", klasse: "HB9", typ: "", band: "", nr: null, de: true, en: true };
     root.innerHTML =
       '<div class="qd">' +
       '<div class="qd-opts">' +
@@ -36,6 +36,8 @@
       '<label>Klasse <select id="qd-klasse"><option value="HB9">HB9</option><option value="HB3">HB3</option></select></label>' +
       '<label>Typ <select id="qd-typ"><option value="">alle</option><option value="frei">freies QSO</option><option value="contest">Contest</option><option value="relais">Relais</option></select></label>' +
       '<label>Band <select id="qd-band"></select></label>' +
+      '<label><input type="checkbox" id="qd-de" checked> Deutsch</label>' +
+      '<label><input type="checkbox" id="qd-en" checked> Englisch</label>' +
       '</div>' +
       '<p class="qd-zahl" id="qd-zahl" aria-live="polite"></p>' +
       '<div class="qd-spalten"><ul class="qd-liste" id="qd-liste"></ul><div class="qd-text" id="qd-text"></div></div>' +
@@ -47,15 +49,16 @@
     var selB = $("qd-band"); var o0 = mk("option", null, "alle"); o0.value = ""; selB.appendChild(o0);
     baender.forEach(function (b) { var o = mk("option", null, b); o.value = b; selB.appendChild(o); });
 
+    function passtSprache(d) { return (d.sprache || "de") === "en" ? S.en : S.de; }
     function passtGeraet(d) { var g = GERAETE[S.geraet]; return !g.baender || (g.baender.indexOf(d.band) >= 0 && g.modi.indexOf(d.modus) >= 0); }
     function passtKlasse(d) { return S.klasse === "HB9" || HB3_BAENDER.indexOf(d.band) >= 0; }
     function liste() {
-      var gerät = alle.filter(passtGeraet), vis = gerät.filter(function (d) { return passtKlasse(d) && (!S.typ || d.typ === S.typ) && (!S.band || d.band === S.band); });
-      $("qd-zahl").textContent = vis.length + " von " + alle.length + " Dialogen. " + (GERAETE[S.geraet].baender ? gerät.length + " passen zum " + GERAETE[S.geraet].name + " (" + GERAETE[S.geraet].baender[0].replace(" m", "") + " bis " + GERAETE[S.geraet].baender[GERAETE[S.geraet].baender.length - 1] + ", " + GERAETE[S.geraet].modi.join(", ") + ")." : "");
+      var pool = alle.filter(passtSprache), gerät = pool.filter(passtGeraet), vis = gerät.filter(function (d) { return passtKlasse(d) && (!S.typ || d.typ === S.typ) && (!S.band || d.band === S.band); });
+      $("qd-zahl").textContent = vis.length + " von " + pool.length + " Dialogen. " + (GERAETE[S.geraet].baender ? gerät.length + " passen zum " + GERAETE[S.geraet].name + " (" + GERAETE[S.geraet].baender[0].replace(" m", "") + " bis " + GERAETE[S.geraet].baender[GERAETE[S.geraet].baender.length - 1] + ", " + GERAETE[S.geraet].modi.join(", ") + ")." : "");
       var ul = $("qd-liste"); ul.innerHTML = "";
       vis.forEach(function (d) {
         var li = mk("li"), bt = mk("button", "qd-eintrag" + (d.nr === S.nr ? " qd-aktiv" : ""));
-        bt.type = "button"; bt.innerHTML = '<span class="qd-nr">' + (d.nr < 10 ? "0" : "") + d.nr + '</span> <strong>' + esc(d.band) + ' · ' + esc(d.modus) + '</strong> · ' + esc(d.titel) + ' <span class="qd-tag">' + esc(d.typ) + '</span>';
+        bt.type = "button"; bt.innerHTML = '<span class="qd-nr">' + (d.nr < 10 ? "0" : "") + d.nr + '</span> <strong>' + esc(d.band) + ' · ' + esc(d.modus) + '</strong> · ' + esc(d.titel) + ' <span class="qd-tag">' + esc(d.typ) + '</span> <span class="qd-tag">' + ((d.sprache || "de") === "en" ? "EN" : "DE") + '</span>';
         bt.addEventListener("click", function () { S.nr = d.nr; liste(); zeigen(); });
         li.appendChild(bt); ul.appendChild(li);
       });
@@ -77,6 +80,8 @@
     $("qd-klasse").addEventListener("change", function (e) { S.klasse = e.target.value; liste(); });
     $("qd-typ").addEventListener("change", function (e) { S.typ = e.target.value; liste(); });
     selB.addEventListener("change", function () { S.band = selB.value; liste(); });
+    $("qd-de").addEventListener("change", function (e) { S.de = e.target.checked; liste(); });
+    $("qd-en").addEventListener("change", function (e) { S.en = e.target.checked; liste(); });
     liste(); zeigen();
     window.__qd = { S: S, liste: liste };
   }
