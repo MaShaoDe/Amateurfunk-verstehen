@@ -103,6 +103,25 @@
     var w = text.split(" ").filter(function (x) { return r() >= p; });
     return w.length ? w.join(" ") : text.split(" ")[0];
   }
+  /* Gespräche der Störstationen: 10 verschiedene Vorlagen, in einer Aufgabe kommt jede höchstens einmal vor.
+     A wird angesprochen, B spricht (b = Rufzeichen, Name und QTH von B). */
+  var DECOY_TEXTE = [
+    function (a, b) { return "…ja, vielen Dank für den Rapport. Hier ist es bewölkt, etwa 12 Grad. Wie sieht es bei dir aus? " + wort(a.call) + ", hier ist " + wort(b.call) + ", kommen."; },
+    function (a, b) { return "…verstanden, dein Rapport ist fünf sieben. Mein Name ist " + b.name + ", mein QTH ist " + b.qth + ". " + wort(a.call) + ", hier ist " + wort(b.call) + ", kommen."; },
+    function (a, b) { return "…danke für den Anruf. Ich arbeite heute mit hundert Watt und einer Dipolantenne. Wie ist dein Gerät? " + wort(b.call) + " an " + wort(a.call) + ", kommen."; },
+    function (a, b) { return "…ja, das Band ist heute recht ruhig. Bei mir regnet es leicht in " + b.qth + ". " + wort(a.call) + " von " + wort(b.call) + ", bitte kommen."; },
+    function (a, b) { return "…alles klar, ich habe dein Rufzeichen vollständig aufgenommen. Besten Dank für das QSO. " + wort(a.call) + ", hier ist " + wort(b.call) + ", 73."; },
+    function (a, b) { return "…ich bin seit drei Jahren lizenziert und funke gern auf diesem Band. Und du, wie lange schon? " + wort(a.call) + ", hier ist " + wort(b.call) + ", kommen."; },
+    function (a, b) { return "…ich wiederhole meinen Namen. Ich heisse " + b.name + ", " + b.name + ". Mein Standort ist " + b.qth + ". " + wort(a.call) + ", hier ist " + wort(b.call) + ", kommen."; },
+    function (a, b) { return "…dein Signal schwankt etwas, im Mittel fünf sechs. Bitte wiederhole deinen Standort. " + wort(b.call) + " an " + wort(a.call) + ", kommen."; },
+    function (a, b) { return "…danke, die Antenne ist ein Draht im Garten, etwa zwanzig Meter lang. " + wort(a.call) + " von " + wort(b.call) + ", kommen."; },
+    function (a, b) { return "…gut, dann schliesse ich für heute. Beste 73 und ein schönes Wochenende. " + wort(a.call) + ", hier ist " + wort(b.call) + ", Ende."; }
+  ];
+  /* Störstation Nummer i: eigenes Rufzeichenpaar und eigener Text, nichts doppelt (bis 9 Stationen) */
+  function decoyGespraech(pool, texte, i) {
+    var a = pool[i % pool.length], b = pool[(i + 4) % pool.length];
+    return { a: a.call, b: b.call, text: DECOY_TEXTE[texte[i % texte.length]](a, b) };
+  }
   function sendeBereichOk(klasse, f) {
     var t = TX[klasse] || TX.HB9;
     for (var i = 0; i < t.length; i++) { if (f >= t[i][0] && f <= t[i][1]) return true; }
@@ -123,13 +142,13 @@
     var rest = mischen(STATIONEN.filter(function (s) { return s !== st; }));
     var f = Math.round((band.lo + Math.random() * (band.hi - band.lo)) * 10) / 10;
     var station = { call: st.call, name: st.name, qth: st.qth, f: f, s: 3 + rnd(7), rstMein: "5" + (5 + rnd(5)) };
-    var decoys = [];
+    var decoys = [], dTexte = mischen(DECOY_TEXTE.map(function (x, k) { return k; }));
     for (var i = 0; i < 5; i++) {
       var df;
       var versuche = 0;
       do { df = Math.round((band.lo + Math.random() * (band.hi - band.lo)) * 10) / 10; versuche++; }
       while ((Math.abs(df - f) < 9 || decoys.some(function (d) { return Math.abs(d.f - df) < 9; })) && versuche < 200);
-      decoys.push({ f: df, s: 2 + rnd(7), a: rest[(2 * i) % rest.length].call, b: rest[(2 * i + 1) % rest.length].call });
+      var dg = decoyGespraech(rest, dTexte, i); decoys.push({ f: df, s: 2 + rnd(7), a: dg.a, b: dg.b, text: dg.text });
     }
     var unten = Math.floor((f - (10 + rnd(40))) / 10) * 10;
     var fenster = [unten, unten + 60];
@@ -140,12 +159,12 @@
   /* Szenario «CQ rufen»: ein paar Gespräche belegen das Band, eine Station antwortet erst, wenn du auf freier Frequenz CQ rufst */
   function neueCqAufgabe(klasse, hinweis) {
     var erlaubt = BAENDER.filter(function (b) { return b.lo && (klasse === "HB3" ? sendeBereichOk("HB3", b.lo) : true); });
-    var band = pick(erlaubt), alle = mischen(STATIONEN.slice()), st = alle[0], decoys = [];
+    var band = pick(erlaubt), alle = mischen(STATIONEN.slice()), st = alle[0], decoys = [], cqPool = alle.slice(1), dTexte = mischen(DECOY_TEXTE.map(function (x, k) { return k; }));
     for (var i = 0; i < 6; i++) {
       var df, versuche = 0;
       do { df = Math.round((band.lo + Math.random() * (band.hi - band.lo)) * 10) / 10; versuche++; }
       while (decoys.some(function (d) { return Math.abs(d.f - df) < 9; }) && versuche < 200);
-      decoys.push({ f: df, s: 3 + rnd(6), a: alle[1 + (2 * i) % 8].call, b: alle[2 + (2 * i) % 8].call });
+      var dg = decoyGespraech(cqPool, dTexte, i); decoys.push({ f: df, s: 3 + rnd(6), a: dg.a, b: dg.b, text: dg.text });
     }
     return { typ: "cq", klasse: klasse, band: band, station: { call: st.call, name: st.name, qth: st.qth, f: null, s: 3 + rnd(7), rstMein: "5" + (5 + rnd(5)) },
       decoys: decoys, fenster: [band.lo, band.hi], hinweis: hinweis, aktiv: false, freiF: null,
@@ -410,7 +429,7 @@
       else if (!res.quelle || res.d > 3) { kopf = "Empfang: Rauschen"; text = "Nur Rauschen. Keine Station auf dieser Frequenz."; }
       else {
         var q = res.quelle, richtig = modus === seitenband(f);
-        var msg = q.typ === "ziel" ? t.rxText : "…" + "ja, vielen Dank für den Rapport. Hier ist es bewölkt, etwa 12 Grad. Wie sieht es bei dir aus? " + wort(q.ref.a) + ", hier ist " + wort(q.ref.b) + ", kommen.";
+        var msg = q.typ === "ziel" ? t.rxText : q.ref.text;
         var seed = Math.round(q.f * 10);
         if (modus === "AM") { kopf = "Empfang: pfeift und zischt"; text = "Ein SSB-Signal im AM-Modus bleibt unverständlich (Pfeifen, Zischen)."; }
         else if (modus === "CW") { kopf = "Empfang: Pfeifton"; text = "In der CW-Stellung hörst du nur einen Pfeifton."; }
@@ -424,7 +443,7 @@
       var hoer = null;
       if (res.quelle && res.d <= 3 && t && f !== null) {
         var qq = res.quelle, sg = f > qq.f ? 1 : -1, sd = Math.round(qq.f * 10);
-        var mm = qq.typ === "ziel" ? t.rxText : "…ja, vielen Dank für den Rapport. Hier ist es bewölkt, etwa 12 Grad. Wie sieht es bei dir aus? " + wort(qq.ref.a) + ", hier ist " + wort(qq.ref.b) + ", kommen.";
+        var mm = qq.typ === "ziel" ? t.rxText : qq.ref.text;
         if (modus === "AM" || modus === "CW" || modus === "TUNE") hoer = null;
         else if (modus !== seitenband(f)) hoer = { kat: "falsch", text: mm, seed: sd, pitch: 1.9, rate: 1.3, vol: 1 };
         else if (res.d <= 0.5) hoer = { kat: "klar", text: mm, seed: sd };
@@ -452,7 +471,7 @@
       var p = 0, n = v.name || "", l = (v.lang || "").replace("_", "-").toLowerCase();
       if (l === "de-ch") p += 30; else if (l === "de-de") p += 20; else if (l === "de-at") p += 10;
       if (/natural|neural|premium|enhanced|erweitert|online|siri/i.test(n)) p += 100;
-      else if (/google/i.test(n)) p += 40;
+      if (v.localService) p += 15;
       if (/compact|espeak/i.test(n)) p -= 50;
       if (v.default) p += 1;
       return p;
@@ -513,11 +532,11 @@
         /* kurze Pause nach cancel(): sonst verschluckt Chrome manchmal den neuen Text */
         setTimeout(function () {
           if (id !== sprechId) return;
-          var v = waehleStimme(opt.pitch != null), pitch = opt.pitch != null ? opt.pitch : 0.95 + ((seed || 0) % 5) * 0.025;
+          var v = waehleStimme(opt.pitch != null), pitch = opt.pitch != null ? opt.pitch : 0.93 + ((seed || 0) % 5) * 0.025;
           satzteile(sprechtext(text)).forEach(function (teil) {
             var u = new SpeechSynthesisUtterance(teil);
             u.lang = v ? v.lang : "de-DE"; if (v) u.voice = v;
-            u.rate = opt.rate || 0.92; u.pitch = Math.max(0.1, Math.min(2, pitch)); u.volume = S.lautstaerke * (opt.vol != null ? opt.vol : 1);
+            u.rate = (opt.rate || 0.88) * (v && /google/i.test(v.name || "") ? 0.85 : 1); u.pitch = Math.max(0.1, Math.min(2, pitch)); u.volume = S.lautstaerke * (opt.vol != null ? opt.vol : 1);
             syn.speak(u);
           });
         }, 60);
