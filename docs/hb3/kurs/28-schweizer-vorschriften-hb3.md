@@ -74,6 +74,7 @@ Nicht erlaubt sind:
 ## Weitere Pflichten
 
 - **Rufzeichen** bei Verbindungsaufnahme und alle 10 Minuten (Lektion 27)
+- **Rufzeichen beantragen:** Fähigkeitszeugnis und Wohnsitz seit mindestens 3 Monaten in der Schweiz. Wunschzeichen sind nicht möglich, und ein gekündigtes Rufzeichen bleibt 5 Jahre gesperrt (BAKOM-Merkblatt, Ausgabe vom 30.09.2026, Ziffer 1.1.1)
 - **Störungen vermeiden:** saubere Signale, keine Oberwellen, Frequenzgrenzen einhalten
 - **Dokumentation** der Funkanlage: Geräte, Frequenzbereiche, Sendearten, Leistungen und Antennen. Das BAKOM kann sie verlangen.
 - **Logbuch:** nicht generell Pflicht, aber empfehlenswert. Das BAKOM kann Aufzeichnungen verlangen.
