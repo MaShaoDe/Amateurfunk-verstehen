@@ -45,7 +45,7 @@ markdown_extensions:
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
 extra_css:
   - stylesheets/extra-29.css
-  - stylesheets/qso-1.css
+  - stylesheets/qso-1.css?v=1.96
   - stylesheets/qso-vollbild-1.css?v=1.87
 extra_javascript:
   - javascripts/mathjax.js
@@ -56,7 +56,7 @@ extra_javascript:
   - javascripts/glossar-1.js
   - javascripts/pruefung-9.js
   - javascripts/geraete-ton-1.js?v=1.95
-  - javascripts/qso-1.js?v=1.95
+  - javascripts/qso-1.js?v=1.96
   - javascripts/qso-abstimm-1.js?v=1.95
   - javascripts/qso-vollbild-1.js?v=1.93
   - javascripts/qso-dialoge-1.js?v=1.85
@@ -181,5 +181,5 @@ hooks:
   - hooks/changelog.py
 
 extra:
-  version: "1.95"
+  version: "1.96"
   generator: false

@@ -1,6 +1,6 @@
 # Status: Amateurfunk verstehen. Lernen für HB3 und HB9 (Schweiz)
 
-Stand: 11. Dezember 2026, Version 1.95. Diese Datei ist für Marcel und für neue Chats. Sie wird nicht auf der Website veröffentlicht.
+Stand: 11. Dezember 2026, Version 1.96. Diese Datei ist für Marcel und für neue Chats. Sie wird nicht auf der Website veröffentlicht.
 
 ## QSO-Trainer (Beta, live seit 8. Dezember 2026)
 

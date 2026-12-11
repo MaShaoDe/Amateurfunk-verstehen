@@ -71,3 +71,6 @@
 .qa-fehl { background: #fdecea; color: #7a1c14; }
 .qa-gut { background: #e6f4ea; color: #1d5a35; }
 .qso-klasse-hinweis { font-size: .75rem; color: #a23a2c; }
+
+.qso-nochmals-hinweis { font-size: .75rem; opacity: .8; margin-left: .4rem; }
+#qso-nochmals { margin-top: .4rem; }
