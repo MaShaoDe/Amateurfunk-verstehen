@@ -1,4 +1,5 @@
 # Changelog. Format: Version | Datum (JJJJ-MM-TT, bei Archiv freier Text wie «Februar 1984») | Text. Version ist eine Nummer, Start oder Archiv. Neueste Zeile zuoberst. Die oberste Version muss mit extra.version in mkdocs.yml übereinstimmen.
+1.91 | 2026-12-11 | Bestehensgrenze korrigiert: 70 Prozent der maximalen Punktzahl nach Art. 11 VVNF (vorher angenommen 75 Prozent), im Prüfungssimulator und auf den Seiten zur Prüfung. Fragenzahl 40 ist als nicht amtlich belegt gekennzeichnet
 1.90 | 2026-12-11 | Fusszeile: «Version - Changelog» als grüner Link. Technisches: Übungswerkstatt (Neu), Prüfungssimulator und QSO-Trainer (Neu, Beta) im Menü auffällig gelb markiert, QSO-Trainer auf der Übersichtsseite vorgestellt
 1.89 | 2026-12-11 | Changelog: Versionsnummer in der Fusszeile ist grün und führt zu dieser Seite, Geschichte seit 1984 aufgearbeitet
 1.88 | 2026-12-11 | Vorschriften an das BAKOM-Merkblatt vom 30.09.2026 angepasst: Wohnsitz und Sperrfrist beim Rufzeichen, fernbediente Stationen, Blitzschutz-Literatur, Hinweis zu Kabelnetz-Störungen, jeweils mit Quellenvermerk

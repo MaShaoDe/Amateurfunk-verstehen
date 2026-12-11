@@ -112,7 +112,7 @@ Die aktuellen Prüfungsvorschriften, die diesem Lehrwerk zugrunde liegen, nennen
 - zulässige Hilfsmittel
 - Prüfungsstoff
 
-Sie nennen dort jedoch keine feste Anzahl Prüfungsfragen und keine allgemeine Bestehensquote in Prozent. Nach Angaben aus der Praxis (ETH-Verein, mehrfach bestätigt) sind es **40 Fragen** mit je 4 Antworten, von denen eine richtig ist. Verbindlich bleibt das BAKOM.
+Sie nennen dort jedoch keine feste Anzahl Prüfungsfragen. Die Bestehensgrenze steht in Art. 11 der VVNF (SR 784.102.11): Bestanden hat, wer mindestens **70 Prozent** der maximalen Punktzahl erreicht. Nach Angaben aus der Praxis (ETH-Verein, mehrfach bestätigt) sind es **40 Fragen** mit je 4 Antworten, von denen eine richtig ist. Verbindlich bleibt das BAKOM.
 
 Massgebend sind die jeweils aktuellen Informationen des BAKOM beziehungsweise die konkrete Prüfungseinladung.
 
