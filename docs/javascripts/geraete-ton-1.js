@@ -6,6 +6,7 @@
    tiefe Töne kaum wiedergeben), kein Mitschnitt eines echten Gerätes. */
 (function () {
   "use strict";
+  var CFG = { rauschen: 1, knistern: 1, relais: 1, brumm: 1, haeufig: 1 }; /* Faktoren zum Einstellen der Lautstärken */
   var A = null, an = false, sendet = false, knisterT = 0, pegel = 0;
 
   function rauschBuffer(ctx) {
@@ -49,7 +50,7 @@
     g.gain.exponentialRampToValueAtTime(0.0001, t + dauer);
     s.connect(f); f.connect(g); g.connect(A.master); s.start(t, Math.random()); s.stop(t + dauer + 0.02);
   }
-  function relais() { impuls(0.012, 0.35, "lowpass", 3500); setTimeout(function () { impuls(0.02, 0.2, "lowpass", 2000); }, 35); }
+  function relais() { impuls(0.012, 0.35 * CFG.relais, "lowpass", 3500); setTimeout(function () { impuls(0.02, 0.2 * CFG.relais, "lowpass", 2000); }, 35); }
 
   /* Knistern zu zufälligen Zeiten, nur im Empfang */
   function knistern() {
@@ -58,24 +59,25 @@
     knisterT = setTimeout(function () {
       if (an && !sendet && pegel > 0) {
         var n = 1 + Math.floor(Math.random() * 3);
-        for (var i = 0; i < n; i++) setTimeout(function () { impuls(0.01 + Math.random() * 0.05, Math.min(0.5, pegel * (6 + Math.random() * 10)), "highpass", 600 + Math.random() * 1500); }, i * (20 + Math.random() * 60));
+        for (var i = 0; i < n; i++) setTimeout(function () { impuls(0.01 + Math.random() * 0.05, Math.min(0.9, CFG.knistern * pegel * (6 + Math.random() * 10)), "highpass", 600 + Math.random() * 1500); }, i * (20 + Math.random() * 60));
       }
       knistern();
-    }, 700 + Math.random() * 3500);
+    }, (700 + Math.random() * 3500) / Math.max(0.1, CFG.haeufig));
   }
 
   window.GeraeteTon = {
+    cfg: CFG,
     /* bett true: eigenes Rauschbett, false: Aufrufer hat schon Rauschen (nur Knistern und Sender) */
     ein: function (bett) { an = true; init(bett); },
     aus: function () { an = false; sendet = false; if (A) { A.rxG.gain.value = 0; A.txG.gain.value = 0; A.ctx.suspend && A.ctx.suspend(); } },
     /* Empfangspegel in Gain-Einheiten (etwa 0,015 bis 0,05), steuert Rauschbett und Knistern */
-    rx: function (p) { pegel = p; if (A && A.bett && an) A.rxG.gain.setTargetAtTime(sendet ? 0 : p, A.ctx.currentTime, 0.05); },
+    rx: function (p) { pegel = p; if (A && A.bett && an) A.rxG.gain.setTargetAtTime(sendet ? 0 : p * CFG.rauschen, A.ctx.currentTime, 0.05); },
     /* Senden ein oder aus, last 0 bis 1 macht das Brummen etwas lauter */
     tx: function (ein, last) {
       if (!A || !an) { sendet = !!ein; return; }
       var t = A.ctx.currentTime;
-      if (ein !== sendet) { relais(); sendet = ein; if (A.bett) A.rxG.gain.setTargetAtTime(ein ? 0 : pegel, t, 0.03); }
-      A.txG.gain.setTargetAtTime(ein ? 0.12 + 0.2 * Math.max(0, Math.min(1, last || 0)) : 0, t, ein ? 0.08 : 0.04);
+      if (ein !== sendet) { relais(); sendet = ein; if (A.bett) A.rxG.gain.setTargetAtTime(ein ? 0 : pegel * CFG.rauschen, t, 0.03); }
+      A.txG.gain.setTargetAtTime(ein ? CFG.brumm * (0.12 + 0.2 * Math.max(0, Math.min(1, last || 0))) : 0, t, ein ? 0.08 : 0.04);
     },
     /* kurze Sendung (zum Beispiel beim Absenden im QSO) */
     burst: function (sek) {
