@@ -11,15 +11,15 @@ Hier findest du Tabellen, Übungsblätter und Hilfsmittel. Sie gelten für HB3 u
 
     [:octicons-arrow-right-24: Zur Übungswerkstatt](uebungswerkstatt.md){ .md-button .md-button--primary .werkstatt }
 
-!!! tip "Neu, Beta: Prüfungssimulator"
+!!! tip "Beta: Prüfungssimulator"
     Eine Prüfung üben wie am Tablet, mit Uhr, Vormerken und Auswertung, für HB3 und HB9: [zum Prüfungssimulator](pruefungssimulator.md). Rückmeldungen willkommen.
 
     [:octicons-arrow-right-24: Zum Prüfungssimulator (Beta)](pruefungssimulator.md){ .md-button .md-button--primary .werkstatt }
 
-!!! tip "Neu, Beta: QSO-Trainer"
+!!! tip "Beta: QSO-Trainer"
     Ein QSO üben am Frontpanel eines Yaesu FT-101E: Band und Frequenz einstellen, eine CQ-Station finden und das Gespräch mit Rapport, Name und QTH führen: [zum QSO-Trainer](qso-trainer.md). Alle Rufzeichen und Namen sind erfunden.
 
-    [:octicons-arrow-right-24: Zum QSO-Trainer (Neu, Beta)](qso-trainer.md){ .md-button .md-button--primary .werkstatt }
+    [:octicons-arrow-right-24: Zum QSO-Trainer (Beta)](qso-trainer.md){ .md-button .md-button--primary .werkstatt }
 
 ## Tabellen und Übungsblätter
 
