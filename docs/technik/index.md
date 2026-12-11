@@ -6,7 +6,7 @@ description: "Technisches zum Amateurfunk: Übungsblätter, Tabellen, Q-Codes, B
 
 Hier findest du Tabellen, Übungsblätter und Hilfsmittel. Sie gelten für HB3 und HB9.
 
-!!! tip "Übungswerkstatt"
+!!! tip "Neu: Übungswerkstatt"
     Aufgaben zu Ohmschem Gesetz, Schaltungen, Dezibel, Pegel, ppm, Schwingkreis und mehr, immer neu erzeugt, mit Lösungen und zum Ausdrucken: [zur Übungswerkstatt](uebungswerkstatt.md).
 
     [:octicons-arrow-right-24: Zur Übungswerkstatt](uebungswerkstatt.md){ .md-button .md-button--primary .werkstatt }
@@ -15,6 +15,11 @@ Hier findest du Tabellen, Übungsblätter und Hilfsmittel. Sie gelten für HB3 u
     Eine Prüfung üben wie am Tablet, mit Uhr, Vormerken und Auswertung, für HB3 und HB9: [zum Prüfungssimulator](pruefungssimulator.md). Rückmeldungen willkommen.
 
     [:octicons-arrow-right-24: Zum Prüfungssimulator (Beta)](pruefungssimulator.md){ .md-button .md-button--primary .werkstatt }
+
+!!! tip "Neu, Beta: QSO-Trainer"
+    Ein QSO üben am Frontpanel eines Yaesu FT-101E: Band und Frequenz einstellen, eine CQ-Station finden und das Gespräch mit Rapport, Name und QTH führen: [zum QSO-Trainer](qso-trainer.md). Alle Rufzeichen und Namen sind erfunden.
+
+    [:octicons-arrow-right-24: Zum QSO-Trainer (Neu, Beta)](qso-trainer.md){ .md-button .md-button--primary .werkstatt }
 
 ## Tabellen und Übungsblätter
 
