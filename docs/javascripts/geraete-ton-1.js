@@ -6,7 +6,7 @@
    tiefe Töne kaum wiedergeben), kein Mitschnitt eines echten Gerätes. */
 (function () {
   "use strict";
-  var CFG = { rauschen: 1, knistern: 1, relais: 1, brumm: 1, haeufig: 1 }; /* Faktoren zum Einstellen der Lautstärken */
+  var CFG = { rauschen: 1, knistern: 1.5, relais: 2.2, brumm: 1, haeufig: 2 }; /* Faktoren zum Einstellen der Lautstärken */
   var A = null, an = false, sendet = false, knisterT = 0, pegel = 0;
 
   function rauschBuffer(ctx) {
