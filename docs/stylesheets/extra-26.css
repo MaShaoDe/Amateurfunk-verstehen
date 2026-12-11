@@ -436,7 +436,8 @@ body[data-area="hb9"] .md-typeset .md-button:not(.md-button--primary):hover { ba
 
 /* Changelog und grüne Versionsnummer */
 .version-gruen { color: #2e7d32; font-weight: 700; }
-.autor-fuss a.version-gruen { color: #7ddc84; text-decoration: underline; }
+.autor-fuss a.version-gruen { color: #0b4d12; font-weight: 800; text-decoration: underline; }
+[data-md-color-scheme="slate"] .autor-fuss a.version-gruen { color: #7ddc84; }
 h1 .version-gruen { font-size: .6em; background: #e8f5e9; border: 1px solid #2e7d32; border-radius: 1rem; padding: .05em .6em; vertical-align: middle; white-space: nowrap; }
 [data-md-color-scheme="slate"] .version-gruen { color: #7ddc84; }
 [data-md-color-scheme="slate"] h1 .version-gruen { background: #1b3a1f; border-color: #7ddc84; }
@@ -446,3 +447,5 @@ h1 .version-gruen { font-size: .6em; background: #e8f5e9; border: 1px solid #2e7
 .cl .cl-ver { position: absolute; left: 0; top: .1em; min-width: 3.4rem; text-align: center; background: #e8f5e9; color: #1b5e20; border-radius: .8rem; font-size: .75rem; font-weight: 700; padding: .05rem .4rem; }
 [data-md-color-scheme="slate"] .cl .cl-ver { background: #1b3a1f; color: #7ddc84; }
 @media print { .cl .cl-ver { border: 1px solid #1b5e20; } }
+.cl .cl-ver.cl-archiv { background: #eceff1; color: #455a64; font-weight: 600; }
+[data-md-color-scheme="slate"] .cl .cl-ver.cl-archiv { background: #263238; color: #b0bec5; }

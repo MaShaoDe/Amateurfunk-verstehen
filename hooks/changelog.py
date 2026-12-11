@@ -8,8 +8,10 @@ MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August"
 
 
 def _datum(d):
-    j, m, t = d.split("-")
-    return "%d. %s %s" % (int(t), MONATE[int(m) - 1], j)
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d):
+        j, m, t = d.split("-")
+        return "%d. %s %s" % (int(t), MONATE[int(m) - 1], j)
+    return d
 
 
 def eintraege(pfad):
@@ -19,7 +21,7 @@ def eintraege(pfad):
         if not z or z.startswith("#"):
             continue
         t = [x.strip() for x in z.split("|", 2)]
-        if len(t) != 3 or not t[2] or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", t[1]) or not (t[0] == "Start" or re.fullmatch(r"\d+\.\d+", t[0])):
+        if len(t) != 3 or not t[2] or not t[1] or not (t[0] in ("Start", "Archiv") or re.fullmatch(r"\d+\.\d+", t[0])) or (t[0] != "Archiv" and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", t[1])):
             raise ValueError("Changelog Zeile %d fehlerhaft: %s" % (nr, z[:80]))
         out.append(t)
     return out
@@ -40,6 +42,7 @@ def on_page_markdown(markdown, page, config, files):
     for d, liste in tage.items():
         h.append('<h2 class="cl-tag">%s</h2>\n<ul class="cl-liste">' % _datum(d))
         for ver, text in liste:
-            h.append('<li><span class="cl-ver">%s</span> %s</li>' % (escape(ver), escape(text)))
+            kl = " cl-archiv" if ver == "Archiv" else ""
+            h.append('<li><span class="cl-ver%s">%s</span> %s</li>' % (kl, escape(ver), escape(text)))
         h.append("</ul>")
     return markdown.replace("<!-- CHANGELOG -->", '<div class="cl" markdown="0">\n' + "\n".join(h) + "\n</div>").replace("<!-- VERSION -->", '<span class="version-gruen">Version %s</span>' % escape(v))

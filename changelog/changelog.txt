@@ -1,5 +1,5 @@
-# Changelog. Format: Version | Datum (JJJJ-MM-TT) | Text. Neueste Zeile zuoberst. Die oberste Version muss mit extra.version in mkdocs.yml übereinstimmen.
-1.89 | 2026-12-11 | Changelog: Versionsnummer in der Fusszeile ist grün und führt zu dieser Seite, Geschichte seit dem Start aufgearbeitet
+# Changelog. Format: Version | Datum (JJJJ-MM-TT, bei Archiv freier Text wie «Februar 1984») | Text. Version ist eine Nummer, Start oder Archiv. Neueste Zeile zuoberst. Die oberste Version muss mit extra.version in mkdocs.yml übereinstimmen.
+1.89 | 2026-12-11 | Changelog: Versionsnummer in der Fusszeile ist grün und führt zu dieser Seite, Geschichte seit 1984 aufgearbeitet
 1.88 | 2026-12-11 | Vorschriften an das BAKOM-Merkblatt vom 30.09.2026 angepasst: Wohnsitz und Sperrfrist beim Rufzeichen, fernbediente Stationen, Blitzschutz-Literatur, Hinweis zu Kabelnetz-Störungen, jeweils mit Quellenvermerk
 1.87 | 2026-12-08 | QSO-Trainer: Kopfzeile der Vollbild-Ansicht in Pastellfarben
 1.86 | 2026-12-08 | QSO-Trainer: Frauen- und Männerstimme, natürlichere Sprache
@@ -76,3 +76,9 @@
 1.2 | 2026-12-03 | Fusszeile: Version und letztes Update mit Uhrzeit (Schweizer Zeit)
 1.1 | 2026-12-03 | Fusszeile mit Version und Stand, erste Kursreferenz
 Start | 2026-11-13 | Das Lehrwerk geht live: HB3-Kurs, HB9-Kapitel und Übungsfragen
+Archiv | 2026-11-12 | Erster Stand im Repository: Lernmaterial HB3 und HB9 als Markdown (MkDocs Material), Lizenz CC BY 4.0, Veröffentlichung per FTPS eingerichtet
+Archiv | Januar bis ca. August 2026 | Neuaufarbeitung: Struktur neu geordnet, fachlich geprüft und zu einem zusammenhängenden Lehrgang für HB3 und HB9 ausgebaut, dutzende Redigierdurchgänge
+Archiv | Januar 2026 | Unterlagen gesichtet, aussortiert und mit einem Epson-Scanner am Mac eingescannt. Die Skizzen wurden von einer KI sauber im Bleistiftstil nachgezeichnet
+Archiv | Januar 2026 | Alte WordStar-Dateien wieder lesbar gemacht: CP/M-Emulation auf dem MacBook, ein Batch speicherte alle Dateien ohne WordStar-Formatierung, rund 350 bis 400 Dateien waren wieder lesbar
+Archiv | Sommer 1984 | Skizzen auf Karopapier gezeichnet, fotokopiert, ausgeschnitten und auf die Kopiervorlage geklebt. Im Copy Center vervielfältigt und gelocht
+Archiv | Februar 1984 | Beginn: persönliche Sammlung von Ausbildungsunterlagen zu Elektrizität, Hochfrequenztechnik, Wellenausbreitung, Antennen, Sender und Empfänger und Funkbetrieb. Getippt mit WordStar unter CP/M 2.2 auf dem selbstgebauten ELZET 80 (Z80)

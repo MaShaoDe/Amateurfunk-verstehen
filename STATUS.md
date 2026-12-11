@@ -1,6 +1,6 @@
 # Status: Amateurfunk verstehen. Lernen für HB3 und HB9 (Schweiz)
 
-Stand: 8. Dezember 2026, Version 1.81 (auf `main`). Diese Datei ist für Marcel und für neue Chats. Sie wird nicht auf der Website veröffentlicht.
+Stand: 11. Dezember 2026, Version 1.89. Diese Datei ist für Marcel und für neue Chats. Sie wird nicht auf der Website veröffentlicht.
 
 ## QSO-Trainer (Beta, live seit 8. Dezember 2026)
 
@@ -19,7 +19,10 @@ Offenes Lehrwerk von Marcel Sauder aka FerienBSD, CC BY 4.0. Live unter https://
 - Arbeitskopie: Branch von `origin/main`, Push nur auf den eigenen Branch, dann Pull Request. Nie auf `main`, nie Force Push.
 - Commits und PRs: Autor und Committer Marcel Sauder (noreply-Adresse), keine Claude-Zeilen.
 - `extra.version` in `mkdocs.yml` bei jedem Push um 1 erhöhen.
-- Browser-Cache: Skripte und CSS bei Verhaltensänderung umbenennen (aktuell `extra-23.css`, `training-17.js`, `pruefung-8.js`, `print-5.js`) und `mkdocs.yml` anpassen.
+- **Changelog nachführen:** Bei jeder Versionserhöhung eine Zeile oben in `changelog/changelog.txt` eintragen (Format: `Version | Datum | Text`). Der Build bricht ab, wenn die oberste Version nicht zu `extra.version` passt. Die Seite heisst «Changelog» (Allgemein), die grüne Versionsnummer in der Fusszeile führt dorthin.
+- **Merges:** Marcel hat am 11. Dezember 2026 im Lehrwerk-Chat erlaubt, dass Claude Pull Requests selbst mergt, sobald es nötig ist. In anderen Chats gilt weiter: nur Marcel, ausser er erlaubt es dort ausdrücklich.
+- **BAKOM-Merkblatt:** Das Lehrwerk stützt sich auf die Ausgabe vom 30.09.2026. Änderungen gegenüber der Ausgabe vom 29.05.2026 stehen im Projektdokument `claude/bakom-merkblatt-vergleich.md`. Bei jeder Anpassung wegen neuer BAKOM-Dokumente einen Vermerk «Quelle und Stand» in die Seite setzen.
+- Browser-Cache: Skripte und CSS bei Verhaltensänderung umbenennen (aktuell `extra-26.css`, `training-21.js`, `pruefung-8.js`, `print-5.js`, `glossar-1.js`) und `mkdocs.yml` anpassen.
 
 ## Aufbau
 
