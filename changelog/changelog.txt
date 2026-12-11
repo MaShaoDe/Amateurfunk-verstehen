@@ -1,4 +1,5 @@
 # Changelog. Format: Version | Datum (JJJJ-MM-TT, bei Archiv freier Text wie «Februar 1984») | Text. Version ist eine Nummer, Start oder Archiv. Neueste Zeile zuoberst. Die oberste Version muss mit extra.version in mkdocs.yml übereinstimmen.
+1.96 | 2026-12-11 | QSO-Trainer: Knopf «Nochmals hören» spricht die Station erneut, in der Qualität der aktuellen Abstimmung (verstimmt bleibt verstimmt), mit Hinweis, dass es das im echten Funkverkehr nicht gibt
 1.95 | 2026-12-11 | Gerätegeräusche (Beta): Knistern im Empfang, Relaisklick und Netzbrummen beim Senden, in der Abstimmübung (MOX) und im QSO-Trainer, mit Ton-Schalter. Erklärtext zum Röhrenabstimmen auf der Seite Geräte bedienen
 1.94 | 2026-12-11 | Menü Technisches: QSO-Trainer und Geräte bedienen stehen unten in der Gruppe «Gerätesimulatoren», Übungswerkstatt und Prüfungssimulator bleiben oben
 1.93 | 2026-12-11 | Technisches: neues Kapitel «Geräte vorbereiten und bedienen» (Neu, Beta), Start mit der FT-101-Serie. Die Abstimmübung für Röhrensender ist vom QSO-Trainer dorthin umgezogen

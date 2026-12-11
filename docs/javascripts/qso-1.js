@@ -229,7 +229,8 @@
       '<label class="qso-vol">Lautstärke <input id="qso-vol" type="range" min="0" max="100" value="50"></label>' +
       '</div>' +
       '<div id="qso-hilfetext" class="qso-hilfetext" aria-live="off"></div>' +
-      '<div class="qso-rx"><div class="qso-rx-kopf" id="qso-rx-kopf">Empfang</div><div class="qso-rx-text" id="qso-rx-text"></div></div>' +
+      '<div class="qso-rx"><div class="qso-rx-kopf" id="qso-rx-kopf">Empfang</div><div class="qso-rx-text" id="qso-rx-text"></div>' +
+      '<button type="button" id="qso-nochmals" class="md-button">Nochmals hören</button> <span class="qso-nochmals-hinweis">Übungshilfe: Im echten Funkverkehr gibt es keine Wiederholung. Klingt es verstimmt, hörst du es auch verstimmt.</span></div>' +
       '<div class="qso-dialog" id="qso-dialog"></div>' +
       '<div class="qso-log" id="qso-log"></div>' +
       '</div>';
@@ -453,6 +454,7 @@
         else if (res.d <= 2.5) hoer = { kat: "stark" + sg, text: luecken(mm, 0.35, sd), seed: sd, w: wb, pitch: 1 + sg * 0.3, rate: 0.95, vol: 0.7 };
         else hoer = { kat: "schwach" + sg, text: luecken(mm, 0.7, sd), seed: sd, w: wb, pitch: 1 + sg * 0.4, rate: 0.95, vol: 0.4 };
       }
+      S.hoerAkt = hoer;
       var key = kopf + "|" + text;
       if (key !== rxLetzt) { rxLetzt = key; $("qso-rx-kopf").textContent = kopf; $("qso-rx-text").textContent = text; }
       /* Sprachausgabe nur bei klarem Empfang einer neuen Meldung */
@@ -825,6 +827,12 @@
     $("qso-qth").addEventListener("input", function (e) { S.qth = e.target.value; });
     $("qso-hilfe").addEventListener("change", function (e) { S.hilfe = e.target.checked; zeichne(); });
     $("qso-hinweis").addEventListener("change", function (e) { S.hinweis = e.target.checked; if (S.task && S.task.schritt === "suche") { S.task.hinweis = S.hinweis; $("qso-aufgabe").textContent = aufgabenText(S.task); } });
+    $("qso-nochmals").addEventListener("click", function () {
+      var h = S.hoerAkt, r = $("qso-rx-kopf");
+      if (!("speechSynthesis" in window)) { return; }
+      if (!S.ton) { r.textContent = "Schalte oben «Ton» ein, um die Station zu hören."; rxLetzt = ""; return; }
+      if (h && h.text) sprechen(h.text, h.seed, h); else { r.textContent = "Keine Station hörbar. Stimme zuerst auf eine Station ab."; rxLetzt = ""; }
+    });
     $("qso-ton").addEventListener("change", function (e) { S.ton = e.target.checked; if (S.ton) tonEin(); else tonAus(); });
     $("qso-vol").addEventListener("input", function (e) { S.lautstaerke = e.target.value / 100; });
     if ("speechSynthesis" in window) {
