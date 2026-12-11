@@ -12,7 +12,25 @@ Hier übst du, wie du ein Gerät **schnell und sicher** zum Empfangen und Senden
 
 ## Yaesu FT-101-Serie (Röhrenendstufe)
 
-Der FT-101E hat eine Röhrenendstufe. Nach jedem Bandwechsel müssen **Preselect**, **Plate** und **Loading** abgestimmt werden. Der Ablauf unten folgt dem Handbuch (S. 10, in eigenen Worten).
+### Worum geht es?
+
+Eine Transistor-Endstufe nimmt fast jede Antenne breitbandig hin. Eine **Röhrenendstufe** nicht: Ihr Anodenkreis ist ein Schwingkreis, der auf die Sendefrequenz **abgestimmt** und an die Antenne **angepasst** werden muss. Ist das nicht der Fall, liefert der Sender wenig Leistung, die Röhren werden zu heiss und es entstehen Oberwellen, die andere stören.
+
+Drei Knöpfe machen das:
+
+- **Preselect:** stimmt den Vorkreis vor der Endstufe auf das Band ab. Im Empfang stellst du ihn auf das grösste Rauschen.
+- **Plate:** stimmt den Anodenkreis der Endröhren ab. Bei richtiger Stellung fällt der Anodenstrom (IC) kurz ein, das ist der **Dip**.
+- **Loading:** koppelt den Sender an die Antenne. Mehr Loading entzieht dem Kreis mehr Leistung und verbreitert die Abstimmung.
+
+Die Knöpfe beeinflussen sich gegenseitig, darum wird in der Reihenfolge Empfang, Vorabstimmung, Feinabstimmung mehrmals nachgestellt. Abgestimmt wird mit wenig Leistung und nur kurz, weil die Röhren in falscher Stellung Schaden nehmen.
+
+### Welche Geräte betrifft das?
+
+Alle Geräte mit Röhren in der Endstufe. Aus meiner Kenntnis sind das zum Beispiel die Yaesu FT-101-Serie und der Sommerkamp FT-277 sowie die Hybridgeräte (Röhrenendstufe, sonst Transistoren) anderer Hersteller aus den 1970er-Jahren. Das ist **noch nicht geprüft**. Ob der Ablauf bei jedem Gerät gleich ist, und wo er abweicht (Knöpfe, Reihenfolge, Strom- und Zeitgrenzen), wird recherchiert und hier nachgetragen (offen). Reine Transistorgeräte brauchen diese Abstimmung nicht.
+
+### Ablauf am FT-101E
+
+Der Ablauf folgt dem Handbuch (S. 10, in eigenen Worten).
 
 !!! tip "Kurzablauf"
     1. **Empfang:** Band wählen, Preselect auf das grösste Rauschen (grösster S-Wert) stellen. MOX aus.
@@ -21,6 +39,8 @@ Der FT-101E hat eine Röhrenendstufe. Nach jedem Bandwechsel müssen **Preselect
     4. **Abschluss:** Carrier auf 0, MOX aus, Meter auf IC, dann die Betriebsart wählen.
 
     Aufpassen: MOX höchstens 10 Sekunden am Stück, IC nicht über 330 mA. Zum Abstimmen am echten Gerät eine Dummy Load (künstliche Antenne) anschliessen.
+
+**Ton einschalten (Beta):** Im Empfang hörst du Rauschen mit gelegentlichem Knistern, wie es bei Kurzwelle durch atmosphärische Störungen typisch ist. Mit MOX schaltet das Relais (Klick), das Empfangsrauschen verstummt und es brummt das Netzteil, bei mehr Strom etwas stärker. Der Klang ist angenähert und kein Mitschnitt eines echten Gerätes.
 
 <div id="qsoabstimm"></div>
 

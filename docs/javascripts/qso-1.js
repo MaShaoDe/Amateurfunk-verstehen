@@ -213,7 +213,7 @@
       '<div class="qso-opts qso-opts2">' +
       '<label><input id="qso-hilfe" type="checkbox" checked> Frequenz anzeigen (Hilfe)</label>' +
       '<label><input id="qso-hinweis" type="checkbox" checked> Suchbereich nennen</label>' +
-      '<label><input id="qso-ton" type="checkbox"> Ton (Rauschen und Sprache)</label>' +
+      '<label><input id="qso-ton" type="checkbox"> Ton (Rauschen, Knistern, Sender und Sprache)</label>' +
       '<label>Frauenstimme <select id="qso-stimme-w"><option value="auto">Automatisch</option></select></label>' +
       '<label>Männerstimme <select id="qso-stimme-m"><option value="auto">Automatisch</option></select></label>' +
       '<button type="button" id="qso-stimme-test" class="md-button">Stimme testen</button>' +
@@ -565,6 +565,7 @@
     /* Rauschen */
     var audio = null;
     function tonEin() {
+      if (window.GeraeteTon) window.GeraeteTon.ein(false);
       if (audio) { audio.ctx.resume && audio.ctx.resume(); return; }
       var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
       var ctx = new AC(), len = ctx.sampleRate * 2, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
@@ -575,7 +576,7 @@
       src.connect(bp); bp.connect(g); g.connect(ctx.destination); src.start();
       audio = { ctx: ctx, g: g };
     }
-    function tonAus() { if (audio) { audio.g.gain.value = 0; audio.ctx.suspend && audio.ctx.suspend(); } sprechStopp(); rxSpeech = ""; }
+    function tonAus() { if (window.GeraeteTon) window.GeraeteTon.aus(); if (audio) { audio.g.gain.value = 0; audio.ctx.suspend && audio.ctx.suspend(); } sprechStopp(); rxSpeech = ""; }
 
     /* Schleife */
     var zuletzt = 0;
@@ -590,7 +591,9 @@
         zeiger.style.transform = "rotate(" + S.zeiger.toFixed(2) + "deg)";
         rxAnzeige(res, now);
         S.sNow = res.s;
-        if (audio && S.ton) audio.g.gain.value = S.lautstaerke * (0.015 + 0.02 * Math.min(res.s, 9) / 9);
+        var gt = window.GeraeteTon, tx = !!(gt && gt.sendet());
+        if (audio && S.ton) audio.g.gain.value = tx ? 0 : S.lautstaerke * (0.015 + 0.02 * Math.min(res.s, 9) / 9);
+        if (gt && S.ton) gt.rx(S.lautstaerke * (0.015 + 0.02 * Math.min(res.s, 9) / 9));
       }
       requestAnimationFrame(schleife);
     }
@@ -736,7 +739,7 @@
           var o = opts[+bn.getAttribute("data-i")];
           var c = sendeCheck();
           if (!c.ok) { if (c.zaehlt) t.fehler++; else t.versuche++; meldung(c.text, "qso-bad"); return; }
-          if (o.ok) { verlauf("du", o.text); weiter(); }
+          if (o.ok) { verlauf("du", o.text); if (S.ton && window.GeraeteTon) window.GeraeteTon.burst(1.6); weiter(); }
           else { t.fehler++; bn.disabled = true; bn.classList.add("qso-falsch"); meldung("Nicht richtig: " + o.warum, "qso-bad"); }
         });
       });
