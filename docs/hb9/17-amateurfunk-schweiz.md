@@ -464,7 +464,17 @@ Das BAKOM teilt die Rufzeichen fortlaufend aus der aktuellen Rufzeichenreihe zu.
 
 Bei privaten Rufzeichen können nach dem BAKOM-Merkblatt 2026 keine Wunschzeichen verlangt werden.
 
-Ein einmal zugeteiltes Rufzeichen kann grundsätzlich nicht einfach gewechselt werden.
+Ein einmal zugeteiltes Rufzeichen kann nicht gewechselt werden.
+
+Ein Rufzeichen für eine Privatperson kann unter folgenden Bedingungen beantragt werden:
+
+- Du besitzt ein entsprechendes Fähigkeitszeugnis (HB3 oder HB9).
+- Du wohnst seit mindestens **3 Monaten** in der Schweiz.
+
+Wird ein Rufzeichen gekündigt, bleibt es **5 Jahre gesperrt**, bevor es wieder vergeben wird.
+
+!!! info "Quelle und Stand"
+    BAKOM-Merkblatt «Erläuternde Angaben zum Amateurfunkdienst», Ausgabe vom 30.09.2026, Ziffer 1.1.1. Wohnsitz und Sperrfrist stehen erst in dieser Ausgabe. In der Ausgabe vom 29.05.2026 fehlten sie.
 
 # 10. Wann muss das Rufzeichen ausgesendet werden?
 
@@ -843,6 +853,8 @@ Typische Beispiele kennen wir bereits:
 
 Erst wenn die Störquelle sinnvoll eingegrenzt wurde, ist eine Meldung an das BAKOM zielführend.
 
+Das BAKOM weist ausserdem darauf hin, dass Störungen meistens **nicht** auf undichte Kabelnetze zurückgehen, sondern auf mangelhafte Installationen in Wohnungen und Gebäuden. Bei solchen Meldungen führt es in der Regel keine Messungen durch (Merkblatt, Ausgabe vom 30.09.2026, Ziffer 1.9). Zur Technik der Kabelnetz-Störung siehe Kapitel 16.
+
 # 24. Empfang fremder Funkdienste
 
 Technisch kann ein Empfänger möglicherweise auch andere Funkdienste empfangen.
@@ -941,16 +953,17 @@ und ist damit dem entsprechenden Regelwerk für unbediente Stationen unterstellt
 
 Eine Amateurfunkstation kann über das Internet fernbedient werden.
 
-Eine abgesetzte fernbediente Station unterliegt grundsätzlich einer vorgängigen Meldung an das BAKOM.
+Eine über das Internet fernbediente Station unterliegt der Meldepflicht an das BAKOM. Die Meldung muss **vor der Inbetriebnahme** erfolgen.
 
-Das BAKOM nennt jedoch eine wichtige Ausnahme:
+Im Gesuch müssen stehen:
 
-Eine Fernbedienung am bereits gemeldeten Hauptstandort, beispielsweise:
+- der genaue Standort der Anlage
+- Name und Rufzeichen des verantwortlichen technischen Leiters
 
-- innerhalb desselben Hauses
-- auf dem eigenen Grundstück
+Die Bewilligung wird auch an Einzelpersonen mit entsprechender Berechtigung erteilt.
 
-wird nicht gleich behandelt wie eine geografisch abgesetzte Remote-Station.
+!!! info "Quelle und Stand"
+    BAKOM-Merkblatt, Ausgabe vom 30.09.2026, Ziffer 1.7. Die Ausgabe vom 29.05.2026 nannte eine Ausnahme für fernbediente Stationen am gemeldeten Hauptstandort (Haus, eigenes Grundstück). Diese Ausnahme steht in der neuen Ausgabe nicht mehr. Ob sie noch gilt, ist offen. Frage im Zweifel beim BAKOM nach.
 
 ## Verantwortung bleibt beim Betreiber
 
@@ -1180,6 +1193,11 @@ Eine Amateurfunkzulassung hebt weder:
 
 auf.
 
+Zum Blitzschutz empfiehlt das BAKOM das «Handbuch Blitzschutz» und die «Art-Map Blitzschutz» von Electrosuisse.
+
+!!! info "Quelle und Stand"
+    BAKOM-Merkblatt, Ausgabe vom 30.09.2026, Ziffer 2.2. Die Ausgabe vom 29.05.2026 empfahl noch die «Leitsätze des SEV Blitzschutzanlagen».
+
 # 39. Was muss man wirklich auswendig lernen?
 
 Nicht alle Frequenzen und Leistungen müssen auswendig gelernt werden.
@@ -1405,6 +1423,9 @@ Die Prüfung stellt die aktuelle Frequenz-Hilfstabelle zur Verfügung. Ziel ist 
 - Das Rufzeichen nennst du bei der Verbindungsaufnahme und danach alle 10 Minuten.
 - Beweglicher oder abweichender Betrieb wird mit Zusätzen gekennzeichnet: /M, /MM, /AM und /P.
 - Verbindlich sind die Vorschriften des BAKOM, prüfe immer die aktuelle Fassung.
+
+!!! info "Stand der Vorschriften"
+    Dieses Kapitel stützt sich auf das BAKOM-Merkblatt «Erläuternde Angaben zum Amateurfunkdienst», Ausgabe vom 30.09.2026. Geändert gegenüber der Ausgabe vom 29.05.2026: Wohnsitz und Sperrfrist beim Rufzeichen (Ziffer 1.1.1), fernbediente Stationen (Ziffer 1.7) und Blitzschutz-Literatur (Ziffer 2.2).
 
 # Navigation
 
