@@ -450,12 +450,12 @@ h1 .version-gruen { font-size: .6em; background: #e8f5e9; border: 1px solid #2e7
 .cl .cl-ver.cl-archiv { background: #eceff1; color: #455a64; font-weight: 600; }
 [data-md-color-scheme="slate"] .cl .cl-ver.cl-archiv { background: #263238; color: #b0bec5; }
 
-/* Technisches: Werkzeuge im Menü mit farbiger Schrift markieren (Übungswerkstatt, Prüfungssimulator, QSO-Trainer) */
-.md-nav__link[href$="uebungswerkstatt.html"], .md-nav__link[href$="pruefungssimulator.html"], .md-nav__link[href$="qso-trainer.html"],
-.md-nav__link[href$="uebungswerkstatt.html"]:hover, .md-nav__link[href$="pruefungssimulator.html"]:hover, .md-nav__link[href$="qso-trainer.html"]:hover,
-.md-nav__link[href$="uebungswerkstatt.html"]:focus, .md-nav__link[href$="pruefungssimulator.html"]:focus, .md-nav__link[href$="qso-trainer.html"]:focus,
-.md-nav__link--active[href$="uebungswerkstatt.html"], .md-nav__link--active[href$="pruefungssimulator.html"], .md-nav__link--active[href$="qso-trainer.html"] {
+/* Technisches: Werkzeuge im Menü mit farbiger Schrift markieren (Übungswerkstatt, Prüfungssimulator, QSO-Trainer, Geräte bedienen) */
+.md-nav__link[href$="uebungswerkstatt.html"], .md-nav__link[href$="pruefungssimulator.html"], .md-nav__link[href$="qso-trainer.html"], .md-nav__link[href$="geraete-bedienen.html"],
+.md-nav__link[href$="uebungswerkstatt.html"]:hover, .md-nav__link[href$="pruefungssimulator.html"]:hover, .md-nav__link[href$="qso-trainer.html"]:hover, .md-nav__link[href$="geraete-bedienen.html"]:hover,
+.md-nav__link[href$="uebungswerkstatt.html"]:focus, .md-nav__link[href$="pruefungssimulator.html"]:focus, .md-nav__link[href$="qso-trainer.html"]:focus, .md-nav__link[href$="geraete-bedienen.html"]:focus,
+.md-nav__link--active[href$="uebungswerkstatt.html"], .md-nav__link--active[href$="pruefungssimulator.html"], .md-nav__link--active[href$="qso-trainer.html"], .md-nav__link--active[href$="geraete-bedienen.html"] {
   color: #B35900 !important; font-weight: 700; background: none; }
-.md-nav__link[href$="uebungswerkstatt.html"]:hover, .md-nav__link[href$="pruefungssimulator.html"]:hover, .md-nav__link[href$="qso-trainer.html"]:hover { text-decoration: underline; }
-[data-md-color-scheme="slate"] .md-nav__link[href$="uebungswerkstatt.html"], [data-md-color-scheme="slate"] .md-nav__link[href$="pruefungssimulator.html"], [data-md-color-scheme="slate"] .md-nav__link[href$="qso-trainer.html"],
-[data-md-color-scheme="slate"] .md-nav__link[href$="uebungswerkstatt.html"]:hover, [data-md-color-scheme="slate"] .md-nav__link[href$="pruefungssimulator.html"]:hover, [data-md-color-scheme="slate"] .md-nav__link[href$="qso-trainer.html"]:hover { color: #FFC857 !important; }
+.md-nav__link[href$="uebungswerkstatt.html"]:hover, .md-nav__link[href$="pruefungssimulator.html"]:hover, .md-nav__link[href$="qso-trainer.html"]:hover, .md-nav__link[href$="geraete-bedienen.html"]:hover { text-decoration: underline; }
+[data-md-color-scheme="slate"] .md-nav__link[href$="uebungswerkstatt.html"], [data-md-color-scheme="slate"] .md-nav__link[href$="pruefungssimulator.html"], [data-md-color-scheme="slate"] .md-nav__link[href$="qso-trainer.html"], [data-md-color-scheme="slate"] .md-nav__link[href$="geraete-bedienen.html"],
+[data-md-color-scheme="slate"] .md-nav__link[href$="uebungswerkstatt.html"]:hover, [data-md-color-scheme="slate"] .md-nav__link[href$="pruefungssimulator.html"]:hover, [data-md-color-scheme="slate"] .md-nav__link[href$="qso-trainer.html"]:hover, [data-md-color-scheme="slate"] .md-nav__link[href$="geraete-bedienen.html"]:hover { color: #FFC857 !important; }

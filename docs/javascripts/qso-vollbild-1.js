@@ -72,8 +72,7 @@
         if (e.key === "ArrowLeft") { e.preventDefault(); wahl(tabs[(i + tabs.length - 1) % tabs.length], true); }
       });
     });
-    if (location.hash === "#abstimmung") wahl(tabs[1]);
-    if (location.hash === "#dialoge") wahl(tabs[2]);
+    if (location.hash === "#dialoge") wahl(tabs[1]);
   }
 
   function start() {

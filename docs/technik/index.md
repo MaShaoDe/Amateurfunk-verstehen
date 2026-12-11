@@ -21,6 +21,11 @@ Hier findest du Tabellen, Übungsblätter und Hilfsmittel. Sie gelten für HB3 u
 
     [:octicons-arrow-right-24: Zum QSO-Trainer (Beta)](qso-trainer.md){ .md-button .md-button--primary .werkstatt }
 
+!!! tip "Neu, Beta: Geräte vorbereiten und bedienen"
+    Ein Gerät schnell zum Senden und Empfangen bringen. Start mit der Yaesu FT-101-Serie: Röhrensender abstimmen mit Preselect, Plate und Loading: [zum Kapitel](geraete-bedienen.md). Weitere Geräte folgen.
+
+    [:octicons-arrow-right-24: Zu Geräte bedienen (Neu, Beta)](geraete-bedienen.md){ .md-button .md-button--primary .werkstatt }
+
 ## Tabellen und Übungsblätter
 
 - [Griechische Buchstaben](griechische-buchstaben.md): Name und Bedeutung von λ, Ω, η, Δ und Co.

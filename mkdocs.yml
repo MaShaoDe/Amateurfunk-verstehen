@@ -44,7 +44,7 @@ markdown_extensions:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
 extra_css:
-  - stylesheets/extra-28.css
+  - stylesheets/extra-29.css
   - stylesheets/qso-1.css
   - stylesheets/qso-vollbild-1.css?v=1.87
 extra_javascript:
@@ -57,7 +57,7 @@ extra_javascript:
   - javascripts/pruefung-9.js
   - javascripts/qso-1.js?v=1.86
   - javascripts/qso-abstimm-1.js?v=1.80
-  - javascripts/qso-vollbild-1.js?v=1.86
+  - javascripts/qso-vollbild-1.js?v=1.93
   - javascripts/qso-dialoge-1.js?v=1.85
   - assets/mathjax/tex-mml-chtml.js
 nav:
@@ -159,6 +159,7 @@ nav:
       - Übungswerkstatt (Neu): technik/uebungswerkstatt.md
       - Prüfungssimulator (Beta): technik/pruefungssimulator.md
       - QSO-Trainer (Beta): technik/qso-trainer.md
+      - Geräte bedienen (Neu, Beta): technik/geraete-bedienen.md
       - Griechische Buchstaben: technik/griechische-buchstaben.md
       - Grössen, Einheiten, Vorsilben: technik/groessen-einheiten-vorsilben.md
       - "Tafeln: Reihe, Parallel, dB": technik/tafeln-reihe-parallel-db.md
@@ -178,5 +179,5 @@ hooks:
   - hooks/changelog.py
 
 extra:
-  version: "1.92"
+  version: "1.93"
   generator: false

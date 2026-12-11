@@ -1,12 +1,16 @@
 # Status: Amateurfunk verstehen. Lernen für HB3 und HB9 (Schweiz)
 
-Stand: 11. Dezember 2026, Version 1.92. Diese Datei ist für Marcel und für neue Chats. Sie wird nicht auf der Website veröffentlicht.
+Stand: 11. Dezember 2026, Version 1.93. Diese Datei ist für Marcel und für neue Chats. Sie wird nicht auf der Website veröffentlicht.
 
 ## QSO-Trainer (Beta, live seit 8. Dezember 2026)
 
 Live: `technik/qso-trainer.html` und Vollbild `technik/qso-vollbild.html` (Reiter Funkverkehr, Abstimmübung, Übungsdialoge). Enthalten: FT-101E mit Hauptskala, Szenarien «Auf CQ antworten» und «CQ rufen», Abstimmübung (Handbuch S. 10) mit echten Skalen (an Nahaufnahmen nachgemessen), 50 Übungsdialoge mit Filter nach Gerät, Klasse, Typ und Band (FT-101E: 29 von 50, Daten `docs/assets/data/qso-dialoge.json`), HB3 nur auf zugelassenen Bändern. Pflichtenheft: `planung/qso-trainer-pflichtenheft.md`. Phrasen: `planung/qso-phrasenkatalog.md` (Entwurf). Doku-PRs #6 (Digital Display) und #9 (Phrasenkatalog) sind offen.
 
 Erledigt am 8. Dezember 2026: Vollbild (PR #13), echte Skalen (#15), Nachmessung der Winkel (#17), Übungsdialoge (#18). Nächster Schritt (Vorschlag, ein PR, erst nach Okay von Marcel): Sprachausgabe verbessern. Weitere Ideen (offen): PO-Skala (Handbuch S. 7), vollständig freigestelltes Gerätebild (braucht neues Foto mit ganzem Gehäuse, alle Koordinaten müssten neu vermessen werden), Gerätedatei herauslösen (Pflichtenheft B4). Zuerst Rechner, Handy zurückgestellt. Start-Prompt: `planung/start-prompt-qso-trainer.md`. Merges: nur Marcel, ausser er erlaubt es ausdrücklich im jeweiligen Chat (so am 8. Dezember 2026 im QSO-Trainer-Chat).
+
+## Geräte bedienen (Beta, neu)
+
+Seite `technik/geraete-bedienen.html` mit der Abstimmübung (vorher im QSO-Trainer, dort und im Vollbild entfernt). Vorschlag für später (offen): FT-277, ICOM, Kenwood, neue Geräte, Empfänger FRG-7. Ob FT-277 gleich abgestimmt wird, ist nicht geprüft.
 
 ## Was das ist
 
@@ -22,7 +26,7 @@ Offenes Lehrwerk von Marcel Sauder aka FerienBSD, CC BY 4.0. Live unter https://
 - **Changelog nachführen:** Bei jeder Versionserhöhung eine Zeile oben in `changelog/changelog.txt` eintragen (Format: `Version | Datum | Text`). Der Build bricht ab, wenn die oberste Version nicht zu `extra.version` passt. Die Seite heisst «Changelog» (Allgemein), die grüne Versionsnummer in der Fusszeile führt dorthin.
 - **Merges:** Marcel hat am 11. Dezember 2026 im Lehrwerk-Chat erlaubt, dass Claude Pull Requests selbst mergt, sobald es nötig ist. In anderen Chats gilt weiter: nur Marcel, ausser er erlaubt es dort ausdrücklich.
 - **BAKOM-Merkblatt:** Das Lehrwerk stützt sich auf die Ausgabe vom 30.09.2026. Änderungen gegenüber der Ausgabe vom 29.05.2026 stehen im Projektdokument `claude/bakom-merkblatt-vergleich.md`. Bei jeder Anpassung wegen neuer BAKOM-Dokumente einen Vermerk «Quelle und Stand» in die Seite setzen.
-- Browser-Cache: Skripte und CSS bei Verhaltensänderung umbenennen (aktuell `extra-28.css`, `training-21.js`, `pruefung-9.js`, `print-5.js`, `glossar-1.js`) und `mkdocs.yml` anpassen.
+- Browser-Cache: Skripte und CSS bei Verhaltensänderung umbenennen (aktuell `extra-29.css`, `training-21.js`, `pruefung-9.js`, `print-5.js`, `glossar-1.js`) und `mkdocs.yml` anpassen.
 
 ## Aufbau
 
