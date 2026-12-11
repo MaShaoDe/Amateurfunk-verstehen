@@ -158,8 +158,6 @@ nav:
       - Glossar: technik/glossar.md
       - Übungswerkstatt (Neu): technik/uebungswerkstatt.md
       - Prüfungssimulator (Beta): technik/pruefungssimulator.md
-      - QSO-Trainer (Beta): technik/qso-trainer.md
-      - Geräte bedienen (Neu, Beta): technik/geraete-bedienen.md
       - Griechische Buchstaben: technik/griechische-buchstaben.md
       - Grössen, Einheiten, Vorsilben: technik/groessen-einheiten-vorsilben.md
       - "Tafeln: Reihe, Parallel, dB": technik/tafeln-reihe-parallel-db.md
@@ -170,6 +168,9 @@ nav:
       - Alle Q-Codes: technik/uebungsblatt-q-codes-alle.md
       - U, R, I und Leistung: technik/uebungsblatt-spannung-strom-widerstand-leistung.md
       - Hilfsmittel zum Download: technik/downloads.md
+      - Gerätesimulatoren:
+        - QSO-Trainer (Beta): technik/qso-trainer.md
+        - Geräte bedienen (Neu, Beta): technik/geraete-bedienen.md
 
 hooks:
   - hooks/stand.py
@@ -179,5 +180,5 @@ hooks:
   - hooks/changelog.py
 
 extra:
-  version: "1.93"
+  version: "1.94"
   generator: false
