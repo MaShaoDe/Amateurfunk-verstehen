@@ -15,7 +15,8 @@ Hier steht, was du vor der Prüfung wissen musst: Ablauf, Kosten, erlaubte Hilfs
 | --- | --- |
 | Was wird geprüft? | Vorschriften und Grundlagen der Elektro- und Funktechnik, in einer gemeinsamen Prüfung mit Multiple-Choice-Fragen, am Tablet |
 | Wie lange dauert sie? | 95 Minuten für die volle Zulassung (HB9, CEPT-Lizenz) |
-| Wie viele Fragen? | 40 Fragen mit je 4 Antworten, eine ist richtig |
+| Wie viele Fragen? | 40 Fragen mit je 4 Antworten, eine ist richtig (Angabe aus der Praxis, amtlich nicht belegt) |
+| Wie viele Punkte brauche ich? | Mindestens 70 Prozent der maximalen Punktzahl (Art. 11 VVNF, SR 784.102.11) |
 | Wie wird bewertet? | Die Prüfung muss als Ganzes bestanden werden. Vorschriften und Technik werden nicht einzeln bewertet (Angabe eines ETH-Vereins, Stand März 2024) |
 | Was ist bei HB3 anders? | Dieselben Themen, aber die Fragen sind technisch und rechnerisch weniger komplex |
 | In welcher Sprache? | Deutsch, Französisch oder Italienisch (Angabe eines ETH-Vereins, Stand März 2024) |

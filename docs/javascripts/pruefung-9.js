@@ -3,7 +3,7 @@
   "use strict";
   var DAUER = { hb3: 95, hb9: 95 };   /* Minuten, HB3 ist eine Annahme */
   var SOLL = 40;
-  var BESTEHEN = 75;                  /* Prozent, Annahme */
+  var BESTEHEN = 70;                  /* Prozent, VVNF Art. 11 (SR 784.102.11) */
   var daten = null;
 
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
@@ -110,7 +110,7 @@
     function wahl() { return { s: form.querySelector('input[name="ps"]:checked').value, n: parseInt(form.querySelector('input[name="pn"]:checked').value, 10) }; }
     function info() {
       var w = wahl();
-      document.getElementById("ps-info").textContent = w.n + " Fragen, " + Math.round(DAUER[w.s] * w.n / SOLL) + " Minuten. Bestehensgrenze " + BESTEHEN + " %. Die Fragen sind bunt gemischt (Pool: " + daten[w.s].length + " feste Fragen plus unbegrenzt viele Rechen- und Bänderfragen). Dauer, Fragenzahl und Bestehensgrenze sind Annahmen.";
+      document.getElementById("ps-info").textContent = w.n + " Fragen, " + Math.round(DAUER[w.s] * w.n / SOLL) + " Minuten. Bestehensgrenze " + BESTEHEN + " % (VVNF Art. 11). Die Fragen sind bunt gemischt (Pool: " + daten[w.s].length + " feste Fragen plus unbegrenzt viele Rechen- und Bänderfragen). Dauer und Fragenzahl sind Annahmen.";
     }
     form.querySelectorAll("input").forEach(function (i) { i.addEventListener("change", info); });
     info();
@@ -202,7 +202,7 @@
       if (!fertig) { fertig = true; clearInterval(timer); dauer = Math.min(total, (Date.now() - t0) / 1000); }
       var ok1 = fs.filter(function (x) { return x.g === x.a; }).length, ok2 = punkte(), p1 = Math.round(100 * ok1 / n), p2 = Math.round(100 * ok2 / n);
       var falsch = fs.filter(function (x) { return (x.k !== -2 ? x.k : x.g) !== x.a; });
-      var h = '<div class="ps-karte ps-res ' + (p1 >= BESTEHEN ? "ps-richtig" : "ps-falsch") + '"><strong class="ps-gross">' + (p1 >= BESTEHEN ? "Bestanden" : "Nicht bestanden") + "</strong>" + ok1 + " von " + n + " richtig (" + p1 + " %), " + (n - ok1) + " falsch (" + (100 - p1) + " % Fehler).<br>Zeit: " + mmss(dauer) + " von " + mmss(total) + " Minuten. Bestehensgrenze: " + BESTEHEN + " % (Annahme).</div>";
+      var h = '<div class="ps-karte ps-res ' + (p1 >= BESTEHEN ? "ps-richtig" : "ps-falsch") + '"><strong class="ps-gross">' + (p1 >= BESTEHEN ? "Bestanden" : "Nicht bestanden") + "</strong>" + ok1 + " von " + n + " richtig (" + p1 + " %), " + (n - ok1) + " falsch (" + (100 - p1) + " % Fehler).<br>Zeit: " + mmss(dauer) + " von " + mmss(total) + " Minuten. Bestehensgrenze: " + BESTEHEN + " % (VVNF Art. 11).</div>";
       if (ok2 !== ok1) h += '<p class="ps-korrres">Nach deiner Korrektur: <strong>' + ok2 + " von " + n + " richtig (" + p2 + " %)</strong>. Das zählt nur zum Üben.</p>";
       h += '<p class="ps-hinw">Spekulative Simulation. Anders als in der echten Prüfung siehst du hier danach, was falsch war.</p>';
       if (falsch.length) {

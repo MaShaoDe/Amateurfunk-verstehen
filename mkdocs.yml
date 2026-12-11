@@ -54,7 +54,7 @@ extra_javascript:
   - javascripts/mail.js
   - javascripts/training-21.js
   - javascripts/glossar-1.js
-  - javascripts/pruefung-8.js
+  - javascripts/pruefung-9.js
   - javascripts/qso-1.js?v=1.86
   - javascripts/qso-abstimm-1.js?v=1.80
   - javascripts/qso-vollbild-1.js?v=1.86
@@ -178,5 +178,5 @@ hooks:
   - hooks/changelog.py
 
 extra:
-  version: "1.90"
+  version: "1.91"
   generator: false
