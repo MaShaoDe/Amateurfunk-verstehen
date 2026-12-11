@@ -455,6 +455,9 @@ Merkmale der Störung:
 
 Abhilfe: Melde die Störung dem **Netzbetreiber**. Er prüft das Kabelnetz und dichtet die Leckstelle ab.
 
+!!! info "Hinweis des BAKOM"
+    Das BAKOM schreibt im Merkblatt (Ausgabe vom 30.09.2026, Ziffer 1.9), Störungen gingen meistens nicht auf undichte Kabelnetze zurück, sondern auf mangelhafte Installationen in Wohnungen und Gebäuden. Es führt bei solchen Meldungen in der Regel keine Messungen durch. Prüfe darum zuerst die Geräte und Installationen im eigenen Haus.
+
 ## Funkenlöscher
 
 Wird ein Stromkreis mit **Induktivität** (Relais, Motor, Schütz, Klingel) geöffnet, erzeugt die Spule eine Spannungsspitze:

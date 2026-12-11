@@ -60,6 +60,9 @@ Ein Kabelfernsehnetz überträgt Fernsehkanäle auch zwischen den normalen Kanä
 - **Erkennen:** Das Signal ist dauernd da, hat keinen Funkverkehr und kein Rufzeichen. Sprache und Musik aus dem Fernsehton sind typisch.
 - **Was tun:** Der Fehler liegt im Kabelnetz, nicht bei dir. Informiere den **Netzbetreiber**, damit er das Leck sucht und abdichtet.
 
+!!! info "Hinweis des BAKOM"
+    Das BAKOM schreibt im Merkblatt (Ausgabe vom 30.09.2026, Ziffer 1.9), Störungen gingen meistens nicht auf undichte Kabelnetze zurück, sondern auf mangelhafte Installationen in Wohnungen und Gebäuden. Prüfe darum zuerst die Geräte im eigenen Haus. Das BAKOM misst bei solchen Meldungen in der Regel nicht.
+
 ## Funkenlöscher
 
 Öffnest du einen Kontakt, durch den Strom in eine **Spule** fliesst (Relais, Motor, Klingel), entsteht durch **Selbstinduktion** eine **Spannungsspitze**. Sie lässt am Kontakt einen **Funken** überspringen. Der Funke ist ein kurzer Störimpuls auf vielen Frequenzen. Im Radio hörst du ihn als **Knacken**.
