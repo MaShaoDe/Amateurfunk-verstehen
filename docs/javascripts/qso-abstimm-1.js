@@ -65,6 +65,7 @@
     root.innerHTML =
       '<div class="qa">' +
       '<div class="qa-kopf"><label>Band <select id="qa-band"></select></label>' +
+      '<label><input id="qa-ton" type="checkbox"> Ton (Empfang und Senden)</label>' +
       '<button type="button" class="qso-btn" id="qa-neu">Neu starten</button></div>' +
       '<div class="qa-warn"><strong>Reine Simulation.</strong> Am echten Gerät wird nur an einer Dummy-Last oder an einer angepassten Antenne abgestimmt. Für HB3 gelten in der Schweiz 100 W, auch wenn das Gerät mehr kann.</div>' +
       '<div class="qa-spalten"><div class="qa-panel" id="qa-panel"></div><div class="qa-hilfe"><h4>Anleitung</h4><ol id="qa-liste"></ol><div id="qa-meld" class="qa-meld" role="status" aria-live="polite"></div></div></div>' +
@@ -208,6 +209,12 @@
 
     function moxSchalten(an) { if (S.fehler.length && an) return; S.mox = an; if (!an) { S.moxT = 0; S.ueberT = 0; } zeichne(); }
 
+    var tonAn = false;
+    root.querySelector("#qa-ton").addEventListener("change", function (e) {
+      tonAn = e.target.checked;
+      if (!window.GeraeteTon) return;
+      if (tonAn) window.GeraeteTon.ein(true); else window.GeraeteTon.aus();
+    });
     var meld = root.querySelector("#qa-meld"), liste = root.querySelector("#qa-liste");
 
     function schritte() {
@@ -250,8 +257,12 @@
 
     /* Zeit: MOX-Dauer und Überlast */
     setInterval(function () {
-      if (!document.body.contains(root)) return;
+      if (!document.body.contains(root)) { if (window.GeraeteTon) window.GeraeteTon.aus(); return; }
       var dt = 0.1, m = modell();
+      if (window.GeraeteTon && tonAn) {
+        window.GeraeteTon.rx(0.015 + 0.035 * Math.min(m.s, 9) / 9);
+        window.GeraeteTon.tx(S.mox, S.mox ? Math.max(0, (m.ic - RUHE) / 270) : 0);
+      }
       if (S.mox) {
         S.moxT += dt;
         if (m.ic > IC_MAX) S.ueberT += dt; else S.ueberT = Math.max(0, S.ueberT - dt);
