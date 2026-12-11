@@ -1,0 +1,78 @@
+# Changelog. Format: Version | Datum (JJJJ-MM-TT) | Text. Neueste Zeile zuoberst. Die oberste Version muss mit extra.version in mkdocs.yml übereinstimmen.
+1.89 | 2026-12-11 | Changelog: Versionsnummer in der Fusszeile ist grün und führt zu dieser Seite, Geschichte seit dem Start aufgearbeitet
+1.88 | 2026-12-11 | Vorschriften an das BAKOM-Merkblatt vom 30.09.2026 angepasst: Wohnsitz und Sperrfrist beim Rufzeichen, fernbediente Stationen, Blitzschutz-Literatur, Hinweis zu Kabelnetz-Störungen, jeweils mit Quellenvermerk
+1.87 | 2026-12-08 | QSO-Trainer: Kopfzeile der Vollbild-Ansicht in Pastellfarben
+1.86 | 2026-12-08 | QSO-Trainer: Frauen- und Männerstimme, natürlichere Sprache
+1.85 | 2026-12-08 | QSO-Trainer: 200 weitere Übungsdialoge, Sprachfilter
+1.84 | 2026-12-08 | QSO-Trainer: keine doppelten Gespräche, ruhigere Stimme
+1.83 | 2026-12-08 | QSO-Trainer: doppelt so viele Stationen, Verzerrung hörbar
+1.82 | 2026-12-08 | QSO-Trainer: Sprachausgabe verbessert
+1.81 | 2026-12-08 | QSO-Trainer: 50 Übungsdialoge mit erfundenen Rufzeichen, Namen und Orten, Filter nach Gerät, Klasse, Typ und Band
+1.80 | 2026-12-08 | QSO-Trainer: Skalenwinkel an Nahaufnahmen nachgemessen und korrigiert
+1.79 | 2026-12-08 | QSO-Trainer: Gerät in der Vollbild-Ansicht freigestellt, saubere Kante, weicher Schatten
+1.78 | 2026-12-08 | QSO-Trainer: echte Skalen in der Abstimmübung (Zifferblatt, Bandmarken, Loading-Zahlen)
+1.77 | 2026-12-08 | QSO-Trainer: Vollbild-Ansicht mit festem Funkgerät, Einstellungsmenü und Reiter Abstimmübung
+1.76 | 2026-12-08 | QSO-Trainer (Beta): FT-101E, Hauptskala, CQ rufen, Abstimmübung, Klassenregel
+1.72 | 2026-12-05 | Glossar auf 201 Begriffe erweitert
+1.71 | 2026-12-05 | Neu: bifilare Wicklung, Störung durch Kabelfernsehen, Antennenformen (Sperrtopf, W3DZZ), FIR und IIR, Logiktore, Datenrate, SNR und Rauschzahl. Neue Fragen und Werkstatt-Themen. Rauschzahl-Formel in HB9 Kapitel 9 korrigiert
+1.70 | 2026-12-05 | Glossar und Stichwortverzeichnis mit Suche und Filter für HB3 und HB9
+1.69 | 2026-12-05 | PEP bei AM, Shunt, Vorwiderstand und Messfehler mit Rechenbeispielen und Werkstatt-Themen
+1.68 | 2026-12-05 | Tafel Schaltzeichen mit Thyristor, Röhre, Logiktoren, Operationsverstärker und Filtern
+1.67 | 2026-12-05 | Pi-Filter, Klirrfaktor, Skin-Effekt, Temperaturkoeffizient, Wirbelströme und Funkenlöscher
+1.66 | 2026-12-05 | dBm, dBu, Pegel und ppm: Tafel, Lektionen 15 und 16, HB9 Kapitel 12, Fragen und Werkstatt
+1.65 | 2026-12-04 | HB3: Die Einheiten heissen jetzt Kapitel, Verweise auf HB9-Kapitel eindeutig
+1.64 | 2026-12-04 | Werkstatt: Kondensatoren und Spulen zusammenschalten, dB zerlegen
+1.63 | 2026-12-04 | Simulatorfragen zu R, C, L und Dezibel
+1.62 | 2026-12-04 | Tafeln: Reihe, Parallel und Dezibel
+1.61 | 2026-12-04 | Startseite: Zeilenumbruch im Untertitel, Titelbild halb so gross, STATUS.md mit Startprompt
+1.60 | 2026-12-04 | Titelbild ohne veralteten Zettel, neues Vorschaubild
+1.59 | 2026-12-04 | Startseite: Titelbild neben dem Titel, neues Vorschaubild für Link-Vorschauen
+1.58 | 2026-12-04 | Selbst geschriebene Fragen und Aufgaben in Ich-Form formuliert
+1.57 | 2026-12-04 | Werkstatt: fertige PDF-Blätter statt Druckknöpfen, beim Veröffentlichen erzeugt
+1.55 | 2026-12-04 | Werkstatt-Druckblatt: Schreibfelder 3,2 cm, kürzere letzte Seite bei 40 Aufgaben
+1.53 | 2026-12-04 | Werkstatt: Bogenhöhe 225 mm für Safari, BAKOM-Satz im Hinweis entfernt
+1.52 | 2026-12-04 | Werkstatt: Browser-Druck aus der Bildschirmansicht nutzt automatisch das Druckblatt
+1.51 | 2026-12-04 | Neue Seite Grössen, Einheiten und Vorsilben mit Stellenwerttafel, Verlinkungen, Simulatorfragen
+1.50 | 2026-12-04 | PDF statt Druckknopf: PDFs werden beim Veröffentlichen erzeugt, Knopf «PDF herunterladen» am Seitenende
+1.49 | 2026-12-04 | Frequenztabelle: Spaltenbreiten wie in der Tabellenkalkulation, Leistungen ohne Umbruch
+1.48 | 2026-12-04 | Frequenztabelle: Band und Frequenz ohne Umbruch, kleinere Kopfzeile
+1.46 | 2026-12-04 | Frequenztabelle: Spaltenbreiten angepasst
+1.44 | 2026-12-04 | Druck: Umbruchregeln, Frequenztabelle ohne Knopf oben, PDF-Prototyp im Ordner tools
+1.43 | 2026-12-04 | Druck: einheitliche Kopf- und Fusszeile für alle Ausdrucke
+1.42 | 2026-12-04 | Druckblätter: Bogenhöhe 245 mm, Schreibfelder 3,6 cm
+1.41 | 2026-12-04 | Übungsblatt: Hinweis mit Thema und Anzahl
+1.40 | 2026-12-04 | Druckblätter: Seitenhöhe 205 mm für Safari
+1.39 | 2026-12-04 | Druckblätter: Seitenumbruch auch mit page-break-after für Safari
+1.38 | 2026-12-04 | Druckblätter: niedrigere Seitenhöhe für Safari
+1.37 | 2026-12-04 | Druckblätter: Kopf, Fuss und Seitenumbrüche als echte Elemente, funktioniert in allen Browsern
+1.35 | 2026-12-04 | Druck: Kopf mit Blattnummer und Fusszeile mit Link und Copyright auf jeder Seite
+1.34 | 2026-12-04 | Übungsblatt: feste Seitenumbrüche ohne Waisenzeilen, Kontrollstreifen auf der letzten Seite
+1.33 | 2026-12-04 | Werkstatt: Drucken mit einem Klick im selben Fenster, Einleitung wird nicht mitgedruckt
+1.32 | 2026-12-04 | Kirchhoff: Knoten und Masche mit Grafiken in HB3 und HB9, Werkstatt und Simulator
+1.31 | 2026-12-04 | Weiterleitungen für alte Adressen der früheren flachen Struktur
+1.30 | 2026-12-04 | Bilder verkleinert (7,9 MB auf 2,3 MB), Lazy-Loading, Wandler-Abbildung in Kapitel 4
+1.29 | 2026-12-03 | Eigenes Rufzeichen aus Fusszeile und Impressum entfernt
+1.28 | 2026-12-03 | Prüfungssimulator als Beta veröffentlicht, Rückmeldung per E-Mail an mehreren Orten
+1.27 | 2026-12-03 | Prüfungssimulator: eigenes Prüfungsfenster, Umfang 20 oder 40 Fragen, Abbrechen, Kastenlayout mit automatischem Weiterschalten
+1.25 | 2026-12-03 | Prüfungssimulator: Statuszeile, Vormerken, Übersicht, Abschluss mit Korrekturrunde, Bänderfragen. Werkstatt: Stufe und Anzahl in einer Zeile
+1.22 | 2026-12-03 | Prüfungssimulator: Fragenbank aus Textdateien, Rechenfragen-Generator, 40 Fragen
+1.21 | 2026-12-03 | Prüfungssimulator (noch nicht verlinkt), Hinweis zu Selbststudium und Kurs
+1.20 | 2026-12-03 | Werkstatt: Skript umbenannt gegen Browser-Cache
+1.19 | 2026-12-03 | Werkstatt: Auswahl «Alle Themen gemischt»
+1.18 | 2026-12-03 | Werkstatt: nur ein Thema wählbar
+1.17 | 2026-12-03 | Griechische Buchstaben: Merkblatt, Hinweise in Lektionen, Werkstatt
+1.16 | 2026-12-03 | Werkstatt: Thema Kürzel, Einheiten und Formelzeichen
+1.15 | 2026-12-03 | Werkstatt: gelbe Knöpfe und unterstrichene Links, Druck- und Lösungsblatt in neuem Tab
+1.12 | 2026-12-03 | Werkstatt: Skript umbenannt gegen veralteten Browser-Cache
+1.11 | 2026-12-03 | Werkstatt: Resultate auf 2 Stellen nach dem Komma gerundet
+1.10 | 2026-12-03 | Werkstatt: Umschalter zwischen Bildschirm, Druck und Lösungsblatt funktionieren mit instant navigation
+1.9 | 2026-12-03 | Übungswerkstatt freigeschaltet: Seite unter Technisches, Menü, Verlinkung in Start, HB3, HB9, Lernplan, Vorkursen und passenden Lektionen
+1.8 | 2026-12-03 | Übungsblätter: Kopf mit Logo, Webadresse und Version, Copyright in der Fusszeile
+1.7 | 2026-12-03 | Vorkurs: Rechenpyramide in Bereichsfarben statt Treppe
+1.6 | 2026-12-03 | Vorkurs: Rechentreppe (Rechenreihenfolge) mit Beispiel
+1.5 | 2026-12-03 | Werkstatt: Resultatfeld, Kontrollstreifen, Fusszeile, Thema Grundrechenarten
+1.4 | 2026-12-03 | Werkstatt: Aufgabenblatt mit Schreibplatz rechts, Druckansicht
+1.3 | 2026-12-03 | Übungswerkstatt (zuerst versteckt): Aufgaben mit Lösungen erzeugen, Druck- und Lösungsblatt
+1.2 | 2026-12-03 | Fusszeile: Version und letztes Update mit Uhrzeit (Schweizer Zeit)
+1.1 | 2026-12-03 | Fusszeile mit Version und Stand, erste Kursreferenz
+Start | 2026-11-13 | Das Lehrwerk geht live: HB3-Kurs, HB9-Kapitel und Übungsfragen
