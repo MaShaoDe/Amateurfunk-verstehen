@@ -9,6 +9,7 @@ Dieser Bereich gilt für HB3 und HB9.
 ## Zum Einstieg
 
 - [Was ist Amateurfunk?](was-ist-amateurfunk.md)
+- [Vom CB-Funk zum Amateurfunk](vom-cb-funk-zum-amateurfunk.md)
 - [So lernst du: dein eigener Plan](lernplan.md)
 - [Die Prüfung auf einen Blick](pruefung.md)
 

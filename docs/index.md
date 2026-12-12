@@ -42,6 +42,16 @@ Du willst zuerst wissen, worum es beim Amateurfunk geht? Dann lies die kurze Ein
 [Was ist Amateurfunk?](allgemein/was-ist-amateurfunk.md){ .ef-btn }
 </div>
 
+<div class="ef-card ef-card--cb" markdown="1">
+<p><span class="ef-chip ef-chip--cb">CB-Funk</span></p>
+
+<h3>Ich funke schon CB</h3>
+
+Du kennst die Freude am Funken. Hier siehst du, was der Amateurfunk dazubringt: mehr Bänder, mehr Leistung und neue Betriebsarten.
+
+[Vom CB zum Amateurfunk](allgemein/vom-cb-funk-zum-amateurfunk.md){ .ef-btn .ef-btn--cb }
+</div>
+
 <div class="ef-card ef-card--hb3" markdown="1">
 <p><span class="ef-chip ef-chip--hb3">HB3</span></p>
 
