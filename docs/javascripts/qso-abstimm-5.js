@@ -74,9 +74,10 @@
       '<div class="qa">' +
       '<div class="qa-kopf"><label>Band <select id="qa-band"></select></label>' +
       '<button type="button" class="qso-btn" id="qa-ton" aria-pressed="false">🔇 Ton einschalten</button>' +
-      '<button type="button" class="qso-btn" id="qa-neu">Neu starten</button></div>' +
+      '<button type="button" class="qso-btn" id="qa-neu">Neu starten</button>' +
+      '<label><input type="checkbox" id="qa-marken" checked> Marken am Instrument</label></div>' +
       '<div class="qa-warn"><strong>Reine Simulation.</strong> Am echten Gerät wird nur an einer Dummy-Last oder an einer angepassten Antenne abgestimmt. Für HB3 gelten in der Schweiz 100 W, auch wenn das Gerät mehr kann.</div>' +
-      '<p class="qa-bedien"><small>Bedienung: Knöpfe mit Maus oder Finger im Kreis ziehen, mit dem Mausrad oder den Pfeiltasten feinstellen (Umschalt: grobe Schritte). MOX und METER stellst du per Klick auf den Schalter. Der Ton startet, sobald du einen Knopf anfasst. Ausschalten mit dem Ton-Knopf.<br>Im Empfang zeigt das Instrument immer den S-Wert. Die METER-Stellungen I.C, P.O und ALC wirken nur mit MOX ein. ALC bleibt dabei auf 0, weil er nur bei Sprache ausschlägt.</small></p>' +
+      '<p class="qa-bedien"><small>Bedienung: Knöpfe mit Maus oder Finger im Kreis ziehen, mit dem Mausrad oder den Pfeiltasten feinstellen (Umschalt: grobe Schritte). MOX und METER stellst du per Klick auf den Schalter. Der Ton startet, sobald du einen Knopf anfasst. Ausschalten mit dem Ton-Knopf.<br>Im Empfang zeigt das Instrument immer den S-Wert. Die METER-Stellungen I.C, P.O und ALC wirken nur mit MOX ein. P.O zeigt relative Leistung: bei voller Leistung an angepasster Last etwa die halbe bis zwei Drittel der Skala (Handbuch S. 10). ALC bleibt auf 0, weil er nur bei Sprache ausschlägt.<br>Marken am Instrument (abschaltbar): grün 60 mA Ruhestrom, gelb 100 mA Grenze in der Vorabstimmung (Handbuch S. 10).</small></p>' +
       '<div class="qa-spalten"><div class="qa-panel" id="qa-panel"></div><div class="qa-hilfe"><h4>Anleitung</h4><ol id="qa-liste"></ol><div id="qa-meld" class="qa-meld" role="status" aria-live="polite"></div></div></div>' +
       '</div>';
 
@@ -119,6 +120,16 @@
     }
     var defsEl = el("defs", {}, svg);
     el("rect", { x: 264, y: 149, width: 244, height: 148 }, el("clipPath", { id: "qa-clip-meter" }, defsEl));
+    /* Hilfsmarken auf der IC-Skala: 60 mA Ruhestrom, 100 mA Grenze der Vorabstimmung (Handbuch S. 10) */
+    var gm = el("g", { "clip-path": "url(#qa-clip-meter)", "pointer-events": "none" }, svg);
+    [[60, "#3fbf6a"], [100, "#f0c030"]].forEach(function (m) {
+      var r = m[0] * 0.19 - 49.5;
+      var tf = "rotate(" + r + " " + PX + " " + PY + ")";
+      el("line", { x1: PX, y1: PY - 104, x2: PX, y2: PY - 124, stroke: "#000", "stroke-opacity": 0.55, "stroke-width": 7, transform: tf }, gm);
+      el("line", { x1: PX, y1: PY - 105, x2: PX, y2: PY - 123, stroke: m[1], "stroke-width": 4, transform: tf }, gm);
+    });
+    root.querySelector("#qa-marken").addEventListener("change", function (e) { gm.style.display = e.target.checked ? "" : "none"; });
+
     var gz = el("g", { "clip-path": "url(#qa-clip-meter)", "pointer-events": "none" }, svg);
     var zg = el("g", {}, gz);
     el("line", { x1: PX + 2, y1: PY + 16, x2: PX + 2, y2: PY - 162, stroke: "#000", "stroke-opacity": 0.22, "stroke-width": 3.5 }, zg);
@@ -232,7 +243,7 @@
       /* S-Skala ist nicht linear, die IC-Skala ist am Foto linear im Winkel gemessen: 0 bei -49,5 Grad, 0,5 A bei +45,5 Grad */
       if (!S.mox) { grad = gradF(sAnteil(m.s)); txt = "Empfang: S " + zahl(m.s, 1); }
       else if (S.meter === "IC") { grad = -49.5 + 0.19 * m.ic; txt = "IC " + zahl(m.ic) + " mA"; }
-      else if (S.meter === "PO") { grad = -49.5 + 0.95 * m.po; txt = "PO " + zahl(m.po) + " % (Skala offen)"; }
+      else if (S.meter === "PO") { var anteil = 0.58 * m.po / 100; grad = -49.5 + 95 * anteil; txt = "PO relativ: " + zahl(anteil * 100) + " % der Skala"; }   /* voll abgestimmt etwa 58 %, Mitte von "halb bis zwei Drittel" */
       else { grad = -49.5; txt = "ALC 0 (nur bei Sprache)"; }
       S.zielGrad = Math.max(-52, Math.min(48, grad));
       ablese.textContent = txt;

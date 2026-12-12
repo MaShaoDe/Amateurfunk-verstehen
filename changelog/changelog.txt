@@ -1,4 +1,5 @@
 # Changelog. Format: Version | Datum (JJJJ-MM-TT, bei Archiv freier Text wie «Februar 1984») | Text. Version ist eine Nummer, Start oder Archiv. Neueste Zeile zuoberst. Die oberste Version muss mit extra.version in mkdocs.yml übereinstimmen.
+2.10 | 2026-12-12 | Abstimmübung: PO-Anzeige nach Handbuch (bei voller Leistung halbe bis zwei Drittel Skala), Marken bei 60 und 100 mA am Instrument
 2.09 | 2026-12-12 | Abstimmübung: Bedienfläche jetzt auf dem Foto der FT-101E-Frontplatte, grössere Darstellung
 2.08 | 2026-12-12 | Abstimmübung: Ton deutlich lauter, Start auf Safari und Handy robuster
 2.07 | 2026-12-12 | Interne Projektnotizen aktualisiert
