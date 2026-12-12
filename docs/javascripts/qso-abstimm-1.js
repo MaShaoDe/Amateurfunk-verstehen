@@ -208,7 +208,7 @@
     ["IC", "PO", "ALC"].forEach(function (m, i) { taste(40 + i * 70, 278, 62, m, function () { S.meter = m; zeichne(); }, "m" + m); });
     taste(270, 278, 120, "MOX", function () { moxSchalten(!S.mox); }, "mox");
 
-    function moxSchalten(an) { if (S.fehler.length && an) return; S.mox = an; if (!an) { S.moxT = 0; S.ueberT = 0; } zeichne(); }
+    function moxSchalten(an) { S.mox = an; if (an) { S.moxT = 0; S.ueberT = 0; } if (!an) { S.moxT = 0; S.ueberT = 0; } zeichne(); }
 
     var tonAn = false, tonAus = false, tonKnopf = root.querySelector("#qa-ton");
     function tonSetzen(an) {
@@ -242,7 +242,7 @@
       liste.innerHTML = t.map(function (x) { return '<li class="' + (x[0] ? "qa-ok" : "") + '"><span class="qa-hk">' + (x[0] ? "✔" : "○") + "</span> " + x[1] + "</li>"; }).join("");
       var fertig = zu && S.fehler.length === 0;
       meld.className = "qa-meld" + (S.fehler.length ? " qa-fehl" : (fertig ? " qa-gut" : ""));
-      if (S.fehler.length) meld.innerHTML = S.fehler.join(" ");
+      if (S.fehler.length) meld.innerHTML = S.fehler.join(" ") + " Du kannst MOX wieder einschalten. Für eine saubere Wertung starte mit «Neu starten» von vorn.";
       else if (fertig) meld.textContent = "Geschafft: Der Sender ist abgestimmt, Carrier steht auf 0.";
       else meld.textContent = "";
     }
