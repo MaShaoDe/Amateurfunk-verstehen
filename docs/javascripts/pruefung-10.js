@@ -85,8 +85,8 @@
     var root = document.getElementById("pruefsim");
     if (!root || root.getAttribute("data-init")) return;
     root.setAttribute("data-init", "1");
-    var sc = document.querySelector('script[src*="pruefung-8.js"]');
-    var url = sc ? sc.src.replace("pruefung-8.js", "pruefung-fragen.json") : "";
+    var sc = document.querySelector('script[src*="/pruefung-"]');
+    var url = sc ? sc.src.replace(/pruefung-\d+\.js.*$/, "pruefung-fragen.json") : "";
     fetch(url).then(function (r) { return r.json(); }).then(function (d) {
       daten = d;
       if (root.getAttribute("data-fenster")) {
