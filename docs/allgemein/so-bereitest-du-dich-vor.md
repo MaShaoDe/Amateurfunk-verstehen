@@ -12,11 +12,11 @@ Willst du HB3 (der Einstieg) oder gleich HB9 (die volle Lizenz)? Wenn du unsiche
 
 ## 2. Prüfe, wo du stehst
 
-Geh die Lerncheckliste durch, [für HB3](../hb3/vk-lerncheckliste-hb3.md) oder [für HB9](../hb9/vk-lerncheckliste.md). Das dauert etwa eine Stunde und zeigt dir, womit du anfängst und was du überspringen kannst.
+Die Lerncheckliste zeigt dir in etwa einer Stunde, womit du anfängst. Du findest sie im [Lernplan](lernplan.md), Schritt 1.
 
 ## 3. Plane deine Zeit
 
-Kurze, regelmässige Einheiten bringen mehr als ein langer Abend. Eine Stunde pro Tag oder zwei Stunden pro Woche sind ein guter Anfang. Im [Lernplan](lernplan.md) findest du Vorschläge je nach Typ.
+Feste, kurze Lernzeiten schlagen lange Abende. Wie du sie einteilst, steht im [Lernplan](lernplan.md), Schritt 3.
 
 ## 4. Leg dein Material bereit
 
