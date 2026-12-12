@@ -43,14 +43,22 @@
     if (!root || root.getAttribute("data-init")) return;
     root.setAttribute("data-init", "1");
 
-    var S = { band: 2, pre: 5, plate: 5, load: 5, carrier: 0, mox: false, meter: "IC", moxT: 0, ueberT: 0, fehler: [], ok: {}, offP: 0, offD: 0, zeiger: 0 };
+    var S = { band: 2, pre: 5, plate: 5, load: 5, carrier: 0, mox: false, meter: "IC", moxT: 0, ueberT: 0, fehler: [], ok: {}, offP: 0, offD: 0, offL: 0, zeiger: 0 };
 
+    /* Neuer Durchgang: Optima streuen, Knöpfe starten zufällig mit deutlichem Abstand zum Optimum */
     function neu() {
-      S.offP = (Math.random() - 0.5) * 0.48; S.offD = (Math.random() - 0.5) * 0.96;
-      S.mox = false; S.moxT = 0; S.ueberT = 0; S.fehler = []; S.ok = {};
+      S.offP = (Math.random() - 0.5) * 0.8; S.offD = (Math.random() - 0.5) * 1.4; S.offL = (Math.random() - 0.5) * 2;
+      S.mox = false; S.moxT = 0; S.ueberT = 0; S.fehler = []; S.ok = {}; S.carrier = 0; S.meter = "IC";
+      var o = opt();
+      [["pre", o.P], ["plate", o.D], ["load", o.L]].forEach(function (k) {
+        var v, n = 0;
+        do { v = Math.round(Math.random() * 100) / 10; n++; } while (Math.abs(v - k[1]) < 2.5 && n < 50);
+        S[k[0]] = v;
+      });
     }
+    function opt() { var b = BAENDER[S.band]; return { P: Math.max(0, Math.min(10, b.P + S.offP)), D: Math.max(0, Math.min(10, b.D + S.offD)), L: Math.max(0, Math.min(10, b.L + S.offL)) }; }
+
     neu();
-    function opt() { var b = BAENDER[S.band]; return { P: Math.max(0, Math.min(10, b.P + S.offP)), D: Math.max(0, Math.min(10, b.D + S.offD)), L: b.L }; }
 
     /* Modell: Ansteuerung durch Preselect, Plate-Dip, Loading-Maximum */
     function modell() {
@@ -76,7 +84,10 @@
     BAENDER.forEach(function (b, i) { var o = document.createElement("option"); o.value = i; o.textContent = b.n; sel.appendChild(o); });
     sel.value = S.band;
     sel.addEventListener("change", function () { S.band = +sel.value; neu(); zeichne(); });
-    root.querySelector("#qa-neu").addEventListener("click", function () { S.carrier = 0; neu(); zeichne(); });
+    root.querySelector("#qa-neu").addEventListener("click", function () {
+      var b; do { b = Math.floor(Math.random() * BAENDER.length); } while (b === S.band);
+      S.band = b; sel.value = b; neu(); zeichne();
+    });
 
     var W = 700, H = 340;
     var svg = el("svg", { viewBox: "0 0 " + W + " " + H, "class": "qa-svg", role: "group", "aria-label": "Bedienfläche der Abstimmübung" });
