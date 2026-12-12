@@ -6,7 +6,7 @@
    tiefe Töne kaum wiedergeben), kein Mitschnitt eines echten Gerätes. */
 (function () {
   "use strict";
-  var CFG = { rauschen: 1, knistern: 1.5, relais: 2.2, brumm: 1, haeufig: 2 }; /* Faktoren zum Einstellen der Lautstärken */
+  var CFG = { rauschen: 1, knistern: 1.5, relais: 2.2, brumm: 5, haeufig: 2 }; /* Faktoren zum Einstellen der Lautstärken */
   var A = null, an = false, sendet = false, knisterT = 0, pegel = 0;
 
   function rauschBuffer(ctx) {
@@ -84,6 +84,8 @@
       var self = this; if (!A || !an) return;
       self.tx(true, 0.3); setTimeout(function () { self.tx(false, 0); }, (sek || 1.5) * 1000);
     },
+    /* Browser (vor allem Safari und Handys) starten den Ton erst nach einer Berührung: bei jeder Berührung erneut versuchen */
+    entsperren: function () { if (A && an && A.ctx.state !== "running" && A.ctx.resume) A.ctx.resume(); },
     sendet: function () { return sendet; }
   };
 })();
