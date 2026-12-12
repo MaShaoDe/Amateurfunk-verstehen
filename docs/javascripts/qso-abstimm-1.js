@@ -68,7 +68,7 @@
       '<button type="button" class="qso-btn" id="qa-ton" aria-pressed="false">🔇 Ton einschalten</button>' +
       '<button type="button" class="qso-btn" id="qa-neu">Neu starten</button></div>' +
       '<div class="qa-warn"><strong>Reine Simulation.</strong> Am echten Gerät wird nur an einer Dummy-Last oder an einer angepassten Antenne abgestimmt. Für HB3 gelten in der Schweiz 100 W, auch wenn das Gerät mehr kann.</div>' +
-      '<p class="qa-bedien"><small>Bedienung: Knöpfe mit Maus oder Finger drehen, mit dem Mausrad oder den Pfeiltasten feinstellen (Umschalt: grobe Schritte). Der Ton startet, sobald du einen Knopf anfasst. Ausschalten mit dem Ton-Knopf.</small></p>' +
+      '<p class="qa-bedien"><small>Bedienung: Knöpfe mit Maus oder Finger drehen, mit dem Mausrad oder den Pfeiltasten feinstellen (Umschalt: grobe Schritte). Der Ton startet, sobald du einen Knopf anfasst. Ausschalten mit dem Ton-Knopf.<br>Im Empfang zeigt das Instrument immer den S-Wert. Die Tasten IC, PO und ALC wirken nur mit MOX ein. ALC bleibt dabei auf 0, weil er nur bei Sprache ausschlägt.</small></p>' +
       '<div class="qa-spalten"><div class="qa-panel" id="qa-panel"></div><div class="qa-hilfe"><h4>Anleitung</h4><ol id="qa-liste"></ol><div id="qa-meld" class="qa-meld" role="status" aria-live="polite"></div></div></div>' +
       '</div>';
 
