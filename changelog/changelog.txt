@@ -1,4 +1,5 @@
 # Changelog. Format: Version | Datum (JJJJ-MM-TT, bei Archiv freier Text wie «Februar 1984») | Text. Version ist eine Nummer, Start oder Archiv. Neueste Zeile zuoberst. Die oberste Version muss mit extra.version in mkdocs.yml übereinstimmen.
+2.01 | 2026-12-12 | Prüfungssimulator behoben: Fragen werden wieder geladen
 2.00 | 2026-12-12 | Seite «So bereitest du dich vor» gekürzt: Lerncheckliste und Zeitplanung nur noch mit Verweis auf den Lernplan
 1.99 | 2026-12-12 | Neue Seite «So bereitest du dich vor» mit sechs Schritten und Startklar-Check, als zweiter Schritt auf der Startseite
 1.98 | 2026-12-12 | Neue Seite «Vom CB-Funk zum Amateurfunk» und vierte Wegkarte «Ich funke schon CB» auf der Startseite
