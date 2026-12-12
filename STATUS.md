@@ -10,7 +10,7 @@ Erledigt am 8. Dezember 2026: Vollbild (PR #13), echte Skalen (#15), Nachmessung
 
 ## Geräte bedienen (Beta, neu)
 
-Seite `technik/geraete-bedienen.html` mit der Abstimmübung (vorher im QSO-Trainer, dort und im Vollbild entfernt). Vorschlag für später (offen): FT-277, ICOM, Kenwood, neue Geräte, Empfänger FRG-7. Ob FT-277 gleich abgestimmt wird, ist nicht geprüft. Abstimmskript aktuell `qso-abstimm-3.js` (2.08, Ton lauter): «Neu starten» wählt ein zufälliges Band, Knöpfe starten zufällig.
+Seite `technik/geraete-bedienen.html` mit der Abstimmübung (vorher im QSO-Trainer, dort und im Vollbild entfernt). Vorschlag für später (offen): FT-277, ICOM, Kenwood, neue Geräte, Empfänger FRG-7. Ob FT-277 gleich abgestimmt wird, ist nicht geprüft. Abstimmskript aktuell `qso-abstimm-4.js` (2.09): Bedienfläche auf dem Foto `ft101e-abstimm.jpg` (eingebrannte Zeiger retuschiert, Skript `planung/ft101e-retusche.py`), Zeiger und Hebel gezeichnet. «Neu starten» wählt ein zufälliges Band, Knöpfe starten zufällig, Ton lauter (2.08). Offen: Test auf echtem Handy, Marke bei 60 mA, PO-Skala.
 
 ## Was das ist
 
@@ -58,7 +58,7 @@ Offenes Lehrwerk von Marcel Sauder aka FerienBSD, CC BY 4.0. Live unter https://
 ## Offen
 
 - iPad-Version (installierbare PWA) des Simulators.
-- QSO-Trainer (Beta, `qso-1.js`, `qso-1.css`, Foto `ft101e-front.jpg`): Skala des FT-101E (100 kHz pro Umdrehung, 500 kHz pro Band) ist eine Annahme und noch nicht mit dem Handbuch geprüft. Lage der Stationen im Band folgt nicht dem offiziellen Bandplan. Vorschläge für später: Preselect, Plate und Loading als Abstimmaufgabe, CW, eigener CQ-Ruf. Code unter GPL-3.0-only (Vorschlag, siehe `LICENSE.md`).
+- QSO-Trainer (Beta, `qso-1.js`, `qso-2.css`, Foto `ft101e-front.jpg`): Skala des FT-101E (100 kHz pro Umdrehung, 500 kHz pro Band) ist eine Annahme und noch nicht mit dem Handbuch geprüft. Lage der Stationen im Band folgt nicht dem offiziellen Bandplan. Vorschläge für später: Preselect, Plate und Loading als Abstimmaufgabe, CW, eigener CQ-Ruf. Code unter GPL-3.0-only (Vorschlag, siehe `LICENSE.md`).
 - Nächste Fragenrunde: mehr feste Fragen (Vorschriften, Betrieb, Sicherheit), Ziel über 1 000 Fragen. HB3-Dauer und Fragenzahl klären (Annahme: 95 Minuten, 40 Fragen). Bestehensgrenze ist geklärt: 70 Prozent der maximalen Punktzahl, Art. 11 VVNF (SR 784.102.11). Offen bleibt, ob Vorschriften und Technik einzeln gezählt werden (Angabe eines ETH-Vereins: als Ganzes).
 - Weitere didaktische Tafeln: Reihen- und Parallelschaltung von R, C, L, Dämpfung in dB.
 - Dualzahlen nur, wenn sie zum Prüfungsstoff gehören (Marcel prüft).
