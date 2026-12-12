@@ -65,9 +65,10 @@
     root.innerHTML =
       '<div class="qa">' +
       '<div class="qa-kopf"><label>Band <select id="qa-band"></select></label>' +
-      '<label><input id="qa-ton" type="checkbox"> Ton (Empfang und Senden)</label>' +
+      '<button type="button" class="qso-btn" id="qa-ton" aria-pressed="false">🔇 Ton einschalten</button>' +
       '<button type="button" class="qso-btn" id="qa-neu">Neu starten</button></div>' +
       '<div class="qa-warn"><strong>Reine Simulation.</strong> Am echten Gerät wird nur an einer Dummy-Last oder an einer angepassten Antenne abgestimmt. Für HB3 gelten in der Schweiz 100 W, auch wenn das Gerät mehr kann.</div>' +
+      '<p class="qa-bedien"><small>Bedienung: Knöpfe mit Maus oder Finger drehen, mit dem Mausrad oder den Pfeiltasten feinstellen (Umschalt: grobe Schritte). Der Ton startet, sobald du einen Knopf anfasst. Ausschalten mit dem Ton-Knopf.<br>Im Empfang zeigt das Instrument immer den S-Wert. Die Tasten IC, PO und ALC wirken nur mit MOX ein. ALC bleibt dabei auf 0, weil er nur bei Sprache ausschlägt.</small></p>' +
       '<div class="qa-spalten"><div class="qa-panel" id="qa-panel"></div><div class="qa-hilfe"><h4>Anleitung</h4><ol id="qa-liste"></ol><div id="qa-meld" class="qa-meld" role="status" aria-live="polite"></div></div></div>' +
       '</div>';
 
@@ -207,13 +208,20 @@
     ["IC", "PO", "ALC"].forEach(function (m, i) { taste(40 + i * 70, 278, 62, m, function () { S.meter = m; zeichne(); }, "m" + m); });
     taste(270, 278, 120, "MOX", function () { moxSchalten(!S.mox); }, "mox");
 
-    function moxSchalten(an) { if (S.fehler.length && an) return; S.mox = an; if (!an) { S.moxT = 0; S.ueberT = 0; } zeichne(); }
+    function moxSchalten(an) { S.mox = an; if (an) { S.moxT = 0; S.ueberT = 0; } if (!an) { S.moxT = 0; S.ueberT = 0; } zeichne(); }
 
-    var tonAn = false;
-    root.querySelector("#qa-ton").addEventListener("change", function (e) {
-      tonAn = e.target.checked;
+    var tonAn = false, tonAus = false, tonKnopf = root.querySelector("#qa-ton");
+    function tonSetzen(an) {
+      tonAn = an;
+      tonKnopf.textContent = an ? "🔊 Ton ausschalten" : "🔇 Ton einschalten";
+      tonKnopf.setAttribute("aria-pressed", an ? "true" : "false");
       if (!window.GeraeteTon) return;
-      if (tonAn) window.GeraeteTon.ein(true); else window.GeraeteTon.aus();
+      if (an) window.GeraeteTon.ein(true); else window.GeraeteTon.aus();
+    }
+    tonKnopf.addEventListener("click", function () { tonAus = tonAn; tonSetzen(!tonAn); });
+    /* Browser erlauben Ton erst nach einer Berührung: darum startet er beim ersten Anfassen der Bedienfläche */
+    ["pointerdown", "keydown"].forEach(function (ev) {
+      root.querySelector("#qa-panel").addEventListener(ev, function () { if (!tonAn && !tonAus) tonSetzen(true); });
     });
     var meld = root.querySelector("#qa-meld"), liste = root.querySelector("#qa-liste");
 
@@ -234,7 +242,7 @@
       liste.innerHTML = t.map(function (x) { return '<li class="' + (x[0] ? "qa-ok" : "") + '"><span class="qa-hk">' + (x[0] ? "✔" : "○") + "</span> " + x[1] + "</li>"; }).join("");
       var fertig = zu && S.fehler.length === 0;
       meld.className = "qa-meld" + (S.fehler.length ? " qa-fehl" : (fertig ? " qa-gut" : ""));
-      if (S.fehler.length) meld.innerHTML = S.fehler.join(" ");
+      if (S.fehler.length) meld.innerHTML = S.fehler.join(" ") + " Du kannst MOX wieder einschalten. Für eine saubere Wertung starte mit «Neu starten» von vorn.";
       else if (fertig) meld.textContent = "Geschafft: Der Sender ist abgestimmt, Carrier steht auf 0.";
       else meld.textContent = "";
     }

@@ -1,4 +1,7 @@
 # Changelog. Format: Version | Datum (JJJJ-MM-TT, bei Archiv freier Text wie «Februar 1984») | Text. Version ist eine Nummer, Start oder Archiv. Neueste Zeile zuoberst. Die oberste Version muss mit extra.version in mkdocs.yml übereinstimmen.
+2.05 | 2026-12-12 | Abstimmübung: Hinweis zu den Meter-Tasten IC, PO und ALC
+2.04 | 2026-12-12 | Abstimmübung: MOX lässt sich nach einer automatischen Abschaltung wieder einschalten
+2.03 | 2026-12-12 | Abstimmübung: Ton startet beim ersten Anfassen eines Knopfs, deutlicher Ton-Knopf und Bedienhinweis
 2.02 | 2026-12-12 | Prüfungssimulator: Prüfungsfenster lädt das aktuelle Skript wieder
 2.01 | 2026-12-12 | Prüfungssimulator behoben: Fragen werden wieder geladen
 2.00 | 2026-12-12 | Seite «So bereitest du dich vor» gekürzt: Lerncheckliste und Zeitplanung nur noch mit Verweis auf den Lernplan
