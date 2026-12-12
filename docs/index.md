@@ -95,13 +95,21 @@ Lies, was [Amateurfunk](allgemein/was-ist-amateurfunk.md) ist und wie ein Funksi
 <div markdown="1">
 <p><span class="ef-num">2</span></p>
 
+<h3>Vorbereiten</h3>
+
+In [sechs kleinen Schritten](allgemein/so-bereitest-du-dich-vor.md) bist du startklar: Ziel, Zeit, Material und Begleitung.
+</div>
+
+<div markdown="1">
+<p><span class="ef-num">3</span></p>
+
 <h3>Deinen Lernweg finden</h3>
 
 Der [Lernplan](allgemein/lernplan.md) zeigt dir den Weg, auch wenn du nur wenig Zeit hast.
 </div>
 
 <div markdown="1">
-<p><span class="ef-num">3</span></p>
+<p><span class="ef-num">4</span></p>
 
 <h3>Üben</h3>
 

@@ -515,3 +515,4 @@ h1 .version-gruen { font-size: .6em; background: #e8f5e9; border: 1px solid #2e7
 .ef-card--cb { border-top-color: #8A6A00; }
 .ef-chip--cb { background: #F3E7B5; color: #4A3900; }
 .md-typeset .ef-btn--cb { border-color: #8A6A00; color: #4A3900; }
+.ef-steps { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
