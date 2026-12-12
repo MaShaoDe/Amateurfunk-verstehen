@@ -10,7 +10,7 @@ Erledigt am 8. Dezember 2026: Vollbild (PR #13), echte Skalen (#15), Nachmessung
 
 ## Geräte bedienen (Beta, neu)
 
-Seite `technik/geraete-bedienen.html` mit der Abstimmübung (vorher im QSO-Trainer, dort und im Vollbild entfernt). Vorschlag für später (offen): FT-277, ICOM, Kenwood, neue Geräte, Empfänger FRG-7. Ob FT-277 gleich abgestimmt wird, ist nicht geprüft. Abstimmskript aktuell `qso-abstimm-2.js` (2.06): «Neu starten» wählt ein zufälliges Band, Knöpfe starten zufällig.
+Seite `technik/geraete-bedienen.html` mit der Abstimmübung (vorher im QSO-Trainer, dort und im Vollbild entfernt). Vorschlag für später (offen): FT-277, ICOM, Kenwood, neue Geräte, Empfänger FRG-7. Ob FT-277 gleich abgestimmt wird, ist nicht geprüft. Abstimmskript aktuell `qso-abstimm-3.js` (2.08, Ton lauter): «Neu starten» wählt ein zufälliges Band, Knöpfe starten zufällig.
 
 ## Was das ist
 

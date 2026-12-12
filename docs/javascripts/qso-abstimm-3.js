@@ -231,8 +231,8 @@
     }
     tonKnopf.addEventListener("click", function () { tonAus = tonAn; tonSetzen(!tonAn); });
     /* Browser erlauben Ton erst nach einer Berührung: darum startet er beim ersten Anfassen der Bedienfläche */
-    ["pointerdown", "keydown"].forEach(function (ev) {
-      root.querySelector("#qa-panel").addEventListener(ev, function () { if (!tonAn && !tonAus) tonSetzen(true); });
+    ["pointerdown", "pointerup", "keydown"].forEach(function (ev) {
+      root.querySelector("#qa-panel").addEventListener(ev, function () { if (!tonAn && !tonAus) tonSetzen(true); else if (tonAn && window.GeraeteTon) window.GeraeteTon.entsperren(); });
     });
     var meld = root.querySelector("#qa-meld"), liste = root.querySelector("#qa-liste");
 
@@ -279,7 +279,7 @@
       if (!document.body.contains(root)) { if (window.GeraeteTon) window.GeraeteTon.aus(); return; }
       var dt = 0.1, m = modell();
       if (window.GeraeteTon && tonAn) {
-        window.GeraeteTon.rx(0.015 + 0.035 * Math.min(m.s, 9) / 9);
+        window.GeraeteTon.rx(10 * (0.015 + 0.035 * Math.min(m.s, 9) / 9));
         window.GeraeteTon.tx(S.mox, S.mox ? Math.max(0, (m.ic - RUHE) / 270) : 0);
       }
       if (S.mox) {
