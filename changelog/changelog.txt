@@ -1,5 +1,5 @@
 # Changelog. Format: Version | Datum (JJJJ-MM-TT, bei Archiv freier Text wie «Februar 1984») | Text. Version ist eine Nummer, Start oder Archiv. Neueste Zeile zuoberst. Die oberste Version muss mit extra.version in mkdocs.yml übereinstimmen.
-2.21 | 2026-12-13 | Technik: neuer Bereich «Freiwillige Vertiefungen» mit Übersichtsseite, die FET-Seite ist dort eingeordnet. Schreibweise des Urhebers im ganzen Repo vereinheitlicht auf «Marcel Sauder aka FerienBSD»
+2.21 | 2026-12-13 | Technik: neuer Bereich «Freiwillige Vertiefungen» mit Übersichtsseite, die FET-Seite ist dort eingeordnet, neue Beta-Seite «FET 1: Grundlagen» (Kapitel 1 bis 5 mit Übungen F01, F02, F04, F05). Schreibweise des Urhebers im ganzen Repo vereinheitlicht auf «Marcel Sauder aka FerienBSD»
 2.20 | 2026-12-13 | Übungsdialoge: in 19 deutschen Dialogen nennt die antwortende Station nun auch das Rufzeichen des CQ-Rufers (Rufzeichen des Anrufers, hier eigenes Rufzeichen)
 2.19 | 2026-12-13 | QSO-Trainer: Lautstärke nur noch am Knopf AF GAIN (Schieberegler entfernt), in der Anleitung erwähnt
 2.18 | 2026-12-13 | Technik: neue Beta-Seite «FET: Steuerspannung messen» mit virtuellem Voltmeter, Messübung, Datenblatt-Aufgabe und Selbstkontrolle, Hinweise in HB3 Lektion 12 und HB9 Kapitel 11

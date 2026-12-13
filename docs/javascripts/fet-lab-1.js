@@ -1,0 +1,247 @@
+/* SPDX-FileCopyrightText: Marcel Sauder aka FerienBSD
+   SPDX-License-Identifier: GPL-3.0-only */
+/* Lernlabor-Übungen der FET-Seiten (Technik, Freiwillige Vertiefungen): Ausprobieren, Verstehen, Selbstkontrolle.
+   Jede Übung ist ein Element <div class="fet-lab" data-lab="F01">. Es sind vereinfachte Lernmodelle mit Beispielwerten.
+   Es wird nichts gespeichert oder gesendet. */
+(function () {
+  "use strict";
+  var LABS = {
+ "F01": {
+  "titel": "Wo liegen die 5 Volt?",
+  "ziel": "Die Messrichtung sicher bestimmen",
+  "aufgabe": "Halte gedanklich eine Batterie in der Hand. Dein Messgerät braucht zwei Kontakte. Was zeigt es, wenn du beide Spitzen an denselben Pol hältst?",
+  "verstehen": "Spannung beschreibt einen Unterschied. Ein Voltmeter zieht den Wert an der schwarzen Spitze vom Wert an der roten ab. Wir geben dem Minuspol hier den Wert 0 V. Die Einheit Volt kürzen wir mit V ab.",
+  "wahl": "Messspitzen",
+  "optionen": [
+   "Rot an Plus, Schwarz an Minus",
+   "Beide an Plus",
+   "Rot an Minus, Schwarz an Plus"
+  ],
+  "ergebnis": [
+   "5 V",
+   "0 V",
+   "−5 V"
+  ],
+  "warum": [
+   "5 − 0 ergibt 5. Das ist die Spannung der Quelle.",
+   "Die beiden Punkte haben denselben Wert. Die Batterie kann trotzdem voll sein.",
+   "Das Minus zeigt die vertauschte Messrichtung."
+  ],
+  "frage": "Wie erkennst du eine verpolte Messung an einer bekannten Gleichspannungsquelle?",
+  "antworten": [
+   "An der Zahl 0",
+   "Am unerwarteten Minuszeichen",
+   "An einer grösseren Zahl"
+  ],
+  "richtig": 1,
+  "rueck": "Bei vertauschten Spitzen wechselt das Vorzeichen. Der Betrag bleibt gleich.",
+  "vertiefung": "Lege für jede spätere Messung zuerst den Bezugspunkt fest. An einer Funkstation ist das häufig die gemeinsame Masse. Sie muss nicht mit der Erde verbunden sein."
+ },
+ "F02": {
+  "titel": "Wer schaltet die Anzeige?",
+  "ziel": "Den Steueranschluss vom Laststromweg unterscheiden",
+  "aufgabe": "Eine rote Leuchtdiode, kurz LED, soll anzeigen, dass eine Empfangsstation bereit ist. Welche Leitung gibt den Befehl, welche liefert die Energie?",
+  "verstehen": "Ein Feldeffekttransistor, kurz FET, kann wie ein Schalter wirken. Beim hier betrachteten n-Kanal-MOSFET steuert das Gate den Stromweg zwischen Drain und Source. Source liegt in diesem Beispiel am Minuspol. Ein Widerstand begrenzt den LED-Strom.",
+  "wahl": "Was möchtest du verfolgen?",
+  "optionen": [
+   "Steuerung",
+   "Laststrom bei EIN",
+   "Laststrom bei AUS"
+  ],
+  "ergebnis": [
+   "Gate",
+   "Drain → Source",
+   "Fast 0 mA"
+  ],
+  "warum": [
+   "Die Spannung am Gate gegenüber Source verändert die Leitfähigkeit des Kanals.",
+   "Vom Pluspol fliesst der technische Strom durch Widerstand, LED, Drain und Source zum Minuspol.",
+   "Der Kanal sperrt. Die Anzeige bleibt dunkel. Kleine Restströme vernachlässigen wir."
+  ],
+  "frage": "Wo fliesst der LED-Strom durch den eingeschalteten FET?",
+  "antworten": [
+   "Durch das Gate",
+   "Zwischen Drain und Source",
+   "Vom Gate zur LED"
+  ],
+  "richtig": 1,
+  "rueck": "Das Gate beeinflusst den Kanal über ein elektrisches Feld. Beim Umschalten wird das Gate kurz geladen oder entladen.",
+  "vertiefung": "Das Gate eines MOSFET ist isoliert. Es verhält sich ähnlich wie ein kleiner Kondensator, der elektrische Ladung speichern kann."
+ },
+ "F04": {
+  "titel": "Sind alle FET bei null Volt aus?",
+  "ziel": "Zwei FET-Typen bei 0 V unterscheiden",
+  "aufgabe": "Du tauschst einen Transistor aus und plötzlich fliesst schon ohne Steuerspannung Strom. Kann das normal sein?",
+  "verstehen": "Wir verbinden Gate und Source miteinander. Damit ist die Steuerspannung genau null. Drain liegt über einen Widerstand an einer positiven Spannung. Beide Beispiele haben einen n-Kanal. Der eine bildet erst bei positiver Steuerspannung einen gut leitenden Kanal. Der andere hat bereits einen Kanal.",
+  "wahl": "Bauteil bei 0 V zwischen Gate und Source",
+  "optionen": [
+   "Selbstsperrender MOSFET",
+   "n-Kanal-JFET"
+  ],
+  "ergebnis": [
+   "Sperrt",
+   "Leitet"
+  ],
+  "warum": [
+   "Beim Anreicherungstyp fehlt bei 0 V der leitfähige Kanal. Er eignet sich als Schalter mit definiertem Ruhezustand.",
+   "Beim Sperrschicht-FET, kurz JFET, ist der Kanal schon vorhanden. Eine gegenüber Source negative Gatespannung verengt ihn."
+  ],
+  "frage": "Welches Beispiel lässt schon bei 0 V Steuerspannung Strom fliessen?",
+  "antworten": [
+   "Der JFET",
+   "Beide sperren",
+   "Jeder MOSFET"
+  ],
+  "richtig": 0,
+  "rueck": "Entscheidend ist der Bauteiltyp. Ein offenes Gate wäre kein verlässlicher Versuch für 0 V.",
+  "vertiefung": "Auch MOSFET gibt es als selbstleitende Typen. Lies deshalb die Typbezeichnung und achte im Datenblatt auf die Betriebsart."
+ },
+ "F05": {
+  "titel": "Eine Kennlinie lesen",
+  "ziel": "Einen Drainstrom ablesen",
+  "aufgabe": "Wie viel Strom fliesst, wenn du die Steuerspannung erhöhst? Verändere sie schrittweise und lies den Strom an der linken Achse ab.",
+  "verstehen": "Eine Kennlinie zeigt, wie zwei Grössen zusammenhängen. Waagrecht steht die Gate-Source-Spannung, senkrecht der Drainstrom. Ein Milliampere, kurz mA, ist ein Tausendstel Ampere. Im Beispiel bleiben die Temperatur und die Drain-Source-Spannung konstant.",
+  "wahl": "Steuerspannung",
+  "optionen": [
+   "0 V",
+   "1 V",
+   "2 V",
+   "3 V",
+   "4 V"
+  ],
+  "ergebnis": [
+   "0 mA",
+   "0 mA",
+   "1 mA",
+   "4 mA",
+   "9 mA"
+  ],
+  "warum": [
+   "Im Modell sperrt der Kanal.",
+   "Die Kurve liegt noch auf der Nulllinie.",
+   "Hier ist der erste gut erkennbare Strom eingezeichnet.",
+   "Lies vom markierten Punkt nach links. Du kommst bei 4 mA an.",
+   "Der letzte Schritt bringt 5 mA zusätzlich. Die Kurve wird steiler."
+  ],
+  "frage": "Wie stark wächst der Modellstrom von 2 V auf 3 V?",
+  "antworten": [
+   "1 mA",
+   "4 mA",
+   "3 mA"
+  ],
+  "richtig": 2,
+  "rueck": "Der Endwert ist 4 mA. Ziehe den Anfangswert 1 mA ab.",
+  "vertiefung": "Die Kurve ist ein frei gewähltes Lehrbeispiel. Bei einem echten Bauteil können zwei Exemplare bei derselben Spannung unterschiedliche Ströme führen."
+ }
+};
+
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function mark(box, k) {
+    Array.prototype.forEach.call(box.children, function (b, j) { b.setAttribute("aria-pressed", String(j === k)); });
+  }
+
+  /* Bilder zu den Übungen. Es kommen nur feste Zeichen und Zahlen vor. */
+  function bild(id, k) {
+    var p = "", z, j;
+    if (id === "F02") {
+      var an = k === 1;
+      var t2 = k === 0 ? "Gate als Steueranschluss" : an ? "LED leuchtet" : "LED dunkel";
+      p = '<rect class="bg" x="5" y="10" width="490" height="112" rx="14"/><circle class="' + (an ? "led-an" : "led-aus") + '" cx="69" cy="66" r="33"/>' +
+          '<text x="125" y="53">Stationsanzeige</text><text x="125" y="84">' + t2 + "</text>";
+      return '<svg aria-hidden="true" viewBox="0 0 500 135">' + p + "</svg>";
+    }
+    if (id === "F05") {
+      for (z = 0; z <= 5; z++) {
+        var y = 212 - z * 34;
+        p += '<path class="g" d="M58 ' + y + "L475 " + y + '"/><text x="21" y="' + (y + 5) + '">' + (2 * z) + "</text>";
+      }
+      p += '<text x="58" y="23">Strom in mA</text><text x="215" y="263">Steuerspannung in V</text>';
+      for (j = 0; j <= 4; j++) p += '<text x="' + (53 + j * 102) + '" y="235">' + j + "</text>";
+      var c = "";
+      for (z = 0; z <= 400; z++) {
+        var x = z / 100, yy = Math.pow(Math.max(x - 1, 0), 2) / 10;
+        c += (z ? "L" : "M") + (58 + x * 102) + " " + (212 - yy * 170).toFixed(1);
+      }
+      p += '<path class="kurve" d="' + c + '"/>';
+      var mx = 58 + k * 102, my = 212 - [0, 0, 1, 4, 9][k] * 17;
+      p += '<path class="mk" d="M' + mx + " 212L" + mx + " " + my + '"/><path class="mk" d="M58 ' + my + "L" + mx + " " + my + '"/><circle class="mkp" cx="' + mx + '" cy="' + my + '" r="7"/>';
+      return '<svg aria-hidden="true" viewBox="0 0 500 280">' + p + "</svg>";
+    }
+    return "";
+  }
+
+  function bauLab(host) {
+    var d = LABS[host.getAttribute("data-lab")];
+    if (!d || host.dataset.fet) return;
+    host.dataset.fet = "1";
+    var ziel = el("p"), zs = el("strong", null, "Dein Ziel");
+    ziel.appendChild(zs); ziel.appendChild(document.createTextNode(" \u00b7 " + d.ziel));
+    host.appendChild(ziel);
+    host.appendChild(el("p", null, d.aufgabe));
+
+    var h1 = el("p"), s1 = el("strong", null, "Ausprobieren");
+    h1.appendChild(s1); h1.appendChild(document.createTextNode(" \u00b7 " + d.wahl));
+    host.appendChild(h1);
+    var wahl = el("div", "fet-wahl"), plot = el("div", "fet-plot"), erg = el("div", "fet-ergebnis"), res = el("strong"), warum = el("p");
+    erg.setAttribute("aria-live", "polite");
+    erg.appendChild(res); erg.appendChild(warum);
+    function pick(k) {
+      mark(wahl, k);
+      res.textContent = d.ergebnis[k];
+      warum.textContent = d.warum[k];
+      plot.innerHTML = bild(host.getAttribute("data-lab"), k);
+    }
+    d.optionen.forEach(function (o, k) {
+      var b = el("button", "fet-btn", o);
+      b.type = "button";
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () { pick(k); });
+      wahl.appendChild(b);
+    });
+    host.appendChild(wahl); host.appendChild(plot); host.appendChild(erg);
+    var hint = el("p", "fet-klein", "Vereinfachtes Lernmodell. W\u00e4hle eine andere Einstellung und vergleiche.");
+    host.appendChild(hint);
+
+    var ver = el("div", "admonition note");
+    ver.appendChild(el("p", "admonition-title", "Verstehen"));
+    ver.appendChild(el("p", null, d.verstehen));
+    host.appendChild(ver);
+
+    var sk = el("p"), s3 = el("strong", null, "Selbstkontrolle");
+    sk.appendChild(s3); sk.appendChild(document.createTextNode(" \u00b7 " + d.frage));
+    host.appendChild(sk);
+    var ant = el("div", "fet-wahl"), fb = el("div", "fet-text");
+    fb.hidden = true;
+    fb.setAttribute("aria-live", "polite");
+    d.antworten.forEach(function (a, k) {
+      var b = el("button", "fet-btn", a);
+      b.type = "button";
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () {
+        mark(ant, k);
+        var ok = k === d.richtig;
+        fb.hidden = false;
+        fb.className = "fet-text " + (ok ? "fet-ok" : "fet-nein");
+        fb.textContent = ok ? "Richtig. " + d.rueck : "Noch einmal. Vergleiche die Einstellungen im Versuch. " + d.rueck + " W\u00e4hle dann erneut.";
+      });
+      ant.appendChild(b);
+    });
+    host.appendChild(ant); host.appendChild(fb);
+
+    var det = el("details", "info"), sum = el("summary", null, "Freiwillige Vertiefung");
+    det.appendChild(sum); det.appendChild(el("p", null, d.vertiefung));
+    host.appendChild(det);
+    pick(0);
+  }
+
+  function start() {
+    Array.prototype.forEach.call(document.querySelectorAll(".fet-lab"), bauLab);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+  if (typeof document$ !== "undefined" && document$.subscribe) document$.subscribe(start);
+})();
