@@ -74,6 +74,8 @@
 .bl-post-text { display: flex; flex-direction: column; align-items: flex-start; padding: 1rem 1.2rem 1.2rem; }
 .md-typeset .bl-post-text .bl-t { margin: .2rem 0 .4rem; font-size: 1.1rem; font-weight: 700; line-height: 1.25; }
 .bl-post-text p { margin: .2rem 0 .8rem; }
+@media screen and (min-width: 45em) { .bl-steps--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.bl-step .md-typeset .bl-btn, .md-typeset .bl-step .bl-btn { overflow-wrap: normal; word-break: normal; }
 @media screen and (max-width: 44.9375em) {
   .bl-hero { grid-template-columns: minmax(0, 1fr); }
   .md-typeset .bl-hero h1 { font-size: 1.8rem; }
