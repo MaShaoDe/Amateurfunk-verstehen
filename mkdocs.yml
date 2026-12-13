@@ -180,6 +180,7 @@ nav:
         - technik/vertiefungen.md
         - Elektronik, Feldeffekttransistoren:
           - "FET 1: Grundlagen (Beta)": technik/fet-1-grundlagen.md
+          - "FET 2: Kenngrössen und Arbeitspunkt (Beta)": technik/fet-2-kenngroessen.md
           - "FET: Steuerspannung messen (Beta)": technik/fet-steuerspannung.md
       - Gerätesimulatoren:
         - QSO-Trainer (Beta): technik/qso-trainer.md

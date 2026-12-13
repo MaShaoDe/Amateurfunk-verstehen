@@ -91,8 +91,94 @@ def kap05():
     pruefe("F05", "letzter Schritt 3 V auf 4 V", modell(4) - modell(3), 5)
 
 
+def kap06():
+    # 06.04: 1000 Zeilen, 50 Bilder je Sekunde
+    pruefe("06.04", "Zeit je Bild in ms", 1 / 50 * 1e3, 20)
+    pruefe("06.04", "Zeit je Zeile in µs", 1 / 50 / 1000 * 1e6, 20)
+
+
+def kap07():
+    # 07.01: 10 MOhm an 1 V
+    pruefe("07.01", "Strom in µA", 1 / 10e6 * 1e6, 0.1)
+    xc = lambda f, c: 1 / (2 * 3.141592653589793 * f * c)
+    pruefe("07.01", "X_C bei 10 pF und 1 kHz in MOhm (gerundet)", round(xc(1e3, 10e-12) / 1e6, 1), 15.9)
+    pruefe("07.01", "X_C bei 10 pF und 7,1 MHz in kOhm (gerundet)", round(xc(7.1e6, 10e-12) / 1e3, 2), 2.24)
+    # 07.02: Steilheit
+    gm = (2.6e-3 - 2.0e-3) / (-0.9 - (-1.1))
+    pruefe("07.02", "Steilheit in mS", gm * 1e3, 3)
+    pruefe("07.02", "Stromänderung bei 10 mV in µA", gm * 10e-3 * 1e6, 30)
+    pruefe("07.02", "Spannung an 10 kOhm in V", gm * 10e-3 * 10e3, 0.3)
+    # 07.03: Ausgangswiderstand und Parallelschaltung
+    rout = 2 / 0.1e-3
+    pruefe("07.03", "Ausgangswiderstand in kOhm", rout / 1e3, 20)
+    par = 10e3 * rout / (10e3 + rout)
+    pruefe("07.03", "10 kOhm parallel 20 kOhm in kOhm (gerundet)", round(par / 1e3, 2), 6.67)
+    pruefe("07.03", "30 µA an 6,67 kOhm in V (gerundet)", round(30e-6 * par, 2), 0.20)
+    # 07.05: Leistungsschalter 0,05 Ohm
+    pruefe("07.05", "Spannungsabfall bei 2 A in V", 2 * 0.05, 0.1)
+    pruefe("07.05", "Verlust bei 2 A in W", 2 ** 2 * 0.05, 0.2)
+    pruefe("07.05", "Verlust bei 4 A in W", 4 ** 2 * 0.05, 0.8)
+    # Selbsttest 07: 4 mS, 5 mV, 5 kOhm
+    pruefe("07 ST", "Stromänderung in µA", 4e-3 * 5e-3 * 1e6, 20)
+    pruefe("07 ST", "Spannung in V", 4e-3 * 5e-3 * 5e3, 0.10)
+    # F06: Prüfpunkt 0,25 mA gegen 100 mA, Typ B 0,2 Ohm bei 0,1 A
+    pruefe("F06", "Spannungsabfall in V", 0.2 * 0.1, 0.02)
+    pruefe("F06", "Prüfstrom 0,25 mA gleich 250 µA", 0.25e-3, 250e-6)
+
+
+def kap08():
+    # 08.01: 9 V, 2,2 kOhm, 2 mA
+    pruefe("08.01", "Spannung am Drainwiderstand in V", 2e-3 * 2.2e3, 4.4)
+    pruefe("08.01", "Drainspannung in V", 9 - 2e-3 * 2.2e3, 4.6)
+    # 08.02: 470 Ohm, 2 mA
+    pruefe("08.02", "Sourcepotential in V", 2e-3 * 470, 0.94)
+    pruefe("08.02", "U_DS in V", 4.6 - 0.94, 3.66)
+    # 08.03: Differenzverstärker
+    pruefe("08.03", "Summe der Ströme in mA", 1.3 + 0.7, 2.0)
+    pruefe("08.03", "gleiche Aufteilung in mA", 2.0 / 2, 1.0)
+    # 08.04: Aussteuerbereich 2 bis 8 V
+    pruefe("08.04", "Platz nach oben bei 7 V in V", 8 - 7, 1)
+    pruefe("08.04", "Platz nach unten bei 7 V in V", 7 - 2, 5)
+    pruefe("08.04", "Platz nach oben bei 5 V in V", 8 - 5, 3)
+    pruefe("08.04", "Platz nach unten bei 5 V in V", 5 - 2, 3)
+    pruefe("08.04", "Spitze-zu-Spitze bei 2 V Spitzenwert in V", 2 * 2, 4)
+    # Selbsttest 08
+    pruefe("08 ST", "Spannung am Widerstand in V", 9 - 6.8, 2.2)
+    pruefe("08 ST", "Strom in mA", (9 - 6.8) / 2.2e3 * 1e3, 1)
+    # F12: Ruhelage 1 V, 2,5 V, 4 V mit Signal von 2 V Spitze, Grenzen 0 bis 5 V
+    for ruhe, unten, oben in [(1, -1, 3), (2.5, 0.5, 4.5), (4, 2, 6)]:
+        pruefe("F12", "untere Spitze bei Ruhelage %s V" % ruhe, ruhe - 2, unten)
+        pruefe("F12", "obere Spitze bei Ruhelage %s V" % ruhe, ruhe + 2, oben)
+
+
+def kap09():
+    xc = lambda f, c: 1 / (2 * 3.141592653589793 * f * c)
+    # 09.03: 10 nF
+    pruefe("09.03", "X_C bei 1 kHz in kOhm (gerundet)", round(xc(1e3, 10e-9) / 1e3, 1), 15.9)
+    pruefe("09.03", "X_C bei 1 MHz in Ohm (gerundet)", round(xc(1e6, 10e-9), 1), 15.9)
+    # 09.04: Klasse A
+    pruefe("09.04", "untere Spitze in mA", 2 - 1.5, 0.5)
+    pruefe("09.04", "obere Spitze in mA", 2 + 1.5, 3.5)
+    pruefe("09.04", "untere Spitze bei 2,5 mA Änderung in mA", 2 - 2.5, -0.5)
+    # 09.05: 10 V und 1 A
+    pruefe("09.05", "Wärmeleistung in W", 10 * 1, 10)
+    # 09.06: PWM
+    pruefe("09.06", "Periodendauer in ms", 2 + 8, 10)
+    pruefe("09.06", "Perioden je Sekunde", 1 / 10e-3, 100)
+    pruefe("09.06", "Tastgrad in Prozent", 2 / 10 * 100, 20)
+    # Selbsttest 09 und F08
+    pruefe("09 ST", "erster Transistor in W", 4 * 0.5, 2)
+    pruefe("09 ST", "zweiter Transistor in W", 0.1 * 0.5, 0.05)
+    pruefe("09 ST", "Faktor", (4 * 0.5) / (0.1 * 0.5), 40)
+    for i, v, w in [(0.25, 0.05, 0.0125), (0.5, 0.1, 0.05), (1, 0.2, 0.2), (2, 0.4, 0.8)]:
+        pruefe("F08", "Spannungsabfall bei %s A in V" % i, i * 0.2, v)
+        pruefe("F08", "Leistung bei %s A in W" % i, i ** 2 * 0.2, w)
+    pruefe("F08", "doppelter Strom: Leistungsfaktor", (0.5 ** 2 * 0.2) / (0.25 ** 2 * 0.2), 4)
+
+
 if __name__ == "__main__":
     kap01(); kap02(); kap03(); kap04(); kap05()
+    kap06(); kap07(); kap08(); kap09()
     n, fehler = len(ergebnisse), ergebnisse.count(False)
     print("\n%d Prüfungen, %d Fehler" % (n, fehler))
     sys.exit(1 if fehler else 0)

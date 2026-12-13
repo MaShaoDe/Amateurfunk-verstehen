@@ -17,11 +17,11 @@ Vom ersten Spannungsvergleich über Kennlinien, Arbeitspunkt und Empfangstechnik
 **Schon da:**
 
 - [FET 1: Grundlagen (Beta)](fet-1-grundlagen.md): Spannung messen, Gate, Drain und Source, JFET und MOSFET, Kennlinien lesen, mit Übungen am Bildschirm.
+- [FET 2: Kenngrössen und Arbeitspunkt (Beta)](fet-2-kenngroessen.md): Dünnschichttransistoren, Steilheit, Einschaltwiderstand, Arbeitspunkt, Temperatur und Verlustleistung, mit Übungen am Bildschirm.
 - [FET: Steuerspannung messen (Beta)](fet-steuerspannung.md): Am Gate liegen 3 Volt. Reicht das zum Einschalten? Mit virtuellem Voltmeter, Datenblatt-Aufgabe und Selbstkontrolle.
 
 **Geplant** (Vorschlag, Titel und Reihenfolge können sich ändern):
 
-- Kenngrössen und Arbeitspunkt
 - Empfangstechnik: Konverter, HF-Aufbau, Vorverstärker, Tonsignale, hochohmige Eingänge
 - Zeit, Audio und Netzteil
 - Schalten und Logik

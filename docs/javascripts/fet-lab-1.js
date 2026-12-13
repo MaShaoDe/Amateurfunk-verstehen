@@ -132,6 +132,102 @@
   "richtig": 2,
   "rueck": "Der Endwert ist 4 mA. Ziehe den Anfangswert 1 mA ab.",
   "vertiefung": "Die Kurve ist ein frei gewähltes Lehrbeispiel. Bei einem echten Bauteil können zwei Exemplare bei derselben Spannung unterschiedliche Ströme führen."
+ },
+ "F06": {
+  "titel": "Passt der FET zu 3,3 Volt?",
+  "ziel": "Eine Datenblattangabe beurteilen",
+  "aufgabe": "Ein Mikrocontroller soll die Stationsanzeige schalten. Welche Angabe gibt dir Vertrauen, dass der Schalter bei 3,3 V am Gate ausreichend leitet?",
+  "verstehen": "Der Einschaltwiderstand beschreibt, wie stark der leitende Kanal den Strom noch behindert. Die Einheit heisst Ohm, Zeichen Ω. Ein kleiner Widerstand bedeutet bei gleichem Strom weniger Spannungsverlust. Vergleiche die Bedingungen zweier erfundener Datenblätter bei 100 mA und 25 °C.",
+  "wahl": "Datenblattstelle",
+  "optionen": [
+   "A · Schwelle",
+   "A · Widerstand",
+   "B · Widerstand"
+  ],
+  "ergebnis": [
+   "1,2 V",
+   "0,1 Ω bei 10 V",
+   "0,2 Ω bei 3,3 V"
+  ],
+  "warum": [
+   "Bei diesem Prüfpunkt fliesst erst ein kleiner Strom von 0,25 mA. Das sagt wenig über 100 mA aus.",
+   "Der garantierte Maximalwert gehört zu 10 V Ansteuerung. Für 3,3 V fehlt die Zusage.",
+   "Für genau unsere Ansteuerung liegt ein maximaler Wert vor. Bei 0,1 A fallen höchstens 0,02 V am Kanal ab."
+  ],
+  "frage": "Welcher Auszug belegt einen niedrigen Widerstand bei 3,3 V?",
+  "antworten": [
+   "A wegen der Schwelle",
+   "B wegen der Prüfbedingung",
+   "A wegen 0,1 Ω"
+  ],
+  "richtig": 1,
+  "rueck": "Ein Zahlenwert gilt zusammen mit seinen Prüfbedingungen. Vergleiche immer auch Strom und Temperatur.",
+  "vertiefung": "In Datenblättern findest du die Schwelle als VGS(th) und den Einschaltwiderstand als RDS(on). Der reale Versuch P01 verwendet eine separate 5-V-Steuerung."
+ },
+ "F08": {
+  "titel": "Wohin geht die verlorene Leistung?",
+  "ziel": "Die Verlustleistung abschätzen",
+  "aufgabe": "Ein Schalter wird warm, obwohl er eingeschaltet ist. Was passiert, wenn sich der Strom verdoppelt?",
+  "verstehen": "Wir betrachten ein anderes Bauteil mit konstant angenommenen 0,2 Ω. Strom mal Widerstand ergibt den Spannungsabfall. Multipliziere diesen nochmals mit dem Strom, um die Wärmeleistung in Watt zu erhalten. Die Bezeichnung dafür ist P = I² · R.",
+  "wahl": "Strom im Rechenmodell",
+  "optionen": [
+   "0,25 A",
+   "0,5 A",
+   "1 A",
+   "2 A"
+  ],
+  "ergebnis": [
+   "0,0125 W",
+   "0,05 W",
+   "0,2 W",
+   "0,8 W"
+  ],
+  "warum": [
+   "0,25 A mal 0,2 Ω ergibt 0,05 V. Mal 0,25 A ergibt 0,0125 W.",
+   "0,5 A mal 0,2 Ω ergibt 0,1 V. Mal 0,5 A ergibt 0,05 W.",
+   "Am Kanal fallen 0,2 V ab. Bei 1 A entstehen 0,2 W.",
+   "Am Kanal fallen 0,4 V ab. Bei 2 A entstehen 0,8 W."
+  ],
+  "frage": "Der Strom verdoppelt sich. Wie verändert sich die Leistung bei gleichem Widerstand?",
+  "antworten": [
+   "Vierfach",
+   "Doppelt",
+   "Sie bleibt gleich"
+  ],
+  "richtig": 0,
+  "rueck": "Strom und Spannungsabfall verdoppeln sich beide. Zwei mal zwei ergibt vier.",
+  "vertiefung": "Die Zahlen sind reine Rechenwerte für einen Leistungsschalter. Sie sind keine Belastungsangaben für P01. In einem realen Gerät kommen Temperaturabhängigkeit und Schaltverluste hinzu."
+ },
+ "F12": {
+  "titel": "Warum kratzt der Ton?",
+  "ziel": "Verzerrungen erkennen",
+  "aufgabe": "Verändere die Ruhelage der Kurve. Beobachte, wo eine Signalspitze an die Grenze stösst.",
+  "verstehen": "Der Arbeitspunkt ist der Zustand ohne Tonsignal. Unser idealisierter Ausgang kann zwischen 0 und 5 V liegen. Das Tonsignal möchte abwechselnd um 2 V steigen und fallen. Wo der Platz fehlt, wird die Kurve abgeschnitten.",
+  "wahl": "Ruhelage",
+  "optionen": [
+   "1 V",
+   "2,5 V",
+   "4 V"
+  ],
+  "ergebnis": [
+   "Unten begrenzt",
+   "Unverzerrt",
+   "Oben begrenzt"
+  ],
+  "warum": [
+   "Die untere Spitze möchte auf −1 V. Das Modell stoppt bei 0 V.",
+   "Der Ton bewegt sich zwischen 0,5 und 4,5 V. Beide Spitzen passen hinein.",
+   "Die obere Spitze möchte auf 6 V. Das Modell stoppt bei 5 V."
+  ],
+  "frage": "Wo liegt im Modell genug Platz für beide Spitzen?",
+  "antworten": [
+   "Bei 1 V",
+   "Bei 2,5 V",
+   "Bei 4 V"
+  ],
+  "richtig": 1,
+  "rueck": "Die mittlere Lage bietet zu beiden Grenzen genügend Abstand.",
+  "vertiefung": "Reale Verstärker erreichen die Versorgungsschienen oft nicht. Die im Diagramm gezeigte harte Begrenzung ist eine Vereinfachung."
  }
 };
 
@@ -170,6 +266,20 @@
       p += '<path class="kurve" d="' + c + '"/>';
       var mx = 58 + k * 102, my = 212 - [0, 0, 1, 4, 9][k] * 17;
       p += '<path class="mk" d="M' + mx + " 212L" + mx + " " + my + '"/><path class="mk" d="M58 ' + my + "L" + mx + " " + my + '"/><circle class="mkp" cx="' + mx + '" cy="' + my + '" r="7"/>';
+      return '<svg aria-hidden="true" viewBox="0 0 500 280">' + p + "</svg>";
+    }
+    if (id === "F12") {
+      for (z = 0; z <= 5; z++) {
+        var yy = 212 - z * 34;
+        p += '<path class="g" d="M58 ' + yy + "L475 " + yy + '"/><text x="30" y="' + (yy + 5) + '">' + z + "</text>";
+      }
+      p += '<text x="58" y="23">Ausgang in V</text><text x="215" y="263">Zeit im Modell</text>';
+      var base = [1, 2.5, 4][k], c2 = "";
+      for (z = 0; z <= 400; z++) {
+        var x2 = z / 100, v = Math.min(5, Math.max(0, base + 2 * Math.sin(Math.PI * x2))) / 5;
+        c2 += (z ? "L" : "M") + (58 + x2 * 102) + " " + (212 - v * 170).toFixed(1);
+      }
+      p += '<path class="kurve" d="' + c2 + '"/>';
       return '<svg aria-hidden="true" viewBox="0 0 500 280">' + p + "</svg>";
     }
     return "";

@@ -331,11 +331,11 @@ Das ist die Ausgangsfrage für das Projekt P04 in der Werkstatt (Seite folgt). E
     Aus den Tabellenwerten wächst der Strom erst um 3 mA und dann um 5 mA. Ist das ein Widerspruch, obwohl die Spannung jeweils um 1 V steigt?
 
 ??? success "Lösung anzeigen"
-    Die Kennlinie ist gekrümmt. Gleiche Spannungsschritte erzeugen an verschiedenen Arbeitspunkten unterschiedliche Stromänderungen. Kapitel 7 in der Seite «FET 2» (folgt) gibt diesem Verhalten eine messbare Grösse.
+    Die Kennlinie ist gekrümmt. Gleiche Spannungsschritte erzeugen an verschiedenen Arbeitspunkten unterschiedliche Stromänderungen. Kapitel 7 in [FET 2](fet-2-kenngroessen.md#fet-07) gibt diesem Verhalten eine messbare Grösse.
 
 ## Weiter
 
-Die Reihe geht weiter mit den Kenngrössen, dem Arbeitspunkt und der Temperatur (Seite «FET 2», folgt). Zurück zur [Übersicht der Freiwilligen Vertiefungen](vertiefungen.md).
+Die Reihe geht weiter mit den Kenngrössen, dem Arbeitspunkt und der Temperatur: [FET 2: Kenngrössen und Arbeitspunkt](fet-2-kenngroessen.md). Zurück zur [Übersicht der Freiwilligen Vertiefungen](vertiefungen.md).
 
 !!! question "Deine Meinung zählt"
     Hilft dir diese Form des Übens? Schreib mir: [hamradio@sauder.ch](mailto:hamradio@sauder.ch?subject=R%C3%BCckmeldung%20FET%201%20(Beta)).
