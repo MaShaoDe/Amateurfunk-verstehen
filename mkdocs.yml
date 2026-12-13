@@ -49,7 +49,7 @@ extra_css:
   - stylesheets/qso-vollbild-2.css?v=2.16
   - stylesheets/fet-1.css?v=2.18
   - stylesheets/fet-lab-1.css?v=2.29
-  - stylesheets/blog-1.css?v=2.30
+  - stylesheets/blog-1.css?v=2.31
 extra_javascript:
   - javascripts/mathjax.js
   - javascripts/print-5.js
@@ -195,6 +195,7 @@ nav:
       - blog/index.md
       - QRM von Netzteilen und LED Lampen verstehen: blog/qrm-netzteile-led.md
       - Wie kommt ein Funksignal um die halbe Welt?: blog/funksignal-um-die-welt.md
+      - Dein Einstieg in den Amateurfunk: blog/einstieg-in-6-schritten.md
 
 hooks:
   - hooks/stand.py
@@ -204,5 +205,5 @@ hooks:
   - hooks/changelog.py
 
 extra:
-  version: "2.30"
+  version: "2.31"
   generator: false

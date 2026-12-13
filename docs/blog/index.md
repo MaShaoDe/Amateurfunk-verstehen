@@ -13,6 +13,16 @@ hide:
 
 <div class="bl-posts" markdown="1">
 <div class="bl-post" markdown="1">
+<img src="einstieg-vorschau.jpg" width="1200" height="630" loading="lazy" alt="Treppe mit 6 Stufen, die zu einer Antenne führt">
+<div class="bl-post-text" markdown="1">
+<div class="bl-chips"><span class="bl-chip bl-chip--o">Einstieg</span><span class="bl-chip bl-chip--g">Einsteiger</span></div>
+<p class="bl-t" markdown="1">Dein Einstieg in den Amateurfunk: 6 Schritte ohne zu senden</p>
+Was du heute schon tun kannst: hören, lernen, Menschen treffen.
+
+[Artikel lesen](einstieg-in-6-schritten.md){ .bl-btn .bl-btn--primary }
+</div>
+</div>
+<div class="bl-post" markdown="1">
 <img src="ionosphaere-vorschau.jpg" width="1200" height="630" loading="lazy" alt="Skizze: Funksignal geht zur Ionosphäre und kommt zur Erde zurück">
 <div class="bl-post-text" markdown="1">
 <div class="bl-chips"><span class="bl-chip bl-chip--o">Ausbreitung</span><span class="bl-chip bl-chip--g">Einsteiger</span></div>
