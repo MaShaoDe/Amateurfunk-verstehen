@@ -27,7 +27,8 @@
     { n: "10 m (10D)", Pa: 131, Da: 79, L: 4 }
   ];
   BAENDER.forEach(function (b) { b.P = linV(PRE, b.Pa); b.D = linV(PLATE, b.Da); });
-  var RUHE = 60, IC_MAX = 330, MOX_MAX = 10, UEBERLAST_S = 1.5;
+  var RUHE = 60, IC_MAX = 330, MOX_MAX = 10, UEBERLAST_S = 1.5, WARM = 5;   /* WARM: Aufwärmzeit der Endröhren, im Handbuch 60 s, hier verkürzt auf 5 s */
+  var MODES = ["LSB", "USB", "TUNE", "CW", "AM"], MODEW = { LSB: -55, USB: -28, TUNE: 0, CW: 29, AM: 55 };
 
   function el(tag, attrs, parent) {
     var e = document.createElementNS(NS, tag);
@@ -43,12 +44,13 @@
     if (!root || root.getAttribute("data-init")) return;
     root.setAttribute("data-init", "1");
 
-    var S = { band: 2, pre: 5, plate: 5, load: 5, carrier: 0, mox: false, meter: "IC", moxT: 0, ueberT: 0, fehler: [], ok: {}, offP: 0, offD: 0, offL: 0, zeiger: -49.5 };
+    var S = { band: 2, pre: 5, plate: 5, load: 5, carrier: 0, mox: false, meter: "IC", power: false, heater: false, warm: 0, mode: "USB", moxT: 0, ueberT: 0, fehler: [], ok: {}, offP: 0, offD: 0, offL: 0, zeiger: -49.5 };
 
     /* Neuer Durchgang: Optima streuen, Knöpfe starten zufällig mit deutlichem Abstand zum Optimum */
     function neu() {
       S.offP = (Math.random() - 0.5) * 0.8; S.offD = (Math.random() - 0.5) * 1.4; S.offL = (Math.random() - 0.5) * 2;
       S.mox = false; S.moxT = 0; S.ueberT = 0; S.fehler = []; S.ok = {}; S.carrier = 0; S.meter = "IC";
+      S.power = false; S.heater = false; S.warm = 0; S.mode = ["LSB", "USB", "CW", "AM"][Math.floor(Math.random() * 4)];
       var o = opt();
       [["pre", o.P], ["plate", o.D], ["load", o.L]].forEach(function (k) {
         var v, n = 0;
@@ -56,17 +58,19 @@
         S[k[0]] = v;
       });
     }
+    function bereit() { return S.power && S.heater && S.warm >= WARM; }
     function opt() { var b = BAENDER[S.band]; return { P: Math.max(0, Math.min(10, b.P + S.offP)), D: Math.max(0, Math.min(10, b.D + S.offD)), L: Math.max(0, Math.min(10, b.L + S.offL)) }; }
 
     neu();
 
     /* Modell: Ansteuerung durch Preselect, Plate-Dip, Loading-Maximum */
     function modell() {
-      var o = opt(), c = S.carrier / 10;
+      var o = opt(), tx = S.mox && bereit();
+      var c = (S.mode === "TUNE" || S.mode === "CW" || S.mode === "AM") ? S.carrier / 10 : 0;   /* in LSB und USB gibt es ohne Sprache keinen Träger (Handbuch S. 7) */
       var drive = g(S.pre - o.P, 1.06), dip = g(S.plate - o.D, 1.43), lf = g(S.load - o.L, 1.6);
-      var po = S.mox ? 100 * c * drive * (0.15 + 0.85 * dip) * (0.3 + 0.7 * lf) : 0;
-      var ic = S.mox ? RUHE + c * drive * 320 * (1 - 0.6 * dip * (0.5 + 0.5 * lf)) : 0;
-      var s = 1 + 6 * drive;
+      var po = tx ? 100 * c * drive * (0.15 + 0.85 * dip) * (0.3 + 0.7 * lf) : 0;
+      var ic = tx ? RUHE + c * drive * 320 * (1 - 0.6 * dip * (0.5 + 0.5 * lf)) : 0;
+      var s = S.power ? 1 + 6 * drive : 0;
       return { drive: drive, po: po, ic: ic, s: s };
     }
 
@@ -77,7 +81,7 @@
       '<button type="button" class="qso-btn" id="qa-neu">Neu starten</button>' +
       '<label><input type="checkbox" id="qa-marken" checked> Marken am Instrument</label></div>' +
       '<div class="qa-warn"><strong>Reine Simulation.</strong> Am echten Gerät wird nur an einer Dummy-Last oder an einer angepassten Antenne abgestimmt. Für HB3 gelten in der Schweiz 100 W, auch wenn das Gerät mehr kann.</div>' +
-      '<p class="qa-bedien"><small>Bedienung: Knöpfe mit Maus oder Finger im Kreis ziehen, mit dem Mausrad oder den Pfeiltasten feinstellen (Umschalt: grobe Schritte). MOX und METER stellst du per Klick auf den Schalter. Der Ton startet, sobald du einen Knopf anfasst. Ausschalten mit dem Ton-Knopf.<br>Im Empfang zeigt das Instrument immer den S-Wert. Die METER-Stellungen I.C, P.O und ALC wirken nur mit MOX ein. P.O zeigt relative Leistung: bei voller Leistung an angepasster Last etwa die halbe bis zwei Drittel der Skala (Handbuch S. 10). ALC bleibt auf 0, weil er nur bei Sprache ausschlägt.<br>Marken am Instrument (abschaltbar): grün 60 mA Ruhestrom, gelb 100 mA Grenze in der Vorabstimmung (Handbuch S. 10).</small></p>' +
+      '<p class="qa-bedien"><small>Bedienung: Knöpfe mit Maus oder Finger im Kreis ziehen, mit dem Mausrad oder den Pfeiltasten feinstellen (Umschalt: grobe Schritte). POWER, HEATER, MOX und METER stellst du per Klick auf den Schalter, MODE durch Ziehen oder per Pfeiltasten. Der Ton startet, sobald du einen Knopf anfasst. Ausschalten mit dem Ton-Knopf.<br>Im Empfang zeigt das Instrument immer den S-Wert. Die METER-Stellungen I.C, P.O und ALC wirken nur mit MOX ein. P.O zeigt relative Leistung: bei voller Leistung an angepasster Last etwa die halbe bis zwei Drittel der Skala (Handbuch S. 10). ALC bleibt auf 0, weil er nur bei Sprache ausschlägt.<br>Marken am Instrument (abschaltbar): grün 60 mA Ruhestrom, gelb 100 mA Grenze in der Vorabstimmung (Handbuch S. 10).</small></p>' +
       '<div class="qa-spalten"><div class="qa-panel" id="qa-panel"></div><div class="qa-hilfe"><h4>Anleitung</h4><ol id="qa-liste"></ol><div id="qa-meld" class="qa-meld" role="status" aria-live="polite"></div></div></div>' +
       '</div>';
 
@@ -192,7 +196,54 @@
     hebelFlaeche(556, 198, 96, 46, "METER I.C", function () { S.meter = "IC"; zeichne(); });
     hebelFlaeche(556, 244, 96, 60, "METER ALC", function () { S.meter = "ALC"; zeichne(); });
     hebelFlaeche(340, 465, 100, 100, "MOX, Sender ein und aus", function () { moxSchalten(!S.mox); });
+    /* POWER und HEATER: Wippschalter, oben = ein (Handbuch S. 7). Körper neu gezeichnet, das Foto zeigt nur die Aussparung */
+    function wippe(x0, x1, y0, y1, text, key) {
+      var mid = (y0 + y1) / 2;
+      el("rect", { x: x0, y: y0, width: x1 - x0, height: y1 - y0, rx: 5, fill: "#080807", "pointer-events": "none" }, svg);
+      var oben = el("rect", { x: x0 + 4, y: y0 + 4, width: x1 - x0 - 8, height: mid - y0 - 6, rx: 3, "pointer-events": "none" }, svg);
+      var unten = el("rect", { x: x0 + 4, y: mid + 2, width: x1 - x0 - 8, height: y1 - mid - 6, rx: 3, "pointer-events": "none" }, svg);
+      var kante = el("line", { x1: x0 + 4, x2: x1 - 4, stroke: "#6b6a60", "stroke-width": 2.5, "pointer-events": "none" }, svg);
+      var hit = el("rect", { x: x0 - 8, y: y0 - 4, width: x1 - x0 + 16, height: y1 - y0 + 8, "class": "qa-hot", tabindex: 0, role: "switch", "aria-label": text }, svg);
+      function setze(an) { S[key] = an; if (!an && key === "heater") S.warm = 0; zeichne(); }
+      hit.addEventListener("click", function (e) { var rc = svg.getBoundingClientRect(); var y = (e.clientY - rc.top) * H / rc.height; setze(y < mid); });
+      hit.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setze(!S[key]); } });
+      return function () {
+        var an = S[key];
+        oben.setAttribute("fill", an ? "#3a3935" : "#11110f"); unten.setAttribute("fill", an ? "#11110f" : "#3a3935");
+        kante.setAttribute("y1", an ? y0 + 5 : y1 - 5); kante.setAttribute("y2", an ? y0 + 5 : y1 - 5);
+        hit.setAttribute("aria-checked", an ? "true" : "false");
+      };
+    }
+    var uPow = wippe(125, 186, 470, 597, "POWER", "power");
+    var uHeat = wippe(258, 321, 470, 590, "HEATER", "heater");
+
+    /* MODE: Drehschalter mit 5 Stellungen (LSB, USB, TUNE, CW, AM), Mitte der Skala am Foto gemessen */
+    var MCX = 430, MCY = 752;
+    var mMark = el("g", { "pointer-events": "none" }, svg);
+    el("line", { x1: 0, y1: -50, x2: 0, y2: -76, stroke: "#15140f", "stroke-opacity": 0.6, "stroke-width": 14 }, mMark);
+    el("line", { x1: 0, y1: -50, x2: 0, y2: -76, stroke: "#d9d0ae", "stroke-width": 9 }, mMark);
+    var mHit = el("circle", { cx: MCX, cy: MCY, r: 100, "class": "qa-knopf", tabindex: 0, role: "slider", "aria-label": "MODE", "aria-valuemin": 0, "aria-valuemax": 4 }, svg);
+    var mDrag = false;
+    function modeSetzen(i) { S.mode = MODES[Math.max(0, Math.min(4, i))]; zeichne(); }
+    function modeAusEreignis(e) {
+      var rc = svg.getBoundingClientRect(), dx = (e.clientX - rc.left) * W / rc.width - MCX, dy = (e.clientY - rc.top) * H / rc.height - MCY;
+      var a = Math.atan2(dx, -dy) * 180 / Math.PI, best = 0, bd = 1e9;
+      MODES.forEach(function (m, i) { var d = Math.abs(a - MODEW[m]); if (d < bd) { bd = d; best = i; } });
+      modeSetzen(best);
+    }
+    mHit.addEventListener("pointerdown", function (e) { mDrag = true; mHit.setPointerCapture(e.pointerId); mHit.focus(); modeAusEreignis(e); e.preventDefault(); });
+    mHit.addEventListener("pointermove", function (e) { if (mDrag) modeAusEreignis(e); });
+    mHit.addEventListener("pointerup", function () { mDrag = false; });
+    mHit.addEventListener("pointercancel", function () { mDrag = false; });
+    mHit.addEventListener("wheel", function (e) { e.preventDefault(); modeSetzen(MODES.indexOf(S.mode) + (e.deltaY < 0 ? 1 : -1)); }, { passive: false });
+    mHit.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); modeSetzen(MODES.indexOf(S.mode) + 1); }
+      if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); modeSetzen(MODES.indexOf(S.mode) - 1); }
+    });
+    function uMode() { mMark.setAttribute("transform", "translate(" + MCX + " " + MCY + ") rotate(" + MODEW[S.mode] + ")"); mHit.setAttribute("aria-valuenow", MODES.indexOf(S.mode)); mHit.setAttribute("aria-valuetext", S.mode); }
+
     function hebelAktualisieren() {
+      uPow(); uHeat(); uMode();
       hMeter.setAttribute("transform", "translate(0 " + METERY[S.meter === "PO" ? "PO" : (S.meter === "ALC" ? "ALC" : "IC")] + ")");
       hMox.setAttribute("transform", "translate(0 " + (S.mox ? 491 : 517) + ")");
     }
@@ -217,15 +268,17 @@
     function schritte() {
       var o = opt(), m = modell(), b = BAENDER[S.band];
       /* Merken, wann ein Schritt erreicht wurde */
-      if (!S.mox && Math.abs(S.pre - o.P) <= 0.41) S.ok.rx = true;
-      if (S.mox && m.ic > RUHE + 2 && m.ic <= 100 && Math.abs(S.plate - o.D) <= 0.8 && Math.abs(S.pre - o.P) <= 0.48) S.ok.vor = true;
-      if (S.mox && S.meter === "PO" && S.carrier >= 9.5 && m.po >= 95) S.ok.fein = true;
-      var zu = S.ok.fein && S.carrier <= 0.3 && !S.mox && S.meter === "IC";
+      if (bereit() && S.mode === "TUNE" && S.carrier <= 0.3 && S.meter === "IC" && !S.mox) S.ok.start = true;
+      if (S.ok.start && !S.mox && Math.abs(S.pre - o.P) <= 0.41) S.ok.rx = true;
+      if (S.mode === "TUNE" && S.mox && m.ic > RUHE + 2 && m.ic <= 100 && Math.abs(S.plate - o.D) <= 0.8 && Math.abs(S.pre - o.P) <= 0.48) S.ok.vor = true;
+      if (S.mode === "TUNE" && S.mox && S.meter === "PO" && S.carrier >= 9.5 && m.po >= 95) S.ok.fein = true;
+      var zu = S.ok.fein && S.carrier <= 0.3 && !S.mox && S.meter === "IC" && S.mode !== "TUNE" && bereit();
       var t = [
+        [S.ok.start, "Einschalten: <strong>HEATER</strong> und <strong>POWER</strong> ein (Schalter nach oben). Die Endröhren heizen auf, im Handbuch 60 Sekunden, hier 5 Sekunden. <strong>MODE</strong> auf TUNE, <strong>Carrier</strong> auf 0, <strong>METER</strong> auf I.C, MOX aus."],
         [S.ok.rx, "Empfang: Band wählen, <strong>Preselect</strong> auf das grösste Rauschen (grösster S-Wert) stellen. MOX aus."],
         [S.ok.vor, "Vorabstimmung: <strong>MOX</strong> ein, <strong>Carrier</strong> langsam erhöhen, bis IC knapp über dem Ruhestrom von 60 mA liegt (nicht über 100 mA). Preselect auf Maximum, <strong>Plate</strong> auf Minimum (Dip). Dann MOX aus."],
         [S.ok.fein, "Feinabstimmung: <strong>METER</strong> auf PO, Carrier voll auf, MOX nur kurz (höchstens 10 s am Stück). Preselect, <strong>Loading</strong> und Plate je auf Maximum der Leistung, wiederholen, bis kein Gewinn mehr kommt. Richtwert Loading auf " + b.n + ": " + zahl(b.L, 1) + "."],
-        [zu, "Abschluss: Carrier auf 0, MOX aus, METER auf IC. Dann die Betriebsart wählen."],
+        [zu, "Abschluss: Carrier auf 0, MOX aus, METER auf IC, <strong>MODE</strong> auf die gewünschte Betriebsart (LSB, USB, CW oder AM)."],
         [S.fehler.length === 0, "Zeitgrenzen und Stromgrenzen einhalten (MOX höchstens 10 s am Stück, IC nicht über 330 mA)."]
       ];
       liste.innerHTML = t.map(function (x) { return '<li class="' + (x[0] ? "qa-ok" : "") + '"><span class="qa-hk">' + (x[0] ? "✔" : "○") + "</span> " + x[1] + "</li>"; }).join("");
@@ -233,6 +286,7 @@
       meld.className = "qa-meld" + (S.fehler.length ? " qa-fehl" : (fertig ? " qa-gut" : ""));
       if (S.fehler.length) meld.innerHTML = S.fehler.join(" ") + " Du kannst MOX wieder einschalten. Für eine saubere Wertung starte mit «Neu starten» von vorn.";
       else if (fertig) meld.textContent = "Geschafft: Der Sender ist abgestimmt, Carrier steht auf 0.";
+      else if (S.mox && bereit() && (S.mode === "LSB" || S.mode === "USB")) meld.textContent = "In " + S.mode + " gibt es ohne Sprache keinen Träger. Für das Abstimmen MODE auf TUNE stellen.";
       else meld.textContent = "";
     }
 
@@ -241,7 +295,13 @@
       uPre(); uPlate(); uLoad(); uCar();
       var txt, grad;
       /* S-Skala ist nicht linear, die IC-Skala ist am Foto linear im Winkel gemessen: 0 bei -49,5 Grad, 0,5 A bei +45,5 Grad */
-      if (!S.mox) { grad = gradF(sAnteil(m.s)); txt = "Empfang: S " + zahl(m.s, 1); }
+      if (!S.power) { grad = -49.5; txt = "Gerät ist aus: POWER einschalten"; }
+      else if (!S.mox) {
+        grad = gradF(sAnteil(m.s)); txt = "Empfang: S " + zahl(m.s, 1);
+        if (!S.heater) txt += " · HEATER ist aus";
+        else if (S.warm < WARM) txt += " · Endröhren heizen auf, noch " + zahl(Math.ceil(WARM - S.warm)) + " s (in echt 60 s)";
+      }
+      else if (!bereit()) { grad = -49.5; txt = !S.heater ? "Senden nicht möglich: HEATER ist aus, die Endröhren sind kalt" : "Senden noch nicht möglich: Endröhren heizen auf, noch " + zahl(Math.ceil(WARM - S.warm)) + " s"; }
       else if (S.meter === "IC") { grad = -49.5 + 0.19 * m.ic; txt = "IC " + zahl(m.ic) + " mA"; }
       else if (S.meter === "PO") { var anteil = 0.58 * m.po / 100; grad = -49.5 + 95 * anteil; txt = "PO relativ: " + zahl(anteil * 100) + " % der Skala"; }   /* voll abgestimmt etwa 58 %, Mitte von "halb bis zwei Drittel" */
       else { grad = -49.5; txt = "ALC 0 (nur bei Sprache)"; }
@@ -256,10 +316,13 @@
       if (!document.body.contains(root)) { if (window.GeraeteTon) window.GeraeteTon.aus(); return; }
       var dt = 0.1, m = modell();
       if (window.GeraeteTon && tonAn) {
-        window.GeraeteTon.rx(10 * (0.015 + 0.035 * Math.min(m.s, 9) / 9));
-        window.GeraeteTon.tx(S.mox, S.mox ? Math.max(0, (m.ic - RUHE) / 270) : 0);
+        window.GeraeteTon.rx(S.power ? 10 * (0.015 + 0.035 * Math.min(m.s, 9) / 9) : 0);
+        window.GeraeteTon.tx(S.mox && bereit(), S.mox ? Math.max(0, (m.ic - RUHE) / 270) : 0);
       }
-      if (S.mox) {
+      var warmAlt = S.warm;
+      if (S.power && S.heater) S.warm = Math.min(WARM, S.warm + dt); else S.warm = 0;
+      if (Math.floor(warmAlt) !== Math.floor(S.warm) || (warmAlt < WARM && S.warm >= WARM)) zeichne();
+      if (S.mox && bereit()) {
         S.moxT += dt;
         if (m.ic > IC_MAX) S.ueberT += dt; else S.ueberT = Math.max(0, S.ueberT - dt);
         if (S.moxT > MOX_MAX) { S.fehler.push("Zu lange gesendet: MOX höchstens 10 Sekunden am Stück, sonst werden die Endröhren zu heiss."); S.mox = false; S.moxT = 0; zeichne(); }
