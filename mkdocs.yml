@@ -187,5 +187,5 @@ hooks:
   - hooks/changelog.py
 
 extra:
-  version: "2.20"
+  version: "2.21"
   generator: false
