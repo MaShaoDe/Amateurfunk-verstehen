@@ -48,6 +48,7 @@ extra_css:
   - stylesheets/qso-3.css?v=2.12
   - stylesheets/qso-vollbild-2.css?v=2.16
   - stylesheets/fet-1.css?v=2.18
+  - stylesheets/blog-1.css?v=2.26
 extra_javascript:
   - javascripts/mathjax.js
   - javascripts/print-5.js
@@ -190,5 +191,5 @@ hooks:
   - hooks/changelog.py
 
 extra:
-  version: "2.25"
+  version: "2.26"
   generator: false
