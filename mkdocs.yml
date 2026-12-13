@@ -48,7 +48,7 @@ extra_css:
   - stylesheets/qso-3.css?v=2.12
   - stylesheets/qso-vollbild-2.css?v=2.16
   - stylesheets/fet-1.css?v=2.18
-  - stylesheets/fet-lab-1.css?v=2.29
+  - stylesheets/fet-lab-1.css?v=2.28
   - stylesheets/blog-1.css?v=2.26
 extra_javascript:
   - javascripts/mathjax.js
@@ -62,7 +62,7 @@ extra_javascript:
   - javascripts/qso-4.js?v=2.19
   - javascripts/qso-abstimm-9.js?v=2.14
   - javascripts/fet-1.js?v=2.18
-  - javascripts/fet-lab-1.js?v=2.29
+  - javascripts/fet-lab-1.js?v=2.28
   - javascripts/qso-vollbild-1.js?v=1.93
   - javascripts/qso-dialoge-3.js?v=2.22
   - assets/mathjax/tex-mml-chtml.js
@@ -203,5 +203,5 @@ hooks:
   - hooks/changelog.py
 
 extra:
-  version: "2.29"
+  version: "2.28"
   generator: false
