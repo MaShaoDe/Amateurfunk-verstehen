@@ -1,0 +1,32 @@
+/* SPDX-FileCopyrightText: FerienBSD aka Marcel Sauder
+   SPDX-License-Identifier: GPL-3.0-only */
+/* FET-Seite (Technik): virtuelles Voltmeter und Selbstkontrolle. Farben aus dem Bereich Technik und den Material-Variablen. */
+.fet { margin: 1rem 0 1.6rem; }
+.fet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: center; }
+.fet-svg { display: block; width: 100%; height: auto; border-radius: .5rem; background: var(--md-code-bg-color); }
+.fet-svg .w { stroke: var(--md-default-fg-color--light); stroke-width: 3; fill: none; }
+.fet-svg .k { fill: #1b1a16; }
+.fet-svg .t { fill: var(--md-default-fg-color); font-size: 16px; }
+.fet-svg .tk { fill: #fff; font-size: 21px; }
+.fet-svg .p { fill: var(--md-default-bg-color); stroke: var(--md-default-fg-color--light); stroke-width: 2; }
+.fet-svg .rot { fill: #b3261e; }
+.fet-svg .sw { fill: #111; stroke: #fff; stroke-width: 1.5; }
+.fet-svg .pb { fill: #fff; font-size: 15px; }
+.fet-bedien label { display: block; margin-top: .5rem; font-size: .8rem; font-weight: 700; }
+.fet-bedien select { width: 100%; font: inherit; font-size: .8rem; padding: .3rem .5rem; border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: .3rem; background: var(--md-default-bg-color); color: var(--md-default-fg-color); }
+.fet-meter { display: block; margin: .8rem 0; padding: .35rem .5rem; text-align: center; background: #1b1a16; color: #E9D07A;
+  font: 600 2rem/1.6 var(--md-code-font); border-radius: .5rem; box-shadow: 0 2px 10px rgba(0,0,0,.3); }
+.fet-btn { font: inherit; font-size: .8rem; padding: .3rem .7rem; margin: .15rem .2rem .15rem 0; cursor: pointer; border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: .3rem; background: var(--md-default-bg-color); color: var(--md-default-fg-color); }
+.fet-btn:hover { border-color: #E9D07A; }
+.fet-btn:focus-visible, .fet-bedien select:focus-visible { outline: 3px solid #8A6A00; outline-offset: 2px; }
+.fet-btn[aria-pressed="true"] { background: #E9D07A; border-color: #8A6A00; color: #3A2C00; font-weight: 700; }
+.fet-text { margin: .8rem 0; padding: .7rem 1rem; border-left: 4px solid #E9D07A; background: var(--md-code-bg-color); border-radius: .3rem; font-size: .85rem; }
+.fet-text[hidden] { display: none; }
+.fet-text.fet-ok { border-left-color: #2E6B2E; }
+.fet-text.fet-nein { border-left-color: #b3261e; }
+.fet-frage { border: 0; padding: 0; margin: 1.1rem 0; min-width: 0; }
+.fet-frage legend { font-weight: 700; margin-bottom: .4rem; padding: 0; }
+.fet-fortschritt { width: 100%; accent-color: #8A6A00; }
+@media (max-width: 650px) { .fet-grid { grid-template-columns: 1fr; } }
