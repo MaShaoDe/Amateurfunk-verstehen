@@ -305,11 +305,69 @@ def kap18():
     pruefe("18.04", "bei doppelter Kapazität in V", 0.010 * 0.010 / 0.002, 0.05)
 
 
+def bits(liste):
+    """Liste von Wahrheitswerten als Zahl (1 für wahr), damit pruefe() sie vergleichen kann."""
+    return int("".join("1" if x else "0" for x in liste), 2)
+
+
+def kap19():
+    pruefe("19.02", "Breite der Hysterese in V", round(2.2 - 1.8, 2), 0.4)
+
+    def lauf(werte, start=False, ein=2.2, aus=1.8):
+        z, folge = start, []
+        for v in werte:
+            if v >= ein:
+                z = True
+            elif v <= aus:
+                z = False
+            folge.append(z)
+        return folge
+    pruefe("19.02", "Tabelle: Zustandsfolge", bits(lauf([1.5, 2.0, 2.3, 2.0, 1.7])), bits([False, False, True, True, False]))
+    pruefe("19.01", "einzelne Schwelle 2 V, Folge 1,9 2,1 1,95 2,05", bits([v > 2 for v in [1.9, 2.1, 1.95, 2.05]]), bits([False, True, False, True]))
+    f = lauf([2.1, 2.4, 1.9, 1.6])
+    wechsel = sum(1 for a, b in zip([False] + f[:-1], f) if a != b)
+    pruefe("19 ST", "Anzahl Zustandswechsel", wechsel, 2)
+    pruefe("19.04", "Lüfter bei 38 °C nach warmer Phase (Start 40, Stopp 35)", int(lauf([41, 38], False, 40, 35)[-1]), 1)
+    pruefe("19.04", "Lüfter bei 38 °C aus kaltem Zustand", int(lauf([30, 38], False, 40, 35)[-1]), 0)
+    # F07
+    pruefe("F07", "LED-Strom in mA", (5 - 2) / 1e3 * 1e3, 3)
+    pruefe("F07", "Strom durch R2 bei 100 kOhm in µA", 5 / 100e3 * 1e6, 50)
+
+
+def kap20():
+    tab = {(0, 0): (0, 0, 1, 1), (0, 1): (0, 1, 1, 0), (1, 0): (0, 1, 1, 0), (1, 1): (1, 1, 0, 0)}
+    for (a, b), erw in tab.items():
+        ist = (a & b, a | b, 1 - (a & b), 1 - (a | b))
+        pruefe("20.04", "Wahrheitstabelle A=%d B=%d" % (a, b), bits(ist), bits(erw))
+    pruefe("20.02", "XOR bei 1 und 1", 1 ^ 1, 0)
+    pruefe("20.04", "De Morgan: NOR gleich nicht-A und nicht-B", int(all((1 - (a | b)) == ((1 - a) & (1 - b)) for a in (0, 1) for b in (0, 1))), 1)
+    pruefe("20.04", "De Morgan: NAND gleich nicht-A oder nicht-B", int(all((1 - (a & b)) == ((1 - a) | (1 - b)) for a in (0, 1) for b in (0, 1))), 1)
+    pruefe("20 ST", "Warnlampe: mindestens eine Freigabe fehlt gleich NAND", int(all((1 - (a & b)) == (1 if (a == 0 or b == 0) else 0) for a in (0, 1) for b in (0, 1))), 1)
+
+
+def kap21():
+    pruefe("21.03", "Spannungsänderung über der Kapazität in V", 0.1 + 0.5, 0.6)
+    pruefe("21.03", "Ladung in pC", 2 * 0.6, 1.2)
+    pruefe("21.03", "scheinbare Kapazität in pF", 1.2 / 0.1, 12)
+    pruefe("21.04", "Anstiegszeit 100 Ohm, 50 pF in ns", round(2.2 * 100 * 50e-12 * 1e9, 1), 11)
+    pruefe("21.04", "Anstiegszeit bei doppelter Kapazität in ns", round(2.2 * 100 * 100e-12 * 1e9, 1), 22)
+    pruefe("21.05", "fehlende Reserve in V", round(3.5 - 2.9, 2), 0.6)
+    pruefe("21 ST", "Reserve für hoch in V", 3.0 - 2.0, 1.0)
+
+
+def kap22():
+    pruefe("22.01", "Spannungsänderung in 1 ms in V", 1e-9 * 1e-3 / 10e-12, 0.1)
+    pruefe("22.04", "Leistung bei 3,3 V in mW (gerundet)", round(20e-12 * 3.3 ** 2 * 1e6 * 1e3, 3), 0.218)
+    pruefe("22.04", "Leistung bei 5 V in mW", 20e-12 * 5 ** 2 * 1e6 * 1e3, 0.5)
+    pruefe("22 ST", "Leistungsfaktor bei halber Spannung", (0.5) ** 2, 0.25)
+
+
 if __name__ == "__main__":
     kap01(); kap02(); kap03(); kap04(); kap05()
     kap06(); kap07(); kap08(); kap09()
     kap10(); kap11(); kap12(); kap13(); kap14()
     kap15(); kap16(); kap17(); kap18()
+    kap19(); kap20(); kap21(); kap22()
     n, fehler = len(ergebnisse), ergebnisse.count(False)
     print("\n%d Prüfungen, %d Fehler" % (n, fehler))
     sys.exit(1 if fehler else 0)

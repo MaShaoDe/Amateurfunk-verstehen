@@ -11,6 +11,7 @@
 .fet-plot .mk { stroke: #C2410C; stroke-width: 2; }
 .fet-plot .mkp { fill: #C2410C; }
 .fet-plot .led-an { fill: #E5483F; }
+.fet-plot .led-offen { fill: #F2C777; }
 .fet-plot .led-aus { fill: var(--md-default-fg-color--lighter); }
 .fet-ergebnis { margin: .6rem 0; padding: .6rem 1rem; background: #1b1a16; color: #e8e2cf; border-radius: .5rem; box-shadow: 0 2px 10px rgba(0,0,0,.3); }
 .fet-ergebnis strong { display: block; font-size: 1.3rem; color: #E9D07A; }

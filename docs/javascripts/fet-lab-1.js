@@ -164,6 +164,40 @@
   "rueck": "Ein Zahlenwert gilt zusammen mit seinen Prüfbedingungen. Vergleiche immer auch Strom und Temperatur.",
   "vertiefung": "In Datenblättern findest du die Schwelle als VGS(th) und den Einschaltwiderstand als RDS(on). Der reale Versuch P01 verwendet eine separate 5-V-Steuerung."
  },
+ "F07": {
+  "titel": "Warum braucht das Gate einen Widerstand?",
+  "ziel": "Die Aufgabe des Pull-down-Widerstands erkennen",
+  "aufgabe": "Du ziehst die grüne Steuerleitung der Anzeige ab. Erlischt die LED immer sofort? Probiere zuerst den Aufbau mit R2 aus.",
+  "verstehen": "R1 begrenzt den LED-Strom. R2 verbindet das Gate mit Source. Er heisst Pull-down, weil er das Gate bei offener Steuerleitung auf den unteren Spannungswert zieht. Ein offenes Gate ohne diesen Widerstand kann Ladung behalten.",
+  "wahl": "Steuerkabel und R2",
+  "optionen": [
+   "5 V mit R2",
+   "Offen mit R2",
+   "0 V mit R2",
+   "Offen ohne R2"
+  ],
+  "ergebnis": [
+   "EIN · etwa 3 mA",
+   "AUS · 0 V am Gate",
+   "AUS · 0 V am Gate",
+   "Unbestimmt"
+  ],
+  "warum": [
+   "Bei 5 V Versorgung und angenommenen 2 V an der roten LED bleiben etwa 3 V am Widerstand von 1 kΩ.",
+   "R2 entlädt das Gate. Nach kurzer Zeit sperrt der MOSFET.",
+   "Die Steuerleitung stellt selbst die Verbindung zu Masse her.",
+   "Die vorherige Ladung und äussere Einflüsse bestimmen den Zustand. Deshalb gibt das Modell hier keinen festen Messwert an."
+  ],
+  "frage": "Welcher Widerstand sorgt nach dem Abziehen für AUS?",
+  "antworten": [
+   "R1 in Reihe zur LED",
+   "Ein kleinerer LED-Widerstand",
+   "R2 zwischen Gate und Source"
+  ],
+  "richtig": 2,
+  "rueck": "Durch R2 kann die Ladung des Gates abfliessen. R1 liegt im Lastzweig.",
+  "vertiefung": "Ein kleinerer Pull-down entlädt das Gate schneller, belastet aber die eingeschaltete Steuerquelle stärker. Bei 5 V und 100 kΩ fliessen durch R2 genau 50 µA."
+ },
  "F08": {
   "titel": "Wohin geht die verlorene Leistung?",
   "ziel": "Die Verlustleistung abschätzen",
@@ -340,10 +374,11 @@
   /* Bilder zu den Übungen. Es kommen nur feste Zeichen und Zahlen vor. */
   function bild(id, k) {
     var p = "", z, j;
-    if (id === "F02") {
-      var an = k === 1;
-      var t2 = k === 0 ? "Gate als Steueranschluss" : an ? "LED leuchtet" : "LED dunkel";
-      p = '<rect class="bg" x="5" y="10" width="490" height="112" rx="14"/><circle class="' + (an ? "led-an" : "led-aus") + '" cx="69" cy="66" r="33"/>' +
+    if (id === "F02" || id === "F07") {
+      var an = id === "F02" ? k === 1 : k === 0;
+      var offen = id === "F07" && k === 3;
+      var t2 = id === "F02" && k === 0 ? "Gate als Steueranschluss" : offen ? "Zustand offen" : an ? "LED leuchtet" : "LED dunkel";
+      p = '<rect class="bg" x="5" y="10" width="490" height="112" rx="14"/><circle class="' + (offen ? "led-offen" : an ? "led-an" : "led-aus") + '" cx="69" cy="66" r="33"/>' +
           '<text x="125" y="53">Stationsanzeige</text><text x="125" y="84">' + t2 + "</text>";
       return '<svg aria-hidden="true" viewBox="0 0 500 135">' + p + "</svg>";
     }

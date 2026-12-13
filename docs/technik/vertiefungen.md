@@ -20,11 +20,11 @@ Vom ersten Spannungsvergleich über Kennlinien, Arbeitspunkt und Empfangstechnik
 - [FET 2: Kenngrössen und Arbeitspunkt (Beta)](fet-2-kenngroessen.md): Dünnschichttransistoren, Steilheit, Einschaltwiderstand, Arbeitspunkt, Temperatur und Verlustleistung, mit Übungen am Bildschirm.
 - [FET 3: Empfangstechnik (Beta)](fet-3-empfangstechnik.md): Konverter und Spiegelfrequenz, HF-Aufbau und Abgleich, Vorverstärker, Tonverstärker und hochohmiges Messen, mit Übungen am Bildschirm.
 - [FET 4: Zeit, Audio und Netzteil (Beta)](fet-4-zeit-audio-netzteil.md): Zeitkonstante, Audioendstufe einschätzen, Spannungsregelung und Restwelligkeit, mit Rechenbeispielen.
+- [FET 5: Schalten und Logik (Beta)](fet-5-schalten-logik.md): Hysterese, Logikgatter aus Transistoren, CMOS-Inverter, Miller-Effekt und dynamische Speicher, mit einer Übung am Bildschirm.
 - [FET: Steuerspannung messen (Beta)](fet-steuerspannung.md): Am Gate liegen 3 Volt. Reicht das zum Einschalten? Mit virtuellem Voltmeter, Datenblatt-Aufgabe und Selbstkontrolle.
 
 **Geplant** (Vorschlag, Titel und Reihenfolge können sich ändern):
 
-- Schalten und Logik
 - Die richtige Schaltung auswählen und Fehler suchen
 - Werkstatt: Stationsanzeige auf dem Breadboard und weitere Projektideen
 

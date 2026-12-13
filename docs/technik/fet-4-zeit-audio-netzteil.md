@@ -54,7 +54,7 @@ Die Anzeigedauer hängt ausserdem von der Schaltschwelle ab. Endet die Anzeige b
 
 ### 15.04 · Empfangsanzeige mit Nachlauf
 
-Für unsere Anzeige trennen wir drei Aufgaben. Ein kurzer Empfangsimpuls lädt einen Kondensator. Ein Widerstand lässt dessen Spannung anschliessend abfallen. Eine Auswertestufe entscheidet, wann die LED erlischt. Einen geeigneten Schwellwertschalter lernen wir in Kapitel 19 kennen (Seite «FET 5», folgt).
+Für unsere Anzeige trennen wir drei Aufgaben. Ein kurzer Empfangsimpuls lädt einen Kondensator. Ein Widerstand lässt dessen Spannung anschliessend abfallen. Eine Auswertestufe entscheidet, wann die LED erlischt. Einen geeigneten Schwellwertschalter lernen wir in [Kapitel 19](fet-5-schalten-logik.md#fet-19) kennen.
 
 Im Modell beginnt die Entladung bei 5 V. Die Auswertung schaltet bei 1,84 V ab. Mit 100 kΩ und 47 µF ergeben sich etwa 4,7 Sekunden Nachlauf. Ein weiterer Empfangsimpuls soll den Kondensator wieder vollständig laden. Kommt er nach drei Sekunden, bleibt die Anzeige vom letzten Impuls an nochmals rund 4,7 Sekunden aktiv.
 
@@ -233,7 +233,7 @@ Verschwindet ein Störsignal erst, wenn das betreffende Gerät vollständig ausg
 
 ## Weiter
 
-Die Reihe geht weiter mit Schalten und Logik (Seite «FET 5», folgt). Zurück zu [FET 3](fet-3-empfangstechnik.md) oder zur [Übersicht der Freiwilligen Vertiefungen](vertiefungen.md).
+Die Reihe geht weiter mit Schalten und Logik: [FET 5](fet-5-schalten-logik.md). Zurück zu [FET 3](fet-3-empfangstechnik.md) oder zur [Übersicht der Freiwilligen Vertiefungen](vertiefungen.md).
 
 !!! question "Deine Meinung zählt"
     Hilft dir diese Form des Lernens? Schreib mir: [hamradio@sauder.ch](mailto:hamradio@sauder.ch?subject=R%C3%BCckmeldung%20FET%204%20(Beta)).
