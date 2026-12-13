@@ -7,7 +7,7 @@ Aufruf: python3 planung/fet-rechenpruefung.py
 Ergebnis: eine Zeile je Prüfung (OK oder FEHLER) und am Ende eine Zusammenfassung.
 Der Rückgabewert ist 1, wenn mindestens eine Prüfung fehlschlägt.
 """
-from math import isclose
+from math import isclose, log10, pi
 import sys
 
 ergebnisse = []
@@ -176,9 +176,82 @@ def kap09():
     pruefe("F08", "doppelter Strom: Leistungsfaktor", (0.5 ** 2 * 0.2) / (0.25 ** 2 * 0.2), 4)
 
 
+def kap10():
+    pruefe("10.03", "dritte Harmonische in MHz", round(38.66 * 3, 2), 115.98)
+    pruefe("10.03", "Abweichung zu 116 MHz in kHz", round((116 - 115.98) * 1000), 20)
+    pruefe("10.04", "Differenz 145 minus 116", 145 - 116, 29)
+    pruefe("10.04", "Summe 145 plus 116", 145 + 116, 261)
+    pruefe("10.04", "Spiegel: 116 minus 87", 116 - 87, 29)
+    pruefe("10.04", "Tabelle: 145 minus 115,98 in MHz", round(145 - 115.98, 3), 29.02)
+    pruefe("10 ST", "116 plus 28", 116 + 28, 144)
+    pruefe("10 ST", "116 minus 28", 116 - 28, 88)
+
+
+def kap11():
+    pruefe("11.02", "10 nH bei 145 MHz in Ohm", round(2 * pi * 145e6 * 10e-9, 1), 9.1)
+    f0 = lambda l, c: 1 / (2 * pi * (l * c) ** 0.5)
+    pruefe("11.03", "5 µH und 100 pF in MHz", round(f0(5e-6, 100e-12) / 1e6, 2), 7.12)
+    pruefe("11.03", "5 µH und 110 pF in MHz", round(f0(5e-6, 110e-12) / 1e6, 2), 6.79)
+    pruefe("11.03", "Verschiebung in kHz (gerundet auf 10)", round((f0(5e-6, 100e-12) - f0(5e-6, 110e-12)) / 1e4) * 10, 330)
+    # F13
+    for cz, f in [(0, 7.12), (10, 6.79), (25, 6.37), (100, 5.03)]:
+        pruefe("F13", "Resonanz bei %s pF zusätzlich in MHz" % cz, round(f0(5e-6, (100 + cz) * 1e-12) / 1e6, 2), f)
+    pruefe("F13", "Frequenzverhältnis bei doppelter Kapazität in Prozent", round(100 / 2 ** 0.5), 71)
+
+
+def kap12():
+    pruefe("12.01", "Impedanzfaktor bei einem Fünftel der Windungen", 5 ** 2, 25)
+    pruefe("12.01", "umgerechnete Last in Ohm", 25 * 50, 1250)
+    pruefe("12.04", "Abstand ohne Vorverstärker in dB", -100 - (-110), 10)
+    pruefe("12.04", "Abstand mit Vorverstärker in dB", -85 - (-95), 10)
+    pruefe("12.04", "Anstieg Signal in dB", -85 - (-100), 15)
+    pruefe("12.04", "Anstieg Rauschen in dB", -95 - (-110), 15)
+    pruefe("12 ST", "Abstandsänderung in dB", 12 - 16, -4)
+    # F14: 100 mV, 10 kOhm Innenwiderstand, Last 2,5 kOhm
+    pruefe("F14", "Detektorspannung an 2,5 kOhm in mV", 100 * 2.5 / (10 + 2.5), 20)
+    pruefe("F14", "Detektorspannung am Puffer 990 kOhm in mV (gerundet)", round(100 * 990 / (10 + 990)), 99)
+
+
+def kap13():
+    pruefe("13.02", "Rückführung: Gesamtverstärkung bei 100", 100 / (1 + 100 * 0.09), 10)
+    pruefe("13.02", "interne Differenz in V", 1 / 100, 0.01)
+    pruefe("13.02", "Rückführanteil in V", 1 * 0.09, 0.09)
+    pruefe("13.02", "Eingang für 1 V in V", 0.09 + 0.01, 0.10)
+    pruefe("13.02", "interne Differenz bei 200 in V", 1 / 200, 0.005)
+    pruefe("13.02", "Eingang für 1 V bei 200 in V", 0.09 + 0.005, 0.095)
+    pruefe("13.02", "Gesamtverstärkung bei 200 (gerundet)", round(200 / (1 + 200 * 0.09), 2), 10.53)
+    pruefe("13.03", "Spannungsabfall in mV", 0.1 * 0.1 * 1000, 10)
+    pruefe("13.04", "Verstärkung in Mitte", 1 / 0.010, 100)
+    pruefe("13.04", "0,707 in dB (gerundet)", round(20 * log10(0.707)), -3)
+    pruefe("13 ST", "Faktor 0,5 in dB (gerundet)", round(20 * log10(0.5)), -6)
+    pruefe("13 ST", "Spannung bei 0,707 mal 2 V (Halbleistungspunkt, gerundet)", round(2 * 0.7071, 2), 1.41)
+    pruefe("13 ST", "Spannung für genau -3 dB liegt innerhalb 0,01 V", abs(2 * 10 ** (-3 / 20) - 1.41) < 0.01 + 1e-9, True)
+
+
+def kap14():
+    def teil(r):
+        return 100 * r / (10 + r)
+    for r, mv in [(2.5, 20), (10, 50), (90, 90), (990, 99)]:
+        pruefe("14.01", "Spannung an %s kOhm in mV" % r, teil(r), mv)
+    pruefe("14.01", "Verlust bei 2,5 kOhm als Anteil", 1 - 2.5 / 12.5, 0.8)
+    pruefe("14.02", "Puffer 90 Prozent von 99 mV", 99 * 0.9, 89.1)
+    pruefe("14.02", "Verhältnis zu 50 mV (gerundet)", round(89.1 / 50, 2), 1.78)
+    pruefe("14.03", "Spannung über dem Widerstand in mV", 100 - 99, 1)
+    pruefe("14.03", "scheinbarer Widerstand in GOhm", 22e6 * 100 / 1 / 1e9, 2.2)
+    pruefe("14.04", "Spannung bei 1 GOhm und 1 nA in V", 1e9 * 1e-9, 1)
+    par = 1 / (1 / 10e6 + 1 / 1e9)
+    pruefe("14.04", "10 MOhm parallel 1 GOhm in MOhm (gerundet)", round(par / 1e6, 1), 9.9)
+    pruefe("14 ST", "Mindestlast in kOhm", 10 * 95 / 5, 190)
+    pruefe("14 ST", "Anteil bei 190 kOhm", 190 / (190 + 10), 0.95)
+    # F10 und F11
+    pruefe("F10", "Leerlauf, keine Last", 100, 100)
+    pruefe("F11", "Puffer am Ausgang in mV", 99 * 0.9, 89.1)
+
+
 if __name__ == "__main__":
     kap01(); kap02(); kap03(); kap04(); kap05()
     kap06(); kap07(); kap08(); kap09()
+    kap10(); kap11(); kap12(); kap13(); kap14()
     n, fehler = len(ergebnisse), ergebnisse.count(False)
     print("\n%d Prüfungen, %d Fehler" % (n, fehler))
     sys.exit(1 if fehler else 0)

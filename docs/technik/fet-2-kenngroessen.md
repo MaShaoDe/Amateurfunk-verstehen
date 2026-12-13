@@ -289,7 +289,7 @@ Für die Temperaturregelung kommt später eine weitere Frage hinzu. Wenn der Lü
 
 ## Weiter
 
-Die Reihe geht weiter mit der Empfangstechnik (Seite «FET 3», folgt). Zurück zu [FET 1: Grundlagen](fet-1-grundlagen.md) oder zur [Übersicht der Freiwilligen Vertiefungen](vertiefungen.md).
+Die Reihe geht weiter mit der Empfangstechnik: [FET 3: Empfangstechnik](fet-3-empfangstechnik.md). Zurück zu [FET 1: Grundlagen](fet-1-grundlagen.md) oder zur [Übersicht der Freiwilligen Vertiefungen](vertiefungen.md).
 
 !!! question "Deine Meinung zählt"
     Hilft dir diese Form des Übens? Schreib mir: [hamradio@sauder.ch](mailto:hamradio@sauder.ch?subject=R%C3%BCckmeldung%20FET%202%20(Beta)).

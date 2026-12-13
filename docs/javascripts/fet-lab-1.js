@@ -198,6 +198,37 @@
   "rueck": "Strom und Spannungsabfall verdoppeln sich beide. Zwei mal zwei ergibt vier.",
   "vertiefung": "Die Zahlen sind reine Rechenwerte für einen Leistungsschalter. Sie sind keine Belastungsangaben für P01. In einem realen Gerät kommen Temperaturabhängigkeit und Schaltverluste hinzu."
  },
+ "F11": {
+  "titel": "Ein Puffer für den Detektor",
+  "ziel": "Eine Quelle durch einen Puffer entlasten",
+  "aufgabe": "Kann ein Verstärker nützlich sein, wenn seine Ausgangsspannung etwas kleiner ist als seine Eingangsspannung? Vergleiche dieselbe Last mit und ohne Puffer.",
+  "verstehen": "Ein Sourcefolger nimmt das Signal am Gate auf und gibt es an Source weiter. Er belastet die Quelle wenig und kann aus seiner Versorgung mehr Strom an die Last liefern. Wir betrachten nur den wechselnden Anteil des Tonsignals.",
+  "wahl": "Messung mit 10 kΩ Last",
+  "optionen": [
+   "Direkt",
+   "Mit Puffer am Eingang",
+   "Mit Puffer am Ausgang"
+  ],
+  "ergebnis": [
+   "50 mV",
+   "99 mV",
+   "89,1 mV"
+  ],
+  "warum": [
+   "Die 10 kΩ der Quelle und 10 kΩ der Last teilen das Signal.",
+   "Der Eingang des Puffers hat im Modell 990 kΩ. Die Quelle behält 99 mV.",
+   "Der belastete Puffer überträgt im Modell 90 Prozent von 99 mV. Das ergibt 89,1 mV an derselben Last."
+  ],
+  "frage": "Weshalb hilft der Puffer?",
+  "antworten": [
+   "Er entlastet den Detektor",
+   "Er erzeugt Energie aus dem Signal",
+   "Er macht die Antenne länger"
+  ],
+  "richtig": 0,
+  "rueck": "Vergleiche 50 mV direkt mit 89,1 mV über den Puffer. Die Last erhält mehr Signal, weil sie die Quelle weniger belastet.",
+  "vertiefung": "Der Gleichspannungswert an Source kann vom Gatewert abweichen. Die Aussagen über die Signalhöhe beziehen sich hier auf die Wechselspannung."
+ },
  "F12": {
   "titel": "Warum kratzt der Ton?",
   "ziel": "Verzerrungen erkennen",
@@ -228,6 +259,71 @@
   "richtig": 1,
   "rueck": "Die mittlere Lage bietet zu beiden Grenzen genügend Abstand.",
   "vertiefung": "Reale Verstärker erreichen die Versorgungsschienen oft nicht. Die im Diagramm gezeigte harte Begrenzung ist eine Vereinfachung."
+ },
+ "F13": {
+  "titel": "Wenn die Messspitze den Empfangskreis verstimmt",
+  "ziel": "Eine verschobene Resonanz erklären",
+  "aufgabe": "Am Empfangsschwingkreis wandert das Maximum, sobald du den Tastkopf aufsetzt. Was hat sich verändert?",
+  "verstehen": "Spule und Kondensator bestimmen gemeinsam die Resonanzfrequenz. Dort reagiert der Kreis besonders stark. Ein Tastkopf fügt parallel eine kleine Kapazität hinzu. Wir halten die Spule bei 5 µH und starten mit 100 pF. pF bedeutet Pikofarad.",
+  "wahl": "Zusätzliche Kapazität",
+  "optionen": [
+   "0 pF",
+   "10 pF",
+   "25 pF",
+   "100 pF"
+  ],
+  "ergebnis": [
+   "7,12 MHz",
+   "6,79 MHz",
+   "6,37 MHz",
+   "5,03 MHz"
+  ],
+  "warum": [
+   "Der unbelastete Kreis liegt im Bereich des 40-m-Bands.",
+   "Nun sind es insgesamt 110 pF. Das Maximum wandert nach links.",
+   "Bei 125 pF ist die Verschiebung deutlicher.",
+   "Die Kapazität verdoppelt sich. Die Frequenz sinkt auf etwa 71 Prozent."
+  ],
+  "frage": "Was passiert durch zusätzliche Parallelkapazität?",
+  "antworten": [
+   "Die Resonanz sinkt",
+   "Sie steigt",
+   "Sie bleibt gleich"
+  ],
+  "richtig": 0,
+  "rueck": "Bei unveränderter Spule ergibt eine grössere Kapazität eine tiefere Resonanzfrequenz.",
+  "vertiefung": "Rechnung mit Henry und Farad als Einheiten. f = 1 / (2π · √(L · C)). Die Form der dargestellten Kurve ist schematisch."
+ },
+ "F14": {
+  "titel": "Welche Stufe fehlt?",
+  "ziel": "Die Ursache eines Signaleinbruchs eingrenzen",
+  "aufgabe": "Am Ausgang eines Detektors misst du unbelastet 100 mV. Mit dem angeschlossenen Gerät bleiben 20 mV. Entscheide, welche Stufe du zuerst untersuchen willst.",
+  "verstehen": "Ein Puffer schützt eine empfindliche Quelle vor starker Belastung. Eine Spannungsverstärkerstufe vergrössert ein Signal. Ein Filter bevorzugt bestimmte Frequenzen. Eine einzige Stufe kann mehrere dieser Eigenschaften besitzen.",
+  "wahl": "Versuchsaufbau",
+  "optionen": [
+   "Direkt anschliessen",
+   "Puffer einsetzen",
+   "Spannungsverstärker mit demselben niedrigen Eingangswiderstand"
+  ],
+  "ergebnis": [
+   "20 mV am Detektor",
+   "Etwa 99 mV am Detektor",
+   "20 mV am Detektor"
+  ],
+  "warum": [
+   "Die Last beträgt hier 2,5 kΩ bei 10 kΩ Innenwiderstand.",
+   "Der Puffer bietet wieder 990 kΩ am Eingang. Miss anschliessend auch an der Last.",
+   "Der Ausgang kann grösser sein. Die Belastung des Detektors bleibt dieselbe."
+  ],
+  "frage": "Was prüfst du zuerst, wenn die Detektorspannung einbricht?",
+  "antworten": [
+   "Antennenlänge",
+   "Lautsprecherfarbe",
+   "Eingangswiderstand der Folgestufe"
+  ],
+  "richtig": 2,
+  "rueck": "Die Änderung tritt genau beim Anschliessen der Folgestufe auf. Vergleiche ihre Belastung mit der eines hochohmigen Eingangs.",
+  "vertiefung": "Für einen fairen Vergleich bleiben Eingangssignal, Messgerät, Messpunkt und Frequenz gleich. Ändere jeweils nur eine Bedingung."
  }
 };
 
@@ -280,6 +376,21 @@
         c2 += (z ? "L" : "M") + (58 + x2 * 102) + " " + (212 - v * 170).toFixed(1);
       }
       p += '<path class="kurve" d="' + c2 + '"/>';
+      return '<svg aria-hidden="true" viewBox="0 0 500 280">' + p + "</svg>";
+    }
+    if (id === "F13") {
+      for (z = 0; z <= 5; z++) {
+        var y3 = 212 - z * 34;
+        p += '<path class="g" d="M58 ' + y3 + "L475 " + y3 + '"/><text x="21" y="' + (y3 + 5) + '">' + (z * 20) + "</text>";
+      }
+      p += '<text x="58" y="23">Relative Antwort in %</text><text x="215" y="263">Frequenz in MHz</text>';
+      for (j = 0; j <= 4; j++) p += '<text x="' + (53 + j * 102) + '" y="235">' + (4 + j) + "</text>";
+      var f0 = [7.12, 6.79, 6.37, 5.03][k], c3 = "";
+      for (z = 0; z <= 400; z++) {
+        var x3 = z / 100, v3 = 1 / Math.sqrt(1 + Math.pow((4 + x3 - f0) * 6, 2));
+        c3 += (z ? "L" : "M") + (58 + x3 * 102) + " " + (212 - v3 * 170).toFixed(1);
+      }
+      p += '<path class="kurve" d="' + c3 + '"/>';
       return '<svg aria-hidden="true" viewBox="0 0 500 280">' + p + "</svg>";
     }
     return "";
