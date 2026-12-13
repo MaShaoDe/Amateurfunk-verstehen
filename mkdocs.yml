@@ -182,6 +182,7 @@ nav:
           - "FET 1: Grundlagen (Beta)": technik/fet-1-grundlagen.md
           - "FET 2: Kenngrössen und Arbeitspunkt (Beta)": technik/fet-2-kenngroessen.md
           - "FET 3: Empfangstechnik (Beta)": technik/fet-3-empfangstechnik.md
+          - "FET 4: Zeit, Audio und Netzteil (Beta)": technik/fet-4-zeit-audio-netzteil.md
           - "FET: Steuerspannung messen (Beta)": technik/fet-steuerspannung.md
       - Gerätesimulatoren:
         - QSO-Trainer (Beta): technik/qso-trainer.md
@@ -195,5 +196,5 @@ hooks:
   - hooks/changelog.py
 
 extra:
-  version: "2.23"
+  version: "2.24"
   generator: false

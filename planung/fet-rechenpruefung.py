@@ -248,10 +248,68 @@ def kap14():
     pruefe("F11", "Puffer am Ausgang in mV", 99 * 0.9, 89.1)
 
 
+def kap15():
+    from math import exp, log
+    pruefe("15.01", "Zeitkonstante 100 kOhm mal 10 µF in s", 100e3 * 10e-6, 1)
+    pruefe("15.01", "Laden nach einer Zeitkonstante in Prozent (gerundet)", round((1 - exp(-1)) * 100), 63)
+    pruefe("15.01", "Entladen nach einer Zeitkonstante in Prozent (gerundet)", round(exp(-1) * 100), 37)
+    pruefe("15.01", "5 V nach 1 s in V (gerundet)", round(5 * exp(-1), 2), 1.84)
+    pruefe("15.01", "5 V nach 2 s in V (gerundet)", round(5 * exp(-2), 2), 0.68)
+    pruefe("15.02", "Maschensumme in V", 1.8 + 0.7 - 2.5, 0)
+    pruefe("15.02", "Voltmeter Gate gegen Source in V", 1.8 - 2.5, -0.7)
+    pruefe("15.03", "1 V über 10 MOhm in µA", 1 / 10e6 * 1e6, 0.1)
+    pruefe("15.03", "100 kOhm und 8 µF in s", 100e3 * 8e-6, 0.8)
+    pruefe("15.03", "100 kOhm und 12 µF in s", 100e3 * 12e-6, 1.2)
+    pruefe("15.03", "halbe Spannung nach Zeitkonstanten (gerundet)", round(log(2), 2), 0.69)
+    pruefe("15.04", "100 kOhm und 47 µF in s", 100e3 * 47e-6, 4.7)
+    pruefe("15.04", "Schwelle 1,84 V entspricht 5 V mal e hoch minus 1", round(5 * exp(-1), 2), 1.84)
+    pruefe("15 ST", "Produkt R mal C bei doppeltem R und halbem C", (2 * 100e3) * (10e-6 / 2), 100e3 * 10e-6)
+
+
+def kap16():
+    pruefe("16.01", "1 V an 10 kOhm in mA", 1 / 10e3 * 1e3, 0.1)
+    pruefe("16.01", "1 V an 8 Ohm in mA", 1 / 8 * 1e3, 125)
+    pruefe("16.01", "Stromverhältnis", 125 / 0.1, 1250)
+    pruefe("16.02", "10 Ohm bei 20 mA in V", 10 * 20e-3, 0.20)
+    pruefe("16.02", "10 Ohm bei 25 mA in V", 10 * 25e-3, 0.25)
+    pruefe("16.02", "Änderung in mV", round((0.25 - 0.20) * 1000), 50)
+    pruefe("16.03", "8 Ohm bei Übersetzung 10 zu 1 in Ohm", 8 * 10 ** 2, 800)
+    pruefe("16.04", "2 V effektiv an 8 Ohm in W", 2 ** 2 / 8, 0.5)
+    pruefe("16.04", "Wirkungsgrad in Prozent", 0.5 / 2 * 100, 25)
+    pruefe("16.04", "Verlust in W", 2 - 0.5, 1.5)
+    pruefe("16.04", "Effektivwert bei 1 V Spitze (gerundet)", round(1 / 2 ** 0.5, 3), 0.707)
+    pruefe("16.04", "Leistung bei 2 V Spitze-Spitze in W", round((1 / 2 ** 0.5) ** 2 / 8, 4), 0.0625)
+    pruefe("16.04", "Faktor zwischen den Angaben", 0.5 / 0.0625, 8)
+    pruefe("16 ST", "2 V effektiv an 8 Ohm in W", 2 ** 2 / 8, 0.5)
+
+
+def kap17():
+    pruefe("17.01", "Spannung am Vorwiderstand in V", 9 - 5, 4)
+    pruefe("17.01", "Gesamtstrom in mA", 4 / 200 * 1e3, 20)
+    pruefe("17.01", "Regelzweig bei 6 mA Last in mA", 20 - 6, 14)
+    pruefe("17.01", "Regelzweig bei 15 mA Last in mA", 20 - 15, 5)
+    pruefe("17.03", "Verlust im Regelzweig bei 14 mA in mW", 5 * 14, 70)
+    pruefe("17.03", "Verlust ohne Last in mW", 5 * 20, 100)
+    pruefe("17 ST", "maximale Last in mA", 20 - 3, 17)
+
+
+def kap18():
+    pruefe("18.02", "Eingangsänderung in Prozent (gerundet)", round(6 / 36 * 100, 2), 16.67)
+    pruefe("18.02", "Ausgangsänderung in Prozent", 0.05 / 20 * 100, 0.25)
+    pruefe("18.02", "Verhältnis der relativen Änderungen", round((0.05 / 20) / (6 / 36), 3), 0.015)
+    pruefe("18.02", "Kehrwert (gerundet)", round((6 / 36) / (0.05 / 20), 1), 66.7)
+    pruefe("18.03", "Spitze-Spitze in mV", round((5.04 - 4.96) * 1000), 80)
+    pruefe("18.03", "Abweichung vom Mittelwert in mV", round((5.04 - 4.96) / 2 * 1000), 40)
+    pruefe("18.03", "Mittelwert in V", (5.04 + 4.96) / 2, 5.0)
+    pruefe("18.04", "Spannungsabfall in V", 0.010 * 0.010 / 0.001, 0.10)
+    pruefe("18.04", "bei doppelter Kapazität in V", 0.010 * 0.010 / 0.002, 0.05)
+
+
 if __name__ == "__main__":
     kap01(); kap02(); kap03(); kap04(); kap05()
     kap06(); kap07(); kap08(); kap09()
     kap10(); kap11(); kap12(); kap13(); kap14()
+    kap15(); kap16(); kap17(); kap18()
     n, fehler = len(ergebnisse), ergebnisse.count(False)
     print("\n%d Prüfungen, %d Fehler" % (n, fehler))
     sys.exit(1 if fehler else 0)

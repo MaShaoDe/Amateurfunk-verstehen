@@ -329,7 +329,7 @@ Diese drei Fälle können gemeinsam auftreten. Beginne dort, wo sich die erste d
 
 ## Weiter
 
-Die Reihe geht weiter mit Zeit, Audio und Netzteil (Seite «FET 4», folgt). Zurück zu [FET 2](fet-2-kenngroessen.md) oder zur [Übersicht der Freiwilligen Vertiefungen](vertiefungen.md).
+Die Reihe geht weiter mit Zeit, Audio und Netzteil: [FET 4](fet-4-zeit-audio-netzteil.md). Zurück zu [FET 2](fet-2-kenngroessen.md) oder zur [Übersicht der Freiwilligen Vertiefungen](vertiefungen.md).
 
 !!! question "Deine Meinung zählt"
     Hilft dir diese Form des Übens? Schreib mir: [hamradio@sauder.ch](mailto:hamradio@sauder.ch?subject=R%C3%BCckmeldung%20FET%203%20(Beta)).
