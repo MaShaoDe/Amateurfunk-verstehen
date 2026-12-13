@@ -452,6 +452,36 @@ def bau_p05_p08():
     pruefe("P08", "Abstandsgewinn 16 dB minus 13 dB", 16 - 13, 3)
 
 
+def bau_p09_p12():
+    # Bauanleitungen P09 bis P12 (Entwurfsstand 0.1)
+    from math import pi, sqrt, log10
+    pruefe("P09", "Zeitkonstante 0,91 MOhm mal 10 nF in ms", round(1 / (1 / 1e6 + 1 / 10e6) * 10e-9 * 1e3, 1), 9.1)
+    pruefe("P09", "Scheitelwert bei 2 Vss in V", 2 / 2, 1)
+    pruefe("P10", "Frequenz 1,44 / ((10k + 2 mal 100k) mal 10 nF) in Hz", round(1.44 / ((10e3 + 2 * 100e3) * 10e-9)), 686)
+    pruefe("P10", "Frequenz bei R2 = 82 kOhm in Hz", round(1.44 / ((10e3 + 2 * 82e3) * 10e-9)), 828)
+    pruefe("P10", "Untere Schwelle bei 5 V in V", round(5 / 3, 2), 1.67)
+    pruefe("P10", "Obere Schwelle bei 5 V in V", round(5 * 2 / 3, 2), 3.33)
+    pruefe("P11", "Mittenfrequenz mit 22 kOhm und 10 nF in Hz", round(1 / (2 * pi * 22e3 * 10e-9)), 723)
+    def h(f, r=22e3, c=10e-9):
+        w = 2 * pi * f
+        zc = 1 / (1j * w * c)
+        zb = r + zc
+        zl = r * zb / (r + zb)
+        return abs(zl / (zc + zl) * zc / zb)
+    pruefe("P11", "Ausgang bei 720 Hz und 200 mVss in mVss (gerundet, Anleitung: 67)", round(200 * h(720)), 67)
+    pruefe("P11", "Ausgang bei 72 Hz in mVss", round(200 * h(72)), 19)
+    pruefe("P11", "Ausgang bei 7200 Hz in mVss", round(200 * h(7200)), 19)
+    pruefe("P11", "Mittenfrequenz mit 27 kOhm in Hz", round(1 / (2 * pi * 27e3 * 10e-9)), 589)
+    par = lambda a, b: a * b / (a + b)
+    pruefe("P12", "Eingangswiderstand bei offenem Ausgang in Ohm", round(par(95.3, 71.5 + 95.3), 1), 60.6)
+    ein = par(95.3, 71.5 + par(95.3, 50))
+    pruefe("P12", "Eingangswiderstand mit 50 Ohm am Ausgang in Ohm", round(ein, 1), 49.8)
+    last = par(95.3, 50)
+    dam = -20 * log10(last / (71.5 + last) * 1.0)
+    pruefe("P12", "Dämpfung bei beidseitig 50 Ohm in dB (Spannungsverhältnis, gerundet)", round(dam), 10)
+    pruefe("P12", "Spannung bei 10 dB in Prozent", round(10 ** (-10 / 20) * 100, 1), 31.6)
+
+
 if __name__ == "__main__":
     kap01(); kap02(); kap03(); kap04(); kap05()
     kap06(); kap07(); kap08(); kap09()
@@ -462,6 +492,7 @@ if __name__ == "__main__":
     werkstatt()
     bau_p02_p04()
     bau_p05_p08()
+    bau_p09_p12()
     n, fehler = len(ergebnisse), ergebnisse.count(False)
     print("\n%d Prüfungen, %d Fehler" % (n, fehler))
     sys.exit(1 if fehler else 0)

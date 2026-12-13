@@ -1,6 +1,6 @@
 ---
 title: "FET Werkstatt: Versuche und Projekte (Beta)"
-description: "Beta, ungetestet: Stationsanzeige mit MOSFET auf dem Breadboard (Versuch P01) mit Steckplan, Messtabelle und KiCad-Paket zum Download, dazu Bauanleitungen P02 bis P08 und eine Übersicht der wichtigsten Grössen."
+description: "Beta, ungetestet: Stationsanzeige mit MOSFET auf dem Breadboard (Versuch P01) mit Steckplan, Messtabelle und KiCad-Paket zum Download, dazu Bauanleitungen P02 bis P12 und eine Übersicht der wichtigsten Grössen."
 kennung: FET-W
 ---
 
@@ -9,7 +9,7 @@ kennung: FET-W
 <small>Kennung FET-W · Anhang A bis C · Elektronik am Funkplatz, Ausgabe 2027</small>
 
 !!! warning "Beta: noch nicht auf dem Breadboard erprobt"
-    Der Versuch P01 ist ein Entwurf. Ein Probeaufbau und Messungen stehen aus. Alle Zahlen in der Messtabelle sind Modellwerte, keine Messungen. Für P02 bis P08 gibt es Bauanleitungen im Entwurfsstand 0.1, ebenfalls nicht aufgebaut. Der Versuch läuft mit einer eigenen 5-V-Quelle. Schliesse keine Funkgeräte oder Netzspannung an.
+    Der Versuch P01 ist ein Entwurf. Ein Probeaufbau und Messungen stehen aus. Alle Zahlen in der Messtabelle sind Modellwerte, keine Messungen. Für P02 bis P12 gibt es Bauanleitungen im Entwurfsstand 0.1, ebenfalls nicht aufgebaut. Der Versuch läuft mit einer eigenen 5-V-Quelle. Schliesse keine Funkgeräte oder Netzspannung an.
 
 Hier setzt du um, was du am Bildschirm geübt hast. Beginne mit den Übungen in [FET 1](fet-1-grundlagen.md) bis [FET 6](fet-6-auswahl-fehlersuche.md). Zurück zur [Übersicht der Freiwilligen Vertiefungen](vertiefungen.md).
 
@@ -121,7 +121,9 @@ Entwurf für das Lernlabor. Der 2N7000 ist hier für eine kleine LED-Last mit 5 
 
 <small>Kennung FET-W-B</small>
 
-Die folgenden Versuche bauen auf P01 auf. Für P02 bis P08 liegen Entwurfsanleitungen vor (Entwurfsstand 0.1, nicht aufgebaut). Beginne mit den genannten Bildschirmversuchen.
+Die folgenden Versuche bauen auf P01 auf. Für P02 bis P12 liegen Entwurfsanleitungen vor (Entwurfsstand 0.1, nicht aufgebaut). Beginne mit den genannten Bildschirmversuchen.
+
+**Empfohlene Reihenfolge:** Beginne mit P01 und P10. Nutze P10 danach als Tonquelle für P11. Wenn du lieber misst, kombiniere P04 mit P05 als zwei getrennte Versuche. P07 und P12 lassen sich zu einem Kurzwellenplatz verbinden. P08 gehört zum 70-cm-Empfang. P09 und P12 sind Lötprojekte, P05 ist eine Kleinlast bis 5 V. Bei P07 und P08 bildet das KiCad-Projekt die Speise- und Messplatine ab, die HF-Module und Filter werden extern verbunden. Bei P12 ist es das passive Dämpfungsglied vor dem USB-Empfänger.
 
 ### Vor dem ersten Versuch { #vorher }
 
@@ -169,6 +171,30 @@ Ein Bandfilter und ein fertiger Verstärker vor dem Empfänger für das 70-cm-Ba
 
 **Vorbereitung:** F05, F12, F13 · **Bauanleitung:** [P08 · Empfangsvorverstärker für 70 cm](fet-werkstatt-p08.md) (Entwurf, ungetestet)
 
+### P09 · Passiver HF-Tastkopf für Kurzwelle { #p09 }
+
+Ein passiver Tastkopf mit Schottky-Diode macht die Stärke eines HF-Signals mit dem Multimeter vergleichbar. Er ist kein kalibrierter Leistungsmesser.
+
+**Bauanleitung:** [P09 · Passiver HF-Tastkopf für Kurzwelle](fet-werkstatt-p09.md) (Entwurf, ungetestet)
+
+### P10 · CW-Übungsgenerator mit Morsetaste { #p10 }
+
+Mit einer Morsetaste startest du einen lokalen Ton. Ein TLC555 erzeugt ihn, ein Piezoelement macht ihn hörbar. Keine Verbindung zu einem Funkgerät.
+
+**Bauanleitung:** [P10 · CW-Übungsgenerator mit Morsetaste](fet-werkstatt-p10.md) (Entwurf, ungetestet)
+
+### P11 · Aktives NF-Filter für CW-Empfang { #p11 }
+
+Ein passives RC-Filter mit Pufferverstärker hebt einen CW-Ton um 720 Hz hervor. P10 dient dabei als Tonquelle.
+
+**Bauanleitung:** [P11 · Aktives NF-Filter für CW-Empfang](fet-werkstatt-p11.md) (Entwurf, ungetestet)
+
+### P12 · Kurzwellenempfänger mit steckbarer Eingangsdämpfung { #p12 }
+
+Ein steckbares Dämpfungsglied vor einem USB-Empfänger zeigt, wann zu viel Signal den Empfang verschlechtert. Mit der Antenne aus P07 ergibt das einen einfachen Kurzwellenplatz.
+
+**Bauanleitung:** [P12 · Kurzwellenempfänger mit steckbarer Eingangsdämpfung](fet-werkstatt-p12.md) (Entwurf, ungetestet)
+
 ## C · Nachschlagen und Weiterlesen { #nachschlagen }
 
 <small>Kennung FET-W-C</small>
@@ -200,10 +226,11 @@ Die folgenden Quellen sind nur als Verweise aufgeführt. Sie wurden für diese S
 - Kapitel 11 bis 14: Analog Devices, Unterlagen zur Rauschzahl-Analyse in modernen Funkempfängern und zum RMS-DC-Wandler (Anwendungshandbuch).
 - Kapitel 19 bis 22: Texas Instruments, Logic Guide (SDYU001AC).
 - Versuch P01: onsemi, Datenblatt NDS7002A/D (gemeinsam für 2N7000, 2N7002 und NDS7002A).
+- Versuche P02 bis P12: Infineon, IRF4905PbF und IRLZ44N. onsemi, 2N7000 und NDS7002A/D. Microchip, MCP6001/2/4 (DS20001733). Texas Instruments, TLC555 (Abschnitt Astable Operation). Espressif, Arduino-ESP32 ADC API (analogReadMilliVolts). Nooelec, LaNA HF und LaNA (Datenblatt Revision 1, Stromversorgung und typische Stromaufnahme). Amphenol Procom, BPF 70/4-HX (Ausführung H). RTL-SDR Blog, V4 Datasheet und V4 Users Guide. Prüfe vor dem Aufbau Gehäusezeichnung und elektrische Kennwerte im Datenblatt. Die Angaben wurden für diese Seite nicht gegen die Datenblätter geprüft.
 
 ### Zur Ausgabe
 
-Diese Lesefassung dient der freiwilligen Vertiefung für angehende Funkamateurinnen und Funkamateure. Der praktische Test des Breadboard-Versuchs steht noch aus.
+Diese Lesefassung dient der freiwilligen Vertiefung für angehende Funkamateurinnen und Funkamateure. Der praktische Test der Versuche P01 bis P12 steht noch aus.
 
 !!! question "Deine Meinung zählt"
     Hilft dir diese Form des Lernens? Schreib mir: [hamradio@sauder.ch](mailto:hamradio@sauder.ch?subject=R%C3%BCckmeldung%20FET%20Werkstatt%20(Beta)).

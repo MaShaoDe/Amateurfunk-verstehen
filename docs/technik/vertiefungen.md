@@ -30,6 +30,10 @@ Vom ersten Spannungsvergleich über Kennlinien, Arbeitspunkt und Empfangstechnik
     - [P06 · Hochohmiger Audio-Messverstärker (Beta)](fet-werkstatt-p06.md): Entwurf, nicht aufgebaut, mit Steckplan und KiCad-Paket.
     - [P07 · Aktive Kurzwellenantenne für den Innenraum (Beta)](fet-werkstatt-p07.md): Entwurf, nicht aufgebaut, mit Steckplan und KiCad-Paket.
     - [P08 · Empfangsvorverstärker für 70 cm (Beta)](fet-werkstatt-p08.md): Entwurf, nicht aufgebaut, mit Steckplan und KiCad-Paket.
+    - [P09 · Passiver HF-Tastkopf für Kurzwelle (Beta)](fet-werkstatt-p09.md): Entwurf, nicht aufgebaut, mit KiCad-Paket.
+    - [P10 · CW-Übungsgenerator mit Morsetaste (Beta)](fet-werkstatt-p10.md): Entwurf, nicht aufgebaut, mit KiCad-Paket.
+    - [P11 · Aktives NF-Filter für CW-Empfang (Beta)](fet-werkstatt-p11.md): Entwurf, nicht aufgebaut, mit KiCad-Paket.
+    - [P12 · Kurzwellenempfänger mit steckbarer Eingangsdämpfung (Beta)](fet-werkstatt-p12.md): Entwurf, nicht aufgebaut, mit KiCad-Paket.
 - [FET: Steuerspannung messen (Beta)](fet-steuerspannung.md): Am Gate liegen 3 Volt. Reicht das zum Einschalten? Mit virtuellem Voltmeter, Datenblatt-Aufgabe und Selbstkontrolle.
 
 !!! question "Deine Meinung zählt"
