@@ -46,7 +46,7 @@ markdown_extensions:
 extra_css:
   - stylesheets/extra-32.css
   - stylesheets/qso-3.css?v=2.12
-  - stylesheets/qso-vollbild-1.css?v=1.87
+  - stylesheets/qso-vollbild-2.css?v=2.16
 extra_javascript:
   - javascripts/mathjax.js
   - javascripts/print-5.js
@@ -56,7 +56,7 @@ extra_javascript:
   - javascripts/glossar-1.js
   - javascripts/pruefung-10.js
   - javascripts/geraete-ton-2.js?v=2.08
-  - javascripts/qso-1.js?v=1.96
+  - javascripts/qso-2.js?v=2.16
   - javascripts/qso-abstimm-9.js?v=2.14
   - javascripts/qso-vollbild-1.js?v=1.93
   - javascripts/qso-dialoge-1.js?v=1.85
@@ -184,5 +184,5 @@ hooks:
   - hooks/changelog.py
 
 extra:
-  version: "2.15"
+  version: "2.16"
   generator: false

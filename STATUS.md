@@ -58,7 +58,7 @@ Offenes Lehrwerk von Marcel Sauder aka FerienBSD, CC BY 4.0. Live unter https://
 ## Offen
 
 - iPad-Version (installierbare PWA) des Simulators.
-- QSO-Trainer (Beta, `qso-1.js`, `qso-2.css`, Foto `ft101e-front.jpg`): Skala des FT-101E (100 kHz pro Umdrehung, 500 kHz pro Band) ist eine Annahme und noch nicht mit dem Handbuch geprüft. Lage der Stationen im Band folgt nicht dem offiziellen Bandplan. Vorschläge für später: Preselect, Plate und Loading als Abstimmaufgabe, CW, eigener CQ-Ruf. Code unter GPL-3.0-only (Vorschlag, siehe `LICENSE.md`).
+- QSO-Trainer (Beta, `qso-2.js` (2.16), `qso-vollbild-2.css`, Grafik `ft101e-render.jpg` wie in der Abstimmübung, Lautstärke zusätzlich am Knopf AF GAIN): Skala des FT-101E (100 kHz pro Umdrehung, 500 kHz pro Band) ist eine Annahme und noch nicht mit dem Handbuch geprüft. Lage der Stationen im Band folgt nicht dem offiziellen Bandplan. Vorschläge für später: Preselect, Plate und Loading als Abstimmaufgabe, CW, eigener CQ-Ruf. Code unter GPL-3.0-only (Vorschlag, siehe `LICENSE.md`).
 - Nächste Fragenrunde: mehr feste Fragen (Vorschriften, Betrieb, Sicherheit), Ziel über 1 000 Fragen. HB3-Dauer und Fragenzahl klären (Annahme: 95 Minuten, 40 Fragen). Bestehensgrenze ist geklärt: 70 Prozent der maximalen Punktzahl, Art. 11 VVNF (SR 784.102.11). Offen bleibt, ob Vorschriften und Technik einzeln gezählt werden (Angabe eines ETH-Vereins: als Ganzes).
 - Weitere didaktische Tafeln: Reihen- und Parallelschaltung von R, C, L, Dämpfung in dB.
 - Dualzahlen nur, wenn sie zum Prüfungsstoff gehören (Marcel prüft).

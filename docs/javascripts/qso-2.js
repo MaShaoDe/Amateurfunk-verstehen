@@ -7,32 +7,32 @@
   "use strict";
 
   var NS = "http://www.w3.org/2000/svg";
-  var VW = 2576, VH = 1180;
-  var HK = 0.82;                      /* Hauptskala: Bildpunkte je kHz (100 kHz = 82 Punkte, aus dem Foto gemessen) */
-  var FENSTER = { x: 1157, y: 195, w: 455, h: 195, hair: 1385 };
+  var VW = 2000, VH = 870;
+  var HK = 0.64;                      /* Hauptskala: Bildpunkte je kHz (100 kHz = 64 Punkte) */
+  var FENSTER = { x: 866, y: 101, w: 370, h: 148, hair: 1038 };
 
   /* ---------- Gerätedaten (Koordinaten im zugeschnittenen Foto) ---------- */
   /* base: Frequenz in kHz bei Skalenposition 0 (Haarlinie auf schwarz 0). rot: Das Band wird an den roten Zahlen
      abgelesen, rot = Position plus 500. 160 m: Skalenanfang 1500 kHz, Bereich 1800 bis 2000 kHz, rote Zahl 800 bis 1000 (Handbuch S. 9) */
   var BAENDER = [
-    { id: "A",   name: "80 m",  base: 3500, rot: true,  lo: 3610,  hi: 3790,  hot: [1748, 1061], ang: 237 },
-    { id: "B",   name: "40 m",  base: 7000,  lo: 7070,  hi: 7190,  hot: [1748, 1000], ang: 262 },
-    { id: "C",   name: "20 m",  base: 14000, lo: 14130, hi: 14340, hot: [1748, 942],  ang: 287 },
-    { id: "D",   name: "15 m",  base: 21000, lo: 21160, hi: 21440, hot: [1752, 884],  ang: 312 },
-    { id: "E",   name: "10 m (10A)", base: 28000, lo: 28310, hi: 28490, hot: [1741, 826],  ang: 337 },
-    { id: "F",   name: "10 m (10B)", base: 28500, rot: true, lo: 28510, hi: 28990, hot: [1904, 811],  ang: 2 },
-    { id: "G",   name: "10 m (10C)", base: 29000, lo: 0, hi: 0, hot: [2061, 826],  ang: 27 },
-    { id: "H",   name: "10 m (10D)", base: 29500, rot: true, lo: 0, hi: 0, hot: [2061, 884],  ang: 52 },
-    { id: "AUX", name: "AUX",   base: null,  lo: 0, hi: 0, hot: [2066, 942],  ang: 77 },
-    { id: "WWV", name: "JJY/WWV", base: null, lo: 0, hi: 0, hot: [2074, 990],  ang: 102 },
-    { id: "160", name: "160 m", base: 1500, rot: true,  lo: 1840,  hi: 1990,  hot: [2050, 1057], ang: 127 }
+    { id: "A",   name: "80 m",  base: 3500, rot: true,  lo: 3610,  hi: 3790,  hot: [1338, 773], ang: 219 },
+    { id: "B",   name: "40 m",  base: 7000,  lo: 7070,  hi: 7190,  hot: [1338, 725], ang: 253.5 },
+    { id: "C",   name: "20 m",  base: 14000, lo: 14130, hi: 14340, hot: [1338, 677], ang: 281 },
+    { id: "D",   name: "15 m",  base: 21000, lo: 21160, hi: 21440, hot: [1338, 635], ang: 304 },
+    { id: "E",   name: "10 m (10A)", base: 28000, lo: 28310, hi: 28490, hot: [1320, 598], ang: 330 },
+    { id: "F",   name: "10 m (10B)", base: 28500, rot: true, lo: 28510, hi: 28990, hot: [1462, 580], ang: 0 },
+    { id: "G",   name: "10 m (10C)", base: 29000, lo: 0, hi: 0, hot: [1595, 598], ang: 26 },
+    { id: "H",   name: "10 m (10D)", base: 29500, rot: true, lo: 0, hi: 0, hot: [1597, 635], ang: 53.5 },
+    { id: "AUX", name: "AUX",   base: null,  lo: 0, hi: 0, hot: [1600, 678], ang: 88 },
+    { id: "WWV", name: "JJY/WWV", base: null, lo: 0, hi: 0, hot: [1588, 713], ang: 125 },
+    { id: "160", name: "160 m", base: 1500, rot: true,  lo: 1840,  hi: 1990,  hot: [1595, 773], ang: 143 }
   ];
   var MODEN = [
-    { id: "LSB",  hot: [383, 901], ang: 306 },
-    { id: "USB",  hot: [425, 864], ang: 332 },
-    { id: "TUNE", hot: [554, 829], ang: 4 },
-    { id: "CW",   hot: [679, 858], ang: 32 },
-    { id: "AM",   hot: [721, 900], ang: 60 }
+    { id: "LSB",  hot: [251, 640], ang: 298 },
+    { id: "USB",  hot: [283, 606], ang: 329 },
+    { id: "TUNE", hot: [387, 579], ang: 0 },
+    { id: "CW",   hot: [483, 606], ang: 28 },
+    { id: "AM",   hot: [506, 640], ang: 62 }
   ];
   /* Sendebereiche in kHz laut Frequenztabelle dieser Seite (HB3 und HB9, nur Bänder des FT-101E) */
   var TX = {
@@ -40,7 +40,7 @@
     HB9: [[1810, 2000], [3500, 3800], [7000, 7200], [14000, 14350], [21000, 21450], [28000, 29700]]
   };
   /* Zeigerwinkel des S-Meters: [S-Wert, Grad]; S10 bis S12 stehen für 20, 40 und 60 dB über S9 */
-  var SKALA = [[0, -48.5], [1, -43], [3, -33.7], [5, -22.5], [7, -11.9], [9, -2.9], [10, 11.6], [11, 26.6], [12, 41.9]];
+  var SKALA = [[0, -46.5], [1, -41], [3, -33.7], [5, -22.5], [7, -11.9], [9, -2.9], [10, 11.6], [11, 26.6], [12, 41.9]];
 
   var STATIONEN = [
     { call: "HB9QSO", name: "Hans",   qth: "Bern" },
@@ -188,8 +188,8 @@
     var root = document.getElementById("qsotrainer");
     if (!root || root.getAttribute("data-init")) return;
     root.setAttribute("data-init", "1");
-    var sc = document.querySelector('script[src*="qso-1.js"]');
-    var bildUrl = sc ? sc.src.replace(/javascripts\/qso-1\.js.*$/, "assets/images/ft101e-front.jpg") : "ft101e-front.jpg";
+    var sc = document.querySelector('script[src*="qso-2.js"]');
+    var bildUrl = sc ? sc.src.replace(/javascripts\/qso-2\.js.*$/, "assets/images/ft101e-render.jpg") : "ft101e-render.jpg";
 
     /* Zustand */
     var S = {
@@ -242,11 +242,9 @@
     $("qso-panel").appendChild(svg);
     var defs = el("defs", {}, svg);
     function kreisClip(id, cx, cy, r) { var c = el("clipPath", { id: id }, defs); el("circle", { cx: cx, cy: cy, r: r }, c); }
-    var DIAL = { cx: 1389, cy: 829, r: 260, ri: 150 };
-    kreisClip("qso-clip-dial", 1392, 860, 202);
-    kreisClip("qso-clip-bcap", 1946, 983, 56);
-    kreisClip("qso-clip-mcap", 502, 999, 58);
-    var cs = el("clipPath", { id: "qso-clip-s" }, defs); el("rect", { x: 340, y: 192, width: 314, height: 190 }, cs);
+    var DIAL = { cx: 1042, cy: 584, r: 201, ri: 145 };
+    kreisClip("qso-clip-dial", 1042, 584, 146);
+    var cs = el("clipPath", { id: "qso-clip-s" }, defs); el("rect", { x: 205, y: 100, width: 280, height: 153 }, cs);
     var lg = el("linearGradient", { id: "qso-ringshade", x1: "0", y1: "0", x2: "1", y2: "1" }, defs);
     el("stop", { offset: "0", "stop-color": "#fff", "stop-opacity": "0.22" }, lg);
     el("stop", { offset: "0.5", "stop-color": "#000", "stop-opacity": "0.10" }, lg);
@@ -259,35 +257,30 @@
 
     el("image", { href: bildUrl, x: 0, y: 0, width: VW, height: VH, preserveAspectRatio: "none" }, svg);
 
-    /* Zeigerhebel von Band- und Modusschalter (unter der Kappe) */
-    function hebel(cx, cy, r) {
-      var g = el("g", { "class": "qso-hebel" }, svg);
+    /* Zeiger von Band- und Modusschalter: weisser Balken auf dem Knopfrand (die Grafik hat keinen eingebrannten Zeiger) */
+    function hebel(cx, cy, r1, r2) {
+      var g = el("g", { "class": "qso-hebel", "pointer-events": "none" }, svg);
       g.style.transformOrigin = cx + "px " + cy + "px";
-      el("rect", { x: cx - 8, y: cy - r - 4, width: 16, height: r + 4, rx: 5, fill: "#0b0b0b", stroke: "#2b2b2b", "stroke-width": 2 }, g);
-      el("rect", { x: cx - 11, y: cy - r - 8, width: 22, height: 14, rx: 2, fill: "#ece6c6", stroke: "#8c866a", "stroke-width": 1.5 }, g);
+      el("line", { x1: cx, y1: cy - r1, x2: cx, y2: cy - r2, stroke: "#000", "stroke-opacity": 0.55, "stroke-width": 11, "stroke-linecap": "round" }, g);
+      el("line", { x1: cx, y1: cy - r1, x2: cx, y2: cy - r2, stroke: "#f3f3f0", "stroke-width": 7, "stroke-linecap": "round" }, g);
       return g;
     }
-    var hBand = hebel(1946, 983, 79);
-    var hModus = hebel(502, 999, 77);
-    /* Kappen: Ausschnitt aus dem Foto, liegt über dem Hebel */
-    [["qso-clip-bcap"], ["qso-clip-mcap"]].forEach(function (c) {
-      var g = el("g", { "clip-path": "url(#" + c[0] + ")" }, svg);
-      el("image", { href: bildUrl, x: 0, y: 0, width: VW, height: VH, preserveAspectRatio: "none" }, g);
-    });
+    var hBand = hebel(1463, 695, 45, 73);
+    var hModus = hebel(388, 688, 45, 70);
 
     /* Abstimmskala: gezeichneter Ring, darüber der feste Foto-Ausschnitt mit Knauf und Blende */
     var ringAussen = el("g", { transform: "translate(" + DIAL.cx + " " + DIAL.cy + ")" }, svg);
     var ringDreh = el("g", {}, ringAussen);
     var R = DIAL.r, RI = DIAL.ri;
     el("path", { d: "M" + (-R) + ",0 a" + R + "," + R + " 0 1,0 " + (2 * R) + ",0 a" + R + "," + R + " 0 1,0 " + (-2 * R) + ",0 Z M" + (-RI) + ",0 a" + RI + "," + RI + " 0 1,1 " + (2 * RI) + ",0 a" + RI + "," + RI + " 0 1,1 " + (-2 * RI) + ",0 Z",
-      "fill-rule": "evenodd", fill: "#d3d1c2" }, ringDreh);
+      "fill-rule": "evenodd", fill: "#d4d6d8" }, ringDreh);
     for (var i = 0; i < 100; i++) {
       var w = i * 3.6 * Math.PI / 180, major = i % 10 === 0, mid = i % 5 === 0;
-      var l = major ? 36 : (mid ? 24 : 15), ro = R - 4, rin = ro - l;
+      var l = major ? 28 : (mid ? 19 : 12), ro = R - 4, rin = ro - l;
       el("line", { x1: Math.sin(w) * ro, y1: -Math.cos(w) * ro, x2: Math.sin(w) * rin, y2: -Math.cos(w) * rin,
-        stroke: "#161616", "stroke-width": major ? 3.2 : (mid ? 2.5 : 1.9) }, ringDreh);
+        stroke: "#161616", "stroke-width": major ? 2.6 : (mid ? 2 : 1.5) }, ringDreh);
       if (major) {
-        var t = el("text", { x: 0, y: -194, "text-anchor": "middle", "font-size": 38, "font-weight": 700,
+        var t = el("text", { x: 0, y: -150, "text-anchor": "middle", "font-size": 30, "font-weight": 700,
           "font-family": "Arial, Helvetica, sans-serif", fill: "#161616", transform: "rotate(" + (i * 3.6) + ")" }, ringDreh);
         t.textContent = String(i);
       }
@@ -300,17 +293,17 @@
     /* Hauptskala im rechten Fenster: beweglicher Streifen, feste Haarlinie (Handbuch S. 9). Ersetzt das starre Foto */
     var cw = el("clipPath", { id: "qso-clip-fenster" }, defs); el("rect", { x: FENSTER.x, y: FENSTER.y, width: FENSTER.w, height: FENSTER.h }, cw);
     var gw = el("g", { "clip-path": "url(#qso-clip-fenster)", "pointer-events": "none" }, svg);
-    el("rect", { x: FENSTER.x, y: FENSTER.y, width: FENSTER.w, height: FENSTER.h, fill: "#e4dfc3" }, gw);
+    el("rect", { x: FENSTER.x, y: FENSTER.y, width: FENSTER.w, height: FENSTER.h, fill: "#efe0b8" }, gw);
     var streifen = el("g", {}, gw);
-    var zS = el("g", {}, streifen), zR = el("g", {}, streifen), SY = 300, HX = FENSTER.hair;
-    el("line", { x1: HX, y1: SY, x2: HX + 500 * HK, y2: SY, stroke: "#161616", "stroke-width": 3 }, streifen);
+    var zS = el("g", {}, streifen), zR = el("g", {}, streifen), SY = 186, HX = FENSTER.hair;
+    el("line", { x1: HX, y1: SY, x2: HX + 500 * HK, y2: SY, stroke: "#161616", "stroke-width": 2.4 }, streifen);
     for (var q = 0; q <= 500; q += 25) {
       var xq = HX + q * HK, gross = q % 100 === 0, halb = q % 50 === 0;
-      el("line", { x1: xq, y1: SY, x2: xq, y2: SY - (gross ? 40 : (halb ? 28 : 18)), stroke: "#161616", "stroke-width": gross ? 3.4 : 2.4 }, streifen);
+      el("line", { x1: xq, y1: SY, x2: xq, y2: SY - (gross ? 30 : (halb ? 21 : 14)), stroke: "#161616", "stroke-width": gross ? 2.8 : 2 }, streifen);
       if (gross) {
-        var ts = el("text", { x: xq, y: SY - 52, "text-anchor": "middle", "font-size": 36, "font-weight": 700, "font-family": "Arial, Helvetica, sans-serif", fill: "#161616" }, zS);
+        var ts = el("text", { x: xq, y: SY - 40, "text-anchor": "middle", "font-size": 28, "font-weight": 700, "font-family": "Arial, Helvetica, sans-serif", fill: "#161616" }, zS);
         ts.textContent = String(q);
-        var tr = el("text", { x: xq, y: SY + 44, "text-anchor": "middle", "font-size": 36, "font-weight": 700, "font-family": "Arial, Helvetica, sans-serif", fill: "#a23a2c" }, zR);
+        var tr = el("text", { x: xq, y: SY + 36, "text-anchor": "middle", "font-size": 28, "font-weight": 700, "font-family": "Arial, Helvetica, sans-serif", fill: "#a23a2c" }, zR);
         tr.textContent = String(q + 500);
       }
     }
@@ -320,9 +313,9 @@
     /* S-Meter-Zeiger */
     var gs = el("g", { "clip-path": "url(#qso-clip-s)", "pointer-events": "none" }, svg);
     var zeiger = el("g", { "class": "qso-zeiger" }, gs);
-    zeiger.style.transformOrigin = "520px 436px";
-    el("line", { x1: 523, y1: 439, x2: 523, y2: 232, stroke: "#000", "stroke-opacity": 0.22, "stroke-width": 5 }, zeiger);
-    el("line", { x1: 520, y1: 456, x2: 520, y2: 228, stroke: "#1b1b1b", "stroke-width": 4.2, "stroke-linecap": "round" }, zeiger);
+    zeiger.style.transformOrigin = "345px 297px";
+    el("line", { x1: 348, y1: 300, x2: 348, y2: 140, stroke: "#000", "stroke-opacity": 0.22, "stroke-width": 4 }, zeiger);
+    el("line", { x1: 345, y1: 313, x2: 345, y2: 133, stroke: "#1b1b1b", "stroke-width": 3.4, "stroke-linecap": "round" }, zeiger);
 
     /* Bedienflächen */
     var heiss = [];
@@ -333,8 +326,8 @@
       heiss.push({ c: c, ziel: ziel });
       return c;
     }
-    BAENDER.forEach(function (b, i) { flaeche(b.hot[0], b.hot[1], 34, "Band " + b.name, function () { S.band = i; wechsel(); }, { t: "band", i: i }); });
-    MODEN.forEach(function (m, i) { flaeche(m.hot[0], m.hot[1], 32, "Betriebsart " + m.id, function () { S.modus = i; wechsel(); }, { t: "modus", i: i }); });
+    BAENDER.forEach(function (b, i) { flaeche(b.hot[0], b.hot[1], 22, "Band " + b.name, function () { S.band = i; wechsel(); }, { t: "band", i: i }); });
+    MODEN.forEach(function (m, i) { flaeche(m.hot[0], m.hot[1], 22, "Betriebsart " + m.id, function () { S.modus = i; wechsel(); }, { t: "modus", i: i }); });
     function knopf(cx, cy, r, text, fn) {
       var c = el("circle", { cx: cx, cy: cy, r: r, "class": "qso-knopf", tabindex: 0, role: "button", "aria-label": text }, svg);
       c.addEventListener("click", function (e) { var rc = svg.getBoundingClientRect(); var x = (e.clientX - rc.left) * VW / rc.width; fn(x < cx ? -1 : 1); });
@@ -342,8 +335,31 @@
       c.addEventListener("wheel", function (e) { e.preventDefault(); fn(e.deltaY > 0 ? 1 : -1); }, { passive: false });
       return c;
     }
-    knopf(1946, 983, 58, "Bandschalter, linke Hälfte zurück, rechte Hälfte vor", function (r) { S.band = (S.band + r + BAENDER.length) % BAENDER.length; wechsel(); });
-    knopf(502, 999, 60, "Betriebsartschalter", function (r) { S.modus = Math.max(0, Math.min(MODEN.length - 1, S.modus + r)); wechsel(); });
+    knopf(1463, 695, 56, "Bandschalter, linke Hälfte zurück, rechte Hälfte vor", function (r) { S.band = (S.band + r + BAENDER.length) % BAENDER.length; wechsel(); });
+    knopf(388, 688, 56, "Betriebsartschalter", function (r) { S.modus = Math.max(0, Math.min(MODEN.length - 1, S.modus + r)); wechsel(); });
+
+    /* AF GAIN: Lautstärke, Hebel zeigt von 0 (links unten) bis 10 (rechts unten), gekoppelt mit dem Schieberegler */
+    var AFX = 670, AFY = 683, afG = el("g", { "pointer-events": "none" }, svg);
+    el("line", { x1: AFX, y1: AFY - 50, x2: AFX, y2: AFY - 92, stroke: "#000", "stroke-opacity": 0.55, "stroke-width": 12, "stroke-linecap": "round" }, afG);
+    el("line", { x1: AFX, y1: AFY - 50, x2: AFX, y2: AFY - 92, stroke: "#f3f3f0", "stroke-width": 8, "stroke-linecap": "round" }, afG);
+    var afHit = el("circle", { cx: AFX, cy: AFY, r: 62, "class": "qso-knopf", tabindex: 0, role: "slider", "aria-label": "AF GAIN, Lautstärke", "aria-valuemin": 0, "aria-valuemax": 100 }, svg);
+    var afDrag = null;
+    function afSetzen(v) { S.lautstaerke = Math.max(0, Math.min(1, v)); $("qso-vol").value = Math.round(S.lautstaerke * 100); afZeichnen(); }
+    function afZeichnen() { afG.setAttribute("transform", "rotate(" + (-144 + 288 * S.lautstaerke).toFixed(1) + " " + AFX + " " + AFY + ")"); afHit.setAttribute("aria-valuenow", Math.round(S.lautstaerke * 100)); }
+    function afWinkel(e) { var rc = svg.getBoundingClientRect(); return Math.atan2((e.clientX - rc.left) * VW / rc.width - AFX, -((e.clientY - rc.top) * VH / rc.height - AFY)) * 180 / Math.PI; }
+    afHit.addEventListener("pointerdown", function (e) { afDrag = afWinkel(e); afHit.setPointerCapture(e.pointerId); afHit.focus(); e.preventDefault(); });
+    afHit.addEventListener("pointermove", function (e) {
+      if (afDrag === null) return;
+      var a = afWinkel(e), d = a - afDrag; if (d > 180) d -= 360; if (d < -180) d += 360; afDrag = a;
+      afSetzen(S.lautstaerke + d / 288);
+    });
+    afHit.addEventListener("pointerup", function () { afDrag = null; });
+    afHit.addEventListener("pointercancel", function () { afDrag = null; });
+    afHit.addEventListener("wheel", function (e) { e.preventDefault(); afSetzen(S.lautstaerke + (e.deltaY < 0 ? 0.05 : -0.05)); }, { passive: false });
+    afHit.addEventListener("keydown", function (e) {
+      var d = (e.key === "ArrowRight" || e.key === "ArrowUp") ? 0.05 : (e.key === "ArrowLeft" || e.key === "ArrowDown") ? -0.05 : 0;
+      if (d) { e.preventDefault(); afSetzen(S.lautstaerke + d); }
+    });
 
     /* Abstimmring: ziehen, Mausrad, Pfeiltasten */
     var ring = el("circle", { cx: DIAL.cx, cy: DIAL.cy, r: DIAL.r + 2, "class": "qso-ring", tabindex: 0, role: "slider", "aria-label": "Abstimmknopf", "aria-valuemin": 0, "aria-valuemax": 500 }, svg);
@@ -386,7 +402,7 @@
 
     function zeichne() {
       var b = BAENDER[S.band];
-      klasseAnpassen();
+      klasseAnpassen(); afZeichnen();
       hBand.style.transform = "rotate(" + b.ang + "deg)";
       hModus.style.transform = "rotate(" + MODEN[S.modus].ang + "deg)";
       ringDreh.setAttribute("transform", "rotate(" + (-(S.dial % 100) * 3.6) + ")");
@@ -834,7 +850,7 @@
       if (h && h.text) sprechen(h.text, h.seed, h); else { r.textContent = "Keine Station hörbar. Stimme zuerst auf eine Station ab."; rxLetzt = ""; }
     });
     $("qso-ton").addEventListener("change", function (e) { S.ton = e.target.checked; if (S.ton) tonEin(); else tonAus(); });
-    $("qso-vol").addEventListener("input", function (e) { S.lautstaerke = e.target.value / 100; });
+    $("qso-vol").addEventListener("input", function (e) { S.lautstaerke = e.target.value / 100; afZeichnen(); });
     if ("speechSynthesis" in window) {
       stimmenLaden();
       if (window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener("voiceschanged", stimmenLaden);
