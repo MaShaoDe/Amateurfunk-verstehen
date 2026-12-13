@@ -20,8 +20,8 @@
     var root = document.getElementById("qsodialoge");
     if (!root || root.getAttribute("data-init")) return;
     root.setAttribute("data-init", "1");
-    var sc = document.querySelector('script[src*="qso-dialoge-1.js"]');
-    var url = sc ? sc.src.replace(/javascripts\/qso-dialoge-1\.js.*$/, "assets/data/qso-dialoge.json?v=1.85") : "qso-dialoge.json";
+    var sc = document.querySelector('script[src*="qso-dialoge-2.js"]');
+    var url = sc ? sc.src.replace(/javascripts\/qso-dialoge-2\.js.*$/, "assets/data/qso-dialoge.json?v=2.20") : "qso-dialoge.json";
     root.innerHTML = '<p class="qd-leer">Dialoge werden geladen …</p>';
     fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (daten) { bauen(root, daten); })
       .catch(function () { root.innerHTML = '<p class="qd-leer">Die Dialoge konnten nicht geladen werden.</p>'; });
