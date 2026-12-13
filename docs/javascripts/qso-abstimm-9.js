@@ -10,25 +10,25 @@
   /* Knopfwinkel aus den Nahaufnahmen vom 8. Dezember 2026 gemessen (Grad, 0 = oben, im Uhrzeigersinn, Genauigkeit etwa 3 Grad).
      Alle Skalen laufen linear über die aufgedruckten Zahlen 0 bis 10:
      Preselect 0 bei 164 Grad (= -196) bis 10 bei 135 Grad, Plate -85 bis 83, Loading -90 bis 90, Carrier -150 bis 150. */
-  var PRE = { amin: -196, amax: 135 }, PLATE = { amin: -85, amax: 83 }, LOAD = { amin: -90, amax: 90 }, CAR = { amin: -150, amax: 150 };
+  var PRE = { amin: -180, amax: 132 }, PLATE = { amin: -76, amax: 80 }, LOAD = { amin: -90, amax: 90 }, CAR = { amin: -144, amax: 144 };
   function linA(k, v) { return k.amin + v * (k.amax - k.amin) / 10; }
   function linV(k, a) { return (a - k.amin) * 10 / (k.amax - k.amin); }
   /* Optimalstellung je Band: Winkel von Preselect (Pa) und Plate (Da) in der Mitte des Bandbogens, Loading (Richtwert Handbuch S. 10) als Skalenzahl.
      10A bis 10D liegen innerhalb der Marke 10 (Annahme, vereinfacht). */
   var BAENDER = [
-    { n: "160 m", Pa: -158, Da: 22, L: 5 },
-    { n: "80 m", Pa: -78, Da: -43, L: 5 },
-    { n: "40 m", Pa: 5, Da: -1, L: 5.5 },
-    { n: "20 m", Pa: 54, Da: 47, L: 3.5 },
-    { n: "15 m", Pa: 93, Da: 61, L: 3 },
-    { n: "10 m (10A)", Pa: 105, Da: 70, L: 4 },
-    { n: "10 m (10B)", Pa: 114, Da: 73, L: 4 },
-    { n: "10 m (10C)", Pa: 122, Da: 76, L: 4 },
-    { n: "10 m (10D)", Pa: 131, Da: 79, L: 4 }
+    { n: "160 m", Pa: -146, Da: -60, L: 5 },
+    { n: "80 m", Pa: -35, Da: -32, L: 5 },
+    { n: "40 m", Pa: 24, Da: 0, L: 5.5 },
+    { n: "20 m", Pa: 58, Da: 52, L: 3.5 },
+    { n: "15 m", Pa: 90, Da: 65, L: 3 },
+    { n: "10 m (10A)", Pa: 108, Da: 70, L: 4 },
+    { n: "10 m (10B)", Pa: 115, Da: 73, L: 4 },
+    { n: "10 m (10C)", Pa: 122, Da: 75, L: 4 },
+    { n: "10 m (10D)", Pa: 129, Da: 77, L: 4 }
   ];
   BAENDER.forEach(function (b) { b.P = linV(PRE, b.Pa); b.D = linV(PLATE, b.Da); });
   var RUHE = 60, IC_MAX = 330, MOX_MAX = 10, UEBERLAST_S = 1.5, WARM = 5;   /* WARM: Aufwärmzeit der Endröhren, im Handbuch 60 s, hier verkürzt auf 5 s */
-  var MODES = ["LSB", "USB", "TUNE", "CW", "AM"], MODEW = { LSB: -55, USB: -28, TUNE: 0, CW: 29, AM: 55 };
+  var MODES = ["LSB", "USB", "TUNE", "CW", "AM"], MODEW = { LSB: -62, USB: -31, TUNE: 0, CW: 28, AM: 62 };
 
   function el(tag, attrs, parent) {
     var e = document.createElementNS(NS, tag);
@@ -44,7 +44,7 @@
     if (!root || root.getAttribute("data-init")) return;
     root.setAttribute("data-init", "1");
 
-    var S = { band: 2, pre: 5, plate: 5, load: 5, carrier: 0, mox: false, meter: "IC", power: false, heater: false, warm: 0, mode: "USB", moxT: 0, ueberT: 0, fehler: [], ok: {}, offP: 0, offD: 0, offL: 0, zeiger: -49.5, af: 5 };
+    var S = { band: 2, pre: 5, plate: 5, load: 5, carrier: 0, mox: false, meter: "IC", power: false, heater: false, warm: 0, mode: "USB", moxT: 0, ueberT: 0, fehler: [], ok: {}, offP: 0, offD: 0, offL: 0, zeiger: -46.5, af: 5 };
 
     /* Neuer Durchgang: Optima streuen, Knöpfe starten zufällig mit deutlichem Abstand zum Optimum */
     function neu() {
@@ -111,12 +111,12 @@
       S.band = b; sel.value = b; neu(); zeichne();
     });
 
-    /* Frontplatte als Foto (2000 x 916 Punkte). Zeiger, Hebel und Instrumentnadel sind darübergezeichnet, die eingebrannten
-       Zeiger im Foto wurden entfernt (docs/assets/images/ft101e-abstimm.jpg, Retusche aus ft101e-front.jpg).
+    /* Frontplatte als Grafik (2000 x 870 Punkte). Zeiger, Hebel und Instrumentnadel sind darübergezeichnet, die eingebrannten
+       Zeiger im Foto wurden entfernt (docs/assets/images/ft101e-render.jpg, Retusche aus planung/ft101e-render-original.jpg).
        Mittelpunkte und Winkel der Skalen aus dem Foto gemessen, Genauigkeit etwa 3 Grad. */
-    var W = 2000, H = 916;
+    var W = 2000, H = 870;
     var sc = document.querySelector('script[src*="qso-abstimm-"]');
-    var bildUrl = sc ? sc.src.replace(/javascripts\/qso-abstimm-[^\/]*$/, "assets/images/ft101e-abstimm.jpg") : "ft101e-abstimm.jpg";
+    var bildUrl = sc ? sc.src.replace(/javascripts\/qso-abstimm-[^\/]*$/, "assets/images/ft101e-render.jpg") : "ft101e-render.jpg";
     var svg = el("svg", { viewBox: "0 0 " + W + " " + H, "class": "qa-svg", role: "group", "aria-label": "Frontplatte des FT-101E, bedienbar" });
     var panelEl = root.querySelector("#qa-panel");
     panelEl.appendChild(svg);
@@ -131,8 +131,8 @@
     }
 
     /* Instrument links: Nadel aus dem Drehpunkt unter dem Fenster. Winkel je Skalenanteil (0 = Anfang, 1 = 60 dB bzw. 0,5 A) aus dem Foto */
-    var PX = 404, PY = 338;
-    var NADEL = [[0, -48.5], [0.10, -43], [0.24, -33.7], [0.36, -22.5], [0.48, -11.9], [0.60, -2.9], [0.74, 11.6], [0.88, 26.6], [1.0, 41.9]];
+    var PX = 345, PY = 297;
+    var NADEL = [[0, -46.5], [0.10, -41], [0.24, -33.7], [0.36, -22.5], [0.48, -11.9], [0.60, -2.9], [0.74, 11.6], [0.88, 26.6], [1.0, 41.9]];
     function gradF(f) {
       f = Math.max(0, Math.min(1.04, f));
       for (var i = 0; i < NADEL.length - 1; i++) {
@@ -140,14 +140,14 @@
       }
     }
     var defsEl = el("defs", {}, svg);
-    el("rect", { x: 264, y: 149, width: 244, height: 148 }, el("clipPath", { id: "qa-clip-meter" }, defsEl));
+    el("rect", { x: 205, y: 100, width: 280, height: 153 }, el("clipPath", { id: "qa-clip-meter" }, defsEl));
     /* Hilfsmarken auf der IC-Skala: 60 mA Ruhestrom, 100 mA Grenze der Vorabstimmung (Handbuch S. 10) */
     var gm = el("g", { "clip-path": "url(#qa-clip-meter)", "pointer-events": "none" }, svg);
     [[60, "#3fbf6a"], [100, "#f0c030"]].forEach(function (m) {
-      var r = m[0] * 0.19 - 49.5;
+      var r = m[0] * 0.184 - 46.5;
       var tf = "rotate(" + r + " " + PX + " " + PY + ")";
-      el("line", { x1: PX, y1: PY - 104, x2: PX, y2: PY - 124, stroke: "#000", "stroke-opacity": 0.55, "stroke-width": 7, transform: tf }, gm);
-      el("line", { x1: PX, y1: PY - 105, x2: PX, y2: PY - 123, stroke: m[1], "stroke-width": 4, transform: tf }, gm);
+      el("line", { x1: PX, y1: PY - 114, x2: PX, y2: PY - 146, stroke: "#000", "stroke-opacity": 0.55, "stroke-width": 7, transform: tf }, gm);
+      el("line", { x1: PX, y1: PY - 115, x2: PX, y2: PY - 145, stroke: m[1], "stroke-width": 4, transform: tf }, gm);
     });
     root.querySelector("#qa-marken").addEventListener("change", function (e) { gm.style.display = e.target.checked ? "" : "none"; });
 
@@ -163,8 +163,8 @@
       var valOf = function (a) { return linV(sp, a); };
       var amin = angOf(0), amax = angOf(10);
       var mark = el("g", { "pointer-events": "none" }, svg);
-      el("line", { x1: 0, y1: -r1, x2: 0, y2: -r2, stroke: "#15140f", "stroke-opacity": 0.6, "stroke-width": 13 }, mark);
-      el("line", { x1: 0, y1: -r1, x2: 0, y2: -r2, stroke: "#d9d0ae", "stroke-width": 9 }, mark);
+      el("line", { x1: 0, y1: -r1, x2: 0, y2: -r2, stroke: "#000", "stroke-opacity": 0.55, "stroke-width": 11 }, mark);
+      el("line", { x1: 0, y1: -r1, x2: 0, y2: -r2, stroke: "#f3f3f0", "stroke-width": 7, "stroke-linecap": "round" }, mark);
       var hit = el("circle", { cx: cx, cy: cy, r: hr, "class": "qa-knopf", tabindex: 0, role: "slider", "aria-label": text, "aria-valuemin": 0, "aria-valuemax": 10 }, svg);
       var drag = false, lastA = 0, cur = 0;
       function setze(v) { S[key] = Math.max(0, Math.min(10, Math.round(v * 10) / 10)); zeichne(); }
@@ -190,25 +190,25 @@
       });
       return function () { mark.setAttribute("transform", "translate(" + cx + " " + cy + ") rotate(" + angOf(S[key]) + ")"); hit.setAttribute("aria-valuenow", zahl(S[key], 1)); };
     }
-    var uPre = knopf(1479, 490, 112, 72, 96, "PRESELECT", "pre", PRE);
-    var uPlate = knopf(1511, 232, 112, 66, 90, "PLATE", "plate", PLATE);
-    var uLoad = knopf(1808, 240, 112, 50, 72, "LOADING", "load", LOAD);
-    var uCar = knopf(1808, 486, 112, 44, 66, "CARRIER", "carrier", CAR);
-    var uAf = knopf(706, 745, 92, 52, 76, "AF GAIN", "af", { amin: -147, amax: 148 });
+    var uPre = knopf(1463, 427, 80, 45, 72, "PRESELECT", "pre", PRE);
+    var uPlate = knopf(1463, 197, 80, 48, 73, "PLATE", "plate", PLATE);
+    var uLoad = knopf(1780, 193, 80, 48, 73, "LOADING", "load", LOAD);
+    var uCar = knopf(1783, 427, 80, 62, 100, "CARRIER", "carrier", CAR);
+    var uAf = knopf(670, 683, 72, 52, 92, "AF GAIN", "af", { amin: -144, amax: 144 });
 
     /* BAND: Klickkreise auf den Beschriftungen (80, 40, 20, 15, 10A bis 10D), Zeiger zeigt auf die gewählte Beschriftung.
        Zusätzlich Mausrad, Pfeiltasten und Drehen am Knopf (je 18 Grad eine Raste). Lage der Beschriftungen am Foto gemessen. */
-    var BCX = 1480, BCY = 745, BANDP = [[1358, 821], [1357, 777], [1357, 732], [1358, 688], [1353, 642], [1479, 628], [1602, 641], [1603, 686]];
-    var BANDW = BANDP.map(function (q) { return Math.atan2(q[0] - BCX, -(q[1] - BCY)) * 180 / Math.PI; });
+    var BCX = 1463, BCY = 695, BANDP = [[1595, 773], [1338, 773], [1338, 725], [1338, 677], [1338, 635], [1320, 598], [1462, 580], [1595, 598], [1597, 635]];
+    var BANDW = [143, -141, -106.5, -78.7, -55.8, -30, 0, 25.7, 53.5];   /* Winkel der Rasten, aus den Anschlusslinien der Beschriftung gemessen */
     var bMark = el("g", { "pointer-events": "none" }, svg);
-    el("line", { x1: 0, y1: -52, x2: 0, y2: -80, stroke: "#15140f", "stroke-opacity": 0.6, "stroke-width": 14 }, bMark);
-    el("line", { x1: 0, y1: -52, x2: 0, y2: -80, stroke: "#d9d0ae", "stroke-width": 9 }, bMark);
-    var bHit = el("circle", { cx: BCX, cy: BCY, r: 92, "class": "qa-knopf", tabindex: 0, role: "slider", "aria-label": "BAND", "aria-valuemin": 0, "aria-valuemax": BAENDER.length - 1 }, svg);
-    var bRing = el("circle", { r: 26, fill: "none", stroke: "#E9D07A", "stroke-width": 4, "pointer-events": "none" }, svg);
+    el("line", { x1: 0, y1: -45, x2: 0, y2: -73, stroke: "#000", "stroke-opacity": 0.55, "stroke-width": 11 }, bMark);
+    el("line", { x1: 0, y1: -45, x2: 0, y2: -73, stroke: "#f3f3f0", "stroke-width": 7, "stroke-linecap": "round" }, bMark);
+    var bHit = el("circle", { cx: BCX, cy: BCY, r: 72, "class": "qa-knopf", tabindex: 0, role: "slider", "aria-label": "BAND", "aria-valuemin": 0, "aria-valuemax": BAENDER.length - 1 }, svg);
+    var bRing = el("circle", { r: 24, fill: "none", stroke: "#E9D07A", "stroke-width": 4, "pointer-events": "none" }, svg);
     var bDrag = false, bLast = 0, bAcc = 0;
     function bandStufe(d) { var i = S.band + d; if (i >= 0 && i < BAENDER.length && i !== S.band) bandWechsel(i); }
     BANDP.forEach(function (q, i) {
-      var c = el("circle", { cx: q[0], cy: q[1], r: 24, "class": "qa-hot", tabindex: 0, role: "button", "aria-label": "Band " + BAENDER[i].n }, svg);
+      var c = el("circle", { cx: q[0], cy: q[1], r: 21, "class": "qa-hot", tabindex: 0, role: "button", "aria-label": "Band " + BAENDER[i].n }, svg);
       c.addEventListener("click", function () { bandWechsel(i); });
       c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); bandWechsel(i); } });
     });
@@ -240,17 +240,20 @@
       r.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } });
       return r;
     }
+    /* METER (P.O, I.C, ALC): senkrechter Schlitz, Kugelhebel. MOX (MOX, PTT): kurzer Schlitz, Kipphebel. Die Schlitze der Grafik werden überdeckt. */
+    el("rect", { x: 550, y: 126, width: 48, height: 98, rx: 22, fill: "#0b0b0a", "pointer-events": "none" }, svg);
+    el("rect", { x: 357, y: 400, width: 38, height: 86, rx: 18, fill: "#0b0b0a", "pointer-events": "none" }, svg);
     var hMeter = el("g", { "pointer-events": "none" }, svg);
-    el("rect", { x: 580, y: -9, width: 48, height: 18, rx: 8, fill: "#2a2927", stroke: "#5a5851", "stroke-width": 1.5 }, hMeter);
-    el("rect", { x: 586, y: -6, width: 34, height: 4, rx: 2, fill: "#8a877c", "fill-opacity": 0.55 }, hMeter);
+    el("circle", { cx: 574, cy: 0, r: 17, fill: "#1d1d1b", stroke: "#4a4944", "stroke-width": 2 }, hMeter);
+    el("ellipse", { cx: 570, cy: -5, rx: 7, ry: 5, fill: "#8d8b82", "fill-opacity": 0.55 }, hMeter);
     var hMox = el("g", { "pointer-events": "none" }, svg);
-    el("rect", { x: 366, y: -13, width: 58, height: 26, rx: 13, fill: "#161615", stroke: "#4c4b46", "stroke-width": 1.5 }, hMox);
-    el("rect", { x: 374, y: -9, width: 40, height: 5, rx: 2.5, fill: "#8a877c", "fill-opacity": 0.5 }, hMox);
-    var METERY = { PO: 190, IC: 220, ALC: 250 };
-    hebelFlaeche(556, 150, 96, 48, "METER P.O", function () { S.meter = "PO"; zeichne(); });
-    hebelFlaeche(556, 198, 96, 46, "METER I.C", function () { S.meter = "IC"; zeichne(); });
-    hebelFlaeche(556, 244, 96, 60, "METER ALC", function () { S.meter = "ALC"; zeichne(); });
-    hebelFlaeche(340, 465, 100, 100, "MOX, Sender ein und aus", function () { moxSchalten(!S.mox); });
+    el("rect", { x: 360, y: -12, width: 32, height: 24, rx: 8, fill: "#1d1d1b", stroke: "#4a4944", "stroke-width": 2 }, hMox);
+    el("rect", { x: 364, y: -3, width: 24, height: 5, rx: 2, fill: "#cfcdc4", "fill-opacity": 0.85 }, hMox);
+    var METERY = { PO: 150, IC: 175, ALC: 200 };
+    hebelFlaeche(520, 100, 110, 52, "METER P.O", function () { S.meter = "PO"; zeichne(); });
+    hebelFlaeche(520, 152, 110, 46, "METER I.C", function () { S.meter = "IC"; zeichne(); });
+    hebelFlaeche(520, 198, 110, 52, "METER ALC", function () { S.meter = "ALC"; zeichne(); });
+    hebelFlaeche(340, 395, 80, 100, "MOX, Sender ein und aus", function () { moxSchalten(!S.mox); });
     /* POWER und HEATER: Wippschalter, oben = ein (Handbuch S. 7). Körper neu gezeichnet, das Foto zeigt nur die Aussparung */
     function wippe(x0, x1, y0, y1, text, key) {
       var mid = (y0 + y1) / 2;
@@ -269,15 +272,15 @@
         hit.setAttribute("aria-checked", an ? "true" : "false");
       };
     }
-    var uPow = wippe(125, 186, 470, 597, "POWER", "power");
-    var uHeat = wippe(258, 321, 470, 590, "HEATER", "heater");
+    var uPow = wippe(101, 157, 401, 519, "POWER", "power");
+    var uHeat = wippe(231, 290, 401, 519, "HEATER", "heater");
 
     /* MODE: Drehschalter mit 5 Stellungen (LSB, USB, TUNE, CW, AM), Mitte der Skala am Foto gemessen */
-    var MCX = 430, MCY = 752;
+    var MCX = 388, MCY = 688;
     var mMark = el("g", { "pointer-events": "none" }, svg);
-    el("line", { x1: 0, y1: -50, x2: 0, y2: -76, stroke: "#15140f", "stroke-opacity": 0.6, "stroke-width": 14 }, mMark);
-    el("line", { x1: 0, y1: -50, x2: 0, y2: -76, stroke: "#d9d0ae", "stroke-width": 9 }, mMark);
-    var mHit = el("circle", { cx: MCX, cy: MCY, r: 100, "class": "qa-knopf", tabindex: 0, role: "slider", "aria-label": "MODE", "aria-valuemin": 0, "aria-valuemax": 4 }, svg);
+    el("line", { x1: 0, y1: -45, x2: 0, y2: -70, stroke: "#000", "stroke-opacity": 0.55, "stroke-width": 11 }, mMark);
+    el("line", { x1: 0, y1: -45, x2: 0, y2: -70, stroke: "#f3f3f0", "stroke-width": 7, "stroke-linecap": "round" }, mMark);
+    var mHit = el("circle", { cx: MCX, cy: MCY, r: 72, "class": "qa-knopf", tabindex: 0, role: "slider", "aria-label": "MODE", "aria-valuemin": 0, "aria-valuemax": 4 }, svg);
     var mDrag = false;
     function modeSetzen(i) { S.mode = MODES[Math.max(0, Math.min(4, i))]; zeichne(); }
     function modeAusEreignis(e) {
@@ -300,7 +303,7 @@
     function hebelAktualisieren() {
       uPow(); uHeat(); uMode(); uBand();
       hMeter.setAttribute("transform", "translate(0 " + METERY[S.meter === "PO" ? "PO" : (S.meter === "ALC" ? "ALC" : "IC")] + ")");
-      hMox.setAttribute("transform", "translate(0 " + (S.mox ? 491 : 517) + ")");
+      hMox.setAttribute("transform", "translate(0 " + (S.mox ? 422 : 450) + ")");
     }
 
     function moxSchalten(an) { S.mox = an; if (an) { S.moxT = 0; S.ueberT = 0; } if (!an) { S.moxT = 0; S.ueberT = 0; } zeichne(); }
@@ -349,17 +352,17 @@
       var m = modell();
       uPre(); uPlate(); uLoad(); uCar(); uAf();
       var txt, grad;
-      /* S-Skala ist nicht linear, die IC-Skala ist am Foto linear im Winkel gemessen: 0 bei -49,5 Grad, 0,5 A bei +45,5 Grad */
-      if (!S.power) { grad = -49.5; txt = "Gerät ist aus: POWER einschalten"; }
+      /* S-Skala ist nicht linear, die IC-Skala ist am Foto linear im Winkel gemessen: 0 bei -46,5 Grad, 0,5 A bei +45,5 Grad */
+      if (!S.power) { grad = -46.5; txt = "Gerät ist aus: POWER einschalten"; }
       else if (!S.mox) {
         grad = gradF(sAnteil(m.s)); txt = "Empfang: S " + zahl(m.s, 1);
         if (!S.heater) txt += " · HEATER ist aus";
         else if (S.warm < WARM) txt += " · Endröhren heizen auf, noch " + zahl(Math.ceil(WARM - S.warm)) + " s (in echt 60 s)";
       }
-      else if (!bereit()) { grad = -49.5; txt = !S.heater ? "Senden nicht möglich: HEATER ist aus, die Endröhren sind kalt" : "Senden noch nicht möglich: Endröhren heizen auf, noch " + zahl(Math.ceil(WARM - S.warm)) + " s"; }
-      else if (S.meter === "IC") { grad = -49.5 + 0.19 * m.ic; txt = "IC " + zahl(m.ic) + " mA"; }
-      else if (S.meter === "PO") { var anteil = 0.58 * m.po / 100; grad = -49.5 + 95 * anteil; txt = "PO relativ: " + zahl(anteil * 100) + " % der Skala"; }   /* voll abgestimmt etwa 58 %, Mitte von "halb bis zwei Drittel" */
-      else { grad = -49.5; txt = "ALC 0 (nur bei Sprache)"; }
+      else if (!bereit()) { grad = -46.5; txt = !S.heater ? "Senden nicht möglich: HEATER ist aus, die Endröhren sind kalt" : "Senden noch nicht möglich: Endröhren heizen auf, noch " + zahl(Math.ceil(WARM - S.warm)) + " s"; }
+      else if (S.meter === "IC") { grad = -46.5 + 0.184 * m.ic; txt = "IC " + zahl(m.ic) + " mA"; }
+      else if (S.meter === "PO") { var anteil = 0.58 * m.po / 100; grad = -46.5 + 92 * anteil; txt = "PO relativ: " + zahl(anteil * 100) + " % der Skala"; }   /* voll abgestimmt etwa 58 %, Mitte von "halb bis zwei Drittel" */
+      else { grad = -46.5; txt = "ALC 0 (nur bei Sprache)"; }
       S.zielGrad = Math.max(-52, Math.min(48, grad));
       ablese.textContent = txt;
       hebelAktualisieren();
@@ -383,7 +386,7 @@
         if (S.moxT > MOX_MAX) { S.fehler.push("Zu lange gesendet: MOX höchstens 10 Sekunden am Stück, sonst werden die Endröhren zu heiss."); S.mox = false; S.moxT = 0; zeichne(); }
         else if (S.ueberT > UEBERLAST_S) { S.fehler.push("Überstrom: IC lag über 330 mA. Plate war nicht im Dip oder Carrier zu hoch. Die Endröhren sind gefährdet."); S.mox = false; S.ueberT = 0; zeichne(); }
       }
-      var zg0 = (S.zielGrad === undefined ? -49.5 : S.zielGrad); S.zeiger += (zg0 - S.zeiger) * 0.35;
+      var zg0 = (S.zielGrad === undefined ? -46.5 : S.zielGrad); S.zeiger += (zg0 - S.zeiger) * 0.35;
       zg.setAttribute("transform", "rotate(" + S.zeiger.toFixed(2) + " " + PX + " " + PY + ")");
     }, 100);
 
