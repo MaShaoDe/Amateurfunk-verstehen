@@ -1,4 +1,4 @@
-/* SPDX-FileCopyrightText: FerienBSD aka Marcel Sauder
+/* SPDX-FileCopyrightText: Marcel Sauder aka FerienBSD
    SPDX-License-Identifier: GPL-3.0-only */
 /* Vollbild-Ansicht des QSO-Trainers: ordnet die vom Trainer (qso-1.js) erzeugten Elemente neu an
    (Gerät oben fest, Einstellungen im Menü, Konversation darunter) und schaltet die Reiter um.

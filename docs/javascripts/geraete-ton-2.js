@@ -1,4 +1,4 @@
-/* SPDX-FileCopyrightText: FerienBSD aka Marcel Sauder
+/* SPDX-FileCopyrightText: Marcel Sauder aka FerienBSD
    SPDX-License-Identifier: GPL-3.0-only */
 /* Gerätegeräusche für QSO-Trainer und Abstimmübung (Web Audio, alles synthetisch, nichts wird gespeichert).
    Empfang: Rauschen mit Knistern (atmosphärische Störungen). Senden: Relaisklick und Netzbrummen, Rauschen aus.

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# Copyright (c) FerienBSD aka Marcel Sauder
+# Copyright (c) Marcel Sauder aka FerienBSD
 # Entfernt aus der Grafik ft101e-render-original.jpg die eingebrannten Zeiger (Knöpfe, Nadel), die das Skript selbst zeichnet.
 # Aufruf: python3 planung/ft101e-render-retusche.py
 import cv2, math, numpy as np

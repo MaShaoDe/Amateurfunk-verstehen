@@ -1,4 +1,4 @@
-/* SPDX-FileCopyrightText: FerienBSD aka Marcel Sauder
+/* SPDX-FileCopyrightText: Marcel Sauder aka FerienBSD
    SPDX-License-Identifier: GPL-3.0-only */
 .qso { margin: 1rem 0 2rem; }
 .qso-opts { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; align-items: center; margin-bottom: .6rem; font-size: .8rem; }

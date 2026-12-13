@@ -48,6 +48,7 @@ extra_css:
   - stylesheets/qso-3.css?v=2.12
   - stylesheets/qso-vollbild-2.css?v=2.16
   - stylesheets/fet-1.css?v=2.18
+  - stylesheets/fet-lab-1.css?v=2.29
   - stylesheets/blog-1.css?v=2.26
 extra_javascript:
   - javascripts/mathjax.js
@@ -61,6 +62,7 @@ extra_javascript:
   - javascripts/qso-4.js?v=2.19
   - javascripts/qso-abstimm-9.js?v=2.14
   - javascripts/fet-1.js?v=2.18
+  - javascripts/fet-lab-1.js?v=2.29
   - javascripts/qso-vollbild-1.js?v=1.93
   - javascripts/qso-dialoge-3.js?v=2.22
   - assets/mathjax/tex-mml-chtml.js
@@ -165,7 +167,6 @@ nav:
       - Glossar: technik/glossar.md
       - Übungswerkstatt (Neu): technik/uebungswerkstatt.md
       - Prüfungssimulator (Beta): technik/pruefungssimulator.md
-      - "FET: Steuerspannung messen (Beta)": technik/fet-steuerspannung.md
       - Griechische Buchstaben: technik/griechische-buchstaben.md
       - Grössen, Einheiten, Vorsilben: technik/groessen-einheiten-vorsilben.md
       - "Tafeln: Reihe, Parallel, dB": technik/tafeln-reihe-parallel-db.md
@@ -176,6 +177,17 @@ nav:
       - Alle Q-Codes: technik/uebungsblatt-q-codes-alle.md
       - U, R, I und Leistung: technik/uebungsblatt-spannung-strom-widerstand-leistung.md
       - Hilfsmittel zum Download: technik/downloads.md
+      - Freiwillige Vertiefungen:
+        - technik/vertiefungen.md
+        - Elektronik, Feldeffekttransistoren:
+          - "FET 1: Grundlagen (Beta)": technik/fet-1-grundlagen.md
+          - "FET 2: Kenngrössen und Arbeitspunkt (Beta)": technik/fet-2-kenngroessen.md
+          - "FET 3: Empfangstechnik (Beta)": technik/fet-3-empfangstechnik.md
+          - "FET 4: Zeit, Audio und Netzteil (Beta)": technik/fet-4-zeit-audio-netzteil.md
+          - "FET 5: Schalten und Logik (Beta)": technik/fet-5-schalten-logik.md
+          - "FET 6: Auswahl und Fehlersuche (Beta)": technik/fet-6-auswahl-fehlersuche.md
+          - "FET Werkstatt: Versuche und Projekte (Beta)": technik/fet-werkstatt.md
+          - "FET: Steuerspannung messen (Beta)": technik/fet-steuerspannung.md
       - Gerätesimulatoren:
         - QSO-Trainer (Beta): technik/qso-trainer.md
         - Geräte bedienen (Neu, Beta): technik/geraete-bedienen.md
@@ -191,5 +203,5 @@ hooks:
   - hooks/changelog.py
 
 extra:
-  version: "2.28"
+  version: "2.29"
   generator: false

@@ -944,8 +944,10 @@ Für das grundlegende Verständnis genügt:
 
 > **Beim Bipolartransistor wird der Ausgangsstrom wesentlich durch einen Eingangsstrom gesteuert. Beim FET erfolgt die Steuerung hauptsächlich durch eine Eingangsspannung.**
 
-!!! tip "Vertiefen (Beta)"
+!!! tip "Vertiefen (freiwillig, Beta)"
     Wo misst du die Steuerspannung, und was sagt das Datenblatt dazu? Zum Üben mit virtuellem Voltmeter: [zur FET-Übung](../technik/fet-steuerspannung.md).
+
+    Weitere Begriffe, die dir bei FETs begegnen: Ein **JFET** steuert über einen Halbleiterübergang, beim **MOSFET** isoliert eine dünne Schicht das Gate. **Selbstsperrend** heisst, der FET leitet erst ab einer Schwellenspannung \(U_{GS}\). **Selbstleitend** heisst, er leitet auch bei \(U_{GS} = 0\). \(R_{DS(on)}\) ist der Einschaltwiderstand zwischen Drain und Source. Mehr in der Reihe [FET 1](../technik/fet-1-grundlagen.md) und [FET 2](../technik/fet-2-kenngroessen.md). Nicht prüfungsrelevant.
 
 ## Thermische Verluste
 

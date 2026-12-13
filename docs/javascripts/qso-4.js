@@ -1,4 +1,4 @@
-/* SPDX-FileCopyrightText: FerienBSD aka Marcel Sauder
+/* SPDX-FileCopyrightText: Marcel Sauder aka FerienBSD
    SPDX-License-Identifier: GPL-3.0-only */
 /* QSO-Trainer: Frontpanel eines FT-101E als Skin, Sucher mit Bandschalter, Seitenband und Abstimmung,
    danach ein QSO in vier Schritten. Alles läuft im Browser, nichts wird gespeichert oder gesendet.

@@ -1,5 +1,5 @@
 <!--
-SPDX-FileCopyrightText: FerienBSD aka Marcel Sauder
+SPDX-FileCopyrightText: Marcel Sauder aka FerienBSD
 SPDX-License-Identifier: CC-BY-4.0
 -->
 # Pflichtenheft QSO-Trainer

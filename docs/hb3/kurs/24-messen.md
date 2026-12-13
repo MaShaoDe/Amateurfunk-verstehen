@@ -37,6 +37,9 @@ Das **Multimeter** misst Spannung, Strom und Widerstand. Es hat einen Wahlschalt
 - Die **Signalform** spielt eine Rolle. Die Umrechnung Û = U<sub>eff</sub> · √2 gilt nur für **sinusförmige** Signale. Einfache Multimeter zeigen bei anderen Formen falsche Werte. **True-RMS-Geräte** messen den Effektivwert auch bei anderen Formen richtig.
 - Auflösung und Genauigkeit sind nicht dasselbe: Eine Anzeige mit vielen Stellen ist nicht automatisch genau.
 
+!!! tip "Vertiefen (freiwillig, Beta)"
+    Ein Beispiel dafür, wie ein Messgerät die Quelle belastet: Eine Quelle liefert unbelastet 100 mV und hat 10 kΩ Innenwiderstand. Schliesst du ein Gerät mit ebenfalls 10 kΩ Eingangswiderstand an, teilt sich die Spannung hälftig auf und es bleiben 50 mV. Darum soll ein Voltmeter hochohmig sein. Zum Ausprobieren: [FET 1, Kapitel 1](../../technik/fet-1-grundlagen.md#fet-01). Nicht prüfungsrelevant.
+
 ## Weitere Messgeräte
 
 - **HF-Wattmeter:** misst die Sendeleistung

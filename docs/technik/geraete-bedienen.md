@@ -44,7 +44,7 @@ Der Ablauf folgt dem Handbuch (S. 10, in eigenen Worten).
 
 <div id="qsoabstimm"></div>
 
-<small>Grafik der Frontplatte: FerienBSD aka Marcel Sauder, mit KI-Hilfe aus eigenen Fotos erstellt, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de).</small>
+<small>Grafik der Frontplatte: Marcel Sauder aka FerienBSD, mit KI-Hilfe aus eigenen Fotos erstellt, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de).</small>
 
 ## Weitere Geräte (offen)
 

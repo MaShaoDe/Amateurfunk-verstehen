@@ -1,4 +1,4 @@
-/* SPDX-FileCopyrightText: FerienBSD aka Marcel Sauder
+/* SPDX-FileCopyrightText: Marcel Sauder aka FerienBSD
    SPDX-License-Identifier: GPL-3.0-only */
 /* Übungsdialoge für den QSO-Trainer. Zeigt die Dialoge (Deutsch und Englisch) aus assets/data/qso-dialoge.json und filtert sie
    nach Sprache, Gerät (Fähigkeiten), Klasse, Typ und Band. Alle Rufzeichen, Namen und Orte sind frei erfunden.

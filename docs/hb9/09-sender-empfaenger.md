@@ -569,6 +569,9 @@ Die Frequenz:
 
 ist die Spiegelfrequenz.
 
+!!! tip "Vertiefen (freiwillig, Beta)"
+    Wie sich Konverter mit FET-Mischer und Vorselektion in der Praxis gegen die Spiegelfrequenz wehren, steht in [FET 3, Kapitel 10](../technik/fet-3-empfangstechnik.md#fet-10). Nicht prüfungsrelevant.
+
 ---
 
 # Berechnung der Spiegelfrequenz
