@@ -170,7 +170,7 @@ Folge dem Signal im historischen 2-m-Beispiel von links nach rechts. Der Eingang
 
 Ein neuer Entwurf erhält getrennte Bereiche für Ein- und Ausgang. Die Versorgung braucht nahe an der Stufe einen kurzen Rückweg für HF-Ströme. Jede Messbuchse und selbst ein unbestückter Lötpunkt kann zusätzliche Kapazität einbringen. Deshalb markieren wir Messstellen bereits beim Platzieren der Bauteile.
 
-Für [P08](fet-werkstatt.md#p08) wechseln wir auf das 40-m-Band um 7,1 MHz. Die Grundidee bleibt nutzbar. Kreise, Kopplung, Bauteilauswahl und Stabilität sind neu zu bestimmen. Eine vergrösserte Kopie der alten Platine würde diese Arbeit nicht leisten.
+Das Projekt [P08](fet-werkstatt-p08.md) verwendet für das 70-cm-Band um 435 MHz ein fertiges Verstärkermodul mit vorgeschaltetem Bandfilter. Die Platine enthält nur die Stromversorgung und die Strommessung, das HF-Signal bleibt im geschirmten 50-Ω-Pfad. Einen eigenen Kreisaufbau musst du dafür nicht entwerfen. Wer eine eigene Stufe baut, bestimmt Kreise, Kopplung, Bauteilauswahl und Stabilität neu. Eine vergrösserte Kopie der alten Platine würde diese Arbeit nicht leisten.
 
 ### 12.04 · Verstärkung, Rauschen und Überbrückung
 
@@ -192,7 +192,7 @@ Eine kurze aktive Empfangsantenne kann besonders dann praktisch sein, wenn wenig
 
 Ein Vergleich an zwei Standorten kann täuschen. Eine kleine Antenne an einer ruhigen Stelle kann bessere Ergebnisse liefern als eine grosse neben einem störenden Netzgerät. Gehe für den Vergleich schrittweise vor. Halte Frequenz, Filterbreite, Empfangsart und Verstärkung konstant. Notiere Signal und Rauschgrund. Wechsle zügig zwischen beiden Zuständen, damit Schwankungen der Funkstrecke das Ergebnis möglichst wenig verändern.
 
-Das Projekt [P07](fet-werkstatt.md#p07) beginnt deshalb mit einer nachgebildeten Signalquelle im Labor. Erst wenn wir Belastung und Ausgangspegel verstehen, lohnt sich die Beurteilung eines Antennensystems.
+Im Projekt [P07](fet-werkstatt-p07.md) wird deshalb die Kontrollmessung mit 50 Ω statt Antenne wiederholt. Erst wenn wir Belastung und Ausgangspegel verstehen, lohnt sich die Beurteilung eines Antennensystems.
 
 #### Lernlabor F14 · Welche Stufe fehlt?
 
@@ -233,7 +233,7 @@ Auf dem Tisch kann ein wenige Millivolt grosses Signal einen langen Weg durch ei
 
 Ein Beispiel macht die Grössenordnung sichtbar. Durch 0,1 Ω gemeinsamen Leitungswiderstand fliessen 100 mA Wechselstrom. Der Spannungsabfall beträgt 10 mV. Das ist so viel wie das gesamte Eingangssignal mancher Vorstufen.
 
-Verfolge deshalb auf der Leiterplatte immer Hin- und Rückweg. Lege beim Planen der Audioübung [P06](fet-werkstatt.md#p06) fest, an welchem Punkt der Detektor, der Messverstärker und das Messgerät ihre Spannung vergleichen. Eine Aufnahme mit kurzgeschlossenem Signaleingang kann später helfen, eingekoppelten Brumm von einer Störung der Quelle zu unterscheiden.
+Verfolge deshalb auf der Leiterplatte immer Hin- und Rückweg. Lege beim Planen der Audioübung [P06](fet-werkstatt-p06.md) fest, an welchem Punkt die Quelle (im Versuch der Tongenerator), der Messverstärker und das Messgerät ihre Spannung vergleichen. Eine Aufnahme mit kurzgeschlossenem Signaleingang kann später helfen, eingekoppelten Brumm von einer Störung der Quelle zu unterscheiden.
 
 ### 13.04 · Bandbreite und Frequenzgang
 

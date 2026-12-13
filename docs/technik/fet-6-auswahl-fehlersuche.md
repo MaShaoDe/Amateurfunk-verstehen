@@ -88,7 +88,7 @@ Damit kennen wir die Ursache für das leiser gewordene Signal aus dem [ersten Ka
 
 ## Weiter
 
-Das war die letzte Seite der Reihe. Weiter zur [Werkstatt](fet-werkstatt.md) mit dem Versuch P01 und den Projektideen. Zurück zu [FET 5](fet-5-schalten-logik.md) oder zur [Übersicht der Freiwilligen Vertiefungen](vertiefungen.md).
+Das war die letzte Seite der Reihe. Weiter zur [Werkstatt](fet-werkstatt.md) mit dem Versuch P01 und den Bauanleitungen P02 bis P08. Zurück zu [FET 5](fet-5-schalten-logik.md) oder zur [Übersicht der Freiwilligen Vertiefungen](vertiefungen.md).
 
 !!! question "Deine Meinung zählt"
     Hilft dir diese Form des Lernens? Schreib mir: [hamradio@sauder.ch](mailto:hamradio@sauder.ch?subject=R%C3%BCckmeldung%20FET%206%20(Beta)).

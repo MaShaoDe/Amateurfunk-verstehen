@@ -64,7 +64,7 @@ Bei einer Empfangsanzeige soll der Abstand der Schwellen gross genug sein, damit
 
 Die Nachlaufschaltung aus [Kapitel 15](fet-4-zeit-audio-netzteil.md#fet-15) erfüllt eine andere Aufgabe. Der Kondensator bestimmt, wie schnell die Eingangsspannung sinkt. Die Hysterese entscheidet, an welchen Spannungen geschaltet wird. In einer Anzeige kann beides zusammenarbeiten.
 
-Beim Lüfter aus [P03](fet-werkstatt.md#p03) können wir statt Volt direkt die Temperaturwerte des Sensors betrachten. Ein Modell startet bei 40 °C und stoppt bei 35 °C. Bei 38 °C läuft der Lüfter nach einer warmen Phase weiter. Beim Aufwärmen aus einem kalten Zustand bleibt er bei derselben Temperatur noch aus.
+Beim Lüfter aus [P03](fet-werkstatt-p03.md) können wir statt Volt direkt die Temperaturwerte des Sensors betrachten. Ein Modell startet bei 40 °C und stoppt bei 35 °C. Bei 38 °C läuft der Lüfter nach einer warmen Phase weiter. Beim Aufwärmen aus einem kalten Zustand bleibt er bei derselben Temperatur noch aus.
 
 #### Lernlabor F07 · Warum braucht das Gate einen Widerstand?
 

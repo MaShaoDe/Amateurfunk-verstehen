@@ -127,7 +127,7 @@ Nun wechseln wir vom Empfängereingang zur Stromversorgung. Ein eingeschalteter 
 
 Bei vielen diskreten Leistungs-MOSFET ist im Innern eine Diode zwischen den Leistungsanschlüssen wirksam. Diese **Body-Diode** kann auch bei gesperrtem Kanal in einer Richtung Strom führen. Ein abgeschalteter einzelner MOSFET trennt also nicht zwangsläufig in beiden Richtungen.
 
-Für den Verpolschutz [P02](fet-werkstatt.md#p02) zeichnen wir zuerst diese Diode allein ein. Prüfe beide Polungen der Quelle. Erst danach kommt der gesteuerte Kanal hinzu. So erkennst du, wie die Schaltung beim ersten Anlegen der Versorgung überhaupt Strom erhalten kann und weshalb die Einbaurichtung zählt.
+Für den Verpolschutz [P02](fet-werkstatt-p02.md) zeichnen wir zuerst diese Diode allein ein. Prüfe beide Polungen der Quelle. Erst danach kommt der gesteuerte Kanal hinzu. So erkennst du, wie die Schaltung beim ersten Anlegen der Versorgung überhaupt Strom erhalten kann und weshalb die Einbaurichtung zählt.
 
 ### 07.06 · Silizium, GaN und SiC
 
@@ -261,7 +261,7 @@ Bei einer elektronischen Last soll der Transistor einen einstellbaren Strom aufn
 
 Das Datenblattdiagramm **Safe Operating Area**, kurz SOA, zeigt zulässige Kombinationen von Spannung, Strom und Belastungsdauer unter festgelegten Bedingungen. Suche auf der waagrechten Achse die Spannung, auf der senkrechten den Strom. Prüfe dann die Kurve für die wirkliche Dauer. Eine Kurve für einen einzelnen kurzen Impuls belegt keinen Dauerbetrieb.
 
-Zu den Randbedingungen gehört die Temperatur am angegebenen Bezugspunkt. Selbst eine scheinbar passende Gesamtverlustleistung schliesst örtliche Überhitzung im Chip nicht aus. Für das Projekt [P05](fet-werkstatt.md#p05) bleiben 20 W ein Entwicklungsziel. Ohne geeignete Gleichstromkennlinie und geprüften Wärmeweg gibt es dafür keine Freigabe.
+Zu den Randbedingungen gehört die Temperatur am angegebenen Bezugspunkt. Selbst eine scheinbar passende Gesamtverlustleistung schliesst örtliche Überhitzung im Chip nicht aus. Für das Projekt [P05](fet-werkstatt-p05.md) bleiben 20 W ein Entwicklungsziel. Ohne geeignete Gleichstromkennlinie und geprüften Wärmeweg gibt es dafür keine Freigabe.
 
 ### 09.06 · Temperatur und PWM
 

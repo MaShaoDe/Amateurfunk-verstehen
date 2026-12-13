@@ -22,10 +22,14 @@ Vom ersten Spannungsvergleich über Kennlinien, Arbeitspunkt und Empfangstechnik
 - [FET 4: Zeit, Audio und Netzteil (Beta)](fet-4-zeit-audio-netzteil.md): Zeitkonstante, Audioendstufe einschätzen, Spannungsregelung und Restwelligkeit, mit Rechenbeispielen.
 - [FET 5: Schalten und Logik (Beta)](fet-5-schalten-logik.md): Hysterese, Logikgatter aus Transistoren, CMOS-Inverter, Miller-Effekt und dynamische Speicher, mit einer Übung am Bildschirm.
 - [FET 6: Auswahl und Fehlersuche (Beta)](fet-6-auswahl-fehlersuche.md): Bauteile auswählen, systematisch Fehler suchen und Messungen dokumentieren, mit zwei Übungen am Bildschirm.
-- [FET Werkstatt: Versuche und Projekte (Beta)](fet-werkstatt.md): Stationsanzeige auf dem Breadboard (P01, noch nicht erprobt) mit KiCad-Paket zum Download, Projektideen P05 bis P08 und eine Übersicht der wichtigsten Grössen.
+- [FET Werkstatt: Versuche und Projekte (Beta)](fet-werkstatt.md): Stationsanzeige auf dem Breadboard (P01, noch nicht erprobt) mit KiCad-Paket zum Download, eine Übersicht der wichtigsten Grössen.
     - [P02 · Verpolschutz für 12 V (Beta)](fet-werkstatt-p02.md): Entwurf, nicht aufgebaut, mit Steckplan und KiCad-Paket.
     - [P03 · Temperaturschalter für den Stationslüfter (Beta)](fet-werkstatt-p03.md): Entwurf, nicht aufgebaut, mit Steckplan und KiCad-Paket.
     - [P04 · Kennlinienschreiber mit ESP32 (Beta)](fet-werkstatt-p04.md): Entwurf, nicht aufgebaut, mit Steckplan und KiCad-Paket.
+    - [P05 · Elektronische Kleinlast mit Konstantstrom (Beta)](fet-werkstatt-p05.md): Entwurf, nicht aufgebaut, mit Steckplan und KiCad-Paket.
+    - [P06 · Hochohmiger Audio-Messverstärker (Beta)](fet-werkstatt-p06.md): Entwurf, nicht aufgebaut, mit Steckplan und KiCad-Paket.
+    - [P07 · Aktive Kurzwellenantenne für den Innenraum (Beta)](fet-werkstatt-p07.md): Entwurf, nicht aufgebaut, mit Steckplan und KiCad-Paket.
+    - [P08 · Empfangsvorverstärker für 70 cm (Beta)](fet-werkstatt-p08.md): Entwurf, nicht aufgebaut, mit Steckplan und KiCad-Paket.
 - [FET: Steuerspannung messen (Beta)](fet-steuerspannung.md): Am Gate liegen 3 Volt. Reicht das zum Einschalten? Mit virtuellem Voltmeter, Datenblatt-Aufgabe und Selbstkontrolle.
 
 !!! question "Deine Meinung zählt"
