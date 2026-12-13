@@ -28,6 +28,7 @@
 .bl-card--p { border-top-color: var(--bl-purple); }
 .bl-card--b { border-top-color: var(--bl-blue); }
 .bl-card p { margin: .3rem 0; }
+.md-typeset .bl-step .bl-t { margin: .2rem 0 .4rem; font-size: 1rem; font-weight: 700; }
 .md-typeset .bl-card .bl-t { margin: .1rem 0 .5rem; font-size: 1rem; font-weight: 700; }
 .bl-card ul { margin: .3rem 0 0; padding-left: 1.1rem; }
 .bl-card li { margin: .35rem 0; }
@@ -68,11 +69,13 @@
 /* Übersicht */
 .bl-posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 22rem)); gap: 1.3rem; margin: 1.4rem 0; }
 .bl-post { display: flex; flex-direction: column; border: 1px solid var(--bl-line); border-radius: .8rem; overflow: hidden; background: var(--md-default-bg-color); box-shadow: 0 .2rem .8rem rgba(0, 0, 0, .1); }
-.bl-post img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+.bl-post img { width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; }
 .md-typeset .bl > h1 { font-weight: 700; color: var(--md-default-fg-color); }
 .bl-post-text { display: flex; flex-direction: column; align-items: flex-start; padding: 1rem 1.2rem 1.2rem; }
 .md-typeset .bl-post-text .bl-t { margin: .2rem 0 .4rem; font-size: 1.1rem; font-weight: 700; line-height: 1.25; }
 .bl-post-text p { margin: .2rem 0 .8rem; }
+@media screen and (min-width: 45em) { .bl-steps--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.bl-step .md-typeset .bl-btn, .md-typeset .bl-step .bl-btn { overflow-wrap: normal; word-break: normal; }
 @media screen and (max-width: 44.9375em) {
   .bl-hero { grid-template-columns: minmax(0, 1fr); }
   .md-typeset .bl-hero h1 { font-size: 1.8rem; }
