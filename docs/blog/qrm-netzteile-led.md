@@ -56,7 +56,7 @@ Der Wasserfall eines SDR ist hier Gold wert: Was das Ohr nur als «irgendwas rau
 
 ## Wenn es der Nachbar ist
 
-Zuerst freundlich fragen, ob man gemeinsam nachsehen darf. Das Gerät ist meist nicht böswillig, sondern einfach schlecht entstört. Ein Geschenk (ein gutes Ladegerät) wirkt oft Wunder. Hilft das nicht, kann der Funkclub beraten. Wie weit Behörden in solchen Fällen helfen, ist hier noch nicht geprüft.
+Zuerst freundlich fragen, ob man gemeinsam nachsehen darf. Das Gerät ist meist nicht böswillig, sondern einfach schlecht entstört. Ein Geschenk (ein gutes Ladegerät) wirkt oft Wunder. Hilft das nicht, kann der Funkclub beraten.
 
 ## Merksatz
 
