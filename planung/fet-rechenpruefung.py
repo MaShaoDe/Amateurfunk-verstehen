@@ -394,6 +394,34 @@ def werkstatt():
     pruefe("C", "Rest nach einer Zeitkonstante in Prozent (gerundet)", round(exp(-1) * 100), 37)
 
 
+def bau_p02_p04():
+    # Bauanleitungen P02 bis P04 (Entwurfsstand 0.1)
+    pruefe("P02", "LED-Strom bei 12 V, 2 V LED, 2,2 kOhm in mA", round((12 - 2) / 2200 * 1e3, 2), 4.55)
+    pruefe("P02", "Strom durch R1 (100 kOhm) bei 12 V in mA", round(12 / 100e3 * 1e3, 2), 0.12)
+    pruefe("P02", "Verlust einer Schutzdiode bei 0,6 V und 5 mA in mW", 0.6 * 5, 3)
+    ref = 5 * 22 / (15 + 22)
+    pruefe("P03", "Referenzspannung REF in V", round(ref, 2), 2.97)
+    par = lambda a, b: a * b / (a + b)
+    def temp(r_ntc, out):
+        g = 1 / r_ntc + 1 / 10e3 + 1 / 100e3
+        return (5 / r_ntc + out / 100e3) / g
+    pruefe("P03", "TEMP mit 10 kOhm und OUT 0 V in V", round(temp(10e3, 0), 2), 2.38)
+    pruefe("P03", "TEMP mit 5,6 kOhm vor dem Umschalten in V", round(temp(5.6e3, 0), 2), 3.09)
+    pruefe("P03", "TEMP mit 5,6 kOhm nach dem Umschalten in V (Anleitung: 3,36, korrigiert)", round(temp(5.6e3, 5), 2), 3.27)
+    pruefe("P03", "NTC beim Einschalten in kOhm", round(par(10e3, 100e3) * (5 / ref - 1) / 1e3, 1), 6.2)
+    g = (ref * (1 / 10e3 + 1 / 100e3) - 5 / 100e3) / (5 - ref)
+    pruefe("P03", "NTC beim Ausschalten in kOhm", round(1 / g / 1e3, 1), 7.3)
+    pruefe("P03", "Gatespannung bei OUT 5 V in V (fast 5 V)", round(5 * 100e3 / (100e3 + 100), 2), 5.0)
+    pruefe("P04", "DRAIN bei gesperrtem Q1 in V", round(3.3 * 20 / 21, 2), 3.14)
+    pruefe("P04", "GPIO35 bei gesperrtem Q1 in V", round(3.3 * 20 / 21 / 2, 2), 1.57)
+    pruefe("P04", "Strom bei 2 V am Drain in mA", round((3.3 - 2) / 1 - 2 / 20, 2), 1.2)
+    pruefe("P04", "Maximaler Strom durch R1 in mA", 3.3 / 1, 3.3)
+    pruefe("P04", "Fehlstrom im Messpfad in µA", round(3.143 / 20e3 * 1e6), 157)
+    # Beispiel.csv: ID = (V33 - UDS) - UDS/20 in µA (mV durch kOhm)
+    for uds, soll in ((3140, 3), (3000, 150), (2000, 1200), (400, 2880)):
+        pruefe("P04", "Beispiel.csv ID bei UDS %d mV in µA" % uds, round((3300 - uds) - uds / 20), soll)
+
+
 if __name__ == "__main__":
     kap01(); kap02(); kap03(); kap04(); kap05()
     kap06(); kap07(); kap08(); kap09()
@@ -402,6 +430,7 @@ if __name__ == "__main__":
     kap19(); kap20(); kap21(); kap22()
     kap23()
     werkstatt()
+    bau_p02_p04()
     n, fehler = len(ergebnisse), ergebnisse.count(False)
     print("\n%d Prüfungen, %d Fehler" % (n, fehler))
     sys.exit(1 if fehler else 0)
