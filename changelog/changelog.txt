@@ -1,4 +1,5 @@
 # Changelog. Format: Version | Datum (JJJJ-MM-TT, bei Archiv freier Text wie «Februar 1984») | Text. Version ist eine Nummer, Start oder Archiv. Neueste Zeile zuoberst. Die oberste Version muss mit extra.version in mkdocs.yml übereinstimmen.
+2.24 | 2026-12-13 | Tech Blog: Titelbild im Beitrag «QRM von Netzteilen und LED Lampen verstehen»
 2.23 | 2026-12-13 | Neu: Tech Blog als letzter Menüpunkt, erster Beitrag «QRM von Netzteilen und LED Lampen verstehen»
 2.22 | 2026-12-13 | Übungsdialoge: Datensatz von 250 auf 850 Dialoge erweitert (450 Deutsch, 400 Englisch, alle Bänder). Alle Dialoge durchgesehen und korrigiert: Namen erst nach der Vorstellung, Reihenfolge im Contest-Austausch, Rollen in einem englischen Contest-Dialog, Peilung der Langwegausbreitung, 59 Gesprächsausschnitte als solche gekennzeichnet
 2.21 | 2026-12-13 | QSO-Trainer: Anleitung als farbige Boxen mit Szenario-Karten und nummerierten Schritten, Grafikhinweis entfernt

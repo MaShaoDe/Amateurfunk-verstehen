@@ -7,6 +7,10 @@ description: "Warum das Kurzwellenband plötzlich rauscht, wie Schaltnetzteile u
 
 *Warum dein Kurzwellenband plötzlich rauscht, und was du dagegen tun kannst.*
 
+![Aquarell eines alten Radios, aus dem bunte Störsignale aufsteigen, daneben eine LED Lampe und ein Steckernetzteil](qrm-titelbild.jpg){ width="480" loading="lazy" }
+
+*Bild: Marcel Sauder, erstellt mit KI Hilfe, CC BY 4.0, Namensnennung «FerienBSD aka Marcel Sauder».*
+
 !!! note "Stand"
     13. Dezember 2026. Der Artikel ist noch nicht fachlich gegengelesen. Richtwerte sind als solche markiert. Hinweise und Korrekturen sind willkommen.
 
