@@ -944,6 +944,9 @@ Für das grundlegende Verständnis genügt:
 
 > **Beim Bipolartransistor wird der Ausgangsstrom wesentlich durch einen Eingangsstrom gesteuert. Beim FET erfolgt die Steuerung hauptsächlich durch eine Eingangsspannung.**
 
+!!! tip "Vertiefen (Beta)"
+    Wo misst du die Steuerspannung, und was sagt das Datenblatt dazu? Zum Üben mit virtuellem Voltmeter: [zur FET-Übung](../technik/fet-steuerspannung.md).
+
 ## Thermische Verluste
 
 Kein reales elektronisches Bauteil arbeitet vollkommen verlustfrei.
