@@ -266,6 +266,40 @@
   "rueck": "Die Spannung geht zwischen zwei Punkten verloren, die verbunden sein sollten. Prüfe genau diese Verbindung.",
   "vertiefung": "Eine Spannungsmessung allein kann einen losen Kontakt und einen gebrochenen Draht nicht unterscheiden. Prüfe beides einzeln."
  },
+ "F10": {
+  "titel": "Warum wird der Empfang leiser?",
+  "ziel": "Die Belastung einer Signalquelle abschätzen",
+  "aufgabe": "Ein Detektor gewinnt den hörbaren Ton aus einem Funksignal. Beim Anschliessen eines Messgeräts wird das Signal kleiner. Hat sich der Sender verändert?",
+  "verstehen": "Das Modell liefert unbelastet 100 mV. Ein Millivolt ist ein Tausendstel Volt. Im Innern der Quelle denken wir uns einen Widerstand von 10 kΩ. Zusammen mit dem Eingangswiderstand des Messgeräts teilt er die Spannung auf.",
+  "wahl": "Angeschlossener Eingang",
+  "optionen": [
+   "Keiner",
+   "10 kΩ",
+   "90 kΩ",
+   "990 kΩ"
+  ],
+  "ergebnis": [
+   "100 mV",
+   "50 mV",
+   "90 mV",
+   "99 mV"
+  ],
+  "warum": [
+   "Kein Laststrom, kein Verlust am Innenwiderstand.",
+   "Zwei gleich grosse Widerstände teilen die Spannung je zur Hälfte.",
+   "90 von insgesamt 100 kΩ liegen am Eingang. Dort bleiben 90 Prozent der Spannung.",
+   "Der Eingang belastet die Quelle nur wenig. Ein Prozent der Spannung geht verloren."
+  ],
+  "frage": "Welcher angeschlossene Eingang verändert das Signal am wenigsten?",
+  "antworten": [
+   "10 kΩ",
+   "90 kΩ",
+   "990 kΩ"
+  ],
+  "richtig": 2,
+  "rueck": "Je grösser der Eingangswiderstand gegenüber dem Innenwiderstand ist, desto näher liegt der Messwert am Leerlaufwert.",
+  "vertiefung": "Für diese rein ohmsche Näherung gilt U = U₀ · R_Last / (R_innen + R_Last). Bei höheren Frequenzen kann die Eingangskapazität entscheidend werden."
+ },
  "F11": {
   "titel": "Ein Puffer für den Detektor",
   "ziel": "Eine Quelle durch einen Puffer entlasten",

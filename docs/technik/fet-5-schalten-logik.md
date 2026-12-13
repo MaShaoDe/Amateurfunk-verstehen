@@ -9,7 +9,7 @@ kennung: FET-5
 <small>Kennung FET-5 · Kapitel 19 bis 22 · Elektronik am Funkplatz, Ausgabe 2027</small>
 
 !!! warning "Beta, erste Lesefassung"
-    Das ist eine freiwillige Vertiefung, nicht Prüfungsstoff. Die Übung ist ein vereinfachtes Lernmodell mit Beispielwerten. Die Pegel und Datenblattangaben in den Beispielen sind erfunden. Wo ein Aufbau auf dem Breadboard oder ein Projekt vorkommt, steht es noch nicht zur Verfügung (Seite «Werkstatt» folgt).
+    Das ist eine freiwillige Vertiefung, nicht Prüfungsstoff. Die Übung ist ein vereinfachtes Lernmodell mit Beispielwerten. Die Pegel und Datenblattangaben in den Beispielen sind erfunden. Wo ein Aufbau auf dem Breadboard oder ein Projekt vorkommt, steht es in der [Werkstatt](fet-werkstatt.md) (Beta, noch nicht erprobt).
 
 Eine Lampe flackert an der Empfangsgrenze, zwei Bedingungen sollen eine Anzeige steuern, ein Chip trägt Tausende solcher Schalter: Diese Seite führt vom einzelnen Schaltbefehl über Logikgatter zum CMOS-Inverter und zum Speichern von Ladung. Vorwissen: [FET 1](fet-1-grundlagen.md) bis [FET 4](fet-4-zeit-audio-netzteil.md).
 
@@ -64,7 +64,7 @@ Bei einer Empfangsanzeige soll der Abstand der Schwellen gross genug sein, damit
 
 Die Nachlaufschaltung aus [Kapitel 15](fet-4-zeit-audio-netzteil.md#fet-15) erfüllt eine andere Aufgabe. Der Kondensator bestimmt, wie schnell die Eingangsspannung sinkt. Die Hysterese entscheidet, an welchen Spannungen geschaltet wird. In einer Anzeige kann beides zusammenarbeiten.
 
-Beim Lüfter aus P03 (Werkstatt, Seite folgt) können wir statt Volt direkt die Temperaturwerte des Sensors betrachten. Ein Modell startet bei 40 °C und stoppt bei 35 °C. Bei 38 °C läuft der Lüfter nach einer warmen Phase weiter. Beim Aufwärmen aus einem kalten Zustand bleibt er bei derselben Temperatur noch aus.
+Beim Lüfter aus [P03](fet-werkstatt.md#p03) können wir statt Volt direkt die Temperaturwerte des Sensors betrachten. Ein Modell startet bei 40 °C und stoppt bei 35 °C. Bei 38 °C läuft der Lüfter nach einer warmen Phase weiter. Beim Aufwärmen aus einem kalten Zustand bleibt er bei derselben Temperatur noch aus.
 
 #### Lernlabor F07 · Warum braucht das Gate einen Widerstand?
 

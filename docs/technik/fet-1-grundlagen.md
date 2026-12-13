@@ -9,7 +9,7 @@ kennung: FET-1
 <small>Kennung FET-1 · Kapitel 01 bis 05 · Elektronik am Funkplatz, Ausgabe 2027</small>
 
 !!! warning "Beta, erste Lesefassung"
-    Das ist eine freiwillige Vertiefung, nicht Prüfungsstoff. Die Übungen sind vereinfachte Lernmodelle mit Beispielwerten. Wo ein Aufbau auf dem Breadboard vorkommt, steht er noch nicht zur Verfügung (Seite «Werkstatt» folgt).
+    Das ist eine freiwillige Vertiefung, nicht Prüfungsstoff. Die Übungen sind vereinfachte Lernmodelle mit Beispielwerten. Wo ein Aufbau auf dem Breadboard vorkommt, steht er in der [Werkstatt](fet-werkstatt.md) (Beta, noch nicht erprobt).
 
 Wie kann ein Empfänger leiser werden, obwohl du nur ein Kabel eingesteckt hast? Mit dieser Frage beginnt der Weg vom ersten Spannungsvergleich bis zur Auswahl einer passenden Schaltung. Diese Seite deckt die ersten fünf Kapitel ab. Vorwissen: [HB3 Lektion 4, Spannung, Strom, Widerstand](../hb3/kurs/04-spannung-strom-widerstand.md) und [HB3 Lektion 12, Der Transistor](../hb3/kurs/12-transistor.md).
 
@@ -44,7 +44,7 @@ Was geschieht an unserer Buchse? Denk dir im Empfänger eine ideale Signalquelle
 
 Ein Empfänger liefert ohne Last 100 Millivolt. Das sind 0,1 Volt. Sein Innenwiderstand beträgt 10 Kiloohm, also 10 000 Ohm. Schliesst du einen Eingang mit ebenfalls 10 Kiloohm an, teilen sich die zwei gleichen Widerstände die Spannung. An der Buchse bleiben 50 Millivolt. Das Gerät, das den Ton aufnehmen soll, hat das Signal selbst verändert.
 
-Ein FET kann mit sehr wenig Eingangsstrom auskommen. Als erste Stufe eines **Puffers** nimmt er dem Detektor einen grossen Teil dieser Belastung ab. Woher der Strom für den nachfolgenden Eingang kommt, untersuchen wir in Kapitel 14 (Seite «FET 3», folgt).
+Ein FET kann mit sehr wenig Eingangsstrom auskommen. Als erste Stufe eines **Puffers** nimmt er dem Detektor einen grossen Teil dieser Belastung ab. Woher der Strom für den nachfolgenden Eingang kommt, untersuchen wir in [Kapitel 14](fet-3-empfangstechnik.md#fet-14).
 
 <figure markdown="span">
   ![Zwei gleiche Widerstände teilen die Tonspannung. Zwischen Ausgang und Rückleitung bleiben 50 mV.](../assets/images/fet/01.svg){ loading=lazy }
@@ -74,7 +74,7 @@ Bei einem konkreten Bauteil musst du zwei Zeichnungen lesen. Das Schaltzeichen e
 
 #### Lernlabor F10 · Warum wird der Empfang leiser?
 
-Diese Übung kommt zusammen mit der Empfangstechnik in der Seite «FET 3» (folgt).
+<div class="fet-lab" data-lab="F10"></div>
 
 !!! question "Selbsttest"
     An Gate und Source misst du je 4 V gegen Masse. Wie viel zeigt ein Voltmeter mit Rot an G und Schwarz an S?
@@ -251,7 +251,7 @@ Zwei leitende Flächen mit einer isolierenden Schicht dazwischen bilden einen Ko
 
 Ein abgezogener Draht lässt das Gate elektrisch offen. Ladung kann zunächst zurückbleiben. Schon die Nähe deiner Hand oder der Anschluss eines Messgeräts kann den Zustand verändern. Eine zuverlässig ausgeschaltete Anzeige braucht einen definierten Weg zurück zum Sourcepotential.
 
-Im Versuch P01 der Werkstatt (Seite folgt) übernimmt ein Widerstand von 100 kΩ diese Aufgabe. Beim Einschalten liegen 5 V über ihm. Der Strom beträgt 5 V geteilt durch 100 000 Ω, also 50 µA. Beim Abziehen der Steuerleitung entlädt er das Gate. Dieser **Pull-down** gehört zum Steuerzweig. Der zweite Widerstand im Aufbau schützt die LED vor zu viel Strom.
+Im Versuch [P01 der Werkstatt](fet-werkstatt.md#p01) übernimmt ein Widerstand von 100 kΩ diese Aufgabe. Beim Einschalten liegen 5 V über ihm. Der Strom beträgt 5 V geteilt durch 100 000 Ω, also 50 µA. Beim Abziehen der Steuerleitung entlädt er das Gate. Dieser **Pull-down** gehört zum Steuerzweig. Der zweite Widerstand im Aufbau schützt die LED vor zu viel Strom.
 
 #### Lernlabor F03 · Die Steuerspannung richtig messen
 
@@ -315,7 +315,7 @@ Beim ersten eigenen Kennlinienversuch reicht eine kleine Tabelle. Sie zwingt dic
 
 Bei einer realen Reihenschaltung mit einem Drainwiderstand sinkt die Drainspannung, sobald der Strom wächst. Die konstante Einstellung am Netzgerät genügt also noch nicht für diese Messreihe. Miss \(U_{DS}\) direkt am Transistor. Wenn sich der Wert ändert, notiere ihn. Du hast dann wertvolle Messpunkte des gesamten Aufbaus gewonnen.
 
-Das ist die Ausgangsfrage für das Projekt P04 in der Werkstatt (Seite folgt). Ein späterer Kennlinienschreiber muss die tatsächlichen Spannungen und den Strom gemeinsam erfassen. Die Software darf eine Sollspannung nicht ungeprüft als Messwert eintragen.
+Das ist die Ausgangsfrage für das Projekt [P04 in der Werkstatt](fet-werkstatt.md#p04). Ein späterer Kennlinienschreiber muss die tatsächlichen Spannungen und den Strom gemeinsam erfassen. Die Software darf eine Sollspannung nicht ungeprüft als Messwert eintragen.
 
 <figure markdown="span">
   ![Übertragungskennlinie des MOSFET-Lehrmodells bei fester Drainspannung. Die Punkte entsprechen der Tabelle.](../assets/images/fet/05.svg){ loading=lazy }

@@ -9,7 +9,7 @@ kennung: FET-3
 <small>Kennung FET-3 · Kapitel 10 bis 14 · Elektronik am Funkplatz, Ausgabe 2027</small>
 
 !!! warning "Beta, erste Lesefassung"
-    Das ist eine freiwillige Vertiefung, nicht Prüfungsstoff. Die Übungen sind vereinfachte Lernmodelle mit Beispielwerten. Wo ein Aufbau auf dem Breadboard oder ein Projekt vorkommt, steht es noch nicht zur Verfügung (Seite «Werkstatt» folgt).
+    Das ist eine freiwillige Vertiefung, nicht Prüfungsstoff. Die Übungen sind vereinfachte Lernmodelle mit Beispielwerten. Wo ein Aufbau auf dem Breadboard oder ein Projekt vorkommt, steht es in der [Werkstatt](fet-werkstatt.md) (Beta, noch nicht erprobt).
 
 Vom 2-m-Signal an der Antenne bis zum Ton im Kopfhörer: Diese Seite folgt dem Signal durch einen Empfänger und fragt bei jeder Stufe, was dort passiert und wie man es misst. Vorwissen: [FET 1](fet-1-grundlagen.md) und [FET 2](fet-2-kenngroessen.md). Die Übung F10 «Warum wird der Empfang leiser?» steht in FET 1, Kapitel 1.
 
@@ -125,7 +125,7 @@ Bleibt der Pegel bis zum Mischer plausibel und fehlt die ZF, prüfe beide Mische
 
 ### 11.05 · Vom Breadboard zu KiCad
 
-Das Breadboard zeigt physische Steckplätze. KiCad beschreibt zuerst elektrische Verbindungen, die sogenannten Netze. Im Versuch P01 (Werkstatt, Seite folgt) liegen E9, C9 und D9 in derselben Kontaktgruppe. Im Schaltbild haben diese drei Punkte zusammen den Namen CTRL. Eine räumliche Strecke auf dem Steckbrett wird im Schema zu einer einzigen elektrischen Beziehung.
+Das Breadboard zeigt physische Steckplätze. KiCad beschreibt zuerst elektrische Verbindungen, die sogenannten Netze. Im Versuch [P01](fet-werkstatt.md#p01) liegen E9, C9 und D9 in derselben Kontaktgruppe. Im Schaltbild haben diese drei Punkte zusammen den Namen CTRL. Eine räumliche Strecke auf dem Steckbrett wird im Schema zu einer einzigen elektrischen Beziehung.
 
 Der nächste Schritt ordnet jedem Bauteil ein Lötflächenmuster zu, den **Footprint**. Am gewählten 2N7000 müssen die Funktionen Source, Gate und Drain jeweils auf der richtigen Lötfläche landen. Das Gehäuse allein garantiert die Reihenfolge nicht.
 
@@ -170,7 +170,7 @@ Folge dem Signal im historischen 2-m-Beispiel von links nach rechts. Der Eingang
 
 Ein neuer Entwurf erhält getrennte Bereiche für Ein- und Ausgang. Die Versorgung braucht nahe an der Stufe einen kurzen Rückweg für HF-Ströme. Jede Messbuchse und selbst ein unbestückter Lötpunkt kann zusätzliche Kapazität einbringen. Deshalb markieren wir Messstellen bereits beim Platzieren der Bauteile.
 
-Für P08 (Werkstatt, Seite folgt) wechseln wir auf das 40-m-Band um 7,1 MHz. Die Grundidee bleibt nutzbar. Kreise, Kopplung, Bauteilauswahl und Stabilität sind neu zu bestimmen. Eine vergrösserte Kopie der alten Platine würde diese Arbeit nicht leisten.
+Für [P08](fet-werkstatt.md#p08) wechseln wir auf das 40-m-Band um 7,1 MHz. Die Grundidee bleibt nutzbar. Kreise, Kopplung, Bauteilauswahl und Stabilität sind neu zu bestimmen. Eine vergrösserte Kopie der alten Platine würde diese Arbeit nicht leisten.
 
 ### 12.04 · Verstärkung, Rauschen und Überbrückung
 
@@ -192,7 +192,7 @@ Eine kurze aktive Empfangsantenne kann besonders dann praktisch sein, wenn wenig
 
 Ein Vergleich an zwei Standorten kann täuschen. Eine kleine Antenne an einer ruhigen Stelle kann bessere Ergebnisse liefern als eine grosse neben einem störenden Netzgerät. Gehe für den Vergleich schrittweise vor. Halte Frequenz, Filterbreite, Empfangsart und Verstärkung konstant. Notiere Signal und Rauschgrund. Wechsle zügig zwischen beiden Zuständen, damit Schwankungen der Funkstrecke das Ergebnis möglichst wenig verändern.
 
-Das Projekt P07 (Werkstatt, Seite folgt) beginnt deshalb mit einer nachgebildeten Signalquelle im Labor. Erst wenn wir Belastung und Ausgangspegel verstehen, lohnt sich die Beurteilung eines Antennensystems.
+Das Projekt [P07](fet-werkstatt.md#p07) beginnt deshalb mit einer nachgebildeten Signalquelle im Labor. Erst wenn wir Belastung und Ausgangspegel verstehen, lohnt sich die Beurteilung eines Antennensystems.
 
 #### Lernlabor F14 · Welche Stufe fehlt?
 
@@ -233,7 +233,7 @@ Auf dem Tisch kann ein wenige Millivolt grosses Signal einen langen Weg durch ei
 
 Ein Beispiel macht die Grössenordnung sichtbar. Durch 0,1 Ω gemeinsamen Leitungswiderstand fliessen 100 mA Wechselstrom. Der Spannungsabfall beträgt 10 mV. Das ist so viel wie das gesamte Eingangssignal mancher Vorstufen.
 
-Verfolge deshalb auf der Leiterplatte immer Hin- und Rückweg. Lege beim Planen der Audioübung P06 (Werkstatt, Seite folgt) fest, an welchem Punkt der Detektor, der Messverstärker und das Messgerät ihre Spannung vergleichen. Eine Aufnahme mit kurzgeschlossenem Signaleingang kann später helfen, eingekoppelten Brumm von einer Störung der Quelle zu unterscheiden.
+Verfolge deshalb auf der Leiterplatte immer Hin- und Rückweg. Lege beim Planen der Audioübung [P06](fet-werkstatt.md#p06) fest, an welchem Punkt der Detektor, der Messverstärker und das Messgerät ihre Spannung vergleichen. Eine Aufnahme mit kurzgeschlossenem Signaleingang kann später helfen, eingekoppelten Brumm von einer Störung der Quelle zu unterscheiden.
 
 ### 13.04 · Bandbreite und Frequenzgang
 

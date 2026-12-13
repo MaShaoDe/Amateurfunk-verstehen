@@ -9,7 +9,7 @@ kennung: FET-4
 <small>Kennung FET-4 · Kapitel 15 bis 18 · Elektronik am Funkplatz, Ausgabe 2027</small>
 
 !!! warning "Beta, erste Lesefassung"
-    Das ist eine freiwillige Vertiefung, nicht Prüfungsstoff. Die Rechenbeispiele sind vereinfachte Modelle mit Beispielwerten. Die historische 220-V-Schaltung in Kapitel 16 dient nur als Lesebeispiel, nicht zum Nachbauen. Wo ein Aufbau auf dem Breadboard oder ein Projekt vorkommt, steht es noch nicht zur Verfügung (Seite «Werkstatt» folgt).
+    Das ist eine freiwillige Vertiefung, nicht Prüfungsstoff. Die Rechenbeispiele sind vereinfachte Modelle mit Beispielwerten. Die historische 220-V-Schaltung in Kapitel 16 dient nur als Lesebeispiel, nicht zum Nachbauen. Wo ein Aufbau auf dem Breadboard oder ein Projekt vorkommt, steht es in der [Werkstatt](fet-werkstatt.md) (Beta, noch nicht erprobt).
 
 Eine Anzeige, die nach dem Empfang noch ein paar Sekunden leuchtet, ein Lautsprecher, der trotz sauberer Spannung leise bleibt, ein Netzteil, das den Empfänger zum Brummen bringt: Diese Seite behandelt die Zeit, den Strom und die Versorgung. Vorwissen: [FET 1](fet-1-grundlagen.md) bis [FET 3](fet-3-empfangstechnik.md).
 

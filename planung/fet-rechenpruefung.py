@@ -244,7 +244,10 @@ def kap14():
     pruefe("14 ST", "Mindestlast in kOhm", 10 * 95 / 5, 190)
     pruefe("14 ST", "Anteil bei 190 kOhm", 190 / (190 + 10), 0.95)
     # F10 und F11
-    pruefe("F10", "Leerlauf, keine Last", 100, 100)
+    for r, mv in [(10, 50), (90, 90), (990, 99)]:
+        pruefe("F10", "Eingang %s kOhm in mV (gerundet)" % r, round(100 * r / (10 + r)), mv)
+    pruefe("F10", "Verlust bei 990 kOhm in Prozent", round((1 - 990 / 1000) * 100), 1)
+    pruefe("F10", "Anteil bei 90 kOhm in Prozent", 90 / 100 * 100, 90)
     pruefe("F11", "Puffer am Ausgang in mV", 99 * 0.9, 89.1)
 
 
@@ -374,6 +377,21 @@ def kap23():
     pruefe("F09", "Spannung über dem Kabel in V (vorne 5 V, hinten 0 V)", 5 - 0, 5)
 
 
+def werkstatt():
+    # Anhang A, Versuch P01
+    pruefe("A", "Strom durch R2 bei 5 V in µA", 5 / 100e3 * 1e6, 50)
+    pruefe("A", "Strom durch R1 bei 3 V in mA", 3 / 1e3 * 1e3, 3)
+    pruefe("A", "Spannung an R1 bei 5 V Versorgung und 2 V LED in V", 5 - 2, 3)
+    pruefe("A", "3 mA liegen unter der Strombegrenzung von 20 mA", int(3 < 20), 1)
+    # Farbcode: braun 1, schwarz 0, rot 2 Nullen, gelb 4 Nullen
+    farbe = {"schwarz": 0, "braun": 1, "rot": 2, "orange": 3, "gelb": 4}
+    pruefe("A", "R1 braun schwarz rot in Ohm", (farbe["braun"] * 10 + farbe["schwarz"]) * 10 ** farbe["rot"], 1000)
+    pruefe("A", "R2 braun schwarz gelb in Ohm", (farbe["braun"] * 10 + farbe["schwarz"]) * 10 ** farbe["gelb"], 100000)
+    # Anhang C
+    from math import exp
+    pruefe("C", "Rest nach einer Zeitkonstante in Prozent (gerundet)", round(exp(-1) * 100), 37)
+
+
 if __name__ == "__main__":
     kap01(); kap02(); kap03(); kap04(); kap05()
     kap06(); kap07(); kap08(); kap09()
@@ -381,6 +399,7 @@ if __name__ == "__main__":
     kap15(); kap16(); kap17(); kap18()
     kap19(); kap20(); kap21(); kap22()
     kap23()
+    werkstatt()
     n, fehler = len(ergebnisse), ergebnisse.count(False)
     print("\n%d Prüfungen, %d Fehler" % (n, fehler))
     sys.exit(1 if fehler else 0)

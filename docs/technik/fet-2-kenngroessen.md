@@ -9,7 +9,7 @@ kennung: FET-2
 <small>Kennung FET-2 · Kapitel 06 bis 09 · Elektronik am Funkplatz, Ausgabe 2027</small>
 
 !!! warning "Beta, erste Lesefassung"
-    Das ist eine freiwillige Vertiefung, nicht Prüfungsstoff. Die Übungen sind vereinfachte Lernmodelle mit Beispielwerten. Wo ein Aufbau auf dem Breadboard oder ein Projekt vorkommt, steht es noch nicht zur Verfügung (Seite «Werkstatt» folgt).
+    Das ist eine freiwillige Vertiefung, nicht Prüfungsstoff. Die Übungen sind vereinfachte Lernmodelle mit Beispielwerten. Wo ein Aufbau auf dem Breadboard oder ein Projekt vorkommt, steht es in der [Werkstatt](fet-werkstatt.md) (Beta, noch nicht erprobt).
 
 Auf dem Bildschirm deines Empfängers bleibt ein heller Punkt sichtbar, während die Elektronik längst die nächste Bildzeile ansteuert. Ein winziger Transistor und eine gespeicherte Ladung machen das möglich. Diese Seite führt von dort zu den Kenngrössen, die ein FET beschreiben, und zum Arbeitspunkt. Vorwissen: [FET 1: Grundlagen](fet-1-grundlagen.md).
 
@@ -127,7 +127,7 @@ Nun wechseln wir vom Empfängereingang zur Stromversorgung. Ein eingeschalteter 
 
 Bei vielen diskreten Leistungs-MOSFET ist im Innern eine Diode zwischen den Leistungsanschlüssen wirksam. Diese **Body-Diode** kann auch bei gesperrtem Kanal in einer Richtung Strom führen. Ein abgeschalteter einzelner MOSFET trennt also nicht zwangsläufig in beiden Richtungen.
 
-Für den Verpolschutz P02 (Werkstatt, Seite folgt) zeichnen wir zuerst diese Diode allein ein. Prüfe beide Polungen der Quelle. Erst danach kommt der gesteuerte Kanal hinzu. So erkennst du, wie die Schaltung beim ersten Anlegen der Versorgung überhaupt Strom erhalten kann und weshalb die Einbaurichtung zählt.
+Für den Verpolschutz [P02](fet-werkstatt.md#p02) zeichnen wir zuerst diese Diode allein ein. Prüfe beide Polungen der Quelle. Erst danach kommt der gesteuerte Kanal hinzu. So erkennst du, wie die Schaltung beim ersten Anlegen der Versorgung überhaupt Strom erhalten kann und weshalb die Einbaurichtung zählt.
 
 ### 07.06 · Silizium, GaN und SiC
 
@@ -261,7 +261,7 @@ Bei einer elektronischen Last soll der Transistor einen einstellbaren Strom aufn
 
 Das Datenblattdiagramm **Safe Operating Area**, kurz SOA, zeigt zulässige Kombinationen von Spannung, Strom und Belastungsdauer unter festgelegten Bedingungen. Suche auf der waagrechten Achse die Spannung, auf der senkrechten den Strom. Prüfe dann die Kurve für die wirkliche Dauer. Eine Kurve für einen einzelnen kurzen Impuls belegt keinen Dauerbetrieb.
 
-Zu den Randbedingungen gehört die Temperatur am angegebenen Bezugspunkt. Selbst eine scheinbar passende Gesamtverlustleistung schliesst örtliche Überhitzung im Chip nicht aus. Für das Projekt P05 (Werkstatt, Seite folgt) bleiben 20 W ein Entwicklungsziel. Ohne geeignete Gleichstromkennlinie und geprüften Wärmeweg gibt es dafür keine Freigabe.
+Zu den Randbedingungen gehört die Temperatur am angegebenen Bezugspunkt. Selbst eine scheinbar passende Gesamtverlustleistung schliesst örtliche Überhitzung im Chip nicht aus. Für das Projekt [P05](fet-werkstatt.md#p05) bleiben 20 W ein Entwicklungsziel. Ohne geeignete Gleichstromkennlinie und geprüften Wärmeweg gibt es dafür keine Freigabe.
 
 ### 09.06 · Temperatur und PWM
 
@@ -269,7 +269,7 @@ Bei der Pulsweitenmodulation, kurz PWM, wird ein Schalter periodisch ein- und au
 
 Ein Lüfter muss aus dem Stillstand erst anlaufen. Ein Tastgrad, bei dem er nach dem Start weiterdreht, kann zum Anlaufen zu klein sein. Eine Steuerung kann daher zunächst einen Startbefehl geben und erst anschliessend auf den gewünschten Wert zurückgehen. Wie der Befehl übertragen wird, hängt vom Lüftertyp ab. Ein eigener PWM-Steuereingang und eine gepulste Versorgung sind unterschiedliche Schnittstellen.
 
-Für die Temperaturregelung kommt später eine weitere Frage hinzu. Wenn der Lüfter bei 40 °C einschaltet, soll er bei 39,9 °C schon wieder abschalten? Kapitel 19 (Seite «FET 5», folgt) zeigt, wie zwei Schaltschwellen unnötige Wechsel vermeiden.
+Für die Temperaturregelung kommt später eine weitere Frage hinzu. Wenn der Lüfter bei 40 °C einschaltet, soll er bei 39,9 °C schon wieder abschalten? [Kapitel 19](fet-5-schalten-logik.md#fet-19) zeigt, wie zwei Schaltschwellen unnötige Wechsel vermeiden.
 
 <figure markdown="span">
   ![Drei Perioden von je 10 ms. In jeder Periode ist der Schalter während 2 ms geschlossen.](../assets/images/fet/09.svg){ loading=lazy }

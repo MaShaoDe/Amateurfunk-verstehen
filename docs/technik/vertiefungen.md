@@ -14,7 +14,7 @@ Hier kommen nach und nach neue Themen dazu. Jedes Thema ist eine Reihe von Seite
 
 Vom ersten Spannungsvergleich über Kennlinien, Arbeitspunkt und Empfangstechnik bis zum Schalten und zur Auswahl einer passenden Schaltung. Die Reihe baut auf [HB3 Lektion 12, Der Transistor](../hb3/kurs/12-transistor.md) auf und passt zu [HB9 Kapitel 11](../hb9/11-elektronische-bauteile-schaltungen.md).
 
-**Schon da:**
+**Alle Seiten der Reihe:**
 
 - [FET 1: Grundlagen (Beta)](fet-1-grundlagen.md): Spannung messen, Gate, Drain und Source, JFET und MOSFET, Kennlinien lesen, mit Übungen am Bildschirm.
 - [FET 2: Kenngrössen und Arbeitspunkt (Beta)](fet-2-kenngroessen.md): Dünnschichttransistoren, Steilheit, Einschaltwiderstand, Arbeitspunkt, Temperatur und Verlustleistung, mit Übungen am Bildschirm.
@@ -22,11 +22,8 @@ Vom ersten Spannungsvergleich über Kennlinien, Arbeitspunkt und Empfangstechnik
 - [FET 4: Zeit, Audio und Netzteil (Beta)](fet-4-zeit-audio-netzteil.md): Zeitkonstante, Audioendstufe einschätzen, Spannungsregelung und Restwelligkeit, mit Rechenbeispielen.
 - [FET 5: Schalten und Logik (Beta)](fet-5-schalten-logik.md): Hysterese, Logikgatter aus Transistoren, CMOS-Inverter, Miller-Effekt und dynamische Speicher, mit einer Übung am Bildschirm.
 - [FET 6: Auswahl und Fehlersuche (Beta)](fet-6-auswahl-fehlersuche.md): Bauteile auswählen, systematisch Fehler suchen und Messungen dokumentieren, mit zwei Übungen am Bildschirm.
+- [FET Werkstatt: Versuche und Projekte (Beta)](fet-werkstatt.md): Stationsanzeige auf dem Breadboard (P01, noch nicht erprobt) mit KiCad-Paket zum Download, Projektideen P02 bis P08 und eine Übersicht der wichtigsten Grössen.
 - [FET: Steuerspannung messen (Beta)](fet-steuerspannung.md): Am Gate liegen 3 Volt. Reicht das zum Einschalten? Mit virtuellem Voltmeter, Datenblatt-Aufgabe und Selbstkontrolle.
-
-**Geplant** (Vorschlag, Titel und Reihenfolge können sich ändern):
-
-- Werkstatt: Stationsanzeige auf dem Breadboard und weitere Projektideen
 
 !!! question "Deine Meinung zählt"
     Welches Thema soll als Nächstes kommen? Schreib mir: [hamradio@sauder.ch](mailto:hamradio@sauder.ch?subject=R%C3%BCckmeldung%20Freiwillige%20Vertiefungen).
