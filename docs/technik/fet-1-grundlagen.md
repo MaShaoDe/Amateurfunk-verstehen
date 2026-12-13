@@ -315,7 +315,7 @@ Beim ersten eigenen Kennlinienversuch reicht eine kleine Tabelle. Sie zwingt dic
 
 Bei einer realen Reihenschaltung mit einem Drainwiderstand sinkt die Drainspannung, sobald der Strom wächst. Die konstante Einstellung am Netzgerät genügt also noch nicht für diese Messreihe. Miss \(U_{DS}\) direkt am Transistor. Wenn sich der Wert ändert, notiere ihn. Du hast dann wertvolle Messpunkte des gesamten Aufbaus gewonnen.
 
-Das ist die Ausgangsfrage für das Projekt [P04 in der Werkstatt](fet-werkstatt.md#p04). Ein späterer Kennlinienschreiber muss die tatsächlichen Spannungen und den Strom gemeinsam erfassen. Die Software darf eine Sollspannung nicht ungeprüft als Messwert eintragen.
+Das ist die Ausgangsfrage für das Projekt [P04 in der Werkstatt](fet-werkstatt-p04.md). Ein späterer Kennlinienschreiber muss die tatsächlichen Spannungen und den Strom gemeinsam erfassen. Die Software darf eine Sollspannung nicht ungeprüft als Messwert eintragen.
 
 <figure markdown="span">
   ![Übertragungskennlinie des MOSFET-Lehrmodells bei fester Drainspannung. Die Punkte entsprechen der Tabelle.](../assets/images/fet/05.svg){ loading=lazy }

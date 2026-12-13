@@ -191,6 +191,10 @@ nav:
             - "P02 · Verpolschutz für 12 V (Beta)": technik/fet-werkstatt-p02.md
             - "P03 · Temperaturschalter für den Stationslüfter (Beta)": technik/fet-werkstatt-p03.md
             - "P04 · Kennlinienschreiber mit ESP32 (Beta)": technik/fet-werkstatt-p04.md
+            - "P05 · Elektronische Kleinlast mit Konstantstrom (Beta)": technik/fet-werkstatt-p05.md
+            - "P06 · Hochohmiger Audio-Messverstärker (Beta)": technik/fet-werkstatt-p06.md
+            - "P07 · Aktive Kurzwellenantenne für den Innenraum (Beta)": technik/fet-werkstatt-p07.md
+            - "P08 · Empfangsvorverstärker für 70 cm (Beta)": technik/fet-werkstatt-p08.md
           - "FET: Steuerspannung messen (Beta)": technik/fet-steuerspannung.md
       - Gerätesimulatoren:
         - QSO-Trainer (Beta): technik/qso-trainer.md
@@ -209,5 +213,5 @@ hooks:
   - hooks/changelog.py
 
 extra:
-  version: "2.34"
+  version: "2.35"
   generator: false

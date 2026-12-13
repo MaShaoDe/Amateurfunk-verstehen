@@ -1,6 +1,6 @@
 ---
 title: "FET Werkstatt: Versuche und Projekte (Beta)"
-description: "Beta, ungetestet: Stationsanzeige mit MOSFET auf dem Breadboard (Versuch P01) mit Steckplan, Messtabelle und KiCad-Paket zum Download, dazu Bauanleitungen P02 bis P04, Projektideen P05 bis P08 und eine Übersicht der wichtigsten Grössen."
+description: "Beta, ungetestet: Stationsanzeige mit MOSFET auf dem Breadboard (Versuch P01) mit Steckplan, Messtabelle und KiCad-Paket zum Download, dazu Bauanleitungen P02 bis P08 und eine Übersicht der wichtigsten Grössen."
 kennung: FET-W
 ---
 
@@ -9,7 +9,7 @@ kennung: FET-W
 <small>Kennung FET-W · Anhang A bis C · Elektronik am Funkplatz, Ausgabe 2027</small>
 
 !!! warning "Beta: noch nicht auf dem Breadboard erprobt"
-    Der Versuch P01 ist ein Entwurf. Ein Probeaufbau und Messungen stehen aus. Alle Zahlen in der Messtabelle sind Modellwerte, keine Messungen. Für P02 bis P04 gibt es Bauanleitungen im Entwurfsstand 0.1, ebenfalls nicht aufgebaut. P05 bis P08 sind nur Ideen. Der Versuch läuft mit einer eigenen 5-V-Quelle. Schliesse keine Funkgeräte oder Netzspannung an.
+    Der Versuch P01 ist ein Entwurf. Ein Probeaufbau und Messungen stehen aus. Alle Zahlen in der Messtabelle sind Modellwerte, keine Messungen. Für P02 bis P08 gibt es Bauanleitungen im Entwurfsstand 0.1, ebenfalls nicht aufgebaut. Der Versuch läuft mit einer eigenen 5-V-Quelle. Schliesse keine Funkgeräte oder Netzspannung an.
 
 Hier setzt du um, was du am Bildschirm geübt hast. Beginne mit den Übungen in [FET 1](fet-1-grundlagen.md) bis [FET 6](fet-6-auswahl-fehlersuche.md). Zurück zur [Übersicht der Freiwilligen Vertiefungen](vertiefungen.md).
 
@@ -117,11 +117,11 @@ Entwurf für das Lernlabor. Der 2N7000 ist hier für eine kleine LED-Last mit 5 
 
     **Pinfolge:** Das Datenblatt zeigt für den 2N7000 im TO-92-Gehäuse mehr als eine Gehäusevariante, und die Zuordnung der Pinfolge zur Variante geht aus dem Text nicht eindeutig hervor. Auch zwischen Herstellern kann sie abweichen. Kontrolliere die Pinfolge deines Bauteils im Datenblatt. Leuchtet die LED schon in Schritt 6 ohne Steuerkabel, sind vermutlich Source und Drain vertauscht (Vorschlag, ungetestet).
 
-## B · Weitere Projektideen { #projekte }
+## B · Weitere Projekte { #projekte }
 
 <small>Kennung FET-W-B</small>
 
-Die folgenden Vorschläge sind Aufgaben für die weitere Entwicklung. Für P02 bis P04 liegen Entwurfsanleitungen vor (Entwurfsstand 0.1, nicht aufgebaut). Für P05 bis P08 gibt es noch keine Bauanleitungen. Beginne mit den genannten Bildschirmversuchen.
+Die folgenden Versuche bauen auf P01 auf. Für P02 bis P08 liegen Entwurfsanleitungen vor (Entwurfsstand 0.1, nicht aufgebaut). Beginne mit den genannten Bildschirmversuchen.
 
 ### Vor dem ersten Versuch { #vorher }
 
@@ -145,29 +145,29 @@ Vergleiche zwei Exemplare bei gleicher Drainspannung und Temperatur. Notiere Mes
 
 **Vorbereitung:** F05, F06, F15 · **Bauanleitung:** [P04 · Kennlinienschreiber mit ESP32](fet-werkstatt-p04.md) (Entwurf, ungetestet)
 
-### P05 · Elektronische Last { #p05 }
+### P05 · Elektronische Kleinlast mit Konstantstrom { #p05 }
 
-Prüfe die Stromregelung bei wechselnder Eingangsspannung. 20 W sind ein Entwicklungsziel. Der lineare Arbeitsbereich, die Kühlung und die Abschaltung benötigen einen eigenen Prüfaufbau auf Leiterplatte.
+Eine Last nimmt bei veränderlicher Prüfspannung etwa 10 mA auf. Ein Operationsverstärker regelt das Gate eines 2N7000. Die Kleinlast ist auf höchstens 5 V am Prüfeingang ausgelegt.
 
-**Vorbereitung:** F08, F09, F15
+**Vorbereitung:** F08, F09, F15 · **Bauanleitung:** [P05 · Elektronische Kleinlast mit Konstantstrom](fet-werkstatt-p05.md) (Entwurf, ungetestet)
 
 ### P06 · Hochohmiger Audio-Messverstärker { #p06 }
 
-Miss einen Detektor direkt und mit einem JFET-Puffer bei gleicher Last. Vergleiche den Wechselspannungsanteil. Für den ersten Vergleich genügt ein niederfrequentes Testsignal.
+Ein Messverstärker mit etwa 1 MΩ Eingangswiderstand liefert ein schwaches Tonsignal, das ein hochohmiger Quellwiderstand beim direkten Messen stark abschwächen würde. Du vergleichst beide Messungen.
 
-**Vorbereitung:** F10, F11, F12
+**Vorbereitung:** F10, F11, F12 · **Bauanleitung:** [P06 · Hochohmiger Audio-Messverstärker](fet-werkstatt-p06.md) (Entwurf, ungetestet)
 
-### P07 · Aktive Kurzwellen-Empfangsantenne { #p07 }
+### P07 · Aktive Kurzwellenantenne für den Innenraum { #p07 }
 
-Vergleiche am selben Empfänger den Abstand zwischen Nutzsignal und Rauschen. Halte Bandbreite und Verstärkung konstant. Prüfe die Stufe zuerst mit einer künstlichen Quelle auf einer HF-Platine.
+Ein Drahtdipol im Zimmer, ein Balun und ein fertiges HF-Modul. Prüfe, ob ein Verstärker am Speisepunkt den Abstand zwischen Station und Rauschen verbessert. Die Platine versorgt das Modul und misst seinen Strom.
 
-**Vorbereitung:** F11, F13, F14
+**Vorbereitung:** F11, F13, F14 · **Bauanleitung:** [P07 · Aktive Kurzwellenantenne für den Innenraum](fet-werkstatt-p07.md) (Entwurf, ungetestet)
 
-### P08 · Empfangsvorverstärker für das 40-m-Band { #p08 }
+### P08 · Empfangsvorverstärker für 70 cm { #p08 }
 
-Miss die Verstärkung um 7,1 MHz sowie ausserhalb des Durchlassbereichs. Vergleiche Betrieb und Überbrückung bei gleichem Eingangspegel. Ein eigener HF-Aufbau ist vorgesehen.
+Ein Bandfilter und ein fertiger Verstärker vor dem Empfänger für das 70-cm-Band um 435 MHz. Du vergleichst drei Zustände bei gleichen Empfängereinstellungen. Das HF-Signal bleibt im geschirmten 50-Ω-Pfad.
 
-**Vorbereitung:** F05, F12, F13
+**Vorbereitung:** F05, F12, F13 · **Bauanleitung:** [P08 · Empfangsvorverstärker für 70 cm](fet-werkstatt-p08.md) (Entwurf, ungetestet)
 
 ## C · Nachschlagen und Weiterlesen { #nachschlagen }
 
