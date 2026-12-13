@@ -1,4 +1,5 @@
 # Changelog. Format: Version | Datum (JJJJ-MM-TT, bei Archiv freier Text wie «Februar 1984») | Text. Version ist eine Nummer, Start oder Archiv. Neueste Zeile zuoberst. Die oberste Version muss mit extra.version in mkdocs.yml übereinstimmen.
+2.19 | 2026-12-13 | QSO-Trainer: Lautstärke nur noch am Knopf AF GAIN (Schieberegler entfernt), in der Anleitung erwähnt
 2.18 | 2026-12-13 | Technik: neue Beta-Seite «FET: Steuerspannung messen» mit virtuellem Voltmeter, Messübung, Datenblatt-Aufgabe und Selbstkontrolle, Hinweise in HB3 Lektion 12 und HB9 Kapitel 11
 2.17 | 2026-12-13 | QSO-Trainer: Hinweis, wenn ein Rufzeichen aus einem laufenden Fremdgespräch eingegeben wird (kein CQ-Ruf, weitersuchen)
 2.16 | 2026-12-13 | QSO-Trainer: neue entzerrte Frontplatten-Grafik wie in der Abstimmübung, Zeiger für Band und Betriebsart, Lautstärke am Knopf AF GAIN
