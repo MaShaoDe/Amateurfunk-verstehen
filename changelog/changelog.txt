@@ -1,4 +1,5 @@
 # Changelog. Format: Version | Datum (JJJJ-MM-TT, bei Archiv freier Text wie «Februar 1984») | Text. Version ist eine Nummer, Start oder Archiv. Neueste Zeile zuoberst. Die oberste Version muss mit extra.version in mkdocs.yml übereinstimmen.
+2.13 | 2026-12-13 | Abstimmübung: Bandwahl per Klick auf die Beschriftung (80 bis 10D) wie im QSO-Trainer, Zeiger und Ring folgen
 2.12 | 2026-12-13 | Abstimmübung: BAND-Drehschalter und AF GAIN (Lautstärke) am Foto bedienbar, Bandwechsel schaltet das Gerät nicht aus; Hilfetexte unter das Gerät in einklappbare Abschnitte
 2.11 | 2026-12-13 | Abstimmübung: POWER, HEATER (Aufwärmzeit) und MODE (TUNE) vor dem Abstimmen, wie im Handbuch
 2.10 | 2026-12-12 | Abstimmübung: PO-Anzeige nach Handbuch (bei voller Leistung halbe bis zwei Drittel Skala), Marken bei 60 und 100 mA am Instrument

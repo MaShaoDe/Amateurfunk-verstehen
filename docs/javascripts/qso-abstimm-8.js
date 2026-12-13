@@ -196,29 +196,42 @@
     var uCar = knopf(1808, 486, 112, 44, 66, "CARRIER", "carrier", CAR);
     var uAf = knopf(706, 745, 92, 52, 76, "AF GAIN", "af", { amin: -147, amax: 148 });
 
-    /* BAND: Drehschalter mit Rasten, Mitte (1480,745), Winkel der Beschriftung am Foto gemessen (80, 40, 20, 15, 10A bis 10D) */
-    var BCX = 1480, BCY = 745, BANDW = [-121, -104, -84, -65, -51, 0, 49, 63];
+    /* BAND: Klickkreise auf den Beschriftungen (80, 40, 20, 15, 10A bis 10D), Zeiger zeigt auf die gewählte Beschriftung.
+       Zusätzlich Mausrad, Pfeiltasten und Drehen am Knopf (je 18 Grad eine Raste). Lage der Beschriftungen am Foto gemessen. */
+    var BCX = 1480, BCY = 745, BANDP = [[1358, 821], [1357, 777], [1357, 732], [1358, 688], [1353, 642], [1479, 628], [1602, 641], [1603, 686]];
+    var BANDW = BANDP.map(function (q) { return Math.atan2(q[0] - BCX, -(q[1] - BCY)) * 180 / Math.PI; });
     var bMark = el("g", { "pointer-events": "none" }, svg);
     el("line", { x1: 0, y1: -52, x2: 0, y2: -80, stroke: "#15140f", "stroke-opacity": 0.6, "stroke-width": 14 }, bMark);
     el("line", { x1: 0, y1: -52, x2: 0, y2: -80, stroke: "#d9d0ae", "stroke-width": 9 }, bMark);
     var bHit = el("circle", { cx: BCX, cy: BCY, r: 92, "class": "qa-knopf", tabindex: 0, role: "slider", "aria-label": "BAND", "aria-valuemin": 0, "aria-valuemax": BAENDER.length - 1 }, svg);
-    var bDrag = false;
-    function bandAusEreignis(e) {
-      var rc = svg.getBoundingClientRect(), dx = (e.clientX - rc.left) * W / rc.width - BCX, dy = (e.clientY - rc.top) * H / rc.height - BCY;
-      var a = Math.atan2(dx, -dy) * 180 / Math.PI, best = 0, bd = 1e9;
-      BANDW.forEach(function (w, i) { var d = Math.abs(a - w); if (d < bd) { bd = d; best = i; } });
-      if (best !== S.band) bandWechsel(best);
-    }
-    bHit.addEventListener("pointerdown", function (e) { bDrag = true; bHit.setPointerCapture(e.pointerId); bHit.focus(); bandAusEreignis(e); e.preventDefault(); });
-    bHit.addEventListener("pointermove", function (e) { if (bDrag) bandAusEreignis(e); });
+    var bRing = el("circle", { r: 26, fill: "none", stroke: "#E9D07A", "stroke-width": 4, "pointer-events": "none" }, svg);
+    var bDrag = false, bLast = 0, bAcc = 0;
+    function bandStufe(d) { var i = S.band + d; if (i >= 0 && i < BAENDER.length && i !== S.band) bandWechsel(i); }
+    BANDP.forEach(function (q, i) {
+      var c = el("circle", { cx: q[0], cy: q[1], r: 24, "class": "qa-hot", tabindex: 0, role: "button", "aria-label": "Band " + BAENDER[i].n }, svg);
+      c.addEventListener("click", function () { bandWechsel(i); });
+      c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); bandWechsel(i); } });
+    });
+    function bWinkel(e) { var rc = svg.getBoundingClientRect(); return Math.atan2((e.clientX - rc.left) * W / rc.width - BCX, -((e.clientY - rc.top) * H / rc.height - BCY)) * 180 / Math.PI; }
+    bHit.addEventListener("pointerdown", function (e) { bDrag = true; bAcc = 0; bLast = bWinkel(e); bHit.setPointerCapture(e.pointerId); bHit.focus(); e.preventDefault(); });
+    bHit.addEventListener("pointermove", function (e) {
+      if (!bDrag) return;
+      var a = bWinkel(e), d = a - bLast; if (d > 180) d -= 360; if (d < -180) d += 360; bLast = a; bAcc += d;
+      while (bAcc >= 18) { bAcc -= 18; bandStufe(1); }
+      while (bAcc <= -18) { bAcc += 18; bandStufe(-1); }
+    });
     bHit.addEventListener("pointerup", function () { bDrag = false; });
     bHit.addEventListener("pointercancel", function () { bDrag = false; });
-    bHit.addEventListener("wheel", function (e) { e.preventDefault(); var i = S.band + (e.deltaY < 0 ? 1 : -1); if (i >= 0 && i < BAENDER.length) bandWechsel(i); }, { passive: false });
+    bHit.addEventListener("wheel", function (e) { e.preventDefault(); bandStufe(e.deltaY < 0 ? 1 : -1); }, { passive: false });
     bHit.addEventListener("keydown", function (e) {
       var d = (e.key === "ArrowRight" || e.key === "ArrowUp") ? 1 : (e.key === "ArrowLeft" || e.key === "ArrowDown") ? -1 : 0;
-      if (d) { e.preventDefault(); var i = S.band + d; if (i >= 0 && i < BAENDER.length) bandWechsel(i); }
+      if (d) { e.preventDefault(); bandStufe(d); }
     });
-    function uBand() { bMark.setAttribute("transform", "translate(" + BCX + " " + BCY + ") rotate(" + BANDW[S.band] + ")"); bHit.setAttribute("aria-valuenow", S.band); bHit.setAttribute("aria-valuetext", BAENDER[S.band].n); }
+    function uBand() {
+      bMark.setAttribute("transform", "translate(" + BCX + " " + BCY + ") rotate(" + BANDW[S.band] + ")");
+      bRing.setAttribute("cx", BANDP[S.band][0]); bRing.setAttribute("cy", BANDP[S.band][1]);
+      bHit.setAttribute("aria-valuenow", S.band); bHit.setAttribute("aria-valuetext", BAENDER[S.band].n);
+    }
 
     /* Schalter: METER (P.O, I.C, ALC) und MOX (MOX, PTT). Hebel gezeichnet, Foto zeigt nur den leeren Schlitz */
     function hebelFlaeche(x, y, b, h, text, fn) {
