@@ -9,7 +9,7 @@ kennung: FET-3
 <small>Kennung FET-3 · Kapitel 10 bis 14 · Elektronik am Funkplatz, Ausgabe 2027</small>
 
 !!! warning "Beta, erste Lesefassung"
-    Das ist eine freiwillige Vertiefung, nicht Prüfungsstoff. Die Übungen sind vereinfachte Lernmodelle mit Beispielwerten. Wo ein Aufbau auf dem Breadboard oder ein Projekt vorkommt, steht es in der [Werkstatt](fet-werkstatt.md) (Beta, noch nicht erprobt).
+    Das ist eine freiwillige Vertiefung über den Prüfungsstoff hinaus. Einzelne Grundlagen daraus (Spiegelfrequenz, Innenwiderstand, Filter, Dezibel) kommen auch im Fragenkatalog und in der Formelsammlung vor. Die Übungen sind vereinfachte Lernmodelle mit Beispielwerten. Wo ein Aufbau auf dem Breadboard oder ein Projekt vorkommt, steht es in der [Werkstatt](fet-werkstatt.md) (Beta, noch nicht erprobt).
 
 Vom 2-m-Signal an der Antenne bis zum Ton im Kopfhörer: Diese Seite folgt dem Signal durch einen Empfänger und fragt bei jeder Stufe, was dort passiert und wie man es misst. Vorwissen: [FET 1](fet-1-grundlagen.md) und [FET 2](fet-2-kenngroessen.md). Die Übung F10 «Warum wird der Empfang leiser?» steht in FET 1, Kapitel 1.
 

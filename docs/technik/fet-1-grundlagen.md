@@ -9,7 +9,7 @@ kennung: FET-1
 <small>Kennung FET-1 · Kapitel 01 bis 05 · Elektronik am Funkplatz, Ausgabe 2027</small>
 
 !!! warning "Beta, erste Lesefassung"
-    Das ist eine freiwillige Vertiefung, nicht Prüfungsstoff. Die Übungen sind vereinfachte Lernmodelle mit Beispielwerten. Wo ein Aufbau auf dem Breadboard vorkommt, steht er in der [Werkstatt](fet-werkstatt.md) (Beta, noch nicht erprobt).
+    Das ist eine freiwillige Vertiefung über den Prüfungsstoff hinaus. Einzelne Grundlagen daraus (Spiegelfrequenz, Innenwiderstand, Filter, Dezibel) kommen auch im Fragenkatalog und in der Formelsammlung vor. Die Übungen sind vereinfachte Lernmodelle mit Beispielwerten. Wo ein Aufbau auf dem Breadboard vorkommt, steht er in der [Werkstatt](fet-werkstatt.md) (Beta, noch nicht erprobt).
 
 Wie kann ein Empfänger leiser werden, obwohl du nur ein Kabel eingesteckt hast? Mit dieser Frage beginnt der Weg vom ersten Spannungsvergleich bis zur Auswahl einer passenden Schaltung. Diese Seite deckt die ersten fünf Kapitel ab. Vorwissen: [HB3 Lektion 4, Spannung, Strom, Widerstand](../hb3/kurs/04-spannung-strom-widerstand.md) und [HB3 Lektion 12, Der Transistor](../hb3/kurs/12-transistor.md).
 

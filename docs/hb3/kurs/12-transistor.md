@@ -49,7 +49,7 @@ Ein schwaches Signal an der Basis erscheint so verstärkt am Kollektor. Damit ar
     Die drei Anschlüsse: Basis steuert, Kollektor und Emitter sind der Weg des grossen Stroms. Beim FET steuert das Gate, Drain und Source führen den Strom.
 
 !!! tip "Vertiefen (freiwillig, Beta)"
-    Beim FET zählt die Spannung zwischen Gate und Source: **U<sub>GS</sub> = U<sub>G</sub> − U<sub>S</sub>**. Gate und Source haben jeweils ein Potential gegen Masse, gesteuert wird ihre Differenz. Wie du sie misst, übst du mit einem virtuellen Voltmeter: [zur FET-Übung](../../technik/fet-steuerspannung.md). Mehr dazu in der freiwilligen Reihe [FET 1: Grundlagen](../../technik/fet-1-grundlagen.md). Nicht prüfungsrelevant.
+    Beim FET zählt die Spannung zwischen Gate und Source: **U<sub>GS</sub> = U<sub>G</sub> − U<sub>S</sub>**. Gate und Source haben jeweils ein Potential gegen Masse, gesteuert wird ihre Differenz. Wie du sie misst, übst du mit einem virtuellen Voltmeter: [zur FET-Übung](../../technik/fet-steuerspannung.md). Mehr dazu in der freiwilligen Reihe [FET 1: Grundlagen](../../technik/fet-1-grundlagen.md). Freiwillig. Die Spannung U<sub>GS</sub> ist im Fragenkatalog nicht als Aufgabe belegt.
 
 ## Mini-Übung
 

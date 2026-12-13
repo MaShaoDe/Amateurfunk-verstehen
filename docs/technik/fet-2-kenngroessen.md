@@ -9,7 +9,7 @@ kennung: FET-2
 <small>Kennung FET-2 · Kapitel 06 bis 09 · Elektronik am Funkplatz, Ausgabe 2027</small>
 
 !!! warning "Beta, erste Lesefassung"
-    Das ist eine freiwillige Vertiefung, nicht Prüfungsstoff. Die Übungen sind vereinfachte Lernmodelle mit Beispielwerten. Wo ein Aufbau auf dem Breadboard oder ein Projekt vorkommt, steht es in der [Werkstatt](fet-werkstatt.md) (Beta, noch nicht erprobt).
+    Das ist eine freiwillige Vertiefung über den Prüfungsstoff hinaus. Einzelne Grundlagen daraus (Spiegelfrequenz, Innenwiderstand, Filter, Dezibel) kommen auch im Fragenkatalog und in der Formelsammlung vor. Die Übungen sind vereinfachte Lernmodelle mit Beispielwerten. Wo ein Aufbau auf dem Breadboard oder ein Projekt vorkommt, steht es in der [Werkstatt](fet-werkstatt.md) (Beta, noch nicht erprobt).
 
 Auf dem Bildschirm deines Empfängers bleibt ein heller Punkt sichtbar, während die Elektronik längst die nächste Bildzeile ansteuert. Ein winziger Transistor und eine gespeicherte Ladung machen das möglich. Diese Seite führt von dort zu den Kenngrössen, die ein FET beschreiben, und zum Arbeitspunkt. Vorwissen: [FET 1: Grundlagen](fet-1-grundlagen.md).
 

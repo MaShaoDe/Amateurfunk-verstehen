@@ -1,4 +1,5 @@
 # Changelog. Format: Version | Datum (JJJJ-MM-TT, bei Archiv freier Text wie «Februar 1984») | Text. Version ist eine Nummer, Start oder Archiv. Neueste Zeile zuoberst. Die oberste Version muss mit extra.version in mkdocs.yml übereinstimmen.
+2.37 | 2026-12-14 | Freiwillige Vertiefungen: Prüfungsbezug mit Fragenkatalog und Formelsammlung abgeglichen. Hinweise «nicht prüfungsrelevant» in HB3 Lektion 12 und 24, HB9 Kapitel 9 und 11 und in FET 1 bis 6 präzisiert
 2.36 | 2026-12-14 | FET Werkstatt: Bauanleitungen P09 HF-Tastkopf, P10 CW-Übungsgenerator, P11 NF-Filter und P12 Kurzwellenempfänger mit Dämpfungsglied (Entwurf, nicht aufgebaut); damit liegen alle 12 Versuche vor
 2.35 | 2026-12-14 | FET Werkstatt: Bauanleitungen P05 Kleinlast, P06 Audio-Messverstärker, P07 aktive Kurzwellenantenne und P08 Vorverstärker für 70 cm (Entwurf, nicht aufgebaut); Verweise in FET 1 bis 6 auf die neuen Seiten umgestellt
 2.34 | 2026-12-14 | FET Werkstatt: Bauanleitungen P02 Verpolschutz, P03 Temperaturschalter und P04 Kennlinienschreiber (Entwurf, nicht aufgebaut) mit Steckplan und KiCad-Paket
