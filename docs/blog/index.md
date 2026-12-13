@@ -33,7 +33,7 @@ Wie die Ionosphäre Signale zurückwirft und welches Band wann offen ist.
 </div>
 </div>
 <div class="bl-post" markdown="1">
-<img src="qrm-titelbild.jpg" width="1000" height="1000" loading="lazy" alt="Aquarell eines alten Radios mit bunten Störsignalen, LED Lampe und Steckernetzteil">
+<img src="qrm-vorschau.jpg" width="1200" height="630" loading="lazy" alt="Aquarell eines alten Radios mit bunten Störsignalen, LED Lampe und Steckernetzteil">
 <div class="bl-post-text" markdown="1">
 <div class="bl-chips"><span class="bl-chip bl-chip--o">Störungen</span><span class="bl-chip bl-chip--g">Einsteiger</span></div>
 <p class="bl-t" markdown="1">QRM von Netzteilen und LED Lampen verstehen</p>
