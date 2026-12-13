@@ -48,7 +48,8 @@ extra_css:
   - stylesheets/qso-3.css?v=2.12
   - stylesheets/qso-vollbild-2.css?v=2.16
   - stylesheets/fet-1.css?v=2.18
-  - stylesheets/fet-lab-1.css?v=2.25
+  - stylesheets/fet-lab-1.css?v=2.27
+  - stylesheets/blog-1.css?v=2.26
 extra_javascript:
   - javascripts/mathjax.js
   - javascripts/print-5.js
@@ -61,7 +62,7 @@ extra_javascript:
   - javascripts/qso-4.js?v=2.19
   - javascripts/qso-abstimm-9.js?v=2.14
   - javascripts/fet-1.js?v=2.18
-  - javascripts/fet-lab-1.js?v=2.25
+  - javascripts/fet-lab-1.js?v=2.27
   - javascripts/qso-vollbild-1.js?v=1.93
   - javascripts/qso-dialoge-3.js?v=2.22
   - assets/mathjax/tex-mml-chtml.js
@@ -188,6 +189,9 @@ nav:
       - Gerätesimulatoren:
         - QSO-Trainer (Beta): technik/qso-trainer.md
         - Geräte bedienen (Neu, Beta): technik/geraete-bedienen.md
+  - Tech Blog:
+      - blog/index.md
+      - QRM von Netzteilen und LED Lampen verstehen: blog/qrm-netzteile-led.md
 
 hooks:
   - hooks/stand.py
@@ -197,5 +201,5 @@ hooks:
   - hooks/changelog.py
 
 extra:
-  version: "2.25"
+  version: "2.27"
   generator: false
