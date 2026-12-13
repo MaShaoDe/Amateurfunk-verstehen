@@ -63,7 +63,7 @@ extra_javascript:
   - javascripts/fet-1.js?v=2.18
   - javascripts/fet-lab-1.js?v=2.23
   - javascripts/qso-vollbild-1.js?v=1.93
-  - javascripts/qso-dialoge-2.js?v=2.20
+  - javascripts/qso-dialoge-3.js?v=2.22
   - assets/mathjax/tex-mml-chtml.js
 nav:
   - Start: index.md
