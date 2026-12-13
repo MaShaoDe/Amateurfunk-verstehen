@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="648pt" height="230.4pt" viewBox="0 0 648 230.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-13T14:55:22.471054</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 230.4 
+L 648 230.4 
+L 648 0 
+L 0 0 
+z
+" style="fill: #f5f9f7"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 30.24 135.663158 
+L 152.64 135.663158 
+L 152.64 58.926316 
+L 30.24 58.926316 
+z
+" clip-path="url(#p1e138c7f83)" style="fill: #254469; stroke: #254469; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 177.12 135.663158 
+L 299.52 135.663158 
+L 299.52 58.926316 
+L 177.12 58.926316 
+z
+" clip-path="url(#p1e138c7f83)" style="fill: #006c68; stroke: #006c68; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 324 135.663158 
+L 446.4 135.663158 
+L 446.4 58.926316 
+L 324 58.926316 
+z
+" clip-path="url(#p1e138c7f83)" style="fill: #254469; stroke: #254469; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 470.88 135.663158 
+L 593.28 135.663158 
+L 593.28 58.926316 
+L 470.88 58.926316 
+z
+" clip-path="url(#p1e138c7f83)" style="fill: #b6471c; stroke: #b6471c; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="91.44" y="100.244112" transform="rotate(-0 91.44 100.244112)">Versorgung</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #254469" x="91.44" y="174.154934" transform="rotate(-0 91.44 174.154934)">C2 gegen B4</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="238.32" y="100.330049" transform="rotate(-0 238.32 100.330049)">Source</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #254469" x="238.32" y="174.154934" transform="rotate(-0 238.32 174.154934)">B8 gegen B4</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 154.63916 99.852632 
+Q 164.879303 99.852632 172.883379 99.852632 
+" style="fill: none; stroke: #254469; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 168.083379 97.452632 
+L 172.883379 99.852632 
+L 168.083379 102.252632 
+" style="fill: none; stroke: #254469; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="385.2" y="100.330049" transform="rotate(-0 385.2 100.330049)">Gate</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #254469" x="385.2" y="174.154934" transform="rotate(-0 385.2 174.154934)">B9 gegen B8</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 301.51916 99.852632 
+Q 311.759303 99.852632 319.763379 99.852632 
+" style="fill: none; stroke: #254469; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 314.963379 97.452632 
+L 319.763379 99.852632 
+L 314.963379 102.252632 
+" style="fill: none; stroke: #254469; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="532.08" y="100.330049" transform="rotate(-0 532.08 100.330049)">Last</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #254469" x="532.08" y="174.154934" transform="rotate(-0 532.08 174.154934)">C2 gegen C6</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 448.39916 99.852632 
+Q 458.639303 99.852632 466.643379 99.852632 
+" style="fill: none; stroke: #254469; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 461.843379 97.452632 
+L 466.643379 99.852632 
+L 461.843379 102.252632 
+" style="fill: none; stroke: #254469; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p1e138c7f83">
+   <rect x="18" y="18" width="612" height="194.4"/>
+  </clipPath>
+ </defs>
+</svg>

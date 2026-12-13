@@ -256,7 +256,7 @@ Das ist die dynamische Leistung dieses einen Knotens. Zum ganzen Chip gehören w
 
 ## Weiter
 
-Die Reihe geht weiter mit der Auswahl der passenden Schaltung und der Fehlersuche (Seite «FET 6», folgt). Zurück zu [FET 4](fet-4-zeit-audio-netzteil.md) oder zur [Übersicht der Freiwilligen Vertiefungen](vertiefungen.md).
+Die Reihe geht weiter mit der Auswahl der passenden Schaltung und der Fehlersuche: [FET 6](fet-6-auswahl-fehlersuche.md). Zurück zu [FET 4](fet-4-zeit-audio-netzteil.md) oder zur [Übersicht der Freiwilligen Vertiefungen](vertiefungen.md).
 
 !!! question "Deine Meinung zählt"
     Hilft dir diese Form des Lernens? Schreib mir: [hamradio@sauder.ch](mailto:hamradio@sauder.ch?subject=R%C3%BCckmeldung%20FET%205%20(Beta)).

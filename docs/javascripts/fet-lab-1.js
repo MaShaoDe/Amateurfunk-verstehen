@@ -232,6 +232,40 @@
   "rueck": "Strom und Spannungsabfall verdoppeln sich beide. Zwei mal zwei ergibt vier.",
   "vertiefung": "Die Zahlen sind reine Rechenwerte für einen Leistungsschalter. Sie sind keine Belastungsangaben für P01. In einem realen Gerät kommen Temperaturabhängigkeit und Schaltverluste hinzu."
  },
+ "F09": {
+  "titel": "Die Anzeige bleibt dunkel",
+  "ziel": "Einen Fehler Schritt für Schritt eingrenzen",
+  "aufgabe": "Der Einschaltbefehl liegt an. Die LED bleibt aus. Bevor du ein Bauteil tauschst, prüfe die Punkte in der angegebenen Reihenfolge.",
+  "verstehen": "Als Fehlerbeispiel verwenden wir eine unterbrochene Steuerleitung. Der Widerstand R2 ist intakt. Schwarz bleibt an Masse. Vergleiche die Spannung auf beiden Seiten des Kabels.",
+  "wahl": "Messpunkt",
+  "optionen": [
+   "1 · Versorgung",
+   "2 · Source",
+   "3 · Gate",
+   "4 · Anfang des Steuerkabels"
+  ],
+  "ergebnis": [
+   "5 V",
+   "0 V",
+   "0 V",
+   "5 V"
+  ],
+  "warum": [
+   "Die Versorgung ist vorhanden. Prüfe als Nächstes den Bezugspunkt.",
+   "Source liegt auf Masse. Damit kannst du den Gatewert direkt verwenden.",
+   "Das Gate erhält keinen Einschaltpegel. Prüfe die andere Seite des Kabels.",
+   "Vorne 5 V und hinten 0 V. Kontrolliere Kabel und Steckkontakte bei abgeschalteter Versorgung."
+  ],
+  "frage": "Welche Prüfung grenzt den Fehler jetzt am besten ein?",
+  "antworten": [
+   "LED ersetzen",
+   "Grünes Kabel ausbauen und Durchgang prüfen",
+   "Versorgung erhöhen"
+  ],
+  "richtig": 1,
+  "rueck": "Die Spannung geht zwischen zwei Punkten verloren, die verbunden sein sollten. Prüfe genau diese Verbindung.",
+  "vertiefung": "Eine Spannungsmessung allein kann einen losen Kontakt und einen gebrochenen Draht nicht unterscheiden. Prüfe beides einzeln."
+ },
  "F11": {
   "titel": "Ein Puffer für den Detektor",
   "ziel": "Eine Quelle durch einen Puffer entlasten",
@@ -358,6 +392,37 @@
   "richtig": 2,
   "rueck": "Die Änderung tritt genau beim Anschliessen der Folgestufe auf. Vergleiche ihre Belastung mit der eines hochohmigen Eingangs.",
   "vertiefung": "Für einen fairen Vergleich bleiben Eingangssignal, Messgerät, Messpunkt und Frequenz gleich. Ändere jeweils nur eine Bedingung."
+ },
+ "F15": {
+  "titel": "Kann jemand deine Messung wiederholen?",
+  "ziel": "Eine Messung nachvollziehbar dokumentieren",
+  "aufgabe": "Eine Notiz lautet «3 V, alles in Ordnung». Was fehlt, damit eine andere Person das Ergebnis prüfen kann?",
+  "verstehen": "Dokumentiere die Schaltung, den Betriebszustand, beide Messpunkte, das Gerät, den erwarteten Wert und den Messwert mit Einheit. Eine Abweichung ist ein Anlass für eine weitere Messung.",
+  "wahl": "Notiz vergleichen",
+  "optionen": [
+   "Kurz",
+   "Nachvollziehbar",
+   "Mit Gegenprobe"
+  ],
+  "ergebnis": [
+   "3 V",
+   "3 V über R1",
+   "3 mA berechnet"
+  ],
+  "warum": [
+   "Messpunkte und Zustand fehlen.",
+   "P01, Versorgung 5 V, Steuerung EIN, Multimeter auf DC, Rot C2 und Schwarz C6. Erwartet etwa 3 V, Beispielwert 3,0 V.",
+   "3,0 V geteilt durch 1 kΩ ergeben 3 mA. Der Strom ist aus dem Spannungswert berechnet."
+  ],
+  "frage": "Was macht den Vergleich aussagekräftig?",
+  "antworten": [
+   "Nur das Datum",
+   "Gleicher Zustand und dieselben Messpunkte",
+   "Viele Nachkommastellen"
+  ],
+  "richtig": 1,
+  "rueck": "Damit lässt sich prüfen, ob beide Personen dieselbe Grösse gemessen haben.",
+  "vertiefung": "Schlussaufgabe. Erkläre einer zweiten Person, wie sie bei dunkler LED zwischen fehlender Versorgung und fehlender Gateansteuerung unterscheidet. Vergleiche deine Antwort mit F09."
  }
 };
 

@@ -362,12 +362,25 @@ def kap22():
     pruefe("22 ST", "Leistungsfaktor bei halber Spannung", (0.5) ** 2, 0.25)
 
 
+def kap23():
+    pruefe("23.01", "5 Ohm bei 3 mA in mV", 5 * 3e-3 * 1e3, 15)
+    pruefe("23.01", "5 Ohm bei 2 A in V", 5 * 2, 10)
+    pruefe("23.01", "5 Ohm bei 2 A in W", 5 * 2 ** 2, 20)
+    pruefe("23.03", "Strom durch 1 kOhm bei 3 V in mA", 3 / 1e3 * 1e3, 3)
+    pruefe("23.04", "Detektor mit 10 kOhm Last in mV", 100 * 10 / (10 + 10), 50)
+    pruefe("23.04", "Detektor mit 990 kOhm Puffer in mV (gerundet)", round(100 * 990 / 1000), 99)
+    pruefe("23.04", "hinter dem Puffer in mV", 99 * 0.9, 89.1)
+    pruefe("F15", "3,0 V durch 1 kOhm in mA", 3.0 / 1e3 * 1e3, 3)
+    pruefe("F09", "Spannung über dem Kabel in V (vorne 5 V, hinten 0 V)", 5 - 0, 5)
+
+
 if __name__ == "__main__":
     kap01(); kap02(); kap03(); kap04(); kap05()
     kap06(); kap07(); kap08(); kap09()
     kap10(); kap11(); kap12(); kap13(); kap14()
     kap15(); kap16(); kap17(); kap18()
     kap19(); kap20(); kap21(); kap22()
+    kap23()
     n, fehler = len(ergebnisse), ergebnisse.count(False)
     print("\n%d Prüfungen, %d Fehler" % (n, fehler))
     sys.exit(1 if fehler else 0)
