@@ -1,4 +1,5 @@
 # Changelog. Format: Version | Datum (JJJJ-MM-TT, bei Archiv freier Text wie «Februar 1984») | Text. Version ist eine Nummer, Start oder Archiv. Neueste Zeile zuoberst. Die oberste Version muss mit extra.version in mkdocs.yml übereinstimmen.
+2.33 | 2026-12-13 | FET Werkstatt: Einkaufsliste für Versuch P01
 2.32 | 2026-12-13 | Tech Blog: Übersicht zeigt die Vorschaubilder der Beiträge vollständig (Seitenverhältnis 1200 zu 630), alle 3 Karten einheitlich
 2.31 | 2026-12-13 | Tech Blog: neuer Beitrag «Dein Einstieg in den Amateurfunk: 6 Schritte ohne zu senden»
 2.30 | 2026-12-13 | Tech Blog: neuer Beitrag «Wie kommt ein Funksignal um die halbe Welt?» mit Skizze und Vorschaubild
