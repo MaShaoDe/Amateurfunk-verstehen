@@ -1,0 +1,32 @@
+---
+title: Freiwillige Vertiefungen
+description: "Freiwillige Vertiefungen zur Elektronik am Funkplatz: Erklärungen, Bildschirmversuche und Aufbauten über den Prüfungsstoff von HB3 und HB9 hinaus. Start mit den Feldeffekttransistoren."
+---
+
+# Freiwillige Vertiefungen
+
+!!! note "Nicht für die Prüfung nötig"
+    Diese Seiten gehen über den Stoff von HB3 und HB9 hinaus. Du brauchst sie nicht, um die Prüfung zu bestehen. Sie zeigen, warum Schaltungen so funktionieren, mit Versuchen am Bildschirm und Aufbauten für den Werktisch. Was für die Prüfung zählt, steht weiterhin in den Lektionen und Kapiteln von [HB3](../hb3/kurs/index.md) und [HB9](../hb9/index.md).
+
+Hier kommen nach und nach neue Themen dazu. Jedes Thema ist eine Reihe von Seiten. Du kannst mittendrin einsteigen, bei jeder Seite steht, was du vorher wissen solltest.
+
+## Elektronik: Feldeffekttransistoren (FET)
+
+Vom ersten Spannungsvergleich über Kennlinien, Arbeitspunkt und Empfangstechnik bis zum Schalten und zur Auswahl einer passenden Schaltung. Die Reihe baut auf [HB3 Lektion 12, Der Transistor](../hb3/kurs/12-transistor.md) auf und passt zu [HB9 Kapitel 11](../hb9/11-elektronische-bauteile-schaltungen.md).
+
+**Schon da:**
+
+- [FET: Steuerspannung messen (Beta)](fet-steuerspannung.md): Am Gate liegen 3 Volt. Reicht das zum Einschalten? Mit virtuellem Voltmeter, Datenblatt-Aufgabe und Selbstkontrolle.
+
+**Geplant** (Vorschlag, Titel und Reihenfolge können sich ändern):
+
+- Grundlagen: Messpunkte, JFET, isoliertes Gate, Kennlinien
+- Kenngrössen und Arbeitspunkt
+- Empfangstechnik: Konverter, HF-Aufbau, Vorverstärker, Tonsignale, hochohmige Eingänge
+- Zeit, Audio und Netzteil
+- Schalten und Logik
+- Die richtige Schaltung auswählen und Fehler suchen
+- Werkstatt: Stationsanzeige auf dem Breadboard und weitere Projektideen
+
+!!! question "Deine Meinung zählt"
+    Welches Thema soll als Nächstes kommen? Schreib mir: [hamradio@sauder.ch](mailto:hamradio@sauder.ch?subject=R%C3%BCckmeldung%20Freiwillige%20Vertiefungen).
