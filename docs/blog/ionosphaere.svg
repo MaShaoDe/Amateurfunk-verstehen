@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" font-family="Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2A6B"/><stop offset="0.65" stop-color="#6A7FD0"/><stop offset="1" stop-color="#F7C79A"/></linearGradient>
+    <radialGradient id="sonne"><stop offset="0" stop-color="#FFF4B0"/><stop offset="1" stop-color="#FFC93C"/></radialGradient>
+    <marker id="pfeil" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF7A00"/></marker>
+  </defs>
+  <rect width="600" height="600" rx="24" fill="url(#himmel)"/>
+  <g stroke="#FFD866" stroke-width="5" stroke-linecap="round"><line x1="520" y1="14" x2="520" y2="30"/><line x1="580" y1="74" x2="564" y2="74"/><line x1="560" y1="34" x2="549" y2="45"/><line x1="456" y1="74" x2="472" y2="74"/><line x1="480" y1="34" x2="491" y2="45"/></g>
+  <circle cx="520" cy="74" r="38" fill="url(#sonne)"/>
+  <circle cx="300" cy="1000" r="700" fill="none" stroke="#FFE08A" stroke-opacity="0.55" stroke-width="64"/>
+  <circle cx="300" cy="1000" r="700" fill="none" stroke="#FFF2B8" stroke-opacity="0.9" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <path d="M0,520 Q300,440 600,520 L600,600 L0,600 Z" fill="#2E7D4F"/>
+  <path d="M0,560 Q300,490 600,560 L600,600 L0,600 Z" fill="#1F5C3A"/>
+  <path d="M96,498 L300,322 L504,498" fill="none" stroke="#FF7A00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 10" marker-end="url(#pfeil)"/>
+  <g stroke="#222" stroke-width="4" stroke-linecap="round"><line x1="96" y1="498" x2="96" y2="462"/><line x1="82" y1="462" x2="110" y2="462"/><line x1="504" y1="498" x2="504" y2="462"/><line x1="490" y1="462" x2="518" y2="462"/></g>
+  <g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.9"><path d="M118,446 q14,16 0,32"/><path d="M130,438 q20,24 0,48"/></g>
+  <g fill="#FFFFFF" font-weight="700" font-size="26" text-anchor="middle">
+    <text x="96" y="430" font-size="22">Sender</text>
+    <text x="504" y="430" font-size="22">Empfänger</text>
+    <text x="300" y="560" font-size="22" opacity="0.9">Erde</text>
+  </g>
+  <g font-weight="700" text-anchor="middle"><text x="300" y="262" font-size="30" fill="#FFF2B8">Ionosphäre</text><text x="300" y="288" font-size="17" fill="#FFF2B8">ca. 60 bis 400 km hoch</text></g>
+</svg>

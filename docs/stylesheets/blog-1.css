@@ -28,6 +28,7 @@
 .bl-card--p { border-top-color: var(--bl-purple); }
 .bl-card--b { border-top-color: var(--bl-blue); }
 .bl-card p { margin: .3rem 0; }
+.md-typeset .bl-step .bl-t { margin: .2rem 0 .4rem; font-size: 1rem; font-weight: 700; }
 .md-typeset .bl-card .bl-t { margin: .1rem 0 .5rem; font-size: 1rem; font-weight: 700; }
 .bl-card ul { margin: .3rem 0 0; padding-left: 1.1rem; }
 .bl-card li { margin: .35rem 0; }
