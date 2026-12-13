@@ -13,6 +13,16 @@ hide:
 
 <div class="bl-posts" markdown="1">
 <div class="bl-post" markdown="1">
+<img src="ionosphaere-vorschau.jpg" width="1200" height="630" loading="lazy" alt="Skizze: Funksignal geht zur Ionosphäre und kommt zur Erde zurück">
+<div class="bl-post-text" markdown="1">
+<div class="bl-chips"><span class="bl-chip bl-chip--o">Ausbreitung</span><span class="bl-chip bl-chip--g">Einsteiger</span></div>
+<p class="bl-t" markdown="1">Wie kommt ein Funksignal um die halbe Welt?</p>
+Wie die Ionosphäre Signale zurückwirft und welches Band wann offen ist.
+
+[Artikel lesen](funksignal-um-die-welt.md){ .bl-btn .bl-btn--primary }
+</div>
+</div>
+<div class="bl-post" markdown="1">
 <img src="qrm-titelbild.jpg" width="1000" height="1000" loading="lazy" alt="Aquarell eines alten Radios mit bunten Störsignalen, LED Lampe und Steckernetzteil">
 <div class="bl-post-text" markdown="1">
 <div class="bl-chips"><span class="bl-chip bl-chip--o">Störungen</span><span class="bl-chip bl-chip--g">Einsteiger</span></div>
