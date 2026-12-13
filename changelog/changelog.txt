@@ -1,4 +1,5 @@
 # Changelog. Format: Version | Datum (JJJJ-MM-TT, bei Archiv freier Text wie «Februar 1984») | Text. Version ist eine Nummer, Start oder Archiv. Neueste Zeile zuoberst. Die oberste Version muss mit extra.version in mkdocs.yml übereinstimmen.
+2.27 | 2026-12-13 | Tech Blog: eigenes Vorschaubild für Facebook und andere Netzwerke beim QRM Beitrag
 2.26 | 2026-12-13 | Tech Blog: lebendige Darstellung mit Farben, Karten, Schritten und deutlichen Links; Hinweis auf fehlende Prüfung am Anfang entfernt
 2.25 | 2026-12-13 | Tech Blog: Satz zu Behörden im Beitrag «QRM von Netzteilen und LED Lampen verstehen» entfernt
 2.24 | 2026-12-13 | Tech Blog: Titelbild im Beitrag «QRM von Netzteilen und LED Lampen verstehen»

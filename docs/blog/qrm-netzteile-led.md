@@ -1,6 +1,7 @@
 ---
 title: "QRM von Netzteilen und LED Lampen verstehen"
 description: "Warum das Kurzwellenband plötzlich rauscht, wie Schaltnetzteile und LED Lampen stören und wie du den Störer findest und zähmst."
+image: blog/qrm-vorschau.jpg
 hide:
   - navigation
   - toc
