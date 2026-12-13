@@ -31,6 +31,16 @@ Hier setzt du um, was du am Bildschirm geübt hast. Beginne mit den Übungen in 
 - D1, eine bedrahtete rote 5-mm-LED, die schon bei 3 mA gut sichtbar ist. Das lange Bein einer ungekürzten LED ist üblicherweise die Anode. Kontrolliere die Markierung der Kathode.
 - R1 mit 1 kΩ und R2 mit 100 kΩ, je ¼ W. Bei vier Farbringen sind die ersten drei bei R1 braun, schwarz, rot und bei R2 braun, schwarz, gelb.
 
+!!! tip "Einkaufsliste (Vorschlag)"
+    Mengen sind ein Vorschlag, mit Reserve für Fehler beim Probieren.
+
+    - 2N7000, bedrahtet im TO-92-Gehäuse: 5 Stück
+    - Rote 5-mm-LED: 2 Stück
+    - Widerstand 1 kΩ, ¼ W: 2 Stück
+    - Widerstand 100 kΩ, ¼ W: 2 Stück
+
+    Breadboard, Steckkabel, Netzgerät und Multimeter werden vorausgesetzt. Achte beim Kauf auf «TO-92» (nicht SOT-23) und besorge das Datenblatt des Händlers, damit du die Pinfolge prüfen kannst.
+
 ### Schaltbild
 
 <figure markdown="span">
