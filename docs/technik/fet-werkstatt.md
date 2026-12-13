@@ -27,7 +27,7 @@ Hier setzt du um, was du am Bildschirm geübt hast. Beginne mit den Übungen in 
 
 - Ein Breadboard mit 830 Kontakten und Steckkabel mit Stiften an beiden Enden
 - Eine geregelte 5-V-Gleichspannungsquelle, für diesen Versuch auf 20 mA Strombegrenzung eingestellt, und ein Multimeter
-- Q1, ein 2N7000 im bedrahteten TO-92-Gehäuse. Pin 1 ist Source, Pin 2 Gate, Pin 3 Drain. Prüfe die Gehäuseansicht im Datenblatt deines Herstellers, denn die Pinfolge muss zu deinem Bauteil passen. Die Reihenfolge im Steckplan folgt den Pinnummern. Der 2N7002 hat ein anderes Gehäuse.
+- Q1, ein 2N7000 im bedrahteten TO-92-Gehäuse. Pin 1 ist Source, Pin 2 Gate, Pin 3 Drain. Prüfe die Gehäuseansicht im Datenblatt deines Herstellers, denn die Pinfolge muss zu deinem Bauteil passen (siehe Hinweis «Datenblatt» weiter unten). Die Reihenfolge im Steckplan folgt den Pinnummern. Der 2N7002 hat ein anderes Gehäuse.
 - D1, eine bedrahtete rote 5-mm-LED, die schon bei 3 mA gut sichtbar ist. Das lange Bein einer ungekürzten LED ist üblicherweise die Anode. Kontrolliere die Markierung der Kathode.
 - R1 mit 1 kΩ und R2 mit 100 kΩ, je ¼ W. Bei vier Farbringen sind die ersten drei bei R1 braun, schwarz, rot und bei R2 braun, schwarz, gelb.
 
@@ -102,8 +102,10 @@ Enthalten sind Schaltplan, Leiterplatte, Materialliste, ein SPICE-Lehrmodell und
 
 Entwurf für das Lernlabor. Der 2N7000 ist hier für eine kleine LED-Last mit 5 V am Gate gewählt. Die Schaltung ist nicht als allgemeiner Lastschalter für Stationszubehör ausgelegt. Vor einer Kursfreigabe sind ein Probeaufbau und Messungen erforderlich.
 
-!!! warning "Datenblatt offen"
-    In früheren Fassungen stand als Datenblattgrundlage das Datenblatt NDS7002A/D von onsemi. Das ist ein anderes Bauteil (NDS7002A im SMD-Gehäuse), nicht der 2N7000. Die Datenblattquelle für den bedrahteten 2N7000 ist noch zu bestätigen. Bis dahin gilt: Pinfolge und Gatespannungsbereich im Datenblatt deines tatsächlichen Bauteils kontrollieren.
+!!! info "Datenblatt"
+    Das Datenblatt **NDS7002A/D von onsemi** ist ein gemeinsames Datenblatt für 2N7000, 2N7002 und NDS7002A. Es passt also auch zum 2N7000 im TO-92-Gehäuse. Die Angaben dazu: Gate-Schwellenspannung 0,8 V bis 3 V (typisch 2,1 V), Einschaltwiderstand bei 4,5 V am Gate höchstens 5,3 Ω, Gate-Source-Spannung dauerhaft höchstens ±20 V. Damit reichen 5 V am Gate für diese kleine Last. Beim Strom von 3 mA fällt über dem leitenden Transistor höchstens etwa 16 mV ab. Diese Werte sind nicht an der Originaldatei gegengeprüft, bitte im Datenblatt kontrollieren (Seiten 2 und 3).
+
+    **Pinfolge:** Das Datenblatt zeigt für den 2N7000 im TO-92-Gehäuse mehr als eine Gehäusevariante, und die Zuordnung der Pinfolge zur Variante geht aus dem Text nicht eindeutig hervor. Auch zwischen Herstellern kann sie abweichen. Kontrolliere die Pinfolge deines Bauteils im Datenblatt. Leuchtet die LED schon in Schritt 6 ohne Steuerkabel, sind vermutlich Source und Drain vertauscht (Vorschlag, ungetestet).
 
 ## B · Weitere Projektideen { #projekte }
 
@@ -183,7 +185,7 @@ Die folgenden Quellen sind nur als Verweise aufgeführt. Sie wurden für diese S
 - Kapitel 7 bis 9: Infineon, Unterlagen zum Linearbetrieb und zum sicheren Arbeitsbereich von Leistungs-MOSFETs. Texas Instruments, Understanding Smart Gate Drive (SLVA714D).
 - Kapitel 11 bis 14: Analog Devices, Unterlagen zur Rauschzahl-Analyse in modernen Funkempfängern und zum RMS-DC-Wandler (Anwendungshandbuch).
 - Kapitel 19 bis 22: Texas Instruments, Logic Guide (SDYU001AC).
-- Versuch P01: Datenblatt des 2N7000 (Quelle noch zu bestätigen, siehe oben).
+- Versuch P01: onsemi, Datenblatt NDS7002A/D (gemeinsam für 2N7000, 2N7002 und NDS7002A).
 
 ### Zur Ausgabe
 

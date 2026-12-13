@@ -387,6 +387,8 @@ def werkstatt():
     farbe = {"schwarz": 0, "braun": 1, "rot": 2, "orange": 3, "gelb": 4}
     pruefe("A", "R1 braun schwarz rot in Ohm", (farbe["braun"] * 10 + farbe["schwarz"]) * 10 ** farbe["rot"], 1000)
     pruefe("A", "R2 braun schwarz gelb in Ohm", (farbe["braun"] * 10 + farbe["schwarz"]) * 10 ** farbe["gelb"], 100000)
+    pruefe("A", "Spannungsabfall am Transistor bei 3 mA und höchstens 5,3 Ohm in mV (gerundet)", round(5.3 * 3e-3 * 1e3), 16)
+    pruefe("A", "Schwellenspannung maximal 3 V liegt unter 5 V am Gate", int(3 < 5), 1)
     # Anhang C
     from math import exp
     pruefe("C", "Rest nach einer Zeitkonstante in Prozent (gerundet)", round(exp(-1) * 100), 37)
