@@ -8,7 +8,7 @@ description: "Beta: QSO-Trainer mit dem Frontpanel eines FT-101E. Band, Betriebs
 !!! warning "Beta-Version, reine Simulation"
     Das ist eine **Beta-Version**. Alle Rufzeichen, Namen und Orte sind **frei erfunden**. Die Simulation erklärt den Ablauf eines QSO, sie ersetzt keine Prüfung und keinen Funkbetrieb. Die Skala des Gerätes ist vereinfacht nachgebildet (Hauptskala als gerader Streifen, 100 kHz pro Umdrehung des Rings, 500 kHz pro Band), die Bedienung am echten FT-101E ist noch nicht mit dem Handbuch abgeglichen.
 
-Das Gerät ist ein **Yaesu FT-101E** (Grafik: FerienBSD aka Marcel Sauder, mit KI-Hilfe aus eigenen Fotos erstellt, CC BY 4.0). Er hat keine Digitalanzeige: Die Frequenz ergibt sich aus Bandschalter und Skala. Genau das übst du hier: Im rechten Fenster steht die Hauptskala (schwarze Zahlen, bei 160, 80, 10B und 10D die roten Zahlen).
+Das Gerät ist ein **Yaesu FT-101E** (Grafik: Marcel Sauder aka FerienBSD, mit KI-Hilfe aus eigenen Fotos erstellt, CC BY 4.0). Er hat keine Digitalanzeige: Die Frequenz ergibt sich aus Bandschalter und Skala. Genau das übst du hier: Im rechten Fenster steht die Hauptskala (schwarze Zahlen, bei 160, 80, 10B und 10D die roten Zahlen).
 
 Wähle das **Szenario**: «Auf CQ antworten» (Standard) oder «CQ rufen». Bei «CQ rufen» suchst du selbst eine freie Frequenz, fragst «QRL?», rufst CQ und führst das QSO mit der Station, die antwortet.
 

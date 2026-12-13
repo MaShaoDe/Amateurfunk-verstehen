@@ -1,4 +1,4 @@
-/* SPDX-FileCopyrightText: FerienBSD aka Marcel Sauder
+/* SPDX-FileCopyrightText: Marcel Sauder aka FerienBSD
    SPDX-License-Identifier: GPL-3.0-only */
 /* Abstimmübung für einen Röhrensender (Vorbild: FT-101E, Handbuch S. 10, in eigenen Worten), Bedienfläche auf dem Foto der Frontplatte.
    Preselect, Plate, Loading und Carrier sind bedienbar, ein Instrument zeigt S-Wert, IC oder PO.

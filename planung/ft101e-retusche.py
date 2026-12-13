@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: FerienBSD aka Marcel Sauder
+# SPDX-FileCopyrightText: Marcel Sauder aka FerienBSD
 # SPDX-License-Identifier: GPL-3.0-only
 # Aufruf: python3 planung/ft101e-retusche.py docs/assets/images/ft101e-front.jpg docs/assets/images/ft101e-abstimm.jpg (braucht opencv-python und numpy)
 import cv2, numpy as np, sys

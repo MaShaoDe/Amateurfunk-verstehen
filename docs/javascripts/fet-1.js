@@ -1,4 +1,4 @@
-/* SPDX-FileCopyrightText: FerienBSD aka Marcel Sauder
+/* SPDX-FileCopyrightText: Marcel Sauder aka FerienBSD
    SPDX-License-Identifier: GPL-3.0-only */
 /* FET-Seite (Technik): Vermutung, virtuelles Voltmeter und Selbstkontrolle.
    Das Modell berechnet nur die Anzeige eines idealen Voltmeters aus vorgegebenen Spannungen.
