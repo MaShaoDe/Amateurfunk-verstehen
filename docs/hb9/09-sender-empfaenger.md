@@ -579,7 +579,7 @@ ist die Spiegelfrequenz.
 Bei hoher Oszillatorlage gilt:
 
 \[
-f_S = f_E = + = 2f_\mathrm{ZF}
+f_S = f_E + 2f_\mathrm{ZF}
 \]
 
 Bei tiefer Oszillatorlage:
@@ -2261,7 +2261,7 @@ Die thermische Rauschleistung sinkt also um ungefähr 6 dB.
 Für hohe Oszillatorlage:
 
 \[
-f_S = f_E = + = 2f_\mathrm{ZF}
+f_S = f_E + 2f_\mathrm{ZF}
 \]
 
 Für tiefe Oszillatorlage:
@@ -2324,7 +2324,7 @@ f_\mathrm{ZF} = |f_E-f_O|
 Spiegelfrequenz bei hoher Oszillatorlage:
 
 \[
-f_S = f_E = + = 2f_\mathrm{ZF}
+f_S = f_E + 2f_\mathrm{ZF}
 \]
 
 Spiegelfrequenz bei tiefer Oszillatorlage:
