@@ -190,5 +190,5 @@ hooks:
   - hooks/changelog.py
 
 extra:
-  version: "2.23"
+  version: "2.24"
   generator: false
