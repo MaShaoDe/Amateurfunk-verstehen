@@ -57,7 +57,7 @@ extra_javascript:
   - javascripts/pruefung-10.js
   - javascripts/geraete-ton-2.js?v=2.08
   - javascripts/qso-1.js?v=1.96
-  - javascripts/qso-abstimm-8.js?v=2.13
+  - javascripts/qso-abstimm-9.js?v=2.14
   - javascripts/qso-vollbild-1.js?v=1.93
   - javascripts/qso-dialoge-1.js?v=1.85
   - assets/mathjax/tex-mml-chtml.js
@@ -184,5 +184,5 @@ hooks:
   - hooks/changelog.py
 
 extra:
-  version: "2.13"
+  version: "2.14"
   generator: false
