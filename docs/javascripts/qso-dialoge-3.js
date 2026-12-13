@@ -21,7 +21,7 @@
     if (!root || root.getAttribute("data-init")) return;
     root.setAttribute("data-init", "1");
     var sc = document.querySelector('script[src*="qso-dialoge-3.js"]');
-    var url = sc ? sc.src.replace(/javascripts\/qso-dialoge-3\.js.*$/, "assets/data/qso-dialoge.json?v=2.21") : "qso-dialoge.json";
+    var url = sc ? sc.src.replace(/javascripts\/qso-dialoge-3\.js.*$/, "assets/data/qso-dialoge.json?v=2.22") : "qso-dialoge.json";
     root.innerHTML = '<p class="qd-leer">Dialoge werden geladen …</p>';
     fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (daten) { bauen(root, daten); })
       .catch(function () { root.innerHTML = '<p class="qd-leer">Die Dialoge konnten nicht geladen werden.</p>'; });
