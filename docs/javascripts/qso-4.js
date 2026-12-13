@@ -188,8 +188,8 @@
     var root = document.getElementById("qsotrainer");
     if (!root || root.getAttribute("data-init")) return;
     root.setAttribute("data-init", "1");
-    var sc = document.querySelector('script[src*="qso-3.js"]');
-    var bildUrl = sc ? sc.src.replace(/javascripts\/qso-3\.js.*$/, "assets/images/ft101e-render.jpg") : "ft101e-render.jpg";
+    var sc = document.querySelector('script[src*="qso-4.js"]');
+    var bildUrl = sc ? sc.src.replace(/javascripts\/qso-4\.js.*$/, "assets/images/ft101e-render.jpg") : "ft101e-render.jpg";
 
     /* Zustand */
     var S = {
@@ -226,7 +226,6 @@
       '<span class="qso-fein">Feinabstimmung: ' +
       [-10, -1, -0.1, 0.1, 1, 10].map(function (d) { return '<button type="button" class="qso-btn" data-d="' + d + '">' + (d > 0 ? "+" : "−") + String(Math.abs(d)).replace(".", ",") + '</button>'; }).join("") +
       ' kHz</span>' +
-      '<label class="qso-vol">Lautstärke <input id="qso-vol" type="range" min="0" max="100" value="50"></label>' +
       '</div>' +
       '<div id="qso-hilfetext" class="qso-hilfetext" aria-live="off"></div>' +
       '<div class="qso-rx"><div class="qso-rx-kopf" id="qso-rx-kopf">Empfang</div><div class="qso-rx-text" id="qso-rx-text"></div>' +
@@ -338,13 +337,13 @@
     knopf(1463, 695, 56, "Bandschalter, linke Hälfte zurück, rechte Hälfte vor", function (r) { S.band = (S.band + r + BAENDER.length) % BAENDER.length; wechsel(); });
     knopf(388, 688, 56, "Betriebsartschalter", function (r) { S.modus = Math.max(0, Math.min(MODEN.length - 1, S.modus + r)); wechsel(); });
 
-    /* AF GAIN: Lautstärke, Hebel zeigt von 0 (links unten) bis 10 (rechts unten), gekoppelt mit dem Schieberegler */
+    /* AF GAIN: Lautstärke, Hebel zeigt von 0 (links unten) bis 10 (rechts unten), der Schieberegler unter dem Gerät entfällt */
     var AFX = 670, AFY = 683, afG = el("g", { "pointer-events": "none" }, svg);
     el("line", { x1: AFX, y1: AFY - 50, x2: AFX, y2: AFY - 92, stroke: "#000", "stroke-opacity": 0.55, "stroke-width": 12, "stroke-linecap": "round" }, afG);
     el("line", { x1: AFX, y1: AFY - 50, x2: AFX, y2: AFY - 92, stroke: "#f3f3f0", "stroke-width": 8, "stroke-linecap": "round" }, afG);
     var afHit = el("circle", { cx: AFX, cy: AFY, r: 62, "class": "qso-knopf", tabindex: 0, role: "slider", "aria-label": "AF GAIN, Lautstärke", "aria-valuemin": 0, "aria-valuemax": 100 }, svg);
     var afDrag = null;
-    function afSetzen(v) { S.lautstaerke = Math.max(0, Math.min(1, v)); $("qso-vol").value = Math.round(S.lautstaerke * 100); afZeichnen(); }
+    function afSetzen(v) { S.lautstaerke = Math.max(0, Math.min(1, v)); afZeichnen(); }
     function afZeichnen() { afG.setAttribute("transform", "rotate(" + (-144 + 288 * S.lautstaerke).toFixed(1) + " " + AFX + " " + AFY + ")"); afHit.setAttribute("aria-valuenow", Math.round(S.lautstaerke * 100)); }
     function afWinkel(e) { var rc = svg.getBoundingClientRect(); return Math.atan2((e.clientX - rc.left) * VW / rc.width - AFX, -((e.clientY - rc.top) * VH / rc.height - AFY)) * 180 / Math.PI; }
     afHit.addEventListener("pointerdown", function (e) { afDrag = afWinkel(e); afHit.setPointerCapture(e.pointerId); afHit.focus(); e.preventDefault(); });
@@ -867,7 +866,6 @@
       if (h && h.text) sprechen(h.text, h.seed, h); else { r.textContent = "Keine Station hörbar. Stimme zuerst auf eine Station ab."; rxLetzt = ""; }
     });
     $("qso-ton").addEventListener("change", function (e) { S.ton = e.target.checked; if (S.ton) tonEin(); else tonAus(); });
-    $("qso-vol").addEventListener("input", function (e) { S.lautstaerke = e.target.value / 100; afZeichnen(); });
     if ("speechSynthesis" in window) {
       stimmenLaden();
       if (window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener("voiceschanged", stimmenLaden);
