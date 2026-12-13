@@ -9,7 +9,7 @@ kennung: FET-6
 <small>Kennung FET-6 · Kapitel 23 · Elektronik am Funkplatz, Ausgabe 2027</small>
 
 !!! warning "Beta, erste Lesefassung"
-    Das ist eine freiwillige Vertiefung, nicht Prüfungsstoff. Die Übungen sind vereinfachte Lernmodelle mit Beispielwerten. Der Aufbau [P01](fet-werkstatt.md#p01) in der Fehlersuche ist noch nicht auf dem Breadboard erprobt.
+    Das ist eine freiwillige Vertiefung über den Prüfungsstoff hinaus. Einzelne Grundlagen daraus (Spiegelfrequenz, Innenwiderstand, Filter, Dezibel) kommen auch im Fragenkatalog und in der Formelsammlung vor. Die Übungen sind vereinfachte Lernmodelle mit Beispielwerten. Der Aufbau [P01](fet-werkstatt.md#p01) in der Fehlersuche ist noch nicht auf dem Breadboard erprobt.
 
 Zum Schluss der Reihe geht es um das Handwerk: Welchen Transistor nimmst du für welche Aufgabe, wie suchst du einen Fehler, ohne auf Verdacht Teile zu tauschen, und wie hältst du eine Messung so fest, dass jemand anderes sie nachvollziehen kann? Vorwissen: [FET 1](fet-1-grundlagen.md) bis [FET 5](fet-5-schalten-logik.md).
 

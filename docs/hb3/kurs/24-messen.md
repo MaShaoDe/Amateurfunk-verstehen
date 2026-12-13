@@ -38,7 +38,7 @@ Das **Multimeter** misst Spannung, Strom und Widerstand. Es hat einen Wahlschalt
 - Auflösung und Genauigkeit sind nicht dasselbe: Eine Anzeige mit vielen Stellen ist nicht automatisch genau.
 
 !!! tip "Vertiefen (freiwillig, Beta)"
-    Ein Beispiel dafür, wie ein Messgerät die Quelle belastet: Eine Quelle liefert unbelastet 100 mV und hat 10 kΩ Innenwiderstand. Schliesst du ein Gerät mit ebenfalls 10 kΩ Eingangswiderstand an, teilt sich die Spannung hälftig auf und es bleiben 50 mV. Darum soll ein Voltmeter hochohmig sein. Zum Ausprobieren: [FET 1, Kapitel 1](../../technik/fet-1-grundlagen.md#fet-01). Nicht prüfungsrelevant.
+    Ein Beispiel dafür, wie ein Messgerät die Quelle belastet: Eine Quelle liefert unbelastet 100 mV und hat 10 kΩ Innenwiderstand. Schliesst du ein Gerät mit ebenfalls 10 kΩ Eingangswiderstand an, teilt sich die Spannung hälftig auf und es bleiben 50 mV. Darum soll ein Voltmeter hochohmig sein. Zum Ausprobieren: [FET 1, Kapitel 1](../../technik/fet-1-grundlagen.md#fet-01). Der Grundsatz, dass ein Voltmeter hochohmig sein soll, ist Prüfungsstoff (Fragenkatalog 8.7). Das Zahlenbeispiel dazu ist freiwillig.
 
 ## Weitere Messgeräte
 
