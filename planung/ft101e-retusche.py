@@ -18,6 +18,18 @@ out = inpaint(out, maske([(1786,178),(1797,170),(1809,185),(1798,196)]), 3)     
 out = inpaint(out, maske([(1510,428),(1512,408),(1522,401),(1537,403),(1541,414),(1531,431)]), 3)                       # PRESELECT
 out = inpaint(out, maske([(1760,527),(1771,519),(1783,525),(1779,537),(1764,538)]), 3)                                  # CARRIER Marke
 out = inpaint(out, maske([(1716,558),(1736,548),(1762,551),(1788,564),(1790,590),(1772,598),(1736,600),(1714,590)]), 5, cv2.INPAINT_TELEA, 1)  # CARRIER Hebel
+# POWER und HEATER: überstehende Teile der eingebrannten Wippen mit sauberer Frontplatte aus der Nachbarschaft überdecken (weicher Rand);
+# die Wippen selbst werden im Skript neu gezeichnet
+def klon(img, x0, y0, x1, y1, dx, dy):
+    quelle = img[y0 + dy:y1 + dy, x0 + dx:x1 + dx].copy()
+    alpha = np.zeros((y1 - y0, x1 - x0), np.float32)
+    alpha[3:-3, 3:-3] = 1.0
+    alpha = cv2.GaussianBlur(alpha, (0, 0), 2.0)[..., None]
+    img[y0:y1, x0:x1] = (quelle * alpha + img[y0:y1, x0:x1] * (1 - alpha)).astype(np.uint8)
+klon(out, 106, 522, 130, 570, -26, 0)     # POWER links
+klon(out, 182, 518, 206, 568, 28, 0)      # POWER rechts
+klon(out, 242, 526, 264, 568, -26, 0)     # HEATER links
+klon(out, 316, 516, 338, 568, 20, 20)     # HEATER rechts
 # METER-Hebel: im schwarzen Schlitz übermalen
 cv2.rectangle(out, (584, 205), (627, 236), (14, 13, 12), -1)
 # MOX-Hebel: herausragender Teil per Inpaint, Schlitz schwarz

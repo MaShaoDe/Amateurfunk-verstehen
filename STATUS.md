@@ -10,7 +10,7 @@ Erledigt am 8. Dezember 2026: Vollbild (PR #13), echte Skalen (#15), Nachmessung
 
 ## Geräte bedienen (Beta, neu)
 
-Seite `technik/geraete-bedienen.html` mit der Abstimmübung (vorher im QSO-Trainer, dort und im Vollbild entfernt). Vorschlag für später (offen): FT-277, ICOM, Kenwood, neue Geräte, Empfänger FRG-7. Ob FT-277 gleich abgestimmt wird, ist nicht geprüft. Abstimmskript aktuell `qso-abstimm-5.js` (2.10): Bedienfläche auf dem Foto `ft101e-abstimm.jpg` (eingebrannte Zeiger retuschiert, Skript `planung/ft101e-retusche.py`), Zeiger und Hebel gezeichnet. «Neu starten» wählt ein zufälliges Band, Knöpfe starten zufällig, Ton lauter (2.08). PO-Anzeige und Marken bei 60 und 100 mA nach Handbuch S. 10 (2.10). Offen: Test auf echtem Handy, Hörtest des Tons, Verhalten bei Fehlanpassung (Zeiger über Skalenende, Handbuch S. 10) nicht nachgebildet.
+Seite `technik/geraete-bedienen.html` mit der Abstimmübung (vorher im QSO-Trainer, dort und im Vollbild entfernt). Vorschlag für später (offen): FT-277, ICOM, Kenwood, neue Geräte, Empfänger FRG-7. Ob FT-277 gleich abgestimmt wird, ist nicht geprüft. Abstimmskript aktuell `qso-abstimm-6.js` (2.11): Bedienfläche auf dem Foto `ft101e-abstimm.jpg` (eingebrannte Zeiger retuschiert, Skript `planung/ft101e-retusche.py`), Zeiger und Hebel gezeichnet. «Neu starten» wählt ein zufälliges Band, Knöpfe starten zufällig, Ton lauter (2.08). PO-Anzeige und Marken bei 60 und 100 mA nach Handbuch S. 10 (2.10). Neu in 2.11: erst HEATER und POWER ein (Aufwärmen 5 s statt 60 s), MODE auf TUNE, dann abstimmen; in LSB und USB gibt es keinen Träger. Offen: Test auf echtem Handy, Hörtest des Tons, Verhalten bei Fehlanpassung (Zeiger über Skalenende, Handbuch S. 10) nicht nachgebildet.
 
 ## Was das ist
 
