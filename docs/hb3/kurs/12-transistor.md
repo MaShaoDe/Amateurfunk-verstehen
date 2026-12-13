@@ -48,6 +48,9 @@ Ein schwaches Signal an der Basis erscheint so verstärkt am Kollektor. Damit ar
 !!! tip "Prüfungstipp"
     Die drei Anschlüsse: Basis steuert, Kollektor und Emitter sind der Weg des grossen Stroms. Beim FET steuert das Gate, Drain und Source führen den Strom.
 
+!!! tip "Vertiefen (Beta)"
+    Beim FET zählt die Spannung zwischen Gate und Source. Wie du sie misst, übst du mit einem virtuellen Voltmeter: [zur FET-Übung](../../technik/fet-steuerspannung.md).
+
 ## Mini-Übung
 
 1. Wie heissen die 3 Anschlüsse eines Bipolartransistors?

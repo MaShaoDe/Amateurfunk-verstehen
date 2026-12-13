@@ -26,6 +26,11 @@ Hier findest du Tabellen, Übungsblätter und Hilfsmittel. Sie gelten für HB3 u
 
     [:octicons-arrow-right-24: Zu Geräte bedienen (Neu, Beta)](geraete-bedienen.md){ .md-button .md-button--primary .werkstatt }
 
+!!! tip "Neu, Beta: FET und die Steuerspannung"
+    Am Gate liegen 3 Volt, reicht das zum Einschalten? Mit einem virtuellen Voltmeter misst du die Steuerspannung selbst und liest einen Datenblattauszug: [zur Übung](fet-steuerspannung.md).
+
+    [:octicons-arrow-right-24: Zur FET-Übung (Beta)](fet-steuerspannung.md){ .md-button .md-button--primary .werkstatt }
+
 ## Tabellen und Übungsblätter
 
 - [Griechische Buchstaben](griechische-buchstaben.md): Name und Bedeutung von λ, Ω, η, Δ und Co.
