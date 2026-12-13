@@ -44,7 +44,7 @@
     if (!root || root.getAttribute("data-init")) return;
     root.setAttribute("data-init", "1");
 
-    var S = { band: 2, pre: 5, plate: 5, load: 5, carrier: 0, mox: false, meter: "IC", power: false, heater: false, warm: 0, mode: "USB", moxT: 0, ueberT: 0, fehler: [], ok: {}, offP: 0, offD: 0, offL: 0, zeiger: -49.5 };
+    var S = { band: 2, pre: 5, plate: 5, load: 5, carrier: 0, mox: false, meter: "IC", power: false, heater: false, warm: 0, mode: "USB", moxT: 0, ueberT: 0, fehler: [], ok: {}, offP: 0, offD: 0, offL: 0, zeiger: -49.5, af: 5 };
 
     /* Neuer Durchgang: Optima streuen, Knöpfe starten zufällig mit deutlichem Abstand zum Optimum */
     function neu() {
@@ -80,15 +80,32 @@
       '<button type="button" class="qso-btn" id="qa-ton" aria-pressed="false">🔇 Ton einschalten</button>' +
       '<button type="button" class="qso-btn" id="qa-neu">Neu starten</button>' +
       '<label><input type="checkbox" id="qa-marken" checked> Marken am Instrument</label></div>' +
-      '<div class="qa-warn"><strong>Reine Simulation.</strong> Am echten Gerät wird nur an einer Dummy-Last oder an einer angepassten Antenne abgestimmt. Für HB3 gelten in der Schweiz 100 W, auch wenn das Gerät mehr kann.</div>' +
-      '<p class="qa-bedien"><small>Bedienung: Knöpfe mit Maus oder Finger im Kreis ziehen, mit dem Mausrad oder den Pfeiltasten feinstellen (Umschalt: grobe Schritte). POWER, HEATER, MOX und METER stellst du per Klick auf den Schalter, MODE durch Ziehen oder per Pfeiltasten. Der Ton startet, sobald du einen Knopf anfasst. Ausschalten mit dem Ton-Knopf.<br>Im Empfang zeigt das Instrument immer den S-Wert. Die METER-Stellungen I.C, P.O und ALC wirken nur mit MOX ein. P.O zeigt relative Leistung: bei voller Leistung an angepasster Last etwa die halbe bis zwei Drittel der Skala (Handbuch S. 10). ALC bleibt auf 0, weil er nur bei Sprache ausschlägt.<br>Marken am Instrument (abschaltbar): grün 60 mA Ruhestrom, gelb 100 mA Grenze in der Vorabstimmung (Handbuch S. 10).</small></p>' +
       '<div class="qa-spalten"><div class="qa-panel" id="qa-panel"></div><div class="qa-hilfe"><h4>Anleitung</h4><ol id="qa-liste"></ol><div id="qa-meld" class="qa-meld" role="status" aria-live="polite"></div></div></div>' +
+      '<details class="qa-info"><summary>So bedienst du das Gerät</summary><ul>' +
+      '<li><strong>Drehknöpfe</strong> (PRESELECT, PLATE, LOADING, CARRIER, AF GAIN): mit Maus oder Finger im Kreis ziehen. Fein: Mausrad oder Pfeiltasten, mit Umschalt grob.</li>' +
+      '<li><strong>Schalter</strong> (POWER, HEATER, MOX, METER): auf den Schalter klicken. <strong>MODE</strong> und <strong>BAND</strong>: ziehen oder Pfeiltasten.</li>' +
+      '<li><strong>Ton</strong> startet, sobald du einen Knopf anfasst. AF GAIN regelt die Lautstärke im Empfang. Ausschalten mit dem Ton-Knopf oben.</li>' +
+      '<li><strong>Bandwechsel</strong> lässt das Gerät eingeschaltet, nur die Abstimmung beginnt neu.</li></ul></details>' +
+      '<details class="qa-info"><summary>Das Instrument lesen</summary><ul>' +
+      '<li>Im Empfang zeigt es immer den S-Wert.</li>' +
+      '<li>Die METER-Stellungen I.C, P.O und ALC wirken nur mit MOX ein.</li>' +
+      '<li>P.O zeigt relative Leistung: bei voller Leistung an angepasster Last etwa die halbe bis zwei Drittel der Skala (Handbuch S. 10).</li>' +
+      '<li>ALC bleibt auf 0, weil er nur bei Sprache ausschlägt.</li>' +
+      '<li>Marken (abschaltbar): grün 60 mA Ruhestrom, gelb 100 mA Grenze in der Vorabstimmung (Handbuch S. 10).</li></ul></details>' +
+      '<p class="qa-warn"><strong>Reine Simulation.</strong> Am echten Gerät wird nur an einer Dummy-Last oder angepassten Antenne abgestimmt. Für HB3 gelten in der Schweiz 100 W.</p>' +
       '</div>';
 
     var sel = root.querySelector("#qa-band");
     BAENDER.forEach(function (b, i) { var o = document.createElement("option"); o.value = i; o.textContent = b.n; sel.appendChild(o); });
     sel.value = S.band;
-    sel.addEventListener("change", function () { S.band = +sel.value; neu(); zeichne(); });
+    /* Bandwechsel: Gerät bleibt eingeschaltet, nur die Abstimmung beginnt neu */
+    function bandWechsel(i) {
+      var k = { power: S.power, heater: S.heater, warm: S.warm, mode: S.mode, af: S.af };
+      S.band = i; neu();
+      S.power = k.power; S.heater = k.heater; S.warm = k.warm; S.mode = k.mode; S.af = k.af;
+      sel.value = i; zeichne();
+    }
+    sel.addEventListener("change", function () { bandWechsel(+sel.value); });
     root.querySelector("#qa-neu").addEventListener("click", function () {
       var b; do { b = Math.floor(Math.random() * BAENDER.length); } while (b === S.band);
       S.band = b; sel.value = b; neu(); zeichne();
@@ -177,6 +194,31 @@
     var uPlate = knopf(1511, 232, 112, 66, 90, "PLATE", "plate", PLATE);
     var uLoad = knopf(1808, 240, 112, 50, 72, "LOADING", "load", LOAD);
     var uCar = knopf(1808, 486, 112, 44, 66, "CARRIER", "carrier", CAR);
+    var uAf = knopf(706, 745, 92, 52, 76, "AF GAIN", "af", { amin: -147, amax: 148 });
+
+    /* BAND: Drehschalter mit Rasten, Mitte (1480,745), Winkel der Beschriftung am Foto gemessen (80, 40, 20, 15, 10A bis 10D) */
+    var BCX = 1480, BCY = 745, BANDW = [-121, -104, -84, -65, -51, 0, 49, 63];
+    var bMark = el("g", { "pointer-events": "none" }, svg);
+    el("line", { x1: 0, y1: -52, x2: 0, y2: -80, stroke: "#15140f", "stroke-opacity": 0.6, "stroke-width": 14 }, bMark);
+    el("line", { x1: 0, y1: -52, x2: 0, y2: -80, stroke: "#d9d0ae", "stroke-width": 9 }, bMark);
+    var bHit = el("circle", { cx: BCX, cy: BCY, r: 92, "class": "qa-knopf", tabindex: 0, role: "slider", "aria-label": "BAND", "aria-valuemin": 0, "aria-valuemax": BAENDER.length - 1 }, svg);
+    var bDrag = false;
+    function bandAusEreignis(e) {
+      var rc = svg.getBoundingClientRect(), dx = (e.clientX - rc.left) * W / rc.width - BCX, dy = (e.clientY - rc.top) * H / rc.height - BCY;
+      var a = Math.atan2(dx, -dy) * 180 / Math.PI, best = 0, bd = 1e9;
+      BANDW.forEach(function (w, i) { var d = Math.abs(a - w); if (d < bd) { bd = d; best = i; } });
+      if (best !== S.band) bandWechsel(best);
+    }
+    bHit.addEventListener("pointerdown", function (e) { bDrag = true; bHit.setPointerCapture(e.pointerId); bHit.focus(); bandAusEreignis(e); e.preventDefault(); });
+    bHit.addEventListener("pointermove", function (e) { if (bDrag) bandAusEreignis(e); });
+    bHit.addEventListener("pointerup", function () { bDrag = false; });
+    bHit.addEventListener("pointercancel", function () { bDrag = false; });
+    bHit.addEventListener("wheel", function (e) { e.preventDefault(); var i = S.band + (e.deltaY < 0 ? 1 : -1); if (i >= 0 && i < BAENDER.length) bandWechsel(i); }, { passive: false });
+    bHit.addEventListener("keydown", function (e) {
+      var d = (e.key === "ArrowRight" || e.key === "ArrowUp") ? 1 : (e.key === "ArrowLeft" || e.key === "ArrowDown") ? -1 : 0;
+      if (d) { e.preventDefault(); var i = S.band + d; if (i >= 0 && i < BAENDER.length) bandWechsel(i); }
+    });
+    function uBand() { bMark.setAttribute("transform", "translate(" + BCX + " " + BCY + ") rotate(" + BANDW[S.band] + ")"); bHit.setAttribute("aria-valuenow", S.band); bHit.setAttribute("aria-valuetext", BAENDER[S.band].n); }
 
     /* Schalter: METER (P.O, I.C, ALC) und MOX (MOX, PTT). Hebel gezeichnet, Foto zeigt nur den leeren Schlitz */
     function hebelFlaeche(x, y, b, h, text, fn) {
@@ -243,7 +285,7 @@
     function uMode() { mMark.setAttribute("transform", "translate(" + MCX + " " + MCY + ") rotate(" + MODEW[S.mode] + ")"); mHit.setAttribute("aria-valuenow", MODES.indexOf(S.mode)); mHit.setAttribute("aria-valuetext", S.mode); }
 
     function hebelAktualisieren() {
-      uPow(); uHeat(); uMode();
+      uPow(); uHeat(); uMode(); uBand();
       hMeter.setAttribute("transform", "translate(0 " + METERY[S.meter === "PO" ? "PO" : (S.meter === "ALC" ? "ALC" : "IC")] + ")");
       hMox.setAttribute("transform", "translate(0 " + (S.mox ? 491 : 517) + ")");
     }
@@ -292,7 +334,7 @@
 
     function zeichne() {
       var m = modell();
-      uPre(); uPlate(); uLoad(); uCar();
+      uPre(); uPlate(); uLoad(); uCar(); uAf();
       var txt, grad;
       /* S-Skala ist nicht linear, die IC-Skala ist am Foto linear im Winkel gemessen: 0 bei -49,5 Grad, 0,5 A bei +45,5 Grad */
       if (!S.power) { grad = -49.5; txt = "Gerät ist aus: POWER einschalten"; }
@@ -316,7 +358,7 @@
       if (!document.body.contains(root)) { if (window.GeraeteTon) window.GeraeteTon.aus(); return; }
       var dt = 0.1, m = modell();
       if (window.GeraeteTon && tonAn) {
-        window.GeraeteTon.rx(S.power ? 10 * (0.015 + 0.035 * Math.min(m.s, 9) / 9) : 0);
+        window.GeraeteTon.rx(S.power ? 10 * (0.015 + 0.035 * Math.min(m.s, 9) / 9) * Math.pow(S.af / 5, 2) : 0);
         window.GeraeteTon.tx(S.mox && bereit(), S.mox ? Math.max(0, (m.ic - RUHE) / 270) : 0);
       }
       var warmAlt = S.warm;
