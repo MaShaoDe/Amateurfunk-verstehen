@@ -1,4 +1,5 @@
 # Changelog. Format: Version | Datum (JJJJ-MM-TT, bei Archiv freier Text wie «Februar 1984») | Text. Version ist eine Nummer, Start oder Archiv. Neueste Zeile zuoberst. Die oberste Version muss mit extra.version in mkdocs.yml übereinstimmen.
+2.17 | 2026-12-13 | QSO-Trainer: Hinweis, wenn ein Rufzeichen aus einem laufenden Fremdgespräch eingegeben wird (kein CQ-Ruf, weitersuchen)
 2.16 | 2026-12-13 | QSO-Trainer: neue entzerrte Frontplatten-Grafik wie in der Abstimmübung, Zeiger für Band und Betriebsart, Lautstärke am Knopf AF GAIN
 2.15 | 2026-12-13 | Abstimmübung: Bildnachweis der Frontplatten-Grafik (CC BY 4.0, Namensnennung)
 2.14 | 2026-12-13 | Abstimmübung: neue saubere Frontplatten-Grafik ohne Verzerrung (FT-101E), Skalen und Schalter neu ausgemessen

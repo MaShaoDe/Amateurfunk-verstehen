@@ -188,8 +188,8 @@
     var root = document.getElementById("qsotrainer");
     if (!root || root.getAttribute("data-init")) return;
     root.setAttribute("data-init", "1");
-    var sc = document.querySelector('script[src*="qso-2.js"]');
-    var bildUrl = sc ? sc.src.replace(/javascripts\/qso-2\.js.*$/, "assets/images/ft101e-render.jpg") : "ft101e-render.jpg";
+    var sc = document.querySelector('script[src*="qso-3.js"]');
+    var bildUrl = sc ? sc.src.replace(/javascripts\/qso-3\.js.*$/, "assets/images/ft101e-render.jpg") : "ft101e-render.jpg";
 
     /* Zustand */
     var S = {
@@ -721,7 +721,12 @@
       var inp = box.querySelector("#qso-rz");
       function pruef() {
         if (sauber(inp.value) === sauber(t.station.call)) { verlauf("info", "Gehört: Antwort von " + t.station.call + "."); t.schritt = "antwort2"; dialogZeichnen(); }
-        else { t.fehler++; meldung("Das stimmt nicht. Übersetze die Wörter mit dem Buchstabieralphabet in Buchstaben und Ziffern.", "qso-bad"); }
+        else {
+          t.fehler++;
+          var fg = fremdGespraech(inp.value);
+          meldung(fg ? "Das Rufzeichen gehört zu einem anderen Gespräch (" + fg.a + " und " + fg.b + "). Auf deinen CQ-Ruf hat eine andere Station geantwortet. Höre auf ihr Rufzeichen, nach «hier ist»."
+            : "Das stimmt nicht. Übersetze die Wörter mit dem Buchstabieralphabet in Buchstaben und Ziffern.", "qso-bad");
+        }
       }
       box.querySelector("#qso-rz-ok").addEventListener("click", pruef);
       inp.addEventListener("keydown", function (e) { if (e.key === "Enter") pruef(); });
@@ -733,6 +738,13 @@
         wort(m) + ", hier ist " + wort(st.call) + ", kommen.";
     }
 
+    /* Gehört das eingegebene Rufzeichen zu einem Fremdgespräch auf dem Band? Dann erklärt der Hinweis, warum es nicht die gesuchte Station ist */
+    function fremdGespraech(eingabe) {
+      var e = sauber(eingabe), t = S.task, hit = null;
+      if (e.length < 4) return null;
+      t.decoys.forEach(function (d) { if (!hit && (e.indexOf(sauber(d.a)) >= 0 || e.indexOf(sauber(d.b)) >= 0 || sauber(d.a).indexOf(e) === 0 || sauber(d.b).indexOf(e) === 0)) hit = d; });
+      return hit;
+    }
     function schrittRuf(box) {
       var t = S.task;
       box.innerHTML = '<p><strong>Schritt 1: Station finden.</strong> Wenn du die CQ-Station klar hörst, schreibe ihr Rufzeichen auf (das Buchstabieralphabet siehst du im Empfangsfenster).</p>' +
@@ -741,7 +753,12 @@
       var inp = box.querySelector("#qso-rz");
       function pruef() {
         if (sauber(inp.value) === sauber(t.station.call)) { verlauf("info", "Gehört: CQ-Ruf von " + t.station.call + "."); t.schritt = "antwort1"; dialogZeichnen(); }
-        else { t.fehler++; meldung("Das stimmt nicht. Höre nochmals genau hin und übersetze die Wörter mit dem Buchstabieralphabet in Buchstaben und Ziffern.", "qso-bad"); }
+        else {
+          t.fehler++;
+          var fg = fremdGespraech(inp.value);
+          meldung(fg ? "Das Rufzeichen gehört zu einem laufenden Gespräch zwischen " + fg.a + " und " + fg.b + ". Das ist kein CQ-Ruf. Die gesuchte Station ruft «CQ». Stimme weiter ab."
+            : "Das stimmt nicht. Höre nochmals genau hin und übersetze die Wörter mit dem Buchstabieralphabet in Buchstaben und Ziffern.", "qso-bad");
+        }
       }
       box.querySelector("#qso-rz-ok").addEventListener("click", pruef);
       inp.addEventListener("keydown", function (e) { if (e.key === "Enter") pruef(); });
