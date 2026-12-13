@@ -1,6 +1,6 @@
 ---
 title: "FET Werkstatt: Versuche und Projekte (Beta)"
-description: "Beta, ungetestet: Stationsanzeige mit MOSFET auf dem Breadboard (Versuch P01) mit Steckplan, Messtabelle und KiCad-Paket zum Download, dazu Projektideen P02 bis P08 und eine Übersicht der wichtigsten Grössen."
+description: "Beta, ungetestet: Stationsanzeige mit MOSFET auf dem Breadboard (Versuch P01) mit Steckplan, Messtabelle und KiCad-Paket zum Download, dazu Bauanleitungen P02 bis P04, Projektideen P05 bis P08 und eine Übersicht der wichtigsten Grössen."
 kennung: FET-W
 ---
 
@@ -9,7 +9,7 @@ kennung: FET-W
 <small>Kennung FET-W · Anhang A bis C · Elektronik am Funkplatz, Ausgabe 2027</small>
 
 !!! warning "Beta: noch nicht auf dem Breadboard erprobt"
-    Der Versuch P01 ist ein Entwurf. Ein Probeaufbau und Messungen stehen aus. Alle Zahlen in der Messtabelle sind Modellwerte, keine Messungen. Die Projekte P02 bis P08 sind nur Ideen, es gibt noch keine freigegebenen Bauanleitungen. Der Versuch läuft mit einer eigenen 5-V-Quelle. Schliesse keine Funkgeräte oder Netzspannung an.
+    Der Versuch P01 ist ein Entwurf. Ein Probeaufbau und Messungen stehen aus. Alle Zahlen in der Messtabelle sind Modellwerte, keine Messungen. Für P02 bis P04 gibt es Bauanleitungen im Entwurfsstand 0.1, ebenfalls nicht aufgebaut. P05 bis P08 sind nur Ideen. Der Versuch läuft mit einer eigenen 5-V-Quelle. Schliesse keine Funkgeräte oder Netzspannung an.
 
 Hier setzt du um, was du am Bildschirm geübt hast. Beginne mit den Übungen in [FET 1](fet-1-grundlagen.md) bis [FET 6](fet-6-auswahl-fehlersuche.md). Zurück zur [Übersicht der Freiwilligen Vertiefungen](vertiefungen.md).
 
@@ -121,25 +121,29 @@ Entwurf für das Lernlabor. Der 2N7000 ist hier für eine kleine LED-Last mit 5 
 
 <small>Kennung FET-W-B</small>
 
-Die folgenden Vorschläge sind Aufgaben für die weitere Entwicklung. Für P02 bis P08 liegen noch keine freigegebenen Bauanleitungen vor. Beginne mit den genannten Bildschirmversuchen.
+Die folgenden Vorschläge sind Aufgaben für die weitere Entwicklung. Für P02 bis P04 liegen Entwurfsanleitungen vor (Entwurfsstand 0.1, nicht aufgebaut). Für P05 bis P08 gibt es noch keine Bauanleitungen. Beginne mit den genannten Bildschirmversuchen.
+
+### Vor dem ersten Versuch { #vorher }
+
+Baue nur mit strombegrenzter, isolierter Kleinspannung auf. Schalte zum Umstecken ab. Schliesse keine Sender, Fahrzeugbatterien oder Netzspannung an. Für HF-Versuche verwendest du nur Empfangsgeräte oder kleine Laborsignale. Die Schaltungen sind Entwicklungsentwürfe, die Sollwerte sind gerechnet oder stammen aus Datenblättern. Kein Versuch wurde hier physisch aufgebaut. Prüfe vor einer Fertigung Gehäuse, Pinfolgen, Bohrungen und Abmessungen. Die Bauteilwerte sind Spezifikationen, die Lieferbarkeit einzelner Varianten wurde nicht überprüft. ERC.txt und DRC.txt in den Paketen dokumentieren nur die maschinellen Prüfungen.
 
 ### P02 · Verpolschutz für 12-V-Zubehör { #p02 }
 
 Vergleiche die Verlustspannung einer Diode mit der eines P-Kanal-MOSFET bei derselben Last. Miss den Rückstrom zunächst nur im Modell. Prüfe vor dem Aufbau die Richtung der internen Diode.
 
-**Vorbereitung:** F04, F06, F08
+**Vorbereitung:** F04, F06, F08 · **Bauanleitung:** [P02 · Verpolschutz für 12 V](fet-werkstatt-p02.md) (Entwurf, ungetestet)
 
 ### P03 · Temperaturgeregelter Stationslüfter { #p03 }
 
 Stelle in einem Diagramm die Temperatur der Drehzahl gegenüber. Prüfe, ob der Lüfter aus dem Stillstand anläuft. Für die Auslegung ist die Schnittstelle des konkreten Lüfters entscheidend.
 
-**Vorbereitung:** F07, F08
+**Vorbereitung:** F07, F08 · **Bauanleitung:** [P03 · Temperaturschalter für den Stationslüfter](fet-werkstatt-p03.md) (Entwurf, ungetestet)
 
 ### P04 · Kennlinienschreiber mit ESP32 { #p04 }
 
 Vergleiche zwei Exemplare bei gleicher Drainspannung und Temperatur. Notiere Messbereich, Auflösung und Streuung. Erst die manuelle Messung, dann die Automatisierung.
 
-**Vorbereitung:** F05, F06, F15
+**Vorbereitung:** F05, F06, F15 · **Bauanleitung:** [P04 · Kennlinienschreiber mit ESP32](fet-werkstatt-p04.md) (Entwurf, ungetestet)
 
 ### P05 · Elektronische Last { #p05 }
 

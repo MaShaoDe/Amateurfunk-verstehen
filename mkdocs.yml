@@ -186,7 +186,11 @@ nav:
           - "FET 4: Zeit, Audio und Netzteil (Beta)": technik/fet-4-zeit-audio-netzteil.md
           - "FET 5: Schalten und Logik (Beta)": technik/fet-5-schalten-logik.md
           - "FET 6: Auswahl und Fehlersuche (Beta)": technik/fet-6-auswahl-fehlersuche.md
-          - "FET Werkstatt: Versuche und Projekte (Beta)": technik/fet-werkstatt.md
+          - "FET Werkstatt":
+            - "Übersicht und P01 (Beta)": technik/fet-werkstatt.md
+            - "P02 · Verpolschutz für 12 V (Beta)": technik/fet-werkstatt-p02.md
+            - "P03 · Temperaturschalter für den Stationslüfter (Beta)": technik/fet-werkstatt-p03.md
+            - "P04 · Kennlinienschreiber mit ESP32 (Beta)": technik/fet-werkstatt-p04.md
           - "FET: Steuerspannung messen (Beta)": technik/fet-steuerspannung.md
       - Gerätesimulatoren:
         - QSO-Trainer (Beta): technik/qso-trainer.md
@@ -205,5 +209,5 @@ hooks:
   - hooks/changelog.py
 
 extra:
-  version: "2.33"
+  version: "2.34"
   generator: false
