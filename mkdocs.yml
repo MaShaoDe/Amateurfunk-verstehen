@@ -178,6 +178,9 @@ nav:
       - Gerätesimulatoren:
         - QSO-Trainer (Beta): technik/qso-trainer.md
         - Geräte bedienen (Neu, Beta): technik/geraete-bedienen.md
+  - Tech Blog:
+      - blog/index.md
+      - QRM von Netzteilen und LED Lampen verstehen: blog/qrm-netzteile-led.md
 
 hooks:
   - hooks/stand.py
@@ -187,5 +190,5 @@ hooks:
   - hooks/changelog.py
 
 extra:
-  version: "2.22"
+  version: "2.23"
   generator: false
