@@ -208,6 +208,31 @@ nav:
       - QRM von Netzteilen und LED Lampen verstehen: blog/qrm-netzteile-led.md
       - Wie kommt ein Funksignal um die halbe Welt?: blog/funksignal-um-die-welt.md
       - Dein Einstieg in den Amateurfunk: blog/einstieg-in-6-schritten.md
+  - Links:
+      - links/index.md
+
+plugins:
+  - search
+  - llmstxt:
+      markdown_description: Offenes Lehrwerk für die schweizerischen Amateurfunkprüfungen HB3 (Einsteigerausweis) und HB9. Lizenz CC BY 4.0, Autor Marcel Sauder aka FerienBSD.
+      sections:
+        Einstieg:
+          - index.md: Startseite
+          - allgemein/was-ist-amateurfunk.md: Was ist Amateurfunk
+          - allgemein/pruefung.md: Die Prüfung auf einen Blick
+          - allgemein/lernplan.md: Lernplan
+        HB3 Kurs:
+          - hb3/index.md: Übersicht HB3
+          - hb3/kurs/*.md
+        HB9 Kapitel:
+          - hb9/index.md: Übersicht HB9
+          - hb9/[0-9]*.md
+        Technisches:
+          - technik/glossar.md: Glossar
+          - technik/uebungsblatt-q-codes-pruefung.md: Q-Codes für die Prüfung
+          - technik/uebungsblatt-buchstabieralphabet.md: Buchstabieralphabet
+        Blog:
+          - blog/*.md
 
 hooks:
   - hooks/stand.py
@@ -215,7 +240,8 @@ hooks:
   - hooks/glossar.py
   - hooks/umleitungen.py
   - hooks/changelog.py
+  - hooks/sitemap.py
 
 extra:
-  version: "2.42"
+  version: "2.44"
   generator: false
