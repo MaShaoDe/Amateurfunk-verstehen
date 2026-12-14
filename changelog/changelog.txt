@@ -1,4 +1,5 @@
 # Changelog. Format: Version | Datum (JJJJ-MM-TT, bei Archiv freier Text wie «Februar 1984») | Text. Version ist eine Nummer, Start oder Archiv. Neueste Zeile zuoberst. Die oberste Version muss mit extra.version in mkdocs.yml übereinstimmen.
+2.42 | 2026-12-14 | Sitemap steuerbar (Changelog, Impressum und Vollbildseiten ausgeschlossen) und llms.txt für KI Systeme
 2.41 | 2026-12-14 | PDF nur noch für Tafeln, Übungsblätter und FET Werkstatt (Build deutlich kürzer)
 2.40 | 2026-12-14 | Build schneller: Cache für pip, MathJax und Chromium im Veröffentlichungs-Lauf
 2.39 | 2026-12-14 | FET Werkstatt P02 bis P08, P10, P11: Steckplan als Schrittfolge mit Netzübersicht und Kabelliste (Bauteil, Pin, Loch) statt Rasterkarte
