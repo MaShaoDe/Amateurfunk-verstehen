@@ -51,61 +51,69 @@ Alle Widerstände sind bedrahtet, ¼ W. 2k2 bedeutet 2,2 kΩ. Gleiche Netznamen 
 
 ## Steckplan
 
-Verwende ein Breadboard mit 63 nummerierten Reihen. A bis E einer Nummer sind intern verbunden, F bis J bilden eine zweite Gruppe. Prüfe die Trennung in der Mitte. Die langen Stromschienen bleiben frei. Setze die Anschlüsse in aufsteigender Pinfolge ein. J bezeichnet die Enden der externen Leitungen. Die angegebenen Löcher gelten nur für das Steckbrett. Bauteile mit zu kurzen Anschlüssen erhalten isolierte Verlängerungen.
+Du brauchst ein Breadboard mit 63 nummerierten Reihen. Die Löcher A bis E einer Reihe sind miteinander verbunden, ebenso F bis J. Zwischen E und F ist die Mitte getrennt. Die langen Stromschienen bleiben frei. J bezeichnet die Enden der externen Leitungen. Bauteile mit zu kurzen Anschlüssen erhalten isolierte Verlängerungen.
 
-<figure markdown="span">
-  ![Steckfeld](../assets/images/fet/p15-steckplan.svg){ loading=lazy }
-  <figcaption>Steckfeld</figcaption>
-</figure>
+### Schritt 1: Bauteile einsetzen
 
-| Bauteil | Löcher ab Pin 1 |
+Stecke die Anschlüsse in aufsteigender Pinfolge in die angegebenen Löcher.
+
+| Bauteil | Steckt in Loch (Pin 1, 2, 3 …) |
 |---|---|
-| J1 · Quelle|B2, B3 |
-| J2 · Taste|B5, B6 |
-| J3 · Piezo|B8, B9 |
-| J4 · LDR|B11, B12 |
-| Q1 · 2N7000|B14, B15, B16 |
-| Q2 · 2N7000|B18, B19, B20 |
-| R1 · 2k2|B22, B25 |
-| R2 · 2k2|B27, B30 |
-| R3 · 68k|B32, B35 |
-| R4 · 33k|B37, B40 |
-| R5 · 470k|B42, B45 |
-| C1 · 10n|B47, B49 |
-| C2 · 10n|B51, B53 |
+| J1 · Quelle | B2, B3 |
+| J2 · Taste | B5, B6 |
+| J3 · Piezo | B8, B9 |
+| J4 · LDR | B11, B12 |
+| Q1 · 2N7000 | B14, B15, B16 |
+| Q2 · 2N7000 | B18, B19, B20 |
+| R1 · 2k2 | B22, B25 |
+| R2 · 2k2 | B27, B30 |
+| R3 · 68k | B32, B35 |
+| R4 · 33k | B37, B40 |
+| R5 · 470k | B42, B45 |
+| C1 · 10n | B47, B49 |
+| C2 · 10n | B51, B53 |
 
-Stecke pro Zahl genau ein Kabel. Prüfe nach jeder Netzgruppe den Durchgang bei abgeschalteter Quelle.
+### Schritt 2: Was gehört zusammen
 
-| Nr. und Netz | Kabel |
+Alle Anschlüsse eines Netzes müssen am Ende elektrisch verbunden sein. Das ist dieselbe Information wie im Schaltschema.
+
+| Netz | Diese Anschlüsse verbinden |
 |---|---|
-| 1 · V5|E2 nach F8 |
-| 2 · V5|E5 nach G8 |
-| 3 · V5|E11 nach H8 |
-| 4 · V5|E22 nach I8 |
-| 5 · V5|E27 nach J8 |
-| 6 · GND|E3 nach F9 |
-| 7 · GND|E9 nach G9 |
-| 8 · GND|E14 nach H9 |
-| 9 · GND|E18 nach I9 |
-| 10 · GND|E45 nach J9 |
-| 11 · KEY|E6 nach F10 |
-| 12 · KEY|E32 nach G10 |
-| 13 · DA|E8 nach F11 |
-| 14 · DA|E16 nach G11 |
-| 15 · DA|E25 nach H11 |
-| 16 · DA|E47 nach I11 |
-| 17 · LUX|E12 nach F12 |
-| 18 · LUX|E37 nach G12 |
-| 19 · GA|E15 nach F13 |
-| 20 · GA|E35 nach G13 |
-| 21 · GA|E42 nach H13 |
-| 22 · GA|E53 nach I13 |
-| 23 · GB|E19 nach F14 |
-| 24 · GB|E40 nach G14 |
-| 25 · GB|E49 nach H14 |
-| 26 · DB|E20 nach F15 |
-| 27 · DB|E30 nach G15 |
-| 28 · DB|E51 nach H15 |
+| V5 | J1 Pin 1, J2 Pin 1, J4 Pin 1, R1 Pin 1, R2 Pin 1 |
+| GND | J1 Pin 2, J3 Pin 2, Q1 Pin 1, Q2 Pin 1, R5 Pin 2 |
+| KEY | J2 Pin 2, R3 Pin 1 |
+| DA | J3 Pin 1, Q1 Pin 3, R1 Pin 2, C1 Pin 1 |
+| LUX | J4 Pin 2, R4 Pin 1 |
+| GA | Q1 Pin 2, R3 Pin 2, R5 Pin 1, C2 Pin 2 |
+| GB | Q2 Pin 2, R4 Pin 2, C1 Pin 2 |
+| DB | Q2 Pin 3, R2 Pin 2, C2 Pin 1 |
+
+### Schritt 3: Kabel stecken
+
+Stecke diese 20 Kabel. Pins, die schon in derselben Reihe sitzen, brauchen keins. Prüfe nach jedem Netz den Durchgang bei abgeschalteter Quelle.
+
+| Netz | Verbinde | Löcher |
+|---|---|---|
+| V5 | J1 Pin 1 mit J2 Pin 1 | A2 nach A5 |
+| V5 | J2 Pin 1 mit J4 Pin 1 | C5 nach A11 |
+| V5 | J4 Pin 1 mit R1 Pin 1 | C11 nach A22 |
+| V5 | R1 Pin 1 mit R2 Pin 1 | C22 nach A27 |
+| GND | J1 Pin 2 mit J3 Pin 2 | A3 nach A9 |
+| GND | J3 Pin 2 mit Q1 Pin 1 | C9 nach A14 |
+| GND | Q1 Pin 1 mit Q2 Pin 1 | C14 nach A18 |
+| GND | Q2 Pin 1 mit R5 Pin 2 | C18 nach A45 |
+| KEY | J2 Pin 2 mit R3 Pin 1 | A6 nach A32 |
+| DA | J3 Pin 1 mit Q1 Pin 3 | A8 nach A16 |
+| DA | Q1 Pin 3 mit R1 Pin 2 | C16 nach A25 |
+| DA | R1 Pin 2 mit C1 Pin 1 | C25 nach A47 |
+| LUX | J4 Pin 2 mit R4 Pin 1 | A12 nach A37 |
+| GA | Q1 Pin 2 mit R3 Pin 2 | A15 nach A35 |
+| GA | R3 Pin 2 mit R5 Pin 1 | C35 nach A42 |
+| GA | R5 Pin 1 mit C2 Pin 2 | C42 nach A53 |
+| GB | Q2 Pin 2 mit R4 Pin 2 | A19 nach A40 |
+| GB | R4 Pin 2 mit C1 Pin 2 | C40 nach A49 |
+| DB | Q2 Pin 3 mit R2 Pin 2 | A20 nach A30 |
+| DB | R2 Pin 2 mit C2 Pin 1 | C30 nach A51 |
 
 ## Ausprobieren
 

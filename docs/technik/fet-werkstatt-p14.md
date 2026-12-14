@@ -46,45 +46,53 @@ Alle Widerstände sind bedrahtet, ¼ W. 2k2 bedeutet 2,2 kΩ. Gleiche Netznamen 
 
 ## Steckplan
 
-Verwende ein Breadboard mit 63 nummerierten Reihen. A bis E einer Nummer sind intern verbunden, F bis J bilden eine zweite Gruppe. Prüfe die Trennung in der Mitte. Die langen Stromschienen bleiben frei. Setze die Anschlüsse in aufsteigender Pinfolge ein. J bezeichnet die Enden der externen Leitungen. Die angegebenen Löcher gelten nur für das Steckbrett. Bauteile mit zu kurzen Anschlüssen erhalten isolierte Verlängerungen.
+Du brauchst ein Breadboard mit 63 nummerierten Reihen. Die Löcher A bis E einer Reihe sind miteinander verbunden, ebenso F bis J. Zwischen E und F ist die Mitte getrennt. Die langen Stromschienen bleiben frei. J bezeichnet die Enden der externen Leitungen. Bauteile mit zu kurzen Anschlüssen erhalten isolierte Verlängerungen.
 
-<figure markdown="span">
-  ![Steckfeld](../assets/images/fet/p14-steckplan.svg){ loading=lazy }
-  <figcaption>Steckfeld</figcaption>
-</figure>
+### Schritt 1: Bauteile einsetzen
 
-| Bauteil | Löcher ab Pin 1 |
+Stecke die Anschlüsse in aufsteigender Pinfolge in die angegebenen Löcher.
+
+| Bauteil | Steckt in Loch (Pin 1, 2, 3 …) |
 |---|---|
-| J1 · Quelle|B2, B3 |
-| J2 · Foto|B5, B6 |
-| J3 · Summer|B8, B9 |
-| Q1 · 2N7000|B11, B12, B13 |
-| R1 · 10k|B15, B18 |
-| R2 · 1k|B20, B23 |
-| R3 · 1k|B25, B28 |
-| D1 · LED_rot|B30, B32 |
+| J1 · Quelle | B2, B3 |
+| J2 · Foto | B5, B6 |
+| J3 · Summer | B8, B9 |
+| Q1 · 2N7000 | B11, B12, B13 |
+| R1 · 10k | B15, B18 |
+| R2 · 1k | B20, B23 |
+| R3 · 1k | B25, B28 |
+| D1 · LED_rot | B30, B32 |
 
-Stecke pro Zahl genau ein Kabel. Prüfe nach jeder Netzgruppe den Durchgang bei abgeschalteter Quelle.
+### Schritt 2: Was gehört zusammen
 
-| Nr. und Netz | Kabel |
+Alle Anschlüsse eines Netzes müssen am Ende elektrisch verbunden sein. Das ist dieselbe Information wie im Schaltschema.
+
+| Netz | Diese Anschlüsse verbinden |
 |---|---|
-| 1 · V5|E2 nach F8 |
-| 2 · V5|E5 nach G8 |
-| 3 · V5|E8 nach H8 |
-| 4 · V5|E25 nach I8 |
-| 5 · GND|E3 nach F9 |
-| 6 · GND|E11 nach G9 |
-| 7 · GND|E18 nach H9 |
-| 8 · SIG|E6 nach F10 |
-| 9 · SIG|E15 nach G10 |
-| 10 · SIG|E20 nach H10 |
-| 11 · NEG|E9 nach F11 |
-| 12 · NEG|E13 nach G11 |
-| 13 · NEG|E30 nach H11 |
-| 14 · GA|E12 nach F12 |
-| 15 · GA|E23 nach G12 |
-| 16 · AN|E28 nach F13 |
-| 17 · AN|E32 nach G13 |
+| V5 | J1 Pin 1, J2 Pin 1, J3 Pin 1, R3 Pin 1 |
+| GND | J1 Pin 2, Q1 Pin 1, R1 Pin 2 |
+| SIG | J2 Pin 2, R1 Pin 1, R2 Pin 1 |
+| NEG | J3 Pin 2, Q1 Pin 3, D1 Pin 1 |
+| GA | Q1 Pin 2, R2 Pin 2 |
+| AN | R3 Pin 2, D1 Pin 2 |
+
+### Schritt 3: Kabel stecken
+
+Stecke diese 11 Kabel. Pins, die schon in derselben Reihe sitzen, brauchen keins. Prüfe nach jedem Netz den Durchgang bei abgeschalteter Quelle.
+
+| Netz | Verbinde | Löcher |
+|---|---|---|
+| V5 | J1 Pin 1 mit J2 Pin 1 | A2 nach A5 |
+| V5 | J2 Pin 1 mit J3 Pin 1 | C5 nach A8 |
+| V5 | J3 Pin 1 mit R3 Pin 1 | C8 nach A25 |
+| GND | J1 Pin 2 mit Q1 Pin 1 | A3 nach A11 |
+| GND | Q1 Pin 1 mit R1 Pin 2 | C11 nach A18 |
+| SIG | J2 Pin 2 mit R1 Pin 1 | A6 nach A15 |
+| SIG | R1 Pin 1 mit R2 Pin 1 | C15 nach A20 |
+| NEG | J3 Pin 2 mit Q1 Pin 3 | A9 nach A13 |
+| NEG | Q1 Pin 3 mit D1 Pin 1 | C13 nach A30 |
+| GA | Q1 Pin 2 mit R2 Pin 2 | A12 nach A23 |
+| AN | R3 Pin 2 mit D1 Pin 2 | A28 nach A32 |
 
 ## Ausprobieren
 
