@@ -49,69 +49,78 @@ Gleiche Netznamen sind elektrisch verbunden. GND ist der gemeinsame Messbezug. B
 
 ## Steckplan
 
-Verwende ein Breadboard mit 63 nummerierten Reihen. A bis E einer Nummer sind intern verbunden, F bis J bilden eine zweite Gruppe. Prüfe die Trennung in der Mitte. Die langen Stromschienen bleiben frei. Setze die Anschlüsse in aufsteigender Pinfolge ein. J bezeichnet die Enden der externen Leitungen. Die angegebenen Löcher gelten nur für das Steckbrett. Bauteile mit zu kurzen Anschlüssen erhalten isolierte Verlängerungen.
+Du brauchst ein Breadboard mit 63 nummerierten Reihen. Die Löcher A bis E einer Reihe sind miteinander verbunden, ebenso F bis J. Zwischen E und F ist die Mitte getrennt. Die langen Stromschienen bleiben frei. Bauteile mit zu kurzen Anschlüssen erhalten isolierte Verlängerungen.
 
-<figure markdown="span">
-  ![Steckfeld](../assets/images/fet/p06-steckplan.svg){ loading=lazy }
-  <figcaption>Steckplan: Bauteile und Kabel</figcaption>
-</figure>
+### Schritt 1: Bauteile einsetzen
 
-| Bauteil | Löcher ab Pin 1 |
+Stecke die Anschlüsse in aufsteigender Pinfolge in die angegebenen Löcher. J bezeichnet die Enden der externen Leitungen.
+
+| Bauteil | Steckt in Loch (Pin 1, 2, 3 …) |
 |---|---|
-| U1 · MCP6002|E2, E3, E4, E5, F5, F4, F3, F2 |
-| C1 · 100n|B8, B10 |
-| R1 · 10k|B12, B15 |
-| R2 · 10k|B17, B20 |
-| C2 · 100n|B22, B24 |
-| R3 · 1M|B26, B29 |
-| R4 · 10k|B31, B34 |
-| R5 · 10k|B36, B39 |
-| R6 · 1k|B41, B44 |
-| C3 · 1u|B46, B48 |
-| R7 · 100k|B50, B53 |
-| J1 · Quelle|B55, B56 |
-| J2 · Eingang|B58, B59 |
-| J3 · Ausgang|B61, B62 |
+| U1 · MCP6002 | E2, E3, E4, E5, F5, F4, F3, F2 |
+| C1 · 100n | B8, B10 |
+| R1 · 10k | B12, B15 |
+| R2 · 10k | B17, B20 |
+| C2 · 100n | B22, B24 |
+| R3 · 1M | B26, B29 |
+| R4 · 10k | B31, B34 |
+| R5 · 10k | B36, B39 |
+| R6 · 1k | B41, B44 |
+| C3 · 1u | B46, B48 |
+| R7 · 100k | B50, B53 |
+| J1 · Quelle | B55, B56 |
+| J2 · Eingang | B58, B59 |
+| J3 · Ausgang | B61, B62 |
 
-Stecke pro Zahl genau ein Kabel. Prüfe nach jeder Netzgruppe den Durchgang bei abgeschalteter Quelle. Bei U1 liegt die Kerbe oben. Ist C1 ein Abblockkondensator an U1, stecke zusätzlich 100 nF direkt zwischen D5 und G2 für möglichst kurze Versorgungswege.
+Bei U1 liegt die Kerbe oben. Ist C1 ein Abblockkondensator an U1, stecke zusätzlich 100 nF direkt zwischen D5 und G2 für möglichst kurze Versorgungswege.
 
-| Nr. und Netz | Kabel |
+### Schritt 2: Was gehört zusammen
+
+Alle Anschlüsse eines Netzes müssen am Ende elektrisch verbunden sein. Das ist dieselbe Information wie im Schaltschema.
+
+| Netz | Diese Anschlüsse verbinden |
 |---|---|
-| 1 · MID|B2 nach F8 |
-| 2 · MID|B3 nach G8 |
-| 3 · MID|E29 nach H8 |
-| 4 · MID|E34 nach I8 |
-| 5 · HALF|B4 nach F9 |
-| 6 · HALF|E15 nach G9 |
-| 7 · HALF|E17 nach H9 |
-| 8 · GND|B5 nach F10 |
-| 9 · GND|E10 nach G10 |
-| 10 · GND|E20 nach H10 |
-| 11 · GND|E53 nach I10 |
-| 12 · GND|J10 nach F11 |
-| 13 · GND|E56 nach G11 |
-| 14 · GND|E59 nach H11 |
-| 15 · GND|E62 nach I11 |
-| 16 · SIG|I5 nach F12 |
-| 17 · SIG|E24 nach G12 |
-| 18 · SIG|E26 nach H12 |
-| 19 · NEG|I4 nach F13 |
-| 20 · NEG|E31 nach G13 |
-| 21 · NEG|E36 nach H13 |
-| 22 · OUT|I3 nach F14 |
-| 23 · OUT|E39 nach G14 |
-| 24 · OUT|E41 nach H14 |
-| 25 · V5|I2 nach F15 |
-| 26 · V5|E8 nach G15 |
-| 27 · V5|E12 nach H15 |
-| 28 · V5|E55 nach I15 |
-| 29 · IN|E22 nach F16 |
-| 30 · IN|E58 nach G16 |
-| 31 · AC|E44 nach F17 |
-| 32 · AC|E46 nach G17 |
-| 33 · LINE|E48 nach F18 |
-| 34 · LINE|E50 nach G18 |
-| 35 · LINE|E61 nach H18 |
+| MID | U1 Pin 1, U1 Pin 2, R3 Pin 2, R4 Pin 2 |
+| HALF | U1 Pin 3, R1 Pin 2, R2 Pin 1 |
+| GND | U1 Pin 4, C1 Pin 2, R2 Pin 2, R7 Pin 2, J1 Pin 2, J2 Pin 2, J3 Pin 2 |
+| SIG | U1 Pin 5, C2 Pin 2, R3 Pin 1 |
+| NEG | U1 Pin 6, R4 Pin 1, R5 Pin 1 |
+| OUT | U1 Pin 7, R5 Pin 2, R6 Pin 1 |
+| V5 | U1 Pin 8, C1 Pin 1, R1 Pin 1, J1 Pin 1 |
+| IN | C2 Pin 1, J2 Pin 1 |
+| AC | R6 Pin 2, C3 Pin 1 |
+| LINE | C3 Pin 2, R7 Pin 1, J3 Pin 1 |
+
+### Schritt 3: Kabel stecken
+
+Stecke diese 24 Kabel. Pins, die schon in derselben Reihe sitzen, brauchen keins. Prüfe nach jedem Netz den Durchgang bei abgeschalteter Quelle.
+
+| Netz | Verbinde | Löcher |
+|---|---|---|
+| MID | U1 Pin 1 mit U1 Pin 2 | A2 nach A3 |
+| MID | U1 Pin 2 mit R3 Pin 2 | B3 nach A29 |
+| MID | R3 Pin 2 mit R4 Pin 2 | C29 nach A34 |
+| HALF | U1 Pin 3 mit R1 Pin 2 | A4 nach A15 |
+| HALF | R1 Pin 2 mit R2 Pin 1 | C15 nach A17 |
+| GND | U1 Pin 4 mit C1 Pin 2 | A5 nach A10 |
+| GND | C1 Pin 2 mit R2 Pin 2 | C10 nach A20 |
+| GND | R2 Pin 2 mit R7 Pin 2 | C20 nach A53 |
+| GND | R7 Pin 2 mit J1 Pin 2 | C53 nach A56 |
+| GND | J1 Pin 2 mit J2 Pin 2 | C56 nach A59 |
+| GND | J2 Pin 2 mit J3 Pin 2 | C59 nach A62 |
+| SIG | U1 Pin 5 mit C2 Pin 2 | I5 nach A24 |
+| SIG | C2 Pin 2 mit R3 Pin 1 | C24 nach A26 |
+| NEG | U1 Pin 6 mit R4 Pin 1 | I4 nach A31 |
+| NEG | R4 Pin 1 mit R5 Pin 1 | C31 nach A36 |
+| OUT | U1 Pin 7 mit R5 Pin 2 | I3 nach A39 |
+| OUT | R5 Pin 2 mit R6 Pin 1 | C39 nach A41 |
+| V5 | U1 Pin 8 mit C1 Pin 1 | I2 nach A8 |
+| V5 | C1 Pin 1 mit R1 Pin 1 | C8 nach A12 |
+| V5 | R1 Pin 1 mit J1 Pin 1 | C12 nach A55 |
+| IN | C2 Pin 1 mit J2 Pin 1 | A22 nach A58 |
+| AC | R6 Pin 2 mit C3 Pin 1 | A44 nach A46 |
+| LINE | C3 Pin 2 mit R7 Pin 1 | A48 nach A50 |
+| LINE | R7 Pin 1 mit J3 Pin 1 | C50 nach A61 |
 
 ## Aufbau und erste Messung
 
