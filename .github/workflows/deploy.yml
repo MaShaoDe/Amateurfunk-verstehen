@@ -20,11 +20,21 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
 
       - name: Abhängigkeiten installieren
         run: pip install -r requirements.txt
 
+      - name: MathJax aus Cache holen
+        id: mathjax-cache
+        uses: actions/cache@v4
+        with:
+          path: docs/assets/mathjax
+          key: mathjax-3.2.2
+
       - name: MathJax holen (liegt danach auf dem eigenen Server)
+        if: steps.mathjax-cache.outputs.cache-hit != 'true'
         run: |
           set -e
           npm pack mathjax@3.2.2 --silent
@@ -38,10 +48,23 @@ jobs:
       - name: Seite bauen
         run: mkdocs build --strict -d site
 
+      - name: Playwright installieren
+        continue-on-error: true
+        id: pw
+        run: |
+          pip install playwright
+          echo "version=$(pip show playwright | sed -n 's/^Version: //p')" >> "$GITHUB_OUTPUT"
+
+      - name: Chromium aus Cache holen
+        continue-on-error: true
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: chromium-${{ runner.os }}-${{ steps.pw.outputs.version }}
+
       - name: PDFs erzeugen (Chromium)
         continue-on-error: true
         run: |
-          pip install playwright
           python3 -m playwright install --with-deps chromium
           python3 tools/pdf_erzeugen.py site site/pdf
           python3 tools/werkstatt_pdf.py site site/pdf/werkstatt 5
