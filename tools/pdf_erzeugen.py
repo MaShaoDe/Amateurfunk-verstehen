@@ -19,7 +19,7 @@ def seiten():
     for r, _, fs in os.walk(site):
         for f in fs:
             p = os.path.relpath(os.path.join(r, f), site)
-            if f.endswith(".html") and not p.startswith(("assets", "404", "search", "pdf", "technik/pruefung-fenster", "technik/pruefungssimulator", "technik/uebungswerkstatt")):
+            if f.endswith(".html") and not p.startswith(("assets", "404", "search", "pdf", "technik/pruefung-fenster", "technik/pruefungssimulator", "technik/uebungswerkstatt", "links")):
                 out.append(p)
     return sorted(out)
 

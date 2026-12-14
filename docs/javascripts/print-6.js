@@ -7,7 +7,7 @@ document$.subscribe(function () {
   if (!rel || rel === "") rel = "index.html";
   if (/\/$/.test(rel)) rel += "index.html";
   if (!/\.html$/.test(rel)) return;
-  if (/^(404|search|technik\/pruefung-fenster|technik\/pruefungssimulator|technik\/uebungswerkstatt)/.test(rel)) return;
+  if (/^(404|search|technik\/pruefung-fenster|technik\/pruefungssimulator|technik\/uebungswerkstatt|links\/)/.test(rel)) return;
   var bar = document.createElement("div");
   bar.className = "print-button-bar pdf-knopf-leiste";
   var a = document.createElement("a");
