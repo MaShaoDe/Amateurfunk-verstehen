@@ -52,7 +52,7 @@ extra_css:
   - stylesheets/blog-1.css?v=2.32
 extra_javascript:
   - javascripts/mathjax.js
-  - javascripts/print-5.js
+  - javascripts/print-6.js
   - javascripts/area-2.js
   - javascripts/mail.js
   - javascripts/training-21.js
@@ -241,5 +241,5 @@ hooks:
   - hooks/sitemap.py
 
 extra:
-  version: "2.41"
+  version: "2.42"
   generator: false
