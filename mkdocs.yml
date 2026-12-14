@@ -179,27 +179,27 @@ nav:
       - Hilfsmittel zum Download: technik/downloads.md
       - Freiwillige Vertiefungen:
         - technik/vertiefungen.md
-        - Elektronik, Feldeffekttransistoren:
-          - "FET 1: Grundlagen (Beta)": technik/fet-1-grundlagen.md
-          - "FET 2: Kenngrössen und Arbeitspunkt (Beta)": technik/fet-2-kenngroessen.md
-          - "FET 3: Empfangstechnik (Beta)": technik/fet-3-empfangstechnik.md
-          - "FET 4: Zeit, Audio und Netzteil (Beta)": technik/fet-4-zeit-audio-netzteil.md
-          - "FET 5: Schalten und Logik (Beta)": technik/fet-5-schalten-logik.md
-          - "FET 6: Auswahl und Fehlersuche (Beta)": technik/fet-6-auswahl-fehlersuche.md
+        - Feldeffekttransistoren:
+          - "FET 1: Grundlagen": technik/fet-1-grundlagen.md
+          - "FET 2: Kenngrössen und Arbeitspunkt": technik/fet-2-kenngroessen.md
+          - "FET 3: Empfangstechnik": technik/fet-3-empfangstechnik.md
+          - "FET 4: Zeit, Audio und Netzteil": technik/fet-4-zeit-audio-netzteil.md
+          - "FET 5: Schalten und Logik": technik/fet-5-schalten-logik.md
+          - "FET 6: Auswahl und Fehlersuche": technik/fet-6-auswahl-fehlersuche.md
           - "FET Werkstatt":
-            - "Übersicht und P01 (Beta)": technik/fet-werkstatt.md
-            - "P02 · Verpolschutz für 12 V (Beta)": technik/fet-werkstatt-p02.md
-            - "P03 · Temperaturschalter für den Stationslüfter (Beta)": technik/fet-werkstatt-p03.md
-            - "P04 · Kennlinienschreiber mit ESP32 (Beta)": technik/fet-werkstatt-p04.md
-            - "P05 · Elektronische Kleinlast mit Konstantstrom (Beta)": technik/fet-werkstatt-p05.md
-            - "P06 · Hochohmiger Audio-Messverstärker (Beta)": technik/fet-werkstatt-p06.md
-            - "P07 · Aktive Kurzwellenantenne für den Innenraum (Beta)": technik/fet-werkstatt-p07.md
-            - "P08 · Empfangsvorverstärker für 70 cm (Beta)": technik/fet-werkstatt-p08.md
-            - "P09 · Passiver HF-Tastkopf für Kurzwelle (Beta)": technik/fet-werkstatt-p09.md
-            - "P10 · CW-Übungsgenerator mit Morsetaste (Beta)": technik/fet-werkstatt-p10.md
-            - "P11 · Aktives NF-Filter für CW-Empfang (Beta)": technik/fet-werkstatt-p11.md
-            - "P12 · Kurzwellenempfänger mit steckbarer Eingangsdämpfung (Beta)": technik/fet-werkstatt-p12.md
-          - "FET: Steuerspannung messen (Beta)": technik/fet-steuerspannung.md
+            - "Übersicht und erster Versuch": technik/fet-werkstatt.md
+            - "Verpolschutz für 12 V": technik/fet-werkstatt-p02.md
+            - "Temperaturschalter für den Stationslüfter": technik/fet-werkstatt-p03.md
+            - "Kennlinienschreiber mit ESP32": technik/fet-werkstatt-p04.md
+            - "Elektronische Kleinlast mit Konstantstrom": technik/fet-werkstatt-p05.md
+            - "Hochohmiger Audio-Messverstärker": technik/fet-werkstatt-p06.md
+            - "Aktive Kurzwellenantenne für den Innenraum": technik/fet-werkstatt-p07.md
+            - "Empfangsvorverstärker für 70 cm": technik/fet-werkstatt-p08.md
+            - "Passiver HF-Tastkopf für Kurzwelle": technik/fet-werkstatt-p09.md
+            - "CW-Übungsgenerator mit Morsetaste": technik/fet-werkstatt-p10.md
+            - "Aktives NF-Filter für CW-Empfang": technik/fet-werkstatt-p11.md
+            - "Kurzwellenempfänger mit steckbarer Eingangsdämpfung": technik/fet-werkstatt-p12.md
+          - "FET: Steuerspannung messen": technik/fet-steuerspannung.md
       - Gerätesimulatoren:
         - QSO-Trainer (Beta): technik/qso-trainer.md
         - Geräte bedienen (Neu, Beta): technik/geraete-bedienen.md
@@ -217,5 +217,5 @@ hooks:
   - hooks/changelog.py
 
 extra:
-  version: "2.37"
+  version: "2.38"
   generator: false
