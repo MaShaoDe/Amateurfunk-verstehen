@@ -178,7 +178,7 @@ nav:
       - U, R, I und Leistung: technik/uebungsblatt-spannung-strom-widerstand-leistung.md
       - Hilfsmittel zum Download: technik/downloads.md
       - Freiwillige Vertiefungen:
-        - technik/vertiefungen.md
+        - Übersicht: technik/vertiefungen.md
         - Feldeffekttransistoren:
           - "FET 1: Grundlagen": technik/fet-1-grundlagen.md
           - "FET 2: Kenngrössen und Arbeitspunkt": technik/fet-2-kenngroessen.md
@@ -217,5 +217,5 @@ hooks:
   - hooks/changelog.py
 
 extra:
-  version: "2.41"
+  version: "2.42"
   generator: false
