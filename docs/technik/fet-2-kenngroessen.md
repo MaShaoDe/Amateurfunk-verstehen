@@ -261,7 +261,7 @@ Bei einer elektronischen Last soll der Transistor einen einstellbaren Strom aufn
 
 Das Datenblattdiagramm **Safe Operating Area**, kurz SOA, zeigt zulässige Kombinationen von Spannung, Strom und Belastungsdauer unter festgelegten Bedingungen. Suche auf der waagrechten Achse die Spannung, auf der senkrechten den Strom. Prüfe dann die Kurve für die wirkliche Dauer. Eine Kurve für einen einzelnen kurzen Impuls belegt keinen Dauerbetrieb.
 
-Zu den Randbedingungen gehört die Temperatur am angegebenen Bezugspunkt. Selbst eine scheinbar passende Gesamtverlustleistung schliesst örtliche Überhitzung im Chip nicht aus. Für das Projekt [P05](fet-werkstatt-p05.md) bleiben 20 W ein Entwicklungsziel. Ohne geeignete Gleichstromkennlinie und geprüften Wärmeweg gibt es dafür keine Freigabe.
+Zu den Randbedingungen gehört die Temperatur am angegebenen Bezugspunkt. Selbst eine scheinbar passende Gesamtverlustleistung schliesst örtliche Überhitzung im Chip nicht aus. Beim Projekt [P05](fet-werkstatt-p05.md) arbeiten wir deshalb mit wenigen Milliampere an einer LED.
 
 ### 09.06 · Temperatur und PWM
 

@@ -22,18 +22,15 @@ Vom ersten Spannungsvergleich über Kennlinien, Arbeitspunkt und Empfangstechnik
 - [FET 4: Zeit, Audio und Netzteil (Beta)](fet-4-zeit-audio-netzteil.md): Zeitkonstante, Audioendstufe einschätzen, Spannungsregelung und Restwelligkeit, mit Rechenbeispielen.
 - [FET 5: Schalten und Logik (Beta)](fet-5-schalten-logik.md): Hysterese, Logikgatter aus Transistoren, CMOS-Inverter, Miller-Effekt und dynamische Speicher, mit einer Übung am Bildschirm.
 - [FET 6: Auswahl und Fehlersuche (Beta)](fet-6-auswahl-fehlersuche.md): Bauteile auswählen, systematisch Fehler suchen und Messungen dokumentieren, mit zwei Übungen am Bildschirm.
-- [FET Werkstatt: Versuche und Projekte (Beta)](fet-werkstatt.md): Stationsanzeige auf dem Breadboard (P01, noch nicht erprobt) mit KiCad-Paket zum Download, eine Übersicht der wichtigsten Grössen.
-    - [P02 · Verpolschutz für 12 V (Beta)](fet-werkstatt-p02.md): Entwurf, nicht aufgebaut, mit Steckplan und KiCad-Paket.
-    - [P03 · Temperaturschalter für den Stationslüfter (Beta)](fet-werkstatt-p03.md): Entwurf, nicht aufgebaut, mit Steckplan und KiCad-Paket.
-    - [P04 · Kennlinienschreiber mit ESP32 (Beta)](fet-werkstatt-p04.md): Entwurf, nicht aufgebaut, mit Steckplan und KiCad-Paket.
-    - [P05 · Elektronische Kleinlast mit Konstantstrom (Beta)](fet-werkstatt-p05.md): Entwurf, nicht aufgebaut, mit Steckplan und KiCad-Paket.
-    - [P06 · Hochohmiger Audio-Messverstärker (Beta)](fet-werkstatt-p06.md): Entwurf, nicht aufgebaut, mit Steckplan und KiCad-Paket.
-    - [P07 · Aktive Kurzwellenantenne für den Innenraum (Beta)](fet-werkstatt-p07.md): Entwurf, nicht aufgebaut, mit Steckplan und KiCad-Paket.
-    - [P08 · Empfangsvorverstärker für 70 cm (Beta)](fet-werkstatt-p08.md): Entwurf, nicht aufgebaut, mit Steckplan und KiCad-Paket.
-    - [P09 · Passiver HF-Tastkopf für Kurzwelle (Beta)](fet-werkstatt-p09.md): Entwurf, nicht aufgebaut, mit KiCad-Paket.
-    - [P10 · CW-Übungsgenerator mit Morsetaste (Beta)](fet-werkstatt-p10.md): Entwurf, nicht aufgebaut, mit KiCad-Paket.
-    - [P11 · Aktives NF-Filter für CW-Empfang (Beta)](fet-werkstatt-p11.md): Entwurf, nicht aufgebaut, mit KiCad-Paket.
-    - [P12 · Kurzwellenempfänger mit steckbarer Eingangsdämpfung (Beta)](fet-werkstatt-p12.md): Entwurf, nicht aufgebaut, mit KiCad-Paket.
+- [FET Werkstatt: acht Bausätze (Beta)](fet-werkstatt.md): acht Versuche mit dem MOSFET, noch nicht erprobt. Gerber-Dateien zum Bestellen der Platine oder fertiger Bausatz, dazu eine Übersicht der wichtigsten Grössen.
+    - [P01 · Stationsanzeige auf dem Breadboard (Beta)](fet-werkstatt-p01.md): Entwurf, nicht aufgebaut, mit Steckplan und Gerber-Dateien.
+    - [P10 · Morsen mit zwei MOSFETs (Beta)](fet-werkstatt-p10.md): Entwurf, nicht aufgebaut, mit Steckplan und Gerber-Dateien.
+    - [P02 · Verpolschutz für 12 V (Beta)](fet-werkstatt-p02.md): Entwurf, nicht aufgebaut, mit Steckplan und Gerber-Dateien.
+    - [P05 · Konstanter LED-Strom (Beta)](fet-werkstatt-p05.md): Entwurf, nicht aufgebaut, mit Steckplan und Gerber-Dateien.
+    - [P03 · Temperaturschalter für den Lüfter (Beta)](fet-werkstatt-p03.md): Entwurf, nicht aufgebaut, mit Steckplan und Gerber-Dateien.
+    - [P13 · Das Gate erinnert sich (Beta)](fet-werkstatt-p13.md): Entwurf, nicht aufgebaut, mit Steckplan und Gerber-Dateien.
+    - [P14 · Morsen mit Licht (Beta)](fet-werkstatt-p14.md): Entwurf, nicht aufgebaut, mit Steckplan und Gerber-Dateien.
+    - [P15 · Die unsichtbare Saite (Beta)](fet-werkstatt-p15.md): Entwurf, nicht aufgebaut, mit Steckplan und Gerber-Dateien.
 - [FET: Steuerspannung messen (Beta)](fet-steuerspannung.md): Am Gate liegen 3 Volt. Reicht das zum Einschalten? Mit virtuellem Voltmeter, Datenblatt-Aufgabe und Selbstkontrolle.
 
 !!! question "Deine Meinung zählt"
