@@ -19,7 +19,7 @@ Offenes Lehrwerk von Marcel Sauder aka FerienBSD, CC BY 4.0. Live unter https://
 ## Veröffentlichen
 
 - Push auf `main` startet die GitHub Action `.github/workflows/deploy.yml`: Seite bauen, MathJax holen, PDFs erzeugen (Chromium, Schritt darf scheitern), per FTPS hochladen (nur der Ordner lizkurs).
-- Dauer etwa 7 Minuten. Ein neuer Push bricht einen laufenden Lauf ab. Darum Änderungen sammeln und einmal pushen.
+- Dauer: nach Umstellung auf wenige PDFs (2.41) noch nicht gemessen, vorher bis 18 Minuten (PDFs und FTP-Upload). Ein neuer Push bricht einen laufenden Lauf ab. Darum Änderungen sammeln und einmal pushen.
 - Arbeitskopie: Branch von `origin/main`, Push nur auf den eigenen Branch, dann Pull Request. Nie auf `main`, nie Force Push.
 - Commits und PRs: Autor und Committer Marcel Sauder (noreply-Adresse), keine Claude-Zeilen.
 - `extra.version` in `mkdocs.yml` bei jedem Push um 1 erhöhen.

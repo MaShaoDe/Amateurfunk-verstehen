@@ -12,6 +12,9 @@ def kopf(titel):
 
 FUSS = f'<div style="{STIL}display:flex;justify-content:space-between;border-top:.5px solid #bbb;padding-top:3px;margin:0 14mm;width:calc(100% - 28mm);padding-left:0;padding-right:0;"><span>© 1984 bis 2026 Marcel Sauder aka FerienBSD · CC BY 4.0 · www.sauder.ch/HAM-Radio/educ/lizkurs/</span><span>Seite <span class="pageNumber"></span> von <span class="totalPages"></span></span></div>'
 
+# Nur Tafeln, Übungsblätter und FET Werkstatt bekommen ein PDF (Liste auch in docs/javascripts/print-6.js)
+WAHL = re.compile(r"technik/(griechische-buchstaben|groessen-einheiten-vorsilben|tafeln-reihe-parallel-db|tafel-schaltzeichen|uebungsblatt-(frequenztabelle|buchstabieralphabet|q-codes-pruefung|q-codes-alle|spannung-strom-widerstand-leistung)|fet-werkstatt[^/]*)\.html$")
+
 def seiten():
     if nur:
         return nur
@@ -19,7 +22,7 @@ def seiten():
     for r, _, fs in os.walk(site):
         for f in fs:
             p = os.path.relpath(os.path.join(r, f), site)
-            if f.endswith(".html") and not p.startswith(("assets", "404", "search", "pdf", "technik/pruefung-fenster", "technik/pruefungssimulator", "technik/uebungswerkstatt", "links")):
+            if f.endswith(".html") and WAHL.match(p.replace(os.sep, "/")):
                 out.append(p)
     return sorted(out)
 

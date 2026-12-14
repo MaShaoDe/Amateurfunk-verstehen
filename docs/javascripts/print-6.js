@@ -1,4 +1,4 @@
-/* PDF-Knopf am Seitenende (Instant Navigation beachtet). Das PDF wird beim Veröffentlichen erzeugt. */
+/* PDF-Knopf am Seitenende (Instant Navigation beachtet). Nur für Tafeln, Übungsblätter und FET Werkstatt (Liste auch in tools/pdf_erzeugen.py). Das PDF wird beim Veröffentlichen erzeugt. */
 document$.subscribe(function () {
   var art = document.querySelector("article.md-content__inner");
   if (!art || art.querySelector(".pdf-knopf-leiste")) return;
@@ -7,7 +7,7 @@ document$.subscribe(function () {
   if (!rel || rel === "") rel = "index.html";
   if (/\/$/.test(rel)) rel += "index.html";
   if (!/\.html$/.test(rel)) return;
-  if (/^(404|search|technik\/pruefung-fenster|technik\/pruefungssimulator|technik\/uebungswerkstatt|links\/)/.test(rel)) return;
+  if (!/^technik\/(griechische-buchstaben|groessen-einheiten-vorsilben|tafeln-reihe-parallel-db|tafel-schaltzeichen|uebungsblatt-(frequenztabelle|buchstabieralphabet|q-codes-pruefung|q-codes-alle|spannung-strom-widerstand-leistung)|fet-werkstatt)/.test(rel)) return;
   var bar = document.createElement("div");
   bar.className = "print-button-bar pdf-knopf-leiste";
   var a = document.createElement("a");
