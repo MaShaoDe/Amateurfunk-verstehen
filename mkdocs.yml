@@ -187,18 +187,15 @@ nav:
           - "FET 5: Schalten und Logik": technik/fet-5-schalten-logik.md
           - "FET 6: Auswahl und Fehlersuche": technik/fet-6-auswahl-fehlersuche.md
           - "FET Werkstatt":
-            - "Übersicht und erster Versuch": technik/fet-werkstatt.md
-            - "Verpolschutz für 12 V": technik/fet-werkstatt-p02.md
-            - "Temperaturschalter für den Stationslüfter": technik/fet-werkstatt-p03.md
-            - "Kennlinienschreiber mit ESP32": technik/fet-werkstatt-p04.md
-            - "Elektronische Kleinlast mit Konstantstrom": technik/fet-werkstatt-p05.md
-            - "Hochohmiger Audio-Messverstärker": technik/fet-werkstatt-p06.md
-            - "Aktive Kurzwellenantenne für den Innenraum": technik/fet-werkstatt-p07.md
-            - "Empfangsvorverstärker für 70 cm": technik/fet-werkstatt-p08.md
-            - "Passiver HF-Tastkopf für Kurzwelle": technik/fet-werkstatt-p09.md
-            - "CW-Übungsgenerator mit Morsetaste": technik/fet-werkstatt-p10.md
-            - "Aktives NF-Filter für CW-Empfang": technik/fet-werkstatt-p11.md
-            - "Kurzwellenempfänger mit steckbarer Eingangsdämpfung": technik/fet-werkstatt-p12.md
+            - "Übersicht": technik/fet-werkstatt.md
+            - "P01 · Stationsanzeige auf dem Breadboard": technik/fet-werkstatt-p01.md
+            - "P10 · Morsen mit zwei MOSFETs": technik/fet-werkstatt-p10.md
+            - "P02 · Verpolschutz für 12 V": technik/fet-werkstatt-p02.md
+            - "P05 · Konstanter LED-Strom": technik/fet-werkstatt-p05.md
+            - "P03 · Temperaturschalter für den Lüfter": technik/fet-werkstatt-p03.md
+            - "P13 · Das Gate erinnert sich": technik/fet-werkstatt-p13.md
+            - "P14 · Morsen mit Licht": technik/fet-werkstatt-p14.md
+            - "P15 · Die unsichtbare Saite": technik/fet-werkstatt-p15.md
           - "FET: Steuerspannung messen": technik/fet-steuerspannung.md
       - Gerätesimulatoren:
         - QSO-Trainer (Beta): technik/qso-trainer.md
@@ -243,5 +240,5 @@ hooks:
   - hooks/sitemap.py
 
 extra:
-  version: "2.44"
+  version: "2.45"
   generator: false

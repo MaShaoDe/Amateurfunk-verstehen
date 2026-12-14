@@ -9,7 +9,7 @@ kennung: FET-6
 <small>Kennung FET-6 · Kapitel 23 · Elektronik am Funkplatz, Ausgabe 2027</small>
 
 !!! warning "Beta, erste Lesefassung"
-    Das ist eine freiwillige Vertiefung über den Prüfungsstoff hinaus. Einzelne Grundlagen daraus (Spiegelfrequenz, Innenwiderstand, Filter, Dezibel) kommen auch im Fragenkatalog und in der Formelsammlung vor. Die Übungen sind vereinfachte Lernmodelle mit Beispielwerten. Der Aufbau [P01](fet-werkstatt.md#p01) in der Fehlersuche ist noch nicht auf dem Breadboard erprobt.
+    Das ist eine freiwillige Vertiefung über den Prüfungsstoff hinaus. Einzelne Grundlagen daraus (Spiegelfrequenz, Innenwiderstand, Filter, Dezibel) kommen auch im Fragenkatalog und in der Formelsammlung vor. Die Übungen sind vereinfachte Lernmodelle mit Beispielwerten. Der Aufbau [P01](fet-werkstatt-p01.md) in der Fehlersuche ist noch nicht auf dem Breadboard erprobt.
 
 Zum Schluss der Reihe geht es um das Handwerk: Welchen Transistor nimmst du für welche Aufgabe, wie suchst du einen Fehler, ohne auf Verdacht Teile zu tauschen, und wie hältst du eine Messung so fest, dass jemand anderes sie nachvollziehen kann? Vorwissen: [FET 1](fet-1-grundlagen.md) bis [FET 5](fet-5-schalten-logik.md).
 
@@ -42,7 +42,7 @@ Halte die zugesicherte Betriebsspannung, die zulässige Gate-Source-Spannung und
 
 Zurück zur Stationsanzeige. Die LED ist dunkel. Du erwartest 5 V Versorgung und einen Einschaltbefehl. Statt den Transistor auf Verdacht zu wechseln, sag vor jeder Messung, welche zwei Möglichkeiten das Ergebnis voneinander unterscheiden soll.
 
-| Beobachtung am Modell [P01](fet-werkstatt.md#p01) | Was damit geklärt ist | Nächste Gegenprobe |
+| Beobachtung am Modell [P01](fet-werkstatt-p01.md) | Was damit geklärt ist | Nächste Gegenprobe |
 |---|---|---|
 | Zwischen C2 und B4 liegen 5 V | Die Quelle erreicht die Steckgruppe | B8 gegen B4 messen |
 | B8 liegt auf 0 V | Source hat das erwartete Potential | B9 direkt gegen B8 messen |
@@ -88,7 +88,7 @@ Damit kennen wir die Ursache für das leiser gewordene Signal aus dem [ersten Ka
 
 ## Weiter
 
-Das war die letzte Seite der Reihe. Weiter zur [Werkstatt](fet-werkstatt.md) mit dem Versuch P01 und den Bauanleitungen P02 bis P12. Zurück zu [FET 5](fet-5-schalten-logik.md) oder zur [Übersicht der Freiwilligen Vertiefungen](vertiefungen.md).
+Das war die letzte Seite der Reihe. Weiter zur [Werkstatt](fet-werkstatt.md) mit dem Versuch P01 und den sieben weiteren Bausätzen. Zurück zu [FET 5](fet-5-schalten-logik.md) oder zur [Übersicht der Freiwilligen Vertiefungen](vertiefungen.md).
 
 !!! question "Deine Meinung zählt"
     Hilft dir diese Form des Lernens? Schreib mir: [hamradio@sauder.ch](mailto:hamradio@sauder.ch?subject=R%C3%BCckmeldung%20FET%206%20(Beta)).

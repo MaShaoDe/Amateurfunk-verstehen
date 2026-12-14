@@ -251,7 +251,7 @@ Zwei leitende Flächen mit einer isolierenden Schicht dazwischen bilden einen Ko
 
 Ein abgezogener Draht lässt das Gate elektrisch offen. Ladung kann zunächst zurückbleiben. Schon die Nähe deiner Hand oder der Anschluss eines Messgeräts kann den Zustand verändern. Eine zuverlässig ausgeschaltete Anzeige braucht einen definierten Weg zurück zum Sourcepotential.
 
-Im Versuch [P01 der Werkstatt](fet-werkstatt.md#p01) übernimmt ein Widerstand von 100 kΩ diese Aufgabe. Beim Einschalten liegen 5 V über ihm. Der Strom beträgt 5 V geteilt durch 100 000 Ω, also 50 µA. Beim Abziehen der Steuerleitung entlädt er das Gate. Dieser **Pull-down** gehört zum Steuerzweig. Der zweite Widerstand im Aufbau schützt die LED vor zu viel Strom.
+Im Versuch [P01 der Werkstatt](fet-werkstatt-p01.md) übernimmt ein Widerstand von 100 kΩ diese Aufgabe. Beim Einschalten liegen 5 V über ihm. Der Strom beträgt 5 V geteilt durch 100 000 Ω, also 50 µA. Beim Abziehen der Steuerleitung entlädt er das Gate. Dieser **Pull-down** gehört zum Steuerzweig. Der zweite Widerstand im Aufbau schützt die LED vor zu viel Strom.
 
 #### Lernlabor F03 · Die Steuerspannung richtig messen
 
@@ -315,7 +315,7 @@ Beim ersten eigenen Kennlinienversuch reicht eine kleine Tabelle. Sie zwingt dic
 
 Bei einer realen Reihenschaltung mit einem Drainwiderstand sinkt die Drainspannung, sobald der Strom wächst. Die konstante Einstellung am Netzgerät genügt also noch nicht für diese Messreihe. Miss \(U_{DS}\) direkt am Transistor. Wenn sich der Wert ändert, notiere ihn. Du hast dann wertvolle Messpunkte des gesamten Aufbaus gewonnen.
 
-Das ist die Ausgangsfrage für das Projekt [P04 in der Werkstatt](fet-werkstatt-p04.md). Ein späterer Kennlinienschreiber muss die tatsächlichen Spannungen und den Strom gemeinsam erfassen. Die Software darf eine Sollspannung nicht ungeprüft als Messwert eintragen.
+Ein späterer Kennlinienschreiber muss die tatsächlichen Spannungen und den Strom gemeinsam erfassen. Die Software darf eine Sollspannung nicht ungeprüft als Messwert eintragen.
 
 <figure markdown="span">
   ![Übertragungskennlinie des MOSFET-Lehrmodells bei fester Drainspannung. Die Punkte entsprechen der Tabelle.](../assets/images/fet/05.svg){ loading=lazy }

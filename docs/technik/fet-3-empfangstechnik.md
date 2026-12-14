@@ -125,7 +125,7 @@ Bleibt der Pegel bis zum Mischer plausibel und fehlt die ZF, prüfe beide Mische
 
 ### 11.05 · Vom Breadboard zu KiCad
 
-Das Breadboard zeigt physische Steckplätze. KiCad beschreibt zuerst elektrische Verbindungen, die sogenannten Netze. Im Versuch [P01](fet-werkstatt.md#p01) liegen E9, C9 und D9 in derselben Kontaktgruppe. Im Schaltbild haben diese drei Punkte zusammen den Namen CTRL. Eine räumliche Strecke auf dem Steckbrett wird im Schema zu einer einzigen elektrischen Beziehung.
+Das Breadboard zeigt physische Steckplätze. KiCad beschreibt zuerst elektrische Verbindungen, die sogenannten Netze. Im Versuch [P01](fet-werkstatt-p01.md) liegen E9, C9 und D9 in derselben Kontaktgruppe. Im Schaltbild haben diese drei Punkte zusammen den Namen CTRL. Eine räumliche Strecke auf dem Steckbrett wird im Schema zu einer einzigen elektrischen Beziehung.
 
 Der nächste Schritt ordnet jedem Bauteil ein Lötflächenmuster zu, den **Footprint**. Am gewählten 2N7000 müssen die Funktionen Source, Gate und Drain jeweils auf der richtigen Lötfläche landen. Das Gehäuse allein garantiert die Reihenfolge nicht.
 
@@ -170,7 +170,7 @@ Folge dem Signal im historischen 2-m-Beispiel von links nach rechts. Der Eingang
 
 Ein neuer Entwurf erhält getrennte Bereiche für Ein- und Ausgang. Die Versorgung braucht nahe an der Stufe einen kurzen Rückweg für HF-Ströme. Jede Messbuchse und selbst ein unbestückter Lötpunkt kann zusätzliche Kapazität einbringen. Deshalb markieren wir Messstellen bereits beim Platzieren der Bauteile.
 
-Das Projekt [P08](fet-werkstatt-p08.md) verwendet für das 70-cm-Band um 435 MHz ein fertiges Verstärkermodul mit vorgeschaltetem Bandfilter. Die Platine enthält nur die Stromversorgung und die Strommessung, das HF-Signal bleibt im geschirmten 50-Ω-Pfad. Einen eigenen Kreisaufbau musst du dafür nicht entwerfen. Wer eine eigene Stufe baut, bestimmt Kreise, Kopplung, Bauteilauswahl und Stabilität neu. Eine vergrösserte Kopie der alten Platine würde diese Arbeit nicht leisten.
+Ein Ausblick führt ins 70-cm-Band um 435 MHz. Vor dem Empfangsverstärker sitzt ein Bandfilter. Mit kurzen 50-Ω-Koaxleitungen verbindest du die Module und prüfst getrennt, wie stark das Filter dämpft und wie viel der Verstärker zurückgewinnt. Entscheidend ist der Abstand zum Rauschen.
 
 ### 12.04 · Verstärkung, Rauschen und Überbrückung
 
@@ -192,7 +192,7 @@ Eine kurze aktive Empfangsantenne kann besonders dann praktisch sein, wenn wenig
 
 Ein Vergleich an zwei Standorten kann täuschen. Eine kleine Antenne an einer ruhigen Stelle kann bessere Ergebnisse liefern als eine grosse neben einem störenden Netzgerät. Gehe für den Vergleich schrittweise vor. Halte Frequenz, Filterbreite, Empfangsart und Verstärkung konstant. Notiere Signal und Rauschgrund. Wechsle zügig zwischen beiden Zuständen, damit Schwankungen der Funkstrecke das Ergebnis möglichst wenig verändern.
 
-Im Projekt [P07](fet-werkstatt-p07.md) wird deshalb die Kontrollmessung mit 50 Ω statt Antenne wiederholt. Erst wenn wir Belastung und Ausgangspegel verstehen, lohnt sich die Beurteilung eines Antennensystems.
+Ein weiterführender Antennenversuch beginnt deshalb mit einer nachgebildeten Signalquelle im Labor. Erst wenn wir Belastung und Ausgangspegel verstehen, lohnt sich die Beurteilung eines Antennensystems.
 
 #### Lernlabor F14 · Welche Stufe fehlt?
 
@@ -233,7 +233,7 @@ Auf dem Tisch kann ein wenige Millivolt grosses Signal einen langen Weg durch ei
 
 Ein Beispiel macht die Grössenordnung sichtbar. Durch 0,1 Ω gemeinsamen Leitungswiderstand fliessen 100 mA Wechselstrom. Der Spannungsabfall beträgt 10 mV. Das ist so viel wie das gesamte Eingangssignal mancher Vorstufen.
 
-Verfolge deshalb auf der Leiterplatte immer Hin- und Rückweg. Lege beim Planen der Audioübung [P06](fet-werkstatt-p06.md) fest, an welchem Punkt die Quelle (im Versuch der Tongenerator), der Messverstärker und das Messgerät ihre Spannung vergleichen. Eine Aufnahme mit kurzgeschlossenem Signaleingang kann später helfen, eingekoppelten Brumm von einer Störung der Quelle zu unterscheiden.
+Verfolge deshalb auf der Leiterplatte immer Hin- und Rückweg. Lege beim Planen einer Audioübung fest, an welchem Punkt die Quelle (im Versuch der Tongenerator), der Messverstärker und das Messgerät ihre Spannung vergleichen. Eine Aufnahme mit kurzgeschlossenem Signaleingang kann später helfen, eingekoppelten Brumm von einer Störung der Quelle zu unterscheiden.
 
 ### 13.04 · Bandbreite und Frequenzgang
 
