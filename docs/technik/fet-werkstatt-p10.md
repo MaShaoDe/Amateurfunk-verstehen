@@ -46,60 +46,69 @@ Gleiche Netznamen sind elektrisch verbunden. GND ist der gemeinsame Messbezug. B
 
 ## Steckplan
 
-Verwende ein Breadboard mit 63 nummerierten Reihen. A bis E einer Nummer sind intern verbunden, F bis J bilden eine zweite Gruppe. Prüfe die Trennung in der Mitte. Die langen Stromschienen bleiben frei. Setze die Anschlüsse in aufsteigender Pinfolge ein. J bezeichnet die Enden der externen Leitungen. Die angegebenen Löcher gelten nur für das Steckbrett. Bauteile mit zu kurzen Anschlüssen erhalten isolierte Verlängerungen.
+Du brauchst ein Breadboard mit 63 nummerierten Reihen. Die Löcher A bis E einer Reihe sind miteinander verbunden, ebenso F bis J. Zwischen E und F ist die Mitte getrennt. Die langen Stromschienen bleiben frei. Bauteile mit zu kurzen Anschlüssen erhalten isolierte Verlängerungen.
 
-<figure markdown="span">
-  ![Steckfeld](../assets/images/fet/p10-steckplan.svg){ loading=lazy }
-  <figcaption>Steckplan: Bauteile und Kabel</figcaption>
-</figure>
+### Schritt 1: Bauteile einsetzen
 
-| Bauteil | Löcher ab Pin 1 |
+Stecke die Anschlüsse in aufsteigender Pinfolge in die angegebenen Löcher. J bezeichnet die Enden der externen Leitungen.
+
+| Bauteil | Steckt in Loch (Pin 1, 2, 3 …) |
 |---|---|
-| U1 · TLC555|E2, E3, E4, E5, F5, F4, F3, F2 |
-| C1 · 100n|B8, B10 |
-| R1 · 10k|B12, B15 |
-| R2 · 100k|B17, B20 |
-| C2 · 10n|B22, B24 |
-| C3 · 10n|B26, B28 |
-| R3 · 10k|B30, B33 |
-| R4 · 1k|B35, B38 |
-| J1 · Quelle|B40, B41 |
-| J2 · Taste|B43, B44 |
-| J3 · Schall|B46, B47 |
+| U1 · TLC555 | E2, E3, E4, E5, F5, F4, F3, F2 |
+| C1 · 100n | B8, B10 |
+| R1 · 10k | B12, B15 |
+| R2 · 100k | B17, B20 |
+| C2 · 10n | B22, B24 |
+| C3 · 10n | B26, B28 |
+| R3 · 10k | B30, B33 |
+| R4 · 1k | B35, B38 |
+| J1 · Quelle | B40, B41 |
+| J2 · Taste | B43, B44 |
+| J3 · Schall | B46, B47 |
 
-Stecke pro Zahl genau ein Kabel. Prüfe nach jeder Netzgruppe den Durchgang bei abgeschalteter Quelle. Bei U1 liegt die Kerbe oben. Ist C1 ein Abblockkondensator an U1, stecke zusätzlich 100 nF direkt zwischen D5 und G2 für möglichst kurze Versorgungswege.
+Bei U1 liegt die Kerbe oben. Ist C1 ein Abblockkondensator an U1, stecke zusätzlich 100 nF direkt zwischen D5 und G2 für möglichst kurze Versorgungswege.
 
-| Nr. und Netz | Kabel |
+### Schritt 2: Was gehört zusammen
+
+Alle Anschlüsse eines Netzes müssen am Ende elektrisch verbunden sein. Das ist dieselbe Information wie im Schaltschema.
+
+| Netz | Diese Anschlüsse verbinden |
 |---|---|
-| 1 · GND|B2 nach F8 |
-| 2 · GND|E10 nach G8 |
-| 3 · GND|E24 nach H8 |
-| 4 · GND|E28 nach I8 |
-| 5 · GND|J8 nach F9 |
-| 6 · GND|E33 nach G9 |
-| 7 · GND|E41 nach H9 |
-| 8 · GND|E47 nach I9 |
-| 9 · TIME|B3 nach F10 |
-| 10 · TIME|I4 nach G10 |
-| 11 · TIME|E20 nach H10 |
-| 12 · TIME|E22 nach I10 |
-| 13 · TONE|B4 nach F11 |
-| 14 · TONE|E35 nach G11 |
-| 15 · KEY|B5 nach F12 |
-| 16 · KEY|E30 nach G12 |
-| 17 · KEY|E44 nach H12 |
-| 18 · CTRL|I5 nach F13 |
-| 19 · CTRL|E26 nach G13 |
-| 20 · DIS|I3 nach F14 |
-| 21 · DIS|E15 nach G14 |
-| 22 · DIS|E17 nach H14 |
-| 23 · V5|I2 nach F15 |
-| 24 · V5|E8 nach G15 |
-| 25 · V5|E12 nach H15 |
-| 26 · V5|E40 nach I15 |
-| 27 · V5|E43 nach J15 |
-| 28 · PIEZO|E38 nach F16 |
-| 29 · PIEZO|E46 nach G16 |
+| GND | U1 Pin 1, C1 Pin 2, C2 Pin 2, C3 Pin 2, R3 Pin 2, J1 Pin 2, J3 Pin 2 |
+| TIME | U1 Pin 2, U1 Pin 6, R2 Pin 2, C2 Pin 1 |
+| TONE | U1 Pin 3, R4 Pin 1 |
+| KEY | U1 Pin 4, R3 Pin 1, J2 Pin 2 |
+| CTRL | U1 Pin 5, C3 Pin 1 |
+| DIS | U1 Pin 7, R1 Pin 2, R2 Pin 1 |
+| V5 | U1 Pin 8, C1 Pin 1, R1 Pin 1, J1 Pin 1, J2 Pin 1 |
+| PIEZO | R4 Pin 2, J3 Pin 1 |
+
+### Schritt 3: Kabel stecken
+
+Stecke diese 20 Kabel. Pins, die schon in derselben Reihe sitzen, brauchen keins. Prüfe nach jedem Netz den Durchgang bei abgeschalteter Quelle.
+
+| Netz | Verbinde | Löcher |
+|---|---|---|
+| GND | U1 Pin 1 mit C1 Pin 2 | A2 nach A10 |
+| GND | C1 Pin 2 mit C2 Pin 2 | C10 nach A24 |
+| GND | C2 Pin 2 mit C3 Pin 2 | C24 nach A28 |
+| GND | C3 Pin 2 mit R3 Pin 2 | C28 nach A33 |
+| GND | R3 Pin 2 mit J1 Pin 2 | C33 nach A41 |
+| GND | J1 Pin 2 mit J3 Pin 2 | C41 nach A47 |
+| TIME | U1 Pin 2 mit U1 Pin 6 | A3 nach I4 |
+| TIME | U1 Pin 6 mit R2 Pin 2 | H4 nach A20 |
+| TIME | R2 Pin 2 mit C2 Pin 1 | C20 nach A22 |
+| TONE | U1 Pin 3 mit R4 Pin 1 | A4 nach A35 |
+| KEY | U1 Pin 4 mit R3 Pin 1 | A5 nach A30 |
+| KEY | R3 Pin 1 mit J2 Pin 2 | C30 nach A44 |
+| CTRL | U1 Pin 5 mit C3 Pin 1 | I5 nach A26 |
+| DIS | U1 Pin 7 mit R1 Pin 2 | I3 nach A15 |
+| DIS | R1 Pin 2 mit R2 Pin 1 | C15 nach A17 |
+| V5 | U1 Pin 8 mit C1 Pin 1 | I2 nach A8 |
+| V5 | C1 Pin 1 mit R1 Pin 1 | C8 nach A12 |
+| V5 | R1 Pin 1 mit J1 Pin 1 | C12 nach A40 |
+| V5 | J1 Pin 1 mit J2 Pin 1 | C40 nach A43 |
+| PIEZO | R4 Pin 2 mit J3 Pin 1 | A38 nach A46 |
 
 ## Aufbau und erste Messung
 

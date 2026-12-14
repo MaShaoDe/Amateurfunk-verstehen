@@ -51,41 +51,49 @@ Die HF-Leitungen bleiben ausserhalb des Steckbretts. Die Platine dient ausschlie
 
 ## Steckplan
 
-Verwende ein Breadboard mit 63 nummerierten Reihen. A bis E einer Nummer sind intern verbunden, F bis J bilden eine zweite Gruppe. Prüfe die Trennung in der Mitte. Die langen Stromschienen bleiben frei. Setze die Anschlüsse in aufsteigender Pinfolge ein. J bezeichnet die Enden der externen Leitungen. Die angegebenen Löcher gelten nur für das Steckbrett. Bauteile mit zu kurzen Anschlüssen erhalten isolierte Verlängerungen.
+Du brauchst ein Breadboard mit 63 nummerierten Reihen. Die Löcher A bis E einer Reihe sind miteinander verbunden, ebenso F bis J. Zwischen E und F ist die Mitte getrennt. Die langen Stromschienen bleiben frei. Bauteile mit zu kurzen Anschlüssen erhalten isolierte Verlängerungen.
 
-<figure markdown="span">
-  ![Steckfeld](../assets/images/fet/p07-steckplan.svg){ loading=lazy }
-  <figcaption>Steckplan: Bauteile und Kabel</figcaption>
-</figure>
+### Schritt 1: Bauteile einsetzen
 
-| Bauteil | Löcher ab Pin 1 |
+Stecke die Anschlüsse in aufsteigender Pinfolge in die angegebenen Löcher. J bezeichnet die Enden der externen Leitungen.
+
+| Bauteil | Steckt in Loch (Pin 1, 2, 3 …) |
 |---|---|
-| J1 · Eingang|B2, B3 |
-| R1 · 1R|B5, B8 |
-| C1 · 100n|B10, B12 |
-| C2 · 1u|B14, B16 |
-| J2 · LNA|B18, B19 |
-| R2 · 2k2|B21, B24 |
-| D1 · LED_rot|B26, B28 |
+| J1 · Eingang | B2, B3 |
+| R1 · 1R | B5, B8 |
+| C1 · 100n | B10, B12 |
+| C2 · 1u | B14, B16 |
+| J2 · LNA | B18, B19 |
+| R2 · 2k2 | B21, B24 |
+| D1 · LED_rot | B26, B28 |
 
-Stecke pro Zahl genau ein Kabel. Prüfe nach jeder Netzgruppe den Durchgang bei abgeschalteter Quelle.
+### Schritt 2: Was gehört zusammen
 
-| Nr. und Netz | Kabel |
+Alle Anschlüsse eines Netzes müssen am Ende elektrisch verbunden sein. Das ist dieselbe Information wie im Schaltschema.
+
+| Netz | Diese Anschlüsse verbinden |
 |---|---|
-| 1 · V5|E2 nach F8 |
-| 2 · V5|E5 nach G8 |
-| 3 · V5|E21 nach H8 |
-| 4 · GND|E3 nach F9 |
-| 5 · GND|E12 nach G9 |
-| 6 · GND|E16 nach H9 |
-| 7 · GND|E19 nach I9 |
-| 8 · GND|E26 nach J9 |
-| 9 · DC|E8 nach F10 |
-| 10 · DC|E10 nach G10 |
-| 11 · DC|E14 nach H10 |
-| 12 · DC|E18 nach I10 |
-| 13 · A|E24 nach F11 |
-| 14 · A|E28 nach G11 |
+| V5 | J1 Pin 1, R1 Pin 1, R2 Pin 1 |
+| GND | J1 Pin 2, C1 Pin 2, C2 Pin 2, J2 Pin 2, D1 Pin 1 |
+| DC | R1 Pin 2, C1 Pin 1, C2 Pin 1, J2 Pin 1 |
+| A | R2 Pin 2, D1 Pin 2 |
+
+### Schritt 3: Kabel stecken
+
+Stecke diese 10 Kabel. Pins, die schon in derselben Reihe sitzen, brauchen keins. Prüfe nach jedem Netz den Durchgang bei abgeschalteter Quelle.
+
+| Netz | Verbinde | Löcher |
+|---|---|---|
+| V5 | J1 Pin 1 mit R1 Pin 1 | A2 nach A5 |
+| V5 | R1 Pin 1 mit R2 Pin 1 | C5 nach A21 |
+| GND | J1 Pin 2 mit C1 Pin 2 | A3 nach A12 |
+| GND | C1 Pin 2 mit C2 Pin 2 | C12 nach A16 |
+| GND | C2 Pin 2 mit J2 Pin 2 | C16 nach A19 |
+| GND | J2 Pin 2 mit D1 Pin 1 | C19 nach A26 |
+| DC | R1 Pin 2 mit C1 Pin 1 | A8 nach A10 |
+| DC | C1 Pin 1 mit C2 Pin 1 | C10 nach A14 |
+| DC | C2 Pin 1 mit J2 Pin 1 | C14 nach A18 |
+| A | R2 Pin 2 mit D1 Pin 2 | A24 nach A28 |
 
 ## Aufbau und erste Messung
 

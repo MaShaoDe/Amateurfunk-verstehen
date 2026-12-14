@@ -45,55 +45,62 @@ Gleiche Netznamen sind elektrisch verbunden. GND ist der gemeinsame Messbezug. B
 
 ## Steckplan
 
-Verwende ein Breadboard mit 63 nummerierten Reihen. A bis E einer Nummer sind intern verbunden, F bis J bilden eine zweite Gruppe. Prüfe die Trennung in der Mitte. Die langen Stromschienen bleiben frei. Setze die Anschlüsse in aufsteigender Pinfolge ein. J bezeichnet die Enden der externen Leitungen. Die angegebenen Löcher gelten nur für das Steckbrett. Bauteile mit zu kurzen Anschlüssen erhalten isolierte Verlängerungen.
+Du brauchst ein Breadboard mit 63 nummerierten Reihen. Die Löcher A bis E einer Reihe sind miteinander verbunden, ebenso F bis J. Zwischen E und F ist die Mitte getrennt. Die langen Stromschienen bleiben frei. Bauteile mit zu kurzen Anschlüssen erhalten isolierte Verlängerungen.
 
-<figure markdown="span">
-  ![Steckfeld](../assets/images/fet/p04-steckplan.svg){ loading=lazy }
-  <figcaption>Steckplan: Bauteile und Kabel</figcaption>
-</figure>
+### Schritt 1: Bauteile einsetzen
 
-| Bauteil | Löcher ab Pin 1 |
+Stecke die Anschlüsse in aufsteigender Pinfolge in die angegebenen Löcher. J bezeichnet die Enden der externen Leitungen.
+
+| Bauteil | Steckt in Loch (Pin 1, 2, 3 …) |
 |---|---|
-| J1 · ESP32|B2, B3, B4, B5 |
-| J2 · Poti|B7, B8, B9 |
-| Q1 · 2N7000|B11, B12, B13 |
-| R1 · 1k|B15, B18 |
-| R2 · 10k|B20, B23 |
-| R3 · 10k|B25, B28 |
-| R4 · 10k|B30, B33 |
-| R5 · 10k|B35, B38 |
-| C1 · 100n|B40, B42 |
-| C2 · 100n|B44, B46 |
+| J1 · ESP32 | B2, B3, B4, B5 |
+| J2 · Poti | B7, B8, B9 |
+| Q1 · 2N7000 | B11, B12, B13 |
+| R1 · 1k | B15, B18 |
+| R2 · 10k | B20, B23 |
+| R3 · 10k | B25, B28 |
+| R4 · 10k | B30, B33 |
+| R5 · 10k | B35, B38 |
+| C1 · 100n | B40, B42 |
+| C2 · 100n | B44, B46 |
 
-Stecke pro Zahl genau ein Kabel. Prüfe nach jeder Netzgruppe den Durchgang bei abgeschalteter Quelle.
+### Schritt 2: Was gehört zusammen
 
-| Nr. und Netz | Kabel |
+Alle Anschlüsse eines Netzes müssen am Ende elektrisch verbunden sein. Das ist dieselbe Information wie im Schaltschema.
+
+| Netz | Diese Anschlüsse verbinden |
 |---|---|
-| 1 · V33|E2 nach F8 |
-| 2 · V33|E7 nach G8 |
-| 3 · V33|E15 nach H8 |
-| 4 · GND|E3 nach F9 |
-| 5 · GND|E9 nach G9 |
-| 6 · GND|E11 nach H9 |
-| 7 · GND|E28 nach I9 |
-| 8 · GND|J9 nach F10 |
-| 9 · GND|E38 nach G10 |
-| 10 · GND|E42 nach H10 |
-| 11 · GND|E46 nach I10 |
-| 12 · ADC34|E4 nach F11 |
-| 13 · ADC34|E23 nach G11 |
-| 14 · ADC34|E25 nach H11 |
-| 15 · ADC34|E40 nach I11 |
-| 16 · ADC35|E5 nach F12 |
-| 17 · ADC35|E33 nach G12 |
-| 18 · ADC35|E35 nach H12 |
-| 19 · ADC35|E44 nach I12 |
-| 20 · GATE|E8 nach F13 |
-| 21 · GATE|E12 nach G13 |
-| 22 · GATE|E20 nach H13 |
-| 23 · DRAIN|E13 nach F14 |
-| 24 · DRAIN|E18 nach G14 |
-| 25 · DRAIN|E30 nach H14 |
+| V33 | J1 Pin 1, J2 Pin 1, R1 Pin 1 |
+| GND | J1 Pin 2, J2 Pin 3, Q1 Pin 1, R3 Pin 2, R5 Pin 2, C1 Pin 2, C2 Pin 2 |
+| ADC34 | J1 Pin 3, R2 Pin 2, R3 Pin 1, C1 Pin 1 |
+| ADC35 | J1 Pin 4, R4 Pin 2, R5 Pin 1, C2 Pin 1 |
+| GATE | J2 Pin 2, Q1 Pin 2, R2 Pin 1 |
+| DRAIN | Q1 Pin 3, R1 Pin 2, R4 Pin 1 |
+
+### Schritt 3: Kabel stecken
+
+Stecke diese 18 Kabel. Pins, die schon in derselben Reihe sitzen, brauchen keins. Prüfe nach jedem Netz den Durchgang bei abgeschalteter Quelle.
+
+| Netz | Verbinde | Löcher |
+|---|---|---|
+| V33 | J1 Pin 1 mit J2 Pin 1 | A2 nach A7 |
+| V33 | J2 Pin 1 mit R1 Pin 1 | C7 nach A15 |
+| GND | J1 Pin 2 mit J2 Pin 3 | A3 nach A9 |
+| GND | J2 Pin 3 mit Q1 Pin 1 | C9 nach A11 |
+| GND | Q1 Pin 1 mit R3 Pin 2 | C11 nach A28 |
+| GND | R3 Pin 2 mit R5 Pin 2 | C28 nach A38 |
+| GND | R5 Pin 2 mit C1 Pin 2 | C38 nach A42 |
+| GND | C1 Pin 2 mit C2 Pin 2 | C42 nach A46 |
+| ADC34 | J1 Pin 3 mit R2 Pin 2 | A4 nach A23 |
+| ADC34 | R2 Pin 2 mit R3 Pin 1 | C23 nach A25 |
+| ADC34 | R3 Pin 1 mit C1 Pin 1 | C25 nach A40 |
+| ADC35 | J1 Pin 4 mit R4 Pin 2 | A5 nach A33 |
+| ADC35 | R4 Pin 2 mit R5 Pin 1 | C33 nach A35 |
+| ADC35 | R5 Pin 1 mit C2 Pin 1 | C35 nach A44 |
+| GATE | J2 Pin 2 mit Q1 Pin 2 | A8 nach A12 |
+| GATE | Q1 Pin 2 mit R2 Pin 1 | C12 nach A20 |
+| DRAIN | Q1 Pin 3 mit R1 Pin 2 | A13 nach A18 |
+| DRAIN | R1 Pin 2 mit R4 Pin 1 | C18 nach A30 |
 
 ## Aufbau und erste Messung
 

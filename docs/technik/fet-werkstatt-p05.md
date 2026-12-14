@@ -47,64 +47,73 @@ Gleiche Netznamen sind elektrisch verbunden. GND ist der gemeinsame Messbezug. B
 
 ## Steckplan
 
-Verwende ein Breadboard mit 63 nummerierten Reihen. A bis E einer Nummer sind intern verbunden, F bis J bilden eine zweite Gruppe. Prüfe die Trennung in der Mitte. Die langen Stromschienen bleiben frei. Setze die Anschlüsse in aufsteigender Pinfolge ein. J bezeichnet die Enden der externen Leitungen. Die angegebenen Löcher gelten nur für das Steckbrett. Bauteile mit zu kurzen Anschlüssen erhalten isolierte Verlängerungen.
+Du brauchst ein Breadboard mit 63 nummerierten Reihen. Die Löcher A bis E einer Reihe sind miteinander verbunden, ebenso F bis J. Zwischen E und F ist die Mitte getrennt. Die langen Stromschienen bleiben frei. Bauteile mit zu kurzen Anschlüssen erhalten isolierte Verlängerungen.
 
-<figure markdown="span">
-  ![Steckfeld](../assets/images/fet/p05-steckplan.svg){ loading=lazy }
-  <figcaption>Steckplan: Bauteile und Kabel</figcaption>
-</figure>
+### Schritt 1: Bauteile einsetzen
 
-| Bauteil | Löcher ab Pin 1 |
+Stecke die Anschlüsse in aufsteigender Pinfolge in die angegebenen Löcher. J bezeichnet die Enden der externen Leitungen.
+
+| Bauteil | Steckt in Loch (Pin 1, 2, 3 …) |
 |---|---|
-| U1 · MCP6002|E2, E3, E4, E5, F5, F4, F3, F2 |
-| C1 · 100n|B8, B10 |
-| R1 · 39k|B12, B15 |
-| R2 · 10k|B17, B20 |
-| R3 · 1k|B22, B25 |
-| R4 · 10k|B27, B30 |
-| C2 · 10n|B32, B34 |
-| Q1 · 2N7000|B36, B37, B38 |
-| R5 · 100R|B40, B43 |
-| R6 · 150R|B45, B48 |
-| J1 · Regler|B50, B51 |
-| J2 · Last|B53, B54 |
+| U1 · MCP6002 | E2, E3, E4, E5, F5, F4, F3, F2 |
+| C1 · 100n | B8, B10 |
+| R1 · 39k | B12, B15 |
+| R2 · 10k | B17, B20 |
+| R3 · 1k | B22, B25 |
+| R4 · 10k | B27, B30 |
+| C2 · 10n | B32, B34 |
+| Q1 · 2N7000 | B36, B37, B38 |
+| R5 · 100R | B40, B43 |
+| R6 · 150R | B45, B48 |
+| J1 · Regler | B50, B51 |
+| J2 · Last | B53, B54 |
 
-Stecke pro Zahl genau ein Kabel. Prüfe nach jeder Netzgruppe den Durchgang bei abgeschalteter Quelle. Bei U1 liegt die Kerbe oben. Ist C1 ein Abblockkondensator an U1, stecke zusätzlich 100 nF direkt zwischen D5 und G2 für möglichst kurze Versorgungswege.
+Bei U1 liegt die Kerbe oben. Ist C1 ein Abblockkondensator an U1, stecke zusätzlich 100 nF direkt zwischen D5 und G2 für möglichst kurze Versorgungswege.
 
-| Nr. und Netz | Kabel |
+### Schritt 2: Was gehört zusammen
+
+Alle Anschlüsse eines Netzes müssen am Ende elektrisch verbunden sein. Das ist dieselbe Information wie im Schaltschema.
+
+| Netz | Diese Anschlüsse verbinden |
 |---|---|
-| 1 · DRIVE|B2 nach F8 |
-| 2 · DRIVE|E22 nach G8 |
-| 3 · DRIVE|E32 nach H8 |
-| 4 · FB|B3 nach F9 |
-| 5 · FB|E30 nach G9 |
-| 6 · FB|E34 nach H9 |
-| 7 · REF|B4 nach F10 |
-| 8 · REF|I5 nach G10 |
-| 9 · REF|E15 nach H10 |
-| 10 · REF|E17 nach I10 |
-| 11 · GND|B5 nach F11 |
-| 12 · GND|E10 nach G11 |
-| 13 · GND|E20 nach H11 |
-| 14 · GND|E43 nach I11 |
-| 15 · GND|J11 nach F12 |
-| 16 · GND|E51 nach G12 |
-| 17 · GND|E54 nach H12 |
-| 18 · BUF|I4 nach F13 |
-| 19 · BUF|I3 nach G13 |
-| 20 · V5|I2 nach F14 |
-| 21 · V5|E8 nach G14 |
-| 22 · V5|E12 nach H14 |
-| 23 · V5|E50 nach I14 |
-| 24 · GATE|E25 nach F15 |
-| 25 · GATE|E37 nach G15 |
-| 26 · SENSE|E27 nach F16 |
-| 27 · SENSE|E36 nach G16 |
-| 28 · SENSE|E40 nach H16 |
-| 29 · DRAIN|E38 nach F17 |
-| 30 · DRAIN|E48 nach G17 |
-| 31 · TEST|E45 nach F18 |
-| 32 · TEST|E53 nach G18 |
+| DRIVE | U1 Pin 1, R3 Pin 1, C2 Pin 1 |
+| FB | U1 Pin 2, R4 Pin 2, C2 Pin 2 |
+| REF | U1 Pin 3, U1 Pin 5, R1 Pin 2, R2 Pin 1 |
+| GND | U1 Pin 4, C1 Pin 2, R2 Pin 2, R5 Pin 2, J1 Pin 2, J2 Pin 2 |
+| BUF | U1 Pin 6, U1 Pin 7 |
+| V5 | U1 Pin 8, C1 Pin 1, R1 Pin 1, J1 Pin 1 |
+| GATE | R3 Pin 2, Q1 Pin 2 |
+| SENSE | R4 Pin 1, Q1 Pin 1, R5 Pin 1 |
+| DRAIN | Q1 Pin 3, R6 Pin 2 |
+| TEST | R6 Pin 1, J2 Pin 1 |
+
+### Schritt 3: Kabel stecken
+
+Stecke diese 21 Kabel. Pins, die schon in derselben Reihe sitzen, brauchen keins. Prüfe nach jedem Netz den Durchgang bei abgeschalteter Quelle.
+
+| Netz | Verbinde | Löcher |
+|---|---|---|
+| DRIVE | U1 Pin 1 mit R3 Pin 1 | A2 nach A22 |
+| DRIVE | R3 Pin 1 mit C2 Pin 1 | C22 nach A32 |
+| FB | U1 Pin 2 mit R4 Pin 2 | A3 nach A30 |
+| FB | R4 Pin 2 mit C2 Pin 2 | C30 nach A34 |
+| REF | U1 Pin 3 mit U1 Pin 5 | A4 nach I5 |
+| REF | U1 Pin 5 mit R1 Pin 2 | H5 nach A15 |
+| REF | R1 Pin 2 mit R2 Pin 1 | C15 nach A17 |
+| GND | U1 Pin 4 mit C1 Pin 2 | A5 nach A10 |
+| GND | C1 Pin 2 mit R2 Pin 2 | C10 nach A20 |
+| GND | R2 Pin 2 mit R5 Pin 2 | C20 nach A43 |
+| GND | R5 Pin 2 mit J1 Pin 2 | C43 nach A51 |
+| GND | J1 Pin 2 mit J2 Pin 2 | C51 nach A54 |
+| BUF | U1 Pin 6 mit U1 Pin 7 | I4 nach I3 |
+| V5 | U1 Pin 8 mit C1 Pin 1 | I2 nach A8 |
+| V5 | C1 Pin 1 mit R1 Pin 1 | C8 nach A12 |
+| V5 | R1 Pin 1 mit J1 Pin 1 | C12 nach A50 |
+| GATE | R3 Pin 2 mit Q1 Pin 2 | A25 nach A37 |
+| SENSE | R4 Pin 1 mit Q1 Pin 1 | A27 nach A36 |
+| SENSE | Q1 Pin 1 mit R5 Pin 1 | C36 nach A40 |
+| DRAIN | Q1 Pin 3 mit R6 Pin 2 | A38 nach A48 |
+| TEST | R6 Pin 1 mit J2 Pin 1 | A45 nach A53 |
 
 ## Aufbau und erste Messung
 
