@@ -1,4 +1,5 @@
 # Changelog. Format: Version | Datum (JJJJ-MM-TT, bei Archiv freier Text wie «Februar 1984») | Text. Version ist eine Nummer, Start oder Archiv. Neueste Zeile zuoberst. Die oberste Version muss mit extra.version in mkdocs.yml übereinstimmen.
+2.44 | 2026-12-14 | Navigation Technik: Unterpunkt «Freiwillige Vertiefungen» heisst jetzt «Übersicht» (war doppelt)
 2.43 | 2026-12-14 | Neue Seite «Links»: USKA mit allen 37 Sektionen, Kurse, Relais und Notfunk, Funkshops und Flohmärkte in der Schweiz
 2.42 | 2026-12-14 | Sitemap steuerbar (Changelog, Impressum und Vollbildseiten ausgeschlossen) und llms.txt für KI Systeme
 2.41 | 2026-12-14 | PDF nur noch für Tafeln, Übungsblätter und FET Werkstatt (Build deutlich kürzer)
