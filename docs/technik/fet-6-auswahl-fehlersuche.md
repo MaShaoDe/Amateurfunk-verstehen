@@ -44,10 +44,10 @@ Zurück zur Stationsanzeige. Die LED ist dunkel. Du erwartest 5 V Versorgung und
 
 | Beobachtung am Modell [P01](fet-werkstatt-p01.md) | Was damit geklärt ist | Nächste Gegenprobe |
 |---|---|---|
-| Zwischen C2 und B4 liegen 5 V | Die Quelle erreicht die Steckgruppe | B8 gegen B4 messen |
-| B8 liegt auf 0 V | Source hat das erwartete Potential | B9 direkt gegen B8 messen |
-| B9 gegen B8 zeigt 0 V trotz Befehl | Die Ansteuerung fehlt am Gate | Beide Enden des grünen Kabels prüfen |
-| B9 gegen B8 zeigt 5 V | Die Steuerspannung liegt an | Spannung über R1 messen |
+| Zwischen roter und schwarzer Schiene liegen 5 V | Die Quelle erreicht das Breadboard | B2 gegen die schwarze Schiene messen |
+| B2 liegt auf 0 V | Source hat das erwartete Potential | B3 direkt gegen B2 messen |
+| B3 gegen B2 zeigt 0 V trotz Befehl | Die Ansteuerung fehlt am Gate | Beide Enden des grünen Kabels prüfen |
+| B3 gegen B2 zeigt 5 V | Die Steuerspannung liegt an | Spannung über R1 messen |
 | Über R1 liegen rund 3 V | Durch 1 kΩ fliessen etwa 3 mA | Prüfen, ob der Strom tatsächlich durch die LED fliesst |
 
 Ein einzelner Messwert kann zu mehreren Fehlern passen. Bei 0 V über dem Vorwiderstand könnte die LED falsch herum stecken, ein Kontakt offen sein oder der Transistor sperren. Die nächste Messung soll die Liste verkürzen. Für Durchgangsmessungen am abgezogenen Kabel schaltest du den Aufbau vorher aus.

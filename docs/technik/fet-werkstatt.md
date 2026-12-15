@@ -25,6 +25,12 @@ Wähle aus acht Versuchen. Die Nummern bleiben auf den Platinen erhalten. Jeder 
 
 Baue nur mit strombegrenzter, isolierter Kleinspannung auf. Schalte zum Umstecken ab. Schliesse keine Sender, Fahrzeugbatterien oder Netzspannung an. Die Schaltungen sind Entwürfe, die Sollwerte sind gerechnet oder stammen aus Datenblättern. Kein Versuch wurde hier physisch aufgebaut. Prüfe vor einer Fertigung Gehäuse, Pinfolgen, Bohrungen und Abmessungen. Die Bauteilwerte sind Spezifikationen, die Lieferbarkeit einzelner Varianten wurde nicht überprüft.
 
+### So liest du den Steckplan { #steckplan-lesen }
+
+Das Breadboard hat Spalten mit den Nummern 1, 2, 3 und so weiter. In jeder Spalte sind die fünf oberen Löcher A bis E miteinander verbunden, ebenso die fünf unteren F bis J. Die Mitte trennt oben und unten. Was in dieselbe Spalte und Hälfte gesteckt wird, ist elektrisch verbunden.
+
+Im Bild zeigen hellblaue Balken diese Verbindungen. Zwei Anschlüsse im selben Balken brauchen kein Kabel. Kabel gibt es nur zu den Stromschienen (rot Plus, schwarz Minus), zum Verbinden zweier Balken (violett) und für Taster, Steckbrücken (grün gestrichelt) und externe Teile (braun). Unter dem Bild nennen zwei aufklappbare Tabellen jedes Loch und jedes Kabel. Stecke zuerst die Bauteile, dann die Kabel und schliesse das Netzteil zuletzt an.
+
 ### P01 · LED-Stationsanzeige { #p01 }
 
 Schalte die LED mit einem Taster. Ziehe das Steuerkabel ab. Warum geht die LED aus?

@@ -45,47 +45,31 @@ Gleiche Netznamen sind elektrisch verbunden. GND ist der gemeinsame Messbezug. B
 
 ## Steckplan
 
-Du brauchst ein Breadboard mit 63 nummerierten Reihen. Die Löcher A bis E einer Reihe sind miteinander verbunden, ebenso F bis J. Zwischen E und F ist die Mitte getrennt. Die langen Stromschienen bleiben frei. J bezeichnet die Enden der externen Leitungen. Bauteile mit zu kurzen Anschlüssen erhalten isolierte Verlängerungen.
+<figure markdown="span">
+  ![Breadboard von oben mit allen Bauteilen und Kabeln von P02 Verpolschutz](../assets/images/fet/p02-steckplan.svg){ loading=lazy }
+  <figcaption>Steckplan P02 Verpolschutz: so sieht dein Breadboard am Ende aus</figcaption>
+</figure>
 
-### Schritt 1: Bauteile einsetzen
+Hellblaue Balken zeigen, welche Löcher miteinander verbunden sind: oben A bis E einer Spalte, unten F bis J. Die Mitte trennt oben und unten. Rote und schwarze Kabel führen zu den Stromschienen. Stecke zuerst die Bauteile, dann die Kabel und schliesse das Netzteil zuletzt an. Mehr dazu: [So liest du den Steckplan](fet-werkstatt.md#steckplan-lesen).
 
-Stecke die Anschlüsse in aufsteigender Pinfolge in die angegebenen Löcher.
+??? note steckplan "Lochtabelle: welches Bauteil in welches Loch"
 
-| Bauteil | Steckt in Loch (Pin 1, 2, 3 …) |
-|---|---|
-| J1 · Eingang | B2, B3 |
-| Q1 · IRF4905 | B5, B6, B7 |
-| R1 · 100k | B9, B12 |
-| R2 · 2k2 | B14, B17 |
-| D1 · LED_rot | B19, B21 |
-| J2 · Ausgang | B23, B24 |
+    | Bauteil | Anschlüsse und Löcher |
+    |---|---|
+    | Q1 · IRF4905 | Pin 1 (G): B1, Pin 2 (D): B2, Pin 3 (S): B3 |
+    | R1 · 100k | Pin 1: E1, Pin 2: F1 |
+    | R2 · 2k2 | Pin 1: E3, Pin 2: F3 |
+    | D1 · LED rot | Pin 1 (Kathode, kurzes Bein): I1, Pin 2 (Anode, langes Bein): I3 |
 
-### Schritt 2: Was gehört zusammen
+??? note steckplan "Kabelliste"
 
-Alle Anschlüsse eines Netzes müssen am Ende elektrisch verbunden sein. Das ist dieselbe Information wie im Schaltschema.
+    | Kabel | Von Loch | Nach | Bemerkung |
+    |---|---|---|---|
+    | rot | A2 | Schiene + (rot) |  |
+    | braun | A3 | Schiene − (schwarz) | J2 Ausgang dazwischen |
+    | schwarz | J1 | Schiene − (schwarz) |  |
 
-| Netz | Diese Anschlüsse verbinden |
-|---|---|
-| IN | J1 Pin 1, Q1 Pin 2 |
-| GND | J1 Pin 2, R1 Pin 2, D1 Pin 1, J2 Pin 2 |
-| GATE | Q1 Pin 1, R1 Pin 1 |
-| PLUS | Q1 Pin 3, R2 Pin 1, J2 Pin 1 |
-| A | R2 Pin 2, D1 Pin 2 |
-
-### Schritt 3: Kabel stecken
-
-Stecke diese 8 Kabel. Pins, die schon in derselben Reihe sitzen, brauchen keins. Prüfe nach jedem Netz den Durchgang bei abgeschalteter Quelle.
-
-| Netz | Verbinde | Löcher |
-|---|---|---|
-| IN | J1 Pin 1 mit Q1 Pin 2 | A2 nach A6 |
-| GND | J1 Pin 2 mit R1 Pin 2 | A3 nach A12 |
-| GND | R1 Pin 2 mit D1 Pin 1 | C12 nach A19 |
-| GND | D1 Pin 1 mit J2 Pin 2 | C19 nach A24 |
-| GATE | Q1 Pin 1 mit R1 Pin 1 | A5 nach A9 |
-| PLUS | Q1 Pin 3 mit R2 Pin 1 | A7 nach A14 |
-| PLUS | R2 Pin 1 mit J2 Pin 1 | C14 nach A23 |
-| A | R2 Pin 2 mit D1 Pin 2 | A17 nach A21 |
+    Verbinde zusätzlich die obere mit der unteren Schiene: rotes Kabel zwischen den beiden roten Schienen, schwarzes Kabel zwischen den beiden schwarzen Schienen (rechts im Bild). Bei Breadboards mit durchgehenden Schienen entfällt das.
 
 ## Aufbau und erste Messung { #versuche }
 

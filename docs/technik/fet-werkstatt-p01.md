@@ -42,35 +42,55 @@ J1 bezeichnet die spätere Stiftleiste. Auf dem Breadboard genügen Kabel. Gleic
 
 Verfolge den Weg vom Pluspol über R1, die LED und den leitenden Transistor zurück zu GND. R1 begrenzt den Strom durch die LED. R2 verbindet das Gate hochohmig mit Source und entlädt es, wenn du die Steuerleitung löst.
 
-## Steckplan für den eingeschalteten Zustand
+## Steckplan
 
 <figure markdown="span">
-  ![Ausschnitt mit fünf verbundenen Löchern je Nummer und dem grünen Steuerkabel](../assets/images/fet/p01-steckplan.svg){ loading=lazy }
-  <figcaption>Ausschnitt mit fünf verbundenen Löchern je Nummer und dem grünen Steuerkabel</figcaption>
+  ![Breadboard von oben mit allen Bauteilen und Kabeln von P01 Stationsanzeige](../assets/images/fet/p01-steckplan.svg){ loading=lazy }
+  <figcaption>Steckplan P01 Stationsanzeige: so sieht dein Breadboard am Ende aus</figcaption>
 </figure>
 
-Gezeigt ist ein Ausschnitt der Kontaktgruppe A bis E. A2 bis E2 sind untereinander verbunden. A2 und A3 sind getrennt. Prüfe das an deinem leeren Board mit dem Durchgangsprüfer. Die langen Versorgungsschienen bleiben frei. Das gezeichnete Gehäuse ist zur besseren Lesbarkeit versetzt. Nur die Endpunkte der Kabel stellen Kontakte her.
+Hellblaue Balken zeigen, welche Löcher miteinander verbunden sind: oben A bis E einer Spalte, unten F bis J. Die Mitte trennt oben und unten. Rote und schwarze Kabel führen zu den Stromschienen. Stecke zuerst die Bauteile, dann die Kabel und schliesse das Netzteil zuletzt an. Mehr dazu: [So liest du den Steckplan](fet-werkstatt.md#steckplan-lesen).
 
 1. Schalte die Versorgung aus. Lass das grüne Kabel zunächst weg.
-2. Setze Q1 mit Source in E8, Gate in E9 und Drain in E10. Spreize die Drähte bei Bedarf vorsichtig mit Abstand zum Gehäuse.
-3. Verbinde D4 mit D8. Damit liegt Source an Masse, sobald die Quelle angeschlossen ist.
-4. Stecke R2 zwischen C4 und C9. Prüfe, dass C9 und E9 dieselbe Nummer haben.
-5. Stecke R1 zwischen B2 und B6. Stecke die Anode der LED in A6 und die Kathode in A10.
-6. Verbinde den Minuspol mit A4 und +5 V mit A2. Kontrolliere die Anschlüsse vor dem Einschalten. Die LED sollte aus bleiben.
-7. Schalte aus. Stecke das grüne Kabel von D9 nach E2. Schalte wieder ein. Die LED sollte leuchten.
-8. Ziehe das grüne Kabel an E2 ab, halte den freien Stift von anderen Kontakten fern und beobachte die LED. R2 zieht das Gate wieder auf 0 V. Schalte danach aus.
+2. Setze Q1 mit Source in B2, Gate in B3 und Drain in B4. Spreize die Drähte bei Bedarf vorsichtig mit Abstand zum Gehäuse.
+3. Stecke R2 senkrecht über die Mitte von E3 nach F3. Damit liegt das Gate über 100 kΩ an Masse.
+4. Stecke R1 senkrecht von F7 nach E7. Stecke die Anode (langes Bein) der LED in C7 und die Kathode in C4.
+5. Stecke die schwarzen und roten Kabel zu den Stromschienen wie im Bild und in der Kabelliste. Verbinde obere und untere Schiene.
+6. Schliesse die Quelle an: Plus an die rote, Minus an die schwarze Schiene. Kontrolliere die Anschlüsse vor dem Einschalten. Die LED sollte aus bleiben.
+7. Schalte aus. Stecke das grüne Kabel von A3 zur roten Schiene (+5 V). Schalte wieder ein. Die LED sollte leuchten.
+8. Ziehe das grüne Kabel an der Schiene ab, halte den freien Stift von anderen Kontakten fern und beobachte die LED. R2 zieht das Gate wieder auf 0 V. Schalte danach aus.
+
+??? note steckplan "Lochtabelle: welches Bauteil in welches Loch"
+
+    | Bauteil | Anschlüsse und Löcher |
+    |---|---|
+    | Q1 · 2N7000 | Pin 1 (S): B2, Pin 2 (G): B3, Pin 3 (D): B4 |
+    | D1 · LED rot | Pin 1 (Kathode, kurzes Bein): C4, Pin 2 (Anode, langes Bein): C7 |
+    | R1 · 1k | Pin 1: F7, Pin 2: E7 |
+    | R2 · 100k | Pin 1: E3, Pin 2: F3 |
+
+??? note steckplan "Kabelliste"
+
+    | Kabel | Von Loch | Nach | Bemerkung |
+    |---|---|---|---|
+    | schwarz | A2 | Schiene − (schwarz) |  |
+    | schwarz | J3 | Schiene − (schwarz) |  |
+    | grün, gestrichelt | A3 | Schiene + (rot) | J2 zuerst weglassen |
+    | rot | J7 | Schiene + (rot) |  |
+
+    Verbinde zusätzlich die obere mit der unteren Schiene: rotes Kabel zwischen den beiden roten Schienen, schwarzes Kabel zwischen den beiden schwarzen Schienen (rechts im Bild). Bei Breadboards mit durchgehenden Schienen entfällt das.
 
 ## Messen
 
-Schwarz in COM, Rot in die Spannungsbuchse. Wähle Gleichspannung. Lass die schwarze Spitze an B4. Nutze freie Kontakte der angegebenen Gruppe. Alle Zahlen sind Modellwerte, keine Messungen an einem Prototyp.
+Schwarz in COM, Rot in die Spannungsbuchse. Wähle Gleichspannung. Lass die schwarze Spitze an der schwarzen Schiene. Nutze freie Kontakte der angegebenen Gruppe. Alle Zahlen sind Modellwerte, keine Messungen an einem Prototyp.
 
 | Messpunkt | Steuerkabel offen | Steuerkabel an +5 V |
 |---|---|---|
-| C2, Versorgung | 5 V | 5 V |
-| B8, Source | 0 V | 0 V |
-| B9, Gate | etwa 0 V | etwa 5 V |
-| B10, Drain | kein fester Sollwert wegen des kleinen, messgeräteabhängigen LED-Stroms ableitbar | näherungsweise 0 V |
-| C6, LED-Anode | etwa 5 V | bei angenommener LED-Spannung 2 V ungefähr 2 V |
+| Rote Schiene, Versorgung | 5 V | 5 V |
+| B2, Source | 0 V | 0 V |
+| B3, Gate | etwa 0 V | etwa 5 V |
+| B4, Drain | kein fester Sollwert wegen des kleinen, messgeräteabhängigen LED-Stroms ableitbar | näherungsweise 0 V |
+| C7, LED-Anode | etwa 5 V | bei angenommener LED-Spannung 2 V ungefähr 2 V |
 
 Für den Strom messen wir direkt über R1. Rot an C2, Schwarz an C6. Beispiel bei leuchtender LED mit 3 V über R1. Teile 3 V durch 1000 Ω. Das ergibt 0,003 A oder 3 mA. Du brauchst dafür keinen Strommessbereich.
 
@@ -111,7 +131,7 @@ D1 hat eine Kathode (K, Minuszeichen, abgeflachte Gehäuseseite) und eine Anode 
 Die LED zeigt an, dass die Taste gedrückt ist. Damit simulierst du am Tisch die Sprechtaste (PTT) einer Funkstation. Die Anzeige bestätigt keine tatsächliche HF-Aussendung. Ein Funkgerät bleibt während des gesamten Versuchs abgetrennt.
 
 1. Schalte die 5-V-Quelle aus. Entferne die Steuerbrücke. Verwende einen potentialfreien Taster mit zwei Anschlüssen, der beim Drücken schliesst.
-2. Auf dem Breadboard ersetzt du das grüne Kabel durch den Taster mit zwei Leitungen zwischen E2 und D9.
+2. Auf dem Breadboard ersetzt du das grüne Kabel durch den Taster mit zwei Leitungen zwischen A3 und der roten Schiene.
 3. Auf der Platine verwendest du stattdessen eine dreipolige Buchsenleiste mit abgezweigten Leitungen. Verbinde +5 V mit Pin 1 und Masse mit Pin 3. Verbinde eine Seite des Tasters mit derselben +5-V-Leitung und die andere mit Pin 2 (CTRL). Pin 1 muss dabei weiterhin die Platine versorgen. Entferne jede Brücke von CTRL nach GND.
 4. Schalte ein. Die LED bleibt dunkel. Drücke den Taster. Die LED leuchtet. Lass los. R2 zieht das Gate wieder auf 0 V und die LED erlischt.
 5. Miss die Spannung zwischen CTRL und GND beim Drücken und Loslassen. Erwartet werden abwechselnd rund 5 V und 0 V.

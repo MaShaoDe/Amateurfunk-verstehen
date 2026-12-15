@@ -1,4 +1,5 @@
 # Changelog. Format: Version | Datum (JJJJ-MM-TT, bei Archiv freier Text wie «Februar 1984») | Text. Version ist eine Nummer, Start oder Archiv. Neueste Zeile zuoberst. Die oberste Version muss mit extra.version in mkdocs.yml übereinstimmen.
+2.47 | 2026-12-15 | FET Werkstatt: Steckplan als ein kompaktes Breadboard-Bild je Versuch (Bauteile und Kabel ohne Überkreuzungen) mit aufklappbarer Loch- und Kabeltabelle. Neu in der Übersicht: «So liest du den Steckplan». Lochangaben zu P01 in FET 3 und FET 6 angepasst
 2.46 | 2026-12-14 | FET Werkstatt: Steckplan als Drei-Schritt-Anleitung (Bauteile einsetzen, Was gehört zusammen, Kabel stecken) statt Rasterkarte
 2.45 | 2026-12-14 | FET Werkstatt: acht Bausätze (P01, P02, P03, P05, P10, P13, P14, P15) ersetzen die zwölf Entwürfe. Download nur noch Gerber-Dateien mit Beschreibung, keine KiCad-Dateien. Verweise in FET 1 bis 6 angepasst
 2.44 | 2026-12-14 | Navigation Technik: Unterpunkt «Freiwillige Vertiefungen» heisst jetzt «Übersicht» (war doppelt)
