@@ -60,84 +60,52 @@ Gleiche Netznamen sind elektrisch verbunden. GND ist der gemeinsame Messbezug. B
 
 ## Steckplan
 
-Du brauchst ein Breadboard mit 63 nummerierten Reihen. Die Löcher A bis E einer Reihe sind miteinander verbunden, ebenso F bis J. Zwischen E und F ist die Mitte getrennt. Die langen Stromschienen bleiben frei. J bezeichnet die Enden der externen Leitungen. Bauteile mit zu kurzen Anschlüssen erhalten isolierte Verlängerungen.
+<figure markdown="span">
+  ![Breadboard von oben mit allen Bauteilen und Kabeln von P03 Temperaturschalter](../assets/images/fet/p03-steckplan.svg){ loading=lazy }
+  <figcaption>Steckplan P03 Temperaturschalter: so sieht dein Breadboard am Ende aus</figcaption>
+</figure>
 
-RV1 wird beim Steckversuch über drei flexible Anschlussleitungen an B61, B62 und B63 angeschlossen. Stecke den Trimmer wegen seiner versetzten Pins nicht direkt in diese drei Löcher. TP1 auf der Platine entspricht dem freien Messkontakt in Steckloch C3 auf dem Breadboard.
+Hellblaue Balken zeigen, welche Löcher miteinander verbunden sind: oben A bis E einer Spalte, unten F bis J. Die Mitte trennt oben und unten. Rote und schwarze Kabel führen zu den Stromschienen. Stecke zuerst die Bauteile, dann die Kabel und schliesse das Netzteil zuletzt an. Mehr dazu: [So liest du den Steckplan](fet-werkstatt.md#steckplan-lesen).
 
-Bei U1 liegt die Kerbe oben. Ist C1 ein Abblockkondensator an U1, stecke zusätzlich 100 nF direkt zwischen D5 und G2 für möglichst kurze Versorgungswege.
+RV1 wird beim Steckversuch über drei flexible Anschlussleitungen angeschlossen: Leitung 1 an GND, die Leitungen 2 und 3 zusammen an ADJ, wie im Bild. Stecke den Trimmer wegen seiner versetzten Pins nicht direkt in die Löcher. TP1 auf der Platine entspricht der blauen Messöse im Bild (Loch D6).
 
-<a id="versuche"></a>
+??? note steckplan "Lochtabelle: welches Bauteil in welches Loch"
 
-### Schritt 1: Bauteile einsetzen
+    | Bauteil | Anschlüsse und Löcher |
+    |---|---|
+    | U1 · MCP6002 | Pin 1: E5, Pin 2: E6, Pin 3: E7, Pin 4: E8, Pin 5: F8, Pin 6: F7, Pin 7: F6, Pin 8: F5 |
+    | C1 · 100n | Pin 1: E1, Pin 2: F1 |
+    | R1 · NTC 10 kΩ | Pin 1: B3, Pin 2: B7 |
+    | R2 · 10k | Pin 1: D7, Pin 2: D12 |
+    | R3 · 15k | Pin 1: E9, Pin 2: F9 |
+    | R4 · 12k | Pin 1: I9, Pin 2: I12 |
+    | R5 · 100k | Pin 1: C4, Pin 2: C7 |
+    | R6 · 100R | Pin 1: E4, Pin 2: F4 |
+    | R7 · 100k | Pin 1: I4, Pin 2: I1 |
+    | Q1 · IRLZ44N | Pin 1 (G): G4, Pin 2 (D): G3, Pin 3 (S): G2 |
+    | D1 · 1N5819 | Pin 1 (Kathode, Ring): E3, Pin 2 (Anode): F3 |
+    | RV1 · Trimmer 20 kΩ linear | Anschluss 1: E12, Anschlüsse 2 und 3 zusammen: F12 |
+    | TP1 · Messöse | Loch D6 |
 
-Stecke die Anschlüsse in aufsteigender Pinfolge in die angegebenen Löcher.
+??? note steckplan "Kabelliste"
 
-| Bauteil | Steckt in Loch (Pin 1, 2, 3 …) |
-|---|---|
-| U1 · MCP6002 | E2, E3, E4, E5, F5, F4, F3, F2 |
-| C1 · 100n | B8, B10 |
-| R1 · NTC_10k | B12, B15 |
-| R2 · 10k | B17, B20 |
-| R3 · 15k | B22, B25 |
-| R4 · 12k | B27, B30 |
-| R5 · 100k | B32, B35 |
-| R6 · 100R | B37, B40 |
-| R7 · 100k | B42, B45 |
-| Q1 · IRLZ44N | B47, B48, B49 |
-| D1 · 1N5819 | B51, B54 |
-| J1 · Quelle | B56, B57 |
-| J2 · Motor | B59, B60 |
-| RV1 · 20k | B61, B62, B63 |
+    | Kabel | Von Loch | Nach | Bemerkung |
+    |---|---|---|---|
+    | violett | A4 | A5 | Netz OUT |
+    | violett | A6 | J8 | Netz REF |
+    | violett | I8 | J9 | Netz REF |
+    | schwarz | J1 | Schiene − (schwarz) |  |
+    | schwarz | J2 | Schiene − (schwarz) |  |
+    | schwarz | A8 | Schiene − (schwarz) |  |
+    | schwarz | A12 | Schiene − (schwarz) |  |
+    | violett | J6 | J7 | Netz BUF |
+    | rot | A1 | Schiene + (rot) |  |
+    | rot | A3 | Schiene + (rot) |  |
+    | rot | J5 | Schiene + (rot) |  |
+    | rot | A9 | Schiene + (rot) |  |
+    | braun | J3 | Schiene + (rot) | J2 Motor (Lüfter) dazwischen |
 
-### Schritt 2: Was gehört zusammen
-
-Alle Anschlüsse eines Netzes müssen am Ende elektrisch verbunden sein. Das ist dieselbe Information wie im Schaltschema.
-
-| Netz | Diese Anschlüsse verbinden |
-|---|---|
-| OUT | U1 Pin 1, R5 Pin 1, R6 Pin 1 |
-| REF | U1 Pin 2, U1 Pin 5, R3 Pin 2, R4 Pin 1 |
-| TEMP | U1 Pin 3, R1 Pin 2, R2 Pin 1, R5 Pin 2 |
-| GND | U1 Pin 4, C1 Pin 2, R2 Pin 2, R7 Pin 2, Q1 Pin 3, J1 Pin 2, RV1 Pin 1 |
-| BUF | U1 Pin 6, U1 Pin 7 |
-| V5 | U1 Pin 8, C1 Pin 1, R1 Pin 1, R3 Pin 1, D1 Pin 1, J1 Pin 1, J2 Pin 1 |
-| ADJ | R4 Pin 2, RV1 Pin 2, RV1 Pin 3 |
-| GATE | R6 Pin 2, R7 Pin 1, Q1 Pin 1 |
-| FAN | Q1 Pin 2, D1 Pin 2, J2 Pin 2 |
-
-### Schritt 3: Kabel stecken
-
-Stecke diese 27 Kabel. Pins, die schon in derselben Reihe sitzen, brauchen keins. Prüfe nach jedem Netz den Durchgang bei abgeschalteter Quelle.
-
-| Netz | Verbinde | Löcher |
-|---|---|---|
-| OUT | U1 Pin 1 mit R5 Pin 1 | A2 nach A32 |
-| OUT | R5 Pin 1 mit R6 Pin 1 | C32 nach A37 |
-| REF | U1 Pin 2 mit U1 Pin 5 | A3 nach J5 |
-| REF | U1 Pin 5 mit R3 Pin 2 | I5 nach A25 |
-| REF | R3 Pin 2 mit R4 Pin 1 | C25 nach A27 |
-| TEMP | U1 Pin 3 mit R1 Pin 2 | A4 nach A15 |
-| TEMP | R1 Pin 2 mit R2 Pin 1 | C15 nach A17 |
-| TEMP | R2 Pin 1 mit R5 Pin 2 | C17 nach A35 |
-| GND | U1 Pin 4 mit C1 Pin 2 | A5 nach A10 |
-| GND | C1 Pin 2 mit R2 Pin 2 | C10 nach A20 |
-| GND | R2 Pin 2 mit R7 Pin 2 | C20 nach A45 |
-| GND | R7 Pin 2 mit Q1 Pin 3 | C45 nach A49 |
-| GND | Q1 Pin 3 mit J1 Pin 2 | C49 nach A57 |
-| GND | J1 Pin 2 mit RV1 Pin 1 | C57 nach A61 |
-| BUF | U1 Pin 7 mit U1 Pin 6 | J3 nach J4 |
-| V5 | U1 Pin 8 mit C1 Pin 1 | J2 nach A8 |
-| V5 | C1 Pin 1 mit R1 Pin 1 | C8 nach A12 |
-| V5 | R1 Pin 1 mit R3 Pin 1 | C12 nach A22 |
-| V5 | R3 Pin 1 mit D1 Pin 1 | C22 nach A51 |
-| V5 | D1 Pin 1 mit J1 Pin 1 | C51 nach A56 |
-| V5 | J1 Pin 1 mit J2 Pin 1 | C56 nach A59 |
-| ADJ | R4 Pin 2 mit RV1 Pin 2 | A30 nach A62 |
-| ADJ | RV1 Pin 2 mit RV1 Pin 3 | C62 nach A63 |
-| GATE | R6 Pin 2 mit R7 Pin 1 | A40 nach A42 |
-| GATE | R7 Pin 1 mit Q1 Pin 1 | C42 nach A47 |
-| FAN | Q1 Pin 2 mit D1 Pin 2 | A48 nach A54 |
-| FAN | D1 Pin 2 mit J2 Pin 2 | C54 nach A60 |
+    Verbinde zusätzlich die obere mit der unteren Schiene: rotes Kabel zwischen den beiden roten Schienen, schwarzes Kabel zwischen den beiden schwarzen Schienen (rechts im Bild). Bei Breadboards mit durchgehenden Schienen entfällt das.
 
 ## Was stellst du mit RV1 ein?
 
@@ -169,11 +137,11 @@ Sobald OUT hoch ist, hebt R5 die Spannung TEMP ein wenig an. Der Fühler muss wi
 
 ## Aufbau und erste Messung { #versuche }
 
-1. Schalte die Versorgung ab. Stecke U1 mit der Kerbe zu den kleinen Reihennummern ein. Pin 1 liegt links oben. Pin 8 erhält 5 V, Pin 4 Masse. Der zweite Verstärker folgt mit seinem Ausgang BUF der Referenz.
+1. Schalte die Versorgung ab. Stecke U1 mit der Kerbe nach links ein. Pin 1 liegt links oben. Pin 8 erhält 5 V, Pin 4 Masse. Der zweite Verstärker folgt mit seinem Ausgang BUF der Referenz.
 2. Setze Q1 mit Gate, Drain, Source in dieser Reihenfolge ein. Der Ring von D1 gehört an V5. Eine umgekehrte Diode würde beim Einschalten einen Kurzschluss bilden.
 3. Setze RV1 ein. Auf der Platine verbindet eine Leiterbahn den Schleifer 2 mit Pin 3. Pin 1 liegt an GND. Auf dem Breadboard die drei Leitungen gemäss Steckplan stecken. Ein normaler 20-kΩ-Drehregler mit linearem Verlauf und drei Anschlussleitungen eignet sich ebenfalls für den Steckversuch.
 4. Lass J2 vorerst frei. Ersetze den NTC R1 durch den 10-kΩ-Prüfwiderstand. Stelle RV1 ungefähr in Mittelstellung. Prüfe die Verdrahtung. Verbinde J1.1 mit +5 V und J1.2 mit GND. Verwende die angegebene Strombegrenzung. Schalte ein.
-5. Stelle das Multimeter auf Gleichspannung. Schwarz bleibt an GND, Rot kommt an TP1. Auf dem Breadboard liegt REF auch an C3 der Steckreihe 3 neben U1. **C3 meint hier das Steckloch.** Verwende für Messungen an den IC-Anschlüssen freie Löcher derselben Kontaktgruppe.
+5. Stelle das Multimeter auf Gleichspannung. Schwarz bleibt an GND, Rot kommt an TP1. Auf dem Breadboard liegt REF an der blauen Messöse (Loch D6) neben U1. Verwende für Messungen an den IC-Anschlüssen freie Löcher derselben Kontaktgruppe.
 
 ## Versuch 1 · Der Fühler bleibt gleich
 

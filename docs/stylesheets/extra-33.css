@@ -209,6 +209,8 @@
 .md-typeset details.success table th, .md-typeset details.success table td { padding: .35em .8em; }
 @media print {
   .md-typeset details { display: none !important; }
+  /* Steckplan-Tabellen der FET Werkstatt bleiben im Druck sichtbar (pdf_erzeugen.py klappt sie auf) */
+  .md-typeset details.steckplan { display: block !important; }
 }
 
 /* Farben pro Bereich (Pastell, dunkle Schrift): HB3 Orange, HB9 Beere, Allgemein Petrol */

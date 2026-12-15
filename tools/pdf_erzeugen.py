@@ -45,6 +45,7 @@ with sync_playwright() as pw:
                 print("WARNUNG MathJax", s, e)
             if not pg.query_selector("mjx-container"):
                 print("WARNUNG: Formeln nicht gesetzt in", s)
+        pg.evaluate("document.querySelectorAll('details.steckplan').forEach(d => d.open = true)")
         pg.emulate_media(media="print")
         h1 = pg.query_selector("article h1")
         titel = re.sub(r"[¶]", "", h1.inner_text()).strip() if h1 else ""

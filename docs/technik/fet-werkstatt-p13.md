@@ -50,65 +50,38 @@ Alle Widerstände sind bedrahtet, ¼ W. 2k2 bedeutet 2,2 kΩ. Gleiche Netznamen 
 
 ## Steckplan
 
-Du brauchst ein Breadboard mit 63 nummerierten Reihen. Die Löcher A bis E einer Reihe sind miteinander verbunden, ebenso F bis J. Zwischen E und F ist die Mitte getrennt. Die langen Stromschienen bleiben frei. J bezeichnet die Enden der externen Leitungen. Bauteile mit zu kurzen Anschlüssen erhalten isolierte Verlängerungen.
+<figure markdown="span">
+  ![Breadboard von oben mit allen Bauteilen und Kabeln von P13 Gate-Speicher](../assets/images/fet/p13-steckplan.svg){ loading=lazy }
+  <figcaption>Steckplan P13 Gate-Speicher: so sieht dein Breadboard am Ende aus</figcaption>
+</figure>
 
-### Schritt 1: Bauteile einsetzen
+Hellblaue Balken zeigen, welche Löcher miteinander verbunden sind: oben A bis E einer Spalte, unten F bis J. Die Mitte trennt oben und unten. Rote und schwarze Kabel führen zu den Stromschienen. Stecke zuerst die Bauteile, dann die Kabel und schliesse das Netzteil zuletzt an. Mehr dazu: [So liest du den Steckplan](fet-werkstatt.md#steckplan-lesen).
 
-Stecke die Anschlüsse in aufsteigender Pinfolge in die angegebenen Löcher.
+??? note steckplan "Lochtabelle: welches Bauteil in welches Loch"
 
-| Bauteil | Steckt in Loch (Pin 1, 2, 3 …) |
-|---|---|
-| J1 · Quelle | B2, B3 |
-| J2 · Laden | B5, B6 |
-| J3 · Reset | B8, B9 |
-| J4 · Schnell | B11, B12 |
-| Q1 · 2N7000 | B14, B15, B16 |
-| R1 · 1k | B18, B21 |
-| D1 · LED_rot | B23, B25 |
-| R2 · 10k | B27, B30 |
-| R3 · 1k | B32, B35 |
-| C1 · 1u | B37, B39 |
-| R4 · 4M7 | B41, B44 |
-| R5 · 470k | B46, B49 |
+    | Bauteil | Anschlüsse und Löcher |
+    |---|---|
+    | Q1 · 2N7000 | Pin 1 (S): I2, Pin 2 (G): I3, Pin 3 (D): I4 |
+    | R1 · 1k | Pin 1: B1, Pin 2: B4 |
+    | D1 · LED rot | Pin 1 (Kathode, kurzes Bein): F4, Pin 2 (Anode, langes Bein): E4 |
+    | R2 · 10k | Pin 1: E3, Pin 2: F3 |
+    | R3 · 1k | Pin 1: F5, Pin 2: E5 |
+    | C1 · 1u | Pin 1: H5, Pin 2: H2 |
+    | R4 · 4M7 | Pin 1: G5, Pin 2: G2 |
+    | R5 · 470k | Pin 1: I5, Pin 2: I8 |
 
-### Schritt 2: Was gehört zusammen
+??? note steckplan "Kabelliste"
 
-Alle Anschlüsse eines Netzes müssen am Ende elektrisch verbunden sein. Das ist dieselbe Information wie im Schaltschema.
+    | Kabel | Von Loch | Nach | Bemerkung |
+    |---|---|---|---|
+    | schwarz | J2 | Schiene − (schwarz) |  |
+    | violett | J3 | J5 | Netz MEM |
+    | rot | A1 | Schiene + (rot) |  |
+    | braun | A3 | Schiene + (rot) | J2 Taster dazwischen |
+    | braun | A5 | Schiene − (schwarz) | J3 Taster dazwischen |
+    | grün, gestrichelt | J8 | Schiene − (schwarz) | J4 zuerst weglassen |
 
-| Netz | Diese Anschlüsse verbinden |
-|---|---|
-| V5 | J1 Pin 1, J2 Pin 1, R1 Pin 1 |
-| GND | J1 Pin 2, J3 Pin 2, J4 Pin 2, Q1 Pin 1, C1 Pin 2, R4 Pin 2 |
-| SET | J2 Pin 2, R2 Pin 1 |
-| CLR | J3 Pin 1, R3 Pin 2 |
-| FAST | J4 Pin 1, R5 Pin 2 |
-| MEM | Q1 Pin 2, R2 Pin 2, R3 Pin 1, C1 Pin 1, R4 Pin 1, R5 Pin 1 |
-| DR | Q1 Pin 3, D1 Pin 1 |
-| AN | R1 Pin 2, D1 Pin 2 |
-
-### Schritt 3: Kabel stecken
-
-Stecke diese 17 Kabel. Pins, die schon in derselben Reihe sitzen, brauchen keins. Prüfe nach jedem Netz den Durchgang bei abgeschalteter Quelle.
-
-| Netz | Verbinde | Löcher |
-|---|---|---|
-| V5 | J1 Pin 1 mit J2 Pin 1 | A2 nach A5 |
-| V5 | J2 Pin 1 mit R1 Pin 1 | C5 nach A18 |
-| GND | J1 Pin 2 mit J3 Pin 2 | A3 nach A9 |
-| GND | J3 Pin 2 mit J4 Pin 2 | C9 nach A12 |
-| GND | J4 Pin 2 mit Q1 Pin 1 | C12 nach A14 |
-| GND | Q1 Pin 1 mit C1 Pin 2 | C14 nach A39 |
-| GND | C1 Pin 2 mit R4 Pin 2 | C39 nach A44 |
-| SET | J2 Pin 2 mit R2 Pin 1 | A6 nach A27 |
-| CLR | J3 Pin 1 mit R3 Pin 2 | A8 nach A35 |
-| FAST | J4 Pin 1 mit R5 Pin 2 | A11 nach A49 |
-| MEM | Q1 Pin 2 mit R2 Pin 2 | A15 nach A30 |
-| MEM | R2 Pin 2 mit R3 Pin 1 | C30 nach A32 |
-| MEM | R3 Pin 1 mit C1 Pin 1 | C32 nach A37 |
-| MEM | C1 Pin 1 mit R4 Pin 1 | C37 nach A41 |
-| MEM | R4 Pin 1 mit R5 Pin 1 | C41 nach A46 |
-| DR | Q1 Pin 3 mit D1 Pin 1 | A16 nach A23 |
-| AN | R1 Pin 2 mit D1 Pin 2 | A21 nach A25 |
+    Verbinde zusätzlich die obere mit der unteren Schiene: rotes Kabel zwischen den beiden roten Schienen, schwarzes Kabel zwischen den beiden schwarzen Schienen (rechts im Bild). Bei Breadboards mit durchgehenden Schienen entfällt das.
 
 ## Ausprobieren
 

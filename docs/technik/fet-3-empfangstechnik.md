@@ -125,7 +125,7 @@ Bleibt der Pegel bis zum Mischer plausibel und fehlt die ZF, prüfe beide Mische
 
 ### 11.05 · Vom Breadboard zu KiCad
 
-Das Breadboard zeigt physische Steckplätze. KiCad beschreibt zuerst elektrische Verbindungen, die sogenannten Netze. Im Versuch [P01](fet-werkstatt-p01.md) liegen E9, C9 und D9 in derselben Kontaktgruppe. Im Schaltbild haben diese drei Punkte zusammen den Namen CTRL. Eine räumliche Strecke auf dem Steckbrett wird im Schema zu einer einzigen elektrischen Beziehung.
+Das Breadboard zeigt physische Steckplätze. KiCad beschreibt zuerst elektrische Verbindungen, die sogenannten Netze. Im Versuch [P01](fet-werkstatt-p01.md) liegen A3, B3 und E3 in derselben Kontaktgruppe. Im Schaltbild haben diese drei Punkte zusammen den Namen CTRL. Eine räumliche Strecke auf dem Steckbrett wird im Schema zu einer einzigen elektrischen Beziehung.
 
 Der nächste Schritt ordnet jedem Bauteil ein Lötflächenmuster zu, den **Footprint**. Am gewählten 2N7000 müssen die Funktionen Source, Gate und Drain jeweils auf der richtigen Lötfläche landen. Das Gehäuse allein garantiert die Reihenfolge nicht.
 

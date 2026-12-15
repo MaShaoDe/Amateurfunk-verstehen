@@ -65,13 +65,13 @@ z
     <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="91.44" y="100.244112" transform="rotate(-0 91.44 100.244112)">Versorgung</text>
    </g>
    <g id="text_2">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #254469" x="91.44" y="174.154934" transform="rotate(-0 91.44 174.154934)">C2 gegen B4</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #254469" x="91.44" y="174.154934" transform="rotate(-0 91.44 174.154934)">Schiene + gegen −</text>
    </g>
    <g id="text_3">
     <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="238.32" y="100.330049" transform="rotate(-0 238.32 100.330049)">Source</text>
    </g>
    <g id="text_4">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #254469" x="238.32" y="174.154934" transform="rotate(-0 238.32 174.154934)">B8 gegen B4</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #254469" x="238.32" y="174.154934" transform="rotate(-0 238.32 174.154934)">B2 gegen Schiene −</text>
    </g>
    <g id="patch_6">
     <path d="M 154.63916 99.852632 
@@ -86,7 +86,7 @@ L 168.083379 102.252632
     <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="385.2" y="100.330049" transform="rotate(-0 385.2 100.330049)">Gate</text>
    </g>
    <g id="text_6">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #254469" x="385.2" y="174.154934" transform="rotate(-0 385.2 174.154934)">B9 gegen B8</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #254469" x="385.2" y="174.154934" transform="rotate(-0 385.2 174.154934)">B3 gegen B2</text>
    </g>
    <g id="patch_7">
     <path d="M 301.51916 99.852632 
@@ -101,7 +101,7 @@ L 314.963379 102.252632
     <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="532.08" y="100.330049" transform="rotate(-0 532.08 100.330049)">Last</text>
    </g>
    <g id="text_8">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #254469" x="532.08" y="174.154934" transform="rotate(-0 532.08 174.154934)">C2 gegen C6</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #254469" x="532.08" y="174.154934" transform="rotate(-0 532.08 174.154934)">G7 gegen A7</text>
    </g>
    <g id="patch_8">
     <path d="M 448.39916 99.852632 

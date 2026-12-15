@@ -46,53 +46,34 @@ Alle Widerstände sind bedrahtet, ¼ W. 2k2 bedeutet 2,2 kΩ. Gleiche Netznamen 
 
 ## Steckplan
 
-Du brauchst ein Breadboard mit 63 nummerierten Reihen. Die Löcher A bis E einer Reihe sind miteinander verbunden, ebenso F bis J. Zwischen E und F ist die Mitte getrennt. Die langen Stromschienen bleiben frei. J bezeichnet die Enden der externen Leitungen. Bauteile mit zu kurzen Anschlüssen erhalten isolierte Verlängerungen.
+<figure markdown="span">
+  ![Breadboard von oben mit allen Bauteilen und Kabeln von P14 Morsen mit Licht](../assets/images/fet/p14-steckplan.svg){ loading=lazy }
+  <figcaption>Steckplan P14 Morsen mit Licht: so sieht dein Breadboard am Ende aus</figcaption>
+</figure>
 
-### Schritt 1: Bauteile einsetzen
+Hellblaue Balken zeigen, welche Löcher miteinander verbunden sind: oben A bis E einer Spalte, unten F bis J. Die Mitte trennt oben und unten. Rote und schwarze Kabel führen zu den Stromschienen. Stecke zuerst die Bauteile, dann die Kabel und schliesse das Netzteil zuletzt an. Mehr dazu: [So liest du den Steckplan](fet-werkstatt.md#steckplan-lesen).
 
-Stecke die Anschlüsse in aufsteigender Pinfolge in die angegebenen Löcher.
+??? note steckplan "Lochtabelle: welches Bauteil in welches Loch"
 
-| Bauteil | Steckt in Loch (Pin 1, 2, 3 …) |
-|---|---|
-| J1 · Quelle | B2, B3 |
-| J2 · Foto | B5, B6 |
-| J3 · Summer | B8, B9 |
-| Q1 · 2N7000 | B11, B12, B13 |
-| R1 · 10k | B15, B18 |
-| R2 · 1k | B20, B23 |
-| R3 · 1k | B25, B28 |
-| D1 · LED_rot | B30, B32 |
+    | Bauteil | Anschlüsse und Löcher |
+    |---|---|
+    | Q1 · 2N7000 | Pin 1 (S): D4, Pin 2 (G): D5, Pin 3 (D): D6 |
+    | R1 · 10k | Pin 1: E2, Pin 2: F2 |
+    | R2 · 1k | Pin 1: B2, Pin 2: B5 |
+    | R3 · 1k | Pin 1: I9, Pin 2: I6 |
+    | D1 · LED rot | Pin 1 (Kathode, kurzes Bein): E6, Pin 2 (Anode, langes Bein): F6 |
 
-### Schritt 2: Was gehört zusammen
+??? note steckplan "Kabelliste"
 
-Alle Anschlüsse eines Netzes müssen am Ende elektrisch verbunden sein. Das ist dieselbe Information wie im Schaltschema.
+    | Kabel | Von Loch | Nach | Bemerkung |
+    |---|---|---|---|
+    | schwarz | J2 | Schiene − (schwarz) |  |
+    | schwarz | A4 | Schiene − (schwarz) |  |
+    | braun | A6 | Schiene + (rot) | J3 Summer dazwischen |
+    | braun | A2 | Schiene + (rot) | J2 Fototransistor dazwischen |
+    | rot | J9 | Schiene + (rot) |  |
 
-| Netz | Diese Anschlüsse verbinden |
-|---|---|
-| V5 | J1 Pin 1, J2 Pin 1, J3 Pin 1, R3 Pin 1 |
-| GND | J1 Pin 2, Q1 Pin 1, R1 Pin 2 |
-| SIG | J2 Pin 2, R1 Pin 1, R2 Pin 1 |
-| NEG | J3 Pin 2, Q1 Pin 3, D1 Pin 1 |
-| GA | Q1 Pin 2, R2 Pin 2 |
-| AN | R3 Pin 2, D1 Pin 2 |
-
-### Schritt 3: Kabel stecken
-
-Stecke diese 11 Kabel. Pins, die schon in derselben Reihe sitzen, brauchen keins. Prüfe nach jedem Netz den Durchgang bei abgeschalteter Quelle.
-
-| Netz | Verbinde | Löcher |
-|---|---|---|
-| V5 | J1 Pin 1 mit J2 Pin 1 | A2 nach A5 |
-| V5 | J2 Pin 1 mit J3 Pin 1 | C5 nach A8 |
-| V5 | J3 Pin 1 mit R3 Pin 1 | C8 nach A25 |
-| GND | J1 Pin 2 mit Q1 Pin 1 | A3 nach A11 |
-| GND | Q1 Pin 1 mit R1 Pin 2 | C11 nach A18 |
-| SIG | J2 Pin 2 mit R1 Pin 1 | A6 nach A15 |
-| SIG | R1 Pin 1 mit R2 Pin 1 | C15 nach A20 |
-| NEG | J3 Pin 2 mit Q1 Pin 3 | A9 nach A13 |
-| NEG | Q1 Pin 3 mit D1 Pin 1 | C13 nach A30 |
-| GA | Q1 Pin 2 mit R2 Pin 2 | A12 nach A23 |
-| AN | R3 Pin 2 mit D1 Pin 2 | A28 nach A32 |
+    Verbinde zusätzlich die obere mit der unteren Schiene: rotes Kabel zwischen den beiden roten Schienen, schwarzes Kabel zwischen den beiden schwarzen Schienen (rechts im Bild). Bei Breadboards mit durchgehenden Schienen entfällt das.
 
 ## Ausprobieren
 

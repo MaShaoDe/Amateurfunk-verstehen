@@ -26,7 +26,7 @@ Offenes Lehrwerk von Marcel Sauder aka FerienBSD, CC BY 4.0. Live unter https://
 - **Changelog nachführen:** Bei jeder Versionserhöhung eine Zeile oben in `changelog/changelog.txt` eintragen (Format: `Version | Datum | Text`). Der Build bricht ab, wenn die oberste Version nicht zu `extra.version` passt. Die Seite heisst «Changelog» (Allgemein), die grüne Versionsnummer in der Fusszeile führt dorthin.
 - **Merges:** Marcel hat am 12. Dezember 2026 festgelegt: Claude mergt Pull Requests in diesem Repo immer selbst (nach grünem Build und eigenem Test). Andere Repos: nur auf ausdrückliche Erlaubnis.
 - **BAKOM-Merkblatt:** Das Lehrwerk stützt sich auf die Ausgabe vom 30.09.2026. Änderungen gegenüber der Ausgabe vom 29.05.2026 stehen im Projektdokument `claude/bakom-merkblatt-vergleich.md`. Bei jeder Anpassung wegen neuer BAKOM-Dokumente einen Vermerk «Quelle und Stand» in die Seite setzen.
-- Browser-Cache: Skripte und CSS bei Verhaltensänderung umbenennen (aktuell `extra-32.css`, `training-21.js`, `pruefung-10.js`, `print-6.js`, `glossar-1.js`) und `mkdocs.yml` anpassen.
+- Browser-Cache: Skripte und CSS bei Verhaltensänderung umbenennen (aktuell `extra-33.css`, `training-21.js`, `pruefung-10.js`, `print-6.js`, `glossar-1.js`) und `mkdocs.yml` anpassen.
 
 ## Aufbau
 
