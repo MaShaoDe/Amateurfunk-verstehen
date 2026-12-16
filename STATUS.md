@@ -12,7 +12,7 @@ Laufend: QSO-Trainer (Beta), Geräte bedienen (Beta), FET Werkstatt (ab 2.45, 14
 - Dauer: nach Umstellung auf wenige PDFs (2.41) noch nicht gemessen, vorher bis 18 Minuten (PDFs und FTP-Upload). Ein neuer Push bricht einen laufenden Lauf ab. Darum Änderungen sammeln und einmal pushen.
 - Arbeitskopie: Branch von `origin/main`, Push nur auf den eigenen Branch, dann Pull Request. Nie auf `main`, nie Force Push.
 - Commits und PRs: Autor und Committer Marcel Sauder (noreply-Adresse), keine Claude-Zeilen.
-- `extra.version` in `mkdocs.yml` bei jedem Push um 1 erhöhen.
+- `extra.version` in `mkdocs.yml` um 1 erhöhen, wenn sich die Website ändert. Rein interne Doku (`STATUS.md`, `PENDENZEN.md`, `planung/`) braucht keinen Versionssprung und löst keinen Deploy aus (Vorschlag, gilt ab Merge des Workflow-PR; Marcel Sauder, 16.12.2026). Neu deployen von Hand: Workflow «Run workflow».
 - **Changelog nachführen:** Bei jeder Versionserhöhung eine Zeile oben in `changelog/changelog.txt` eintragen (Format: `Version | Datum | Text`). Der Build bricht ab, wenn die oberste Version nicht zu `extra.version` passt. Die Seite heisst «Changelog» (Allgemein), die grüne Versionsnummer in der Fusszeile führt dorthin.
 - **Merges:** Marcel hat am 12. Dezember 2026 festgelegt: Claude mergt Pull Requests in diesem Repo immer selbst (nach grünem Build und eigenem Test). Andere Repos: nur auf ausdrückliche Erlaubnis.
 - **BAKOM-Merkblatt:** Das Lehrwerk stützt sich auf die Ausgabe vom 30.09.2026. Änderungen gegenüber der Ausgabe vom 29.05.2026 stehen im Projektdokument `claude/bakom-merkblatt-vergleich.md`. Bei jeder Anpassung wegen neuer BAKOM-Dokumente einen Vermerk «Quelle und Stand» in die Seite setzen.
