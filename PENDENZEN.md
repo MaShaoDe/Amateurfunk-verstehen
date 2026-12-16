@@ -24,6 +24,7 @@ Vorschlag für später (offen): FT-277, ICOM, Kenwood, neue Geräte, Empfänger 
 - Dualzahlen nur, wenn sie zum Prüfungsstoff gehören (Marcel prüft).
 - Hinweis im Prüfungsfenster, dass es eine Beta-Simulation ist: Die Seite heisst «Prüfungssimulator (Beta)», im Prüfungsfenster selbst (`overrides/pruefung.html`) wurde kein Hinweis gefunden. Offen.
 - Optional: unbenutzte Bilder nach `Archiv/` verschieben, alte Branches (`v2`, `seo`, `spenden`) löschen (nur auf Zuruf, sie bestehen noch, dazu viele gemergte Branches), Hell/Dunkel-Umschalter, Search Console und Bing (Sitemap seit 2.42 steuerbar), MathJax-Konsolenmeldung beim lokalen Test.
+- BAKOM Merkblatt: Die Vergleichsdatei `claude/bakom-merkblatt-vergleich.md` (Ausgaben 29.05.2026 und 30.09.2026) fehlt im Repo, Ort unbekannt. Suchen oder neu erstellen (Vorschlag), offen.
 - GitHub: Social Preview Bild in den Repository-Einstellungen hochladen (Datei hat Marcel). Stand nicht geprüft, offen.
 
 ## Gestrichen am 16.12.2026 (Beleg, beim nächsten Aufräumen löschen)
