@@ -3,6 +3,10 @@ name: Seite bauen und per FTP veröffentlichen
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'STATUS.md'
+      - 'PENDENZEN.md'
+      - 'planung/**'
   workflow_dispatch:
 
 concurrency:
