@@ -1,4 +1,5 @@
 # Changelog. Format: Version | Datum (JJJJ-MM-TT, bei Archiv freier Text wie «Februar 1984») | Text. Version ist eine Nummer, Start oder Archiv. Neueste Zeile zuoberst. Die oberste Version muss mit extra.version in mkdocs.yml übereinstimmen.
+2.49 | 2027-01-01 | Urheber einheitlich als «Marcel Sauder aka FerienBSD» (Blogzeilen und interne Dateien)
 2.48 | 2026-12-16 | Interne Doku: STATUS.md auf 30 Zeilen gekürzt, Offenes in PENDENZEN.md, Aufbau und Start-Prompt nach planung/ verschoben. Keine Änderung an den Seiten
 2.47 | 2026-12-15 | FET Werkstatt: Steckplan als ein kompaktes Breadboard-Bild je Versuch (Bauteile und Kabel ohne Überkreuzungen) mit aufklappbarer Loch- und Kabeltabelle. Neu in der Übersicht: «So liest du den Steckplan». Lochangaben zu P01 in FET 3 und FET 6 angepasst
 2.46 | 2026-12-14 | FET Werkstatt: Steckplan als Drei-Schritt-Anleitung (Bauteile einsetzen, Was gehört zusammen, Kabel stecken) statt Rasterkarte

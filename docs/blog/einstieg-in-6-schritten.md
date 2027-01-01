@@ -20,7 +20,7 @@ hide:
 
 [Die 6 Schritte](#schritte){ .bl-btn .bl-btn--primary } [Was ist Amateurfunk?](../allgemein/was-ist-amateurfunk.md){ .bl-btn }
 
-<p class="bl-klein">19. Dezember 2026 · Marcel Sauder, FerienBSD</p>
+<p class="bl-klein">19. Dezember 2026 · Marcel Sauder aka FerienBSD</p>
 
 </div>
 

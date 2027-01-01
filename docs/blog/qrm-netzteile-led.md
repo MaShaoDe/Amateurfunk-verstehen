@@ -20,7 +20,7 @@ hide:
 
 [Störer finden](#detektiv){ .bl-btn .bl-btn--primary } [Was hilft?](#hilft){ .bl-btn }
 
-<p class="bl-klein">13. Dezember 2026 · Marcel Sauder, FerienBSD</p>
+<p class="bl-klein">13. Dezember 2026 · Marcel Sauder aka FerienBSD</p>
 
 </div>
 

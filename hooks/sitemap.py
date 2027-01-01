@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: CC-BY-4.0
-# Copyright: FerienBSD aka Marcel Sauder
+# Copyright: Marcel Sauder aka FerienBSD
 """Sitemap steuern: Seiten ohne Suchnutzen aus sitemap.xml entfernen.
 
 MkDocs nimmt jede Seite in die Sitemap auf. Dieser Hook entfernt danach:

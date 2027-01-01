@@ -20,7 +20,7 @@ hide:
 
 [Welches Band wann?](#baender){ .bl-btn .bl-btn--primary } [Selbst ausprobieren](#ausprobieren){ .bl-btn }
 
-<p class="bl-klein">26. Dezember 2026 · Marcel Sauder, FerienBSD</p>
+<p class="bl-klein">26. Dezember 2026 · Marcel Sauder aka FerienBSD</p>
 
 </div>
 

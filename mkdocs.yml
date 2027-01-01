@@ -240,5 +240,5 @@ hooks:
   - hooks/sitemap.py
 
 extra:
-  version: "2.48"
+  version: "2.49"
   generator: false
